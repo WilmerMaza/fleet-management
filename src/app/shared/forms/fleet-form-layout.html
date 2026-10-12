@@ -1,0 +1,16 @@
+<section class="fleet-form">
+  @if (title()) {
+    <header class="fleet-form-header">
+      <h2>{{ title() }}</h2>
+      @if (description()) {
+        <p>{{ description() }}</p>
+      }
+    </header>
+  }
+  <div class="fleet-form-grid" [attr.data-cols]="columns()">
+    <ng-content />
+  </div>
+  <div class="fleet-form-actions">
+    <ng-content select="[fleetActions]" />
+  </div>
+</section>

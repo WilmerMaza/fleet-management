@@ -1,0 +1,34 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+
+.fleet-empty {
+  text-align: center;
+  padding: $spacing-3xl $spacing-md;
+  background: $color-surface;
+  border: 1px dashed $color-border-strong;
+  border-radius: $radius-lg;
+}
+
+.fleet-empty-mark {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto $spacing-md;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  border: 2px solid $color-primary;
+  opacity: 0.5;
+}
+
+h2 {
+  margin: 0 0 $spacing-xs;
+  font-size: 1.15rem;
+  color: $color-text-primary;
+}
+
+p {
+  margin: 0 0 $spacing-md;
+  color: $color-text-secondary;
+  max-width: 28rem;
+  margin-inline: auto;
+}

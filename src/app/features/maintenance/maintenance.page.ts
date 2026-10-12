@@ -1,0 +1,187 @@
+/**
+ * Mantenimientos programados — shared UI Fleet.
+ */
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
+import {
+  MAINTENANCE_REPOSITORY,
+  VEHICLE_REPOSITORY,
+} from '../../data-access/tokens/repositories.tokens';
+import {
+  MaintenanceSchedule,
+  Vehicle,
+} from '../../data-access/models';
+import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
+import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
+import {
+  FleetFilterControl,
+  FleetFilterValues,
+  hasActiveFilters,
+} from '../../shared/filters/fleet-filters.models';
+import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
+import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
+import {
+  FleetTableAction,
+  FleetTableColumn,
+} from '../../shared/table/fleet-table.models';
+import { FleetTableComponent } from '../../shared/table/fleet-table';
+import {
+  MAINTENANCE_RULE_LABEL,
+  MAINTENANCE_STATUS_LABEL,
+  maintenanceStatusTone,
+} from '../../shared/status/fleet-status-labels';
+
+@Component({
+  selector: 'app-maintenance-page',
+  imports: [
+    FleetFiltersComponent,
+    FleetTableComponent,
+    FleetSkeletonComponent,
+    FleetEmptyStateComponent,
+    FleetErrorStateComponent,
+  ],
+  templateUrl: './maintenance.page.html',
+  styleUrl: './maintenance.page.scss',
+})
+export class MaintenancePage implements OnInit {
+  private readonly auth = inject(AuthService);
+  private readonly maintenance = inject(MAINTENANCE_REPOSITORY);
+  private readonly vehicles = inject(VEHICLE_REPOSITORY);
+  private readonly router = inject(Router);
+
+  readonly items = signal<MaintenanceSchedule[]>([]);
+  readonly vehicleMap = signal<Record<string, Vehicle>>({});
+  readonly loading = signal(true);
+  readonly loadError = signal<string | null>(null);
+  readonly filterValues = signal<FleetFilterValues>({ search: '', status: '' });
+
+  readonly filtersActive = computed(() => hasActiveFilters(this.filterValues()));
+  readonly filteredItems = computed(() => {
+    const f = this.filterValues();
+    let list = this.items();
+    const q = (f['search'] || '').toLowerCase();
+    if (q) {
+      list = list.filter(
+        (m) =>
+          this.plate(m.vehicleId).toLowerCase().includes(q) ||
+          m.serviceTypeCode.toLowerCase().includes(q),
+      );
+    }
+    if (f['status']) {
+      list = list.filter((m) => m.status === f['status']);
+    }
+    return list;
+  });
+
+  readonly isEmpty = computed(
+    () => !this.loading() && !this.loadError() && this.filteredItems().length === 0,
+  );
+
+  readonly filterControls: FleetFilterControl[] = [
+    {
+      key: 'search',
+      label: 'Buscar',
+      type: 'text',
+      placeholder: 'Placa o servicio…',
+    },
+    {
+      key: 'status',
+      label: 'Estado',
+      type: 'select',
+      options: [
+        { value: 'SCHEDULED', label: 'Programado' },
+        { value: 'UPCOMING', label: 'Próximo' },
+        { value: 'OVERDUE', label: 'Vencido' },
+        { value: 'DONE', label: 'Hecho' },
+      ],
+    },
+  ];
+
+  readonly columns: FleetTableColumn<MaintenanceSchedule>[] = [
+    {
+      key: 'vehicle',
+      header: 'Vehículo',
+      value: (m) => this.plate(m.vehicleId),
+      className: 'col-name',
+    },
+    {
+      key: 'service',
+      header: 'Servicio',
+      value: (m) => m.serviceTypeCode,
+    },
+    {
+      key: 'rule',
+      header: 'Regla',
+      value: (m) => MAINTENANCE_RULE_LABEL[m.ruleType] ?? m.ruleType,
+    },
+    {
+      key: 'nextKm',
+      header: 'Próx. km',
+      type: 'number',
+      value: (m) =>
+        m.nextDueMileage != null ? m.nextDueMileage.toLocaleString('es-CO') : '—',
+    },
+    {
+      key: 'nextDate',
+      header: 'Próx. fecha',
+      value: (m) => m.nextDueDate || '—',
+    },
+    {
+      key: 'status',
+      header: 'Estado',
+      type: 'badge',
+      value: (m) => MAINTENANCE_STATUS_LABEL[m.status] ?? m.status,
+      cellClass: (m) => `tone-${maintenanceStatusTone(m.status)}`,
+    },
+  ];
+
+  readonly actions: FleetTableAction<MaintenanceSchedule>[] = [
+    { id: 'life', label: 'Hoja de vida' },
+  ];
+
+  ngOnInit(): void {
+    const businessId = this.auth.businessId();
+    this.vehicles.list(businessId).subscribe((r) => {
+      const map: Record<string, Vehicle> = {};
+      for (const v of r.items) {
+        map[v.id] = v;
+      }
+      this.vehicleMap.set(map);
+    });
+    this.reload();
+  }
+
+  onFiltersChange(values: FleetFilterValues): void {
+    this.filterValues.set(values);
+  }
+
+  reload(): void {
+    this.loading.set(true);
+    this.loadError.set(null);
+    this.maintenance.evaluate(this.auth.businessId()).subscribe({
+      next: (items) => {
+        this.items.set(items);
+        this.loading.set(false);
+      },
+      error: (err: Error) => {
+        this.loadError.set(err.message || 'No se pudo evaluar el mantenimiento.');
+        this.loading.set(false);
+      },
+    });
+  }
+
+  plate(vehicleId: string): string {
+    return this.vehicleMap()[vehicleId]?.plate || vehicleId;
+  }
+
+  onAction(event: { action: FleetTableAction<MaintenanceSchedule>; row: MaintenanceSchedule }): void {
+    if (event.action.id === 'life') {
+      void this.router.navigate(['/app/vehicles', event.row.vehicleId]);
+    }
+  }
+
+  onRowClick(row: MaintenanceSchedule): void {
+    void this.router.navigate(['/app/vehicles', row.vehicleId]);
+  }
+}

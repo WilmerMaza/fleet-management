@@ -1,0 +1,21 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+
+.placeholder-card {
+  max-width: 40rem;
+}
+
+.status {
+  font-weight: 600;
+  color: $color-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.hint {
+  color: $color-text-secondary;
+  margin-bottom: 0;
+}
+
+code {
+  font-size: 0.85em;
+}

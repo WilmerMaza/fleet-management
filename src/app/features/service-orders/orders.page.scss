@@ -1,0 +1,27 @@
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/colors' as *;
+
+:host .page-header {
+  align-items: center;
+}
+
+:host .page-header h1 {
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+:host .btn.accent {
+  border-radius: $radius-sm;
+  padding: 0.55rem 1rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+:host ::ng-deep .col-name .cell-text {
+  font-weight: 600;
+  font-family: $font-family-mono;
+  color: $color-text-primary;
+}

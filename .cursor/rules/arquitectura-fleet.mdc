@@ -1,0 +1,35 @@
+---
+description: Arquitectura Fleet — capas, Repository/Mock, multi-tenant, sin oil_changes
+alwaysApply: true
+---
+
+# Arquitectura Fleet
+
+## Capas
+
+```text
+features/shared (UI) → core (shell, guards, permissions) → data-access (contratos + repos)
+```
+
+## Obligatorio
+
+- Multiempresa: entidades operativas con `businessId`.
+- Servicios genéricos (`service_*`). **Prohibido** crear tabla/feature `oil_changes`.
+- Evidencias polimórficas (`attachments.entityType` + `entityId`).
+- UI **no** llama HttpClient directo: usa `inject(XXX_REPOSITORY)`.
+- Conservar contrato Repository → Mock → tokens DI. HttpRepository se añade después sin reescribir páginas.
+
+## Fuentes
+
+- `design-system/MASTER.md`
+- `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`
+- `docs/PLAN_EJECUCION_COMPLETO.md`
+- `docs/domain-model.md`
+- `AGENTS.md`
+
+## Al añadir un módulo
+
+1. Modelo + Repository abstracto + token + Mock (si hay datos).
+2. Feature lazy + `data.permissions`.
+3. Entrada en `NAVIGATION_CONFIG`.
+4. Shared UI (table/filters/states), no HTML ad-hoc si ya existe patrón.

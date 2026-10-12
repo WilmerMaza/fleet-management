@@ -1,0 +1,34 @@
+<div class="page-header">
+  <div>
+    <h1>Usuarios</h1>
+    <p>Directorio de usuarios del negocio (solo lectura en MVP 1).</p>
+  </div>
+</div>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="5" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin usuarios'"
+    [description]="
+      filtersActive()
+        ? 'Ningún usuario coincide con los filtros. Ajusta la búsqueda o el estado.'
+        : 'Aún no hay usuarios cargados para este negocio.'
+    "
+  />
+} @else {
+  <fleet-table
+    [columns]="columns"
+    [data]="filteredUsers()"
+    [showPaginator]="filteredUsers().length > 10"
+    [total]="filteredUsers().length"
+  />
+}

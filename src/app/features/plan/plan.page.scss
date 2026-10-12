@@ -1,0 +1,100 @@
+@use 'styles/colors' as *;
+@use 'styles/radius' as *;
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.flow-step {
+  background: $color-primary-soft;
+  color: $color-primary;
+  padding: 0.45rem 0.75rem;
+  border-radius: $radius-md;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.flow-arrow {
+  color: var(--muted);
+}
+
+.mvp-card {
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  background: $color-canvas;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mvp-card:hover {
+  border-color: $color-accent;
+  background: $color-accent-soft;
+}
+
+.mvp-card span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.phases {
+  display: grid;
+  gap: 1rem;
+}
+
+.phase-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+}
+
+.phase-head h3 {
+  margin: 0.15rem 0 0;
+}
+
+.phase-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.phase h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.phase ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: $color-text-primary;
+}
+
+.phase li {
+  margin-bottom: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.phase-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.phase-foot code {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: $color-surface-muted;
+  padding: 0.25rem 0.45rem;
+  border-radius: $radius-sm;
+}

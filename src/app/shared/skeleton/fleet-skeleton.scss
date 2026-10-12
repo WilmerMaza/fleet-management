@@ -1,0 +1,67 @@
+@use 'styles/colors' as *;
+@use 'styles/radius' as *;
+@use 'styles/spacing' as *;
+
+.fleet-skeleton {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.sk-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  gap: $spacing-sm;
+}
+
+.sk-line,
+.sk-block {
+  height: 0.85rem;
+  border-radius: $radius-sm;
+  background: linear-gradient(
+    90deg,
+    $color-primary-soft 25%,
+    $color-surface-muted 50%,
+    $color-primary-soft 75%
+  );
+  background-size: 200% 100%;
+  animation: fleet-shimmer 1.2s ease-in-out infinite;
+}
+
+.sk-title {
+  height: 1.4rem;
+  width: 40%;
+}
+
+.sk-mid {
+  width: 80%;
+}
+
+.sk-short {
+  width: 55%;
+}
+
+.sk-block {
+  height: 6rem;
+  margin-top: $spacing-sm;
+}
+
+@keyframes fleet-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-line,
+  .sk-block {
+    animation: none;
+    background: $color-surface-muted;
+  }
+}

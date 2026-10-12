@@ -1,0 +1,81 @@
+# AGENTS.md — KONTI (Fleet Management)
+
+Contexto operativo para agentes de IA que trabajan en este repositorio.
+
+## Qué es KONTI
+
+Plataforma de **Gestión y Trazabilidad Vehicular** (Angular 22).  
+Tagline: **Más que mantenimiento. Es continuidad.**  
+El cambio de aceite es el primer caso de uso, no el modelo de datos. Multiempresa, servicios genéricos, evidencias polimórficas.
+
+## Stack
+
+- Angular 22 standalone + SCSS
+- Angular Material + CDK (infra UI)
+- **KONTI Design System** (identidad: Verde Petrol + Acento)
+- Signals + RxJS
+- Vitest
+- Data access: Repository + Mock (Http pendiente)
+
+## Estructura
+
+```text
+src/app/core|data-access|features|shared
+design-system/MASTER.md
+design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
+docs/PLAN_EJECUCION_COMPLETO.md
+docs/DESIGN_PLAYBOOK.md
+.cursor/rules/
+```
+
+## Principios
+
+1. Material ≠ identidad. Tokens KONTI mandan.
+2. No romper Repository / Mock / tokens DI.
+3. No crear `oil_changes`.
+4. Navegación canónica + permisos en rutas.
+5. Shared UI antes de HTML ad-hoc.
+6. Idioma: español.
+7. Marca ≠ semántica de éxito.
+
+## Qué no modificar sin pedido explícito
+
+- Contratos en `data-access/models` y firmas de Repository (salvo feature pedida).
+- Seeds de demo que rompan el happy path documentado en README.
+- Dump masivo de skills o copiar Design System de micovi.
+- Reintroducir paleta navy/ámbar legacy.
+
+## Cómo crear un módulo
+
+1. Leer MASTER + manual KONTI + contrato API del dominio en `docs/api-contracts/`.
+2. Modelo → Repository → token → Mock.
+3. Feature lazy + `data.permissions` + entrada en `NAVIGATION_CONFIG`.
+4. Usar `fleet-table` / filters / empty / skeleton / error.
+5. Placeholder si aún no hay CRUD.
+
+## Design System
+
+- Tokens: `src/styles/_*.scss`
+- MASTER / DESIGN / Manual KONTI / Playbook
+- Skills: `docs/README-skills-diseno.md`
+
+## Validar cambios
+
+```bash
+npm start          # localhost:4200
+npm run build      # debe pasar
+```
+
+Demo: `admin@fleet.local` / `demo123`  
+Flujo: Login → órdenes → nueva orden (wizard) → completar.
+
+## Referencias
+
+| Doc | Uso |
+|-----|-----|
+| `design-system/MASTER.md` | Fuente de verdad |
+| `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md` | Manual de marca |
+| `design-system/assets/` | Referencias visuales de marca |
+| `docs/PLAN_EJECUCION_COMPLETO.md` | Fases de producto |
+| `docs/domain-model.md` | Entidades |
+| `AGENTS.md` | Este archivo |

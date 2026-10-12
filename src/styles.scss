@@ -1,0 +1,376 @@
+/**
+ * Tokens CSS globales + tema Material tematizado con identidad KONTI.
+ *
+ * Material = infraestructura. KONTI Design System = identidad.
+ * Fuente: design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
+ */
+@use '@angular/material' as mat;
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+@use 'styles/motion' as *;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$cyan-palette,
+        tertiary: mat.$green-palette,
+      ),
+      typography: Inter,
+      density: -1,
+    )
+  );
+}
+
+:root {
+  /* Bridge legacy utilities → Design tokens */
+  --bg: #{$color-canvas};
+  --surface: #{$color-surface};
+  --border: #{$color-border};
+  --text: #{$color-text-primary};
+  --muted: #{$color-text-secondary};
+  --primary: #{$color-primary};
+  --accent: #{$color-accent};
+  --danger: #{$color-danger};
+  --ok: #{$color-success};
+  --shadow: #{$elevation-2};
+
+  /* KONTI semantic tokens as CSS vars */
+  --fleet-canvas: #{$color-canvas};
+  --fleet-surface: #{$color-surface};
+  --fleet-primary: #{$color-primary};
+  --fleet-accent: #{$color-accent};
+  --fleet-success: #{$color-success};
+  --fleet-warning: #{$color-warning};
+  --fleet-danger: #{$color-danger};
+  --fleet-radius-md: #{$radius-md};
+  --fleet-motion: #{$motion-base};
+
+  --konti-nav: #{$color-nav};
+  --konti-ink: #{$color-ink};
+  --konti-primary: #{$color-primary};
+  --konti-accent: #{$color-accent};
+  --konti-spot: #{$color-brand-spot};
+
+  font-family: $font-family-sans;
+  color: var(--text);
+  background: var(--bg);
+
+  /* Override Material system colors toward KONTI */
+  --mat-sys-primary: #{$color-primary};
+  --mat-sys-on-primary: #{$color-text-on-primary};
+  --mat-sys-primary-container: #{$color-primary-soft};
+  --mat-sys-on-primary-container: #{$color-primary};
+  --mat-sys-secondary: #{$color-accent};
+  --mat-sys-on-secondary: #{$color-text-on-accent};
+  --mat-sys-secondary-container: #{$color-accent-soft};
+  --mat-sys-on-secondary-container: #{$color-primary};
+  --mat-sys-surface: #{$color-surface};
+  --mat-sys-on-surface: #{$color-text-primary};
+  --mat-sys-on-surface-variant: #{$color-text-secondary};
+  --mat-sys-outline: #{$color-border};
+  --mat-sys-outline-variant: #{$color-border-strong};
+  --mat-sys-error: #{$color-danger};
+  --mat-sys-on-error: #{$color-text-on-primary};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color-scheme: light;
+  background: $color-canvas;
+  color: $color-text-primary;
+  font-family: $font-family-sans;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.nav-drawer-open {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+.brand-title {
+  font-family: $font-family-brand;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.page-header h1 {
+  margin-bottom: $spacing-2xs;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  font-family: $font-family-brand;
+}
+
+.page-header p {
+  color: $color-text-secondary;
+  margin: 0;
+}
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $elevation-1;
+  padding: $spacing-md $spacing-lg;
+}
+
+.grid {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat {
+  padding: $spacing-md;
+}
+
+.stat strong {
+  display: block;
+  font-size: $font-size-kpi;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: $font-weight-bold;
+}
+
+.stat span {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.toolbar {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-md;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  background: $color-surface;
+  transition: border-color $motion-fast $easing-standard, box-shadow $motion-fast $easing-standard;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: $color-primary;
+  box-shadow: 0 0 0 3px $color-primary-soft;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.btn {
+  border: none;
+  border-radius: $radius-md;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  background: $color-primary;
+  color: $color-text-on-primary;
+  transition: filter $motion-fast $easing-standard, background $motion-fast $easing-standard;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn.accent {
+  background: $color-accent;
+  color: $color-text-on-accent;
+}
+
+.btn.ghost {
+  background: $color-surface;
+  color: $color-primary;
+  border: 1px solid $color-border;
+}
+
+.btn.danger {
+  background: $color-danger;
+  color: $color-text-on-primary;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: $spacing-sm $spacing-xs;
+  border-bottom: 1px solid $color-border;
+  font-size: $font-size-sm;
+  vertical-align: top;
+}
+
+th {
+  color: $color-text-secondary;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-xs;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: 1.35;
+  background: $color-primary-soft;
+  color: $color-primary;
+  border: 1px solid transparent;
+}
+
+.badge.ok {
+  background: $color-success-soft;
+  color: $color-success;
+  border-color: color-mix(in srgb, $color-success 22%, transparent);
+}
+
+.badge.warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+  border-color: color-mix(in srgb, $color-warning 28%, transparent);
+}
+
+.badge.danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+  border-color: color-mix(in srgb, $color-danger 22%, transparent);
+}
+
+.span-full {
+  grid-column: 1 / -1;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+}
+
+.error {
+  color: $color-danger;
+  margin: 0.5rem 0 0;
+}
+
+.empty {
+  color: $color-text-secondary;
+  padding: $spacing-md 0;
+}
+
+.timeline {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: $spacing-md;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px dashed $color-border;
+}
+
+.timeline-item small {
+  color: $color-text-secondary;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: $font-family-mono;
+}
+
+/* Panel del select de filtros Fleet (panelClass) */
+.fleet-select-panel.mat-mdc-select-panel {
+  border-radius: $radius-md;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .grid.cols-2,
+  .grid.cols-3,
+  .grid.cols-4,
+  .form-grid,
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  /* Tablas densas: scroll horizontal con columnas prioritarias visibles */
+  .fleet-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .span-full {
+    grid-column: 1 / -1;
+  }
+}

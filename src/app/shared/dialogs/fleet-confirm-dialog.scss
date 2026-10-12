@@ -1,0 +1,13 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+
+mat-dialog-content p {
+  margin: 0;
+  color: $color-text-secondary;
+  line-height: 1.45;
+}
+
+h2[mat-dialog-title] {
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}

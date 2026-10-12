@@ -1,0 +1,20 @@
+---
+description: Data Access — Repository, tokens, Mock/Http, sin lógica de UI
+globs: "**/data-access/**"
+alwaysApply: false
+---
+
+# Data Access Fleet
+
+1. Modelos en `models/` = contrato de dominio.
+2. `XxxRepository` abstracto en `repositories/`.
+3. Token en `tokens/repositories.tokens.ts`.
+4. `XxxMockRepository` + `MockDb` para DEV.
+5. `XxxHttpRepository` futuro; registrar en `provideDataAccess()` según `environment.useMocks`.
+
+## Prohibido
+
+- Lógica de presentación en repositorios.
+- HTTP directo desde features.
+- Romper firmas de Repository solo para “parecerse” a otro proyecto.
+- Entidades sin `businessId` cuando el dominio lo exige.

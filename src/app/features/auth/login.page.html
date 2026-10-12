@@ -1,0 +1,225 @@
+<div class="login-page">
+  <div class="stage-media" aria-hidden="true"></div>
+  <div class="stage-overlay" aria-hidden="true"></div>
+  <div class="stage-shapes" aria-hidden="true">
+    <img class="stage-shapes-img" src="/brand/login-shapes.svg" alt="" />
+  </div>
+
+  <section class="hero" aria-label="KONTI">
+    <div class="brand-lockup brand-lockup--on-dark" aria-label="KONTI — Más que mantenimiento. Es continuidad.">
+      <img
+        class="brand-symbol"
+        src="/brand/konti-symbol-on-dark.png"
+        width="40"
+        height="40"
+        alt=""
+        decoding="async"
+      />
+      <div class="brand-text">
+        <span class="brand-name">KONTI</span>
+        <span class="brand-tagline">Más que mantenimiento.<br />Es continuidad.</span>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <h1>
+        Toda la vida de tu vehículo
+        <span class="hero-emphasis">en un solo lugar.</span>
+      </h1>
+      <p class="hero-sub">
+        Mantenimiento, documentos, flotas, seguros, SOAT, tecnomecánica y más. Simple, seguro y
+        siempre contigo.
+      </p>
+    </div>
+
+    <ul class="feature-list">
+      @for (feature of features; track feature.label) {
+        <li>
+          <span class="feature-icon-wrap" aria-hidden="true">
+            @if (feature.icon === 'fleet') {
+              <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none">
+                <path
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  d="M2.4 13.4h8.2l1.3-2.5H7.4L6.4 9.6H4.6L2.4 11.5v1.9Z"
+                />
+                <circle cx="5.1" cy="15.1" r="1.05" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="9.4" cy="15.1" r="1.05" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  d="M11.6 14.2H21.6l1-2.7h-5.4l-1.1-2H13.8l-1.2 2H11.6v2.7Z"
+                />
+                <circle cx="14.4" cy="16.2" r="1.05" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="19.3" cy="16.2" r="1.05" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            } @else {
+              <span class="material-icons feature-icon">{{ feature.icon }}</span>
+            }
+          </span>
+          <div class="feature-copy">
+            <strong>{{ feature.label }}</strong>
+            <span>{{ feature.detail }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel">
+    <button
+      type="button"
+      class="lang-selector"
+      (click)="showSoon('Selector de idioma')"
+      aria-label="Idioma: Español"
+    >
+      <span class="material-icons" aria-hidden="true">language</span>
+      Español
+      <span class="material-icons chevron" aria-hidden="true">expand_more</span>
+    </button>
+
+    <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="card-brand" aria-hidden="true">
+        <img
+          class="card-brand-symbol"
+          src="/brand/konti-symbol.png"
+          width="72"
+          height="72"
+          alt=""
+          decoding="async"
+        />
+        <div class="card-brand-text">
+          <span class="card-brand-name">KONTI</span>
+          <span class="card-brand-tagline">Más que mantenimiento.<br />Es continuidad.</span>
+        </div>
+      </div>
+
+      <header class="login-header">
+        <h2>Inicia sesión</h2>
+        <p class="hint">Accede a tu plataforma y continúa gestionando la vida de tus vehículos.</p>
+      </header>
+
+      <div class="field">
+        <label class="sr-only" for="login-email">Correo electrónico</label>
+        <div
+          class="input-wrap"
+          [class.invalid]="form.controls.email.touched && form.controls.email.invalid"
+        >
+          <span class="material-icons leading" aria-hidden="true">mail_outline</span>
+          <input
+            id="login-email"
+            type="email"
+            formControlName="email"
+            placeholder="Correo electrónico"
+            autocomplete="username"
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          />
+        </div>
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="field-error">Ingresa un correo válido.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="sr-only" for="login-password">Contraseña</label>
+        <div
+          class="input-wrap"
+          [class.invalid]="form.controls.password.touched && form.controls.password.invalid"
+        >
+          <span class="material-icons leading" aria-hidden="true">lock_outline</span>
+          <input
+            id="login-password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Contraseña"
+            autocomplete="current-password"
+            [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          />
+          <button
+            type="button"
+            class="icon-btn"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            <span class="material-icons" aria-hidden="true">
+              {{ showPassword() ? 'visibility_off' : 'visibility' }}
+            </span>
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="field-error">La contraseña es obligatoria.</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox">
+          <input type="checkbox" formControlName="rememberMe" />
+          <span>Recordarme</span>
+        </label>
+        <button type="button" class="text-link" (click)="showSoon('Recuperar contraseña')">
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      @if (soonMessage()) {
+        <p class="soon" role="status">{{ soonMessage() }}</p>
+      }
+
+      <button class="btn accent submit" type="submit" [disabled]="loading()">
+        <span>{{ loading() ? 'Entrando…' : 'Iniciar sesión' }}</span>
+        @if (!loading()) {
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        }
+      </button>
+
+      <div class="divider" role="separator">
+        <span>o continúa con</span>
+      </div>
+
+      <div class="social">
+        <button type="button" class="btn social-btn" (click)="showSoon('Google')">
+          <svg class="social-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M12 10.2v3.6h5.1c-.2 1.2-.9 2.3-1.9 3l3.1 2.4c1.8-1.7 2.9-4.1 2.9-7 0-.7-.1-1.3-.2-1.9H12z"
+            />
+            <path
+              fill="#34A853"
+              d="M6.6 14.3l-.7.5-2.4 1.9C5.1 19.3 8.3 21.2 12 21.2c2.4 0 4.4-.8 5.9-2.1l-3.1-2.4c-.8.6-1.9.9-2.8.9-2.2 0-4-1.5-4.7-3.5z"
+            />
+            <path
+              fill="#4A90E2"
+              d="M3.5 7.3C2.9 8.5 2.5 9.9 2.5 11.4s.4 2.9 1 4.1c0 .1 3.1-2.4 3.1-2.4-.2-.5-.3-1.1-.3-1.7 0-.6.1-1.2.3-1.7L3.5 7.3z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M12 5.8c1.3 0 2.5.5 3.4 1.3l2.6-2.6C16.4 2.9 14.4 2 12 2 8.3 2 5.1 3.9 3.5 7.3l3.1 2.4C7.9 7.3 9.8 5.8 12 5.8z"
+            />
+          </svg>
+          Google
+        </button>
+        <button type="button" class="btn social-btn" (click)="showSoon('Microsoft')">
+          <svg class="social-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#F25022" d="M3 3h8.5v8.5H3z" />
+            <path fill="#7FBA00" d="M12.5 3H21v8.5h-8.5z" />
+            <path fill="#00A4EF" d="M3 12.5h8.5V21H3z" />
+            <path fill="#FFB900" d="M12.5 12.5H21V21h-8.5z" />
+          </svg>
+          Microsoft
+        </button>
+      </div>
+
+      <p class="footer-text">
+        ¿No tienes una cuenta?
+        <button type="button" class="text-link" (click)="showSoon('Contacto')">Contáctanos</button>
+      </p>
+    </form>
+  </section>
+</div>

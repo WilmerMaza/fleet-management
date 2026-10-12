@@ -1,0 +1,14 @@
+---
+description: Navegación y permisos canónicos — no menús ad-hoc por feature
+globs: "**/core/{navigation,permissions,layout}/**"
+alwaysApply: false
+---
+
+# Navegación y permisos
+
+- Rutas: `APP_PATHS` / `APP_ROUTES` en `core/navigation/routes.ts`.
+- Menú: solo `NAVIGATION_CONFIG` filtrado por `PermissionService`.
+- Guards: `data.permissions` + `permissionGuard`.
+- Placeholders: `ModulePlaceholderComponent` + copy en `route.data`.
+
+No hardcodear arrays de nav en el shell ni duplicar menús por rol.

@@ -1,0 +1,21 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+
+.fleet-error {
+  padding: $spacing-xl $spacing-md;
+  background: $color-danger-soft;
+  border: 1px solid $color-danger;
+  border-radius: $radius-lg;
+  color: $color-danger;
+}
+
+h2 {
+  margin: 0 0 $spacing-xs;
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 $spacing-md;
+  color: $color-text-primary;
+}

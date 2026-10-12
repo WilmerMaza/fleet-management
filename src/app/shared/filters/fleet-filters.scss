@@ -1,0 +1,95 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+
+.fleet-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $spacing-sm $spacing-md;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.filter-control {
+  display: grid;
+  gap: 0.35rem;
+  width: 11rem;
+  margin: 0;
+}
+
+.filter-grow {
+  flex: 1 1 16rem;
+  width: auto;
+  min-width: 14rem;
+  max-width: 24rem;
+}
+
+.filter-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}
+
+.filter-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.35rem;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  background: $color-surface;
+  transition:
+    border-color $motion-fast $easing-standard,
+    box-shadow $motion-fast $easing-standard;
+}
+
+.filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235c6b7f' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+.filter-input::placeholder {
+  color: $color-text-secondary;
+  opacity: 0.8;
+}
+
+.filter-input:hover {
+  border-color: $color-primary;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: $color-primary;
+  box-shadow: 0 0 0 3px $color-primary-soft;
+}
+
+.filter-clear {
+  height: 2.35rem;
+  padding: 0 0.9rem;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  color: $color-primary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: background $motion-fast $easing-standard;
+}
+
+.filter-clear:hover {
+  background: $color-primary-soft;
+}

@@ -1,0 +1,55 @@
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.create-card {
+  margin-bottom: $spacing-md;
+}
+
+:host .page-header {
+  align-items: center;
+}
+
+:host .page-header h1 {
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+:host .btn.accent {
+  border-radius: $radius-sm;
+  padding: 0.55rem 1rem;
+}
+
+.fleets-layout {
+  align-items: start;
+}
+
+.detail-panel h2 {
+  margin: 0 0 $spacing-md;
+  font-size: 1.15rem;
+}
+
+.detail-panel h3 {
+  margin: $spacing-lg 0 $spacing-sm;
+  font-size: 0.95rem;
+}
+
+.assign-bar {
+  margin-top: $spacing-md;
+  align-items: end;
+
+  select {
+    max-width: 16rem;
+  }
+}
+
+.assign-label {
+  flex: 1;
+  min-width: 12rem;
+}
+
+:host ::ng-deep .col-name .cell-text {
+  font-weight: 600;
+  color: $color-text-primary;
+}

@@ -1,0 +1,66 @@
+# Domain model — Fleet Management
+
+Fuente funcional: plataforma de gestión y trazabilidad vehicular.
+
+## Principios
+
+1. Multiempresa: toda entidad operativa tiene `businessId`.
+2. Núcleo genérico de servicios (`service_types`, `service_orders`, `service_order_items`). No existe `oil_changes`.
+3. Evidencias polimórficas (`attachments.entityType` + `entityId`).
+4. Mantenimiento por reglas (km / tiempo / lo que ocurra primero).
+5. Auditoría de acciones críticas (`audit_logs`).
+6. La placa no es PK; el vehículo usa UUID interno.
+
+## Entidades MVP 1
+
+| Entidad | Tabla sugerida | Notas |
+|---|---|---|
+| Business | `businesses` | Tenant |
+| User | `users` | + `user_business_roles` |
+| Role / Permission | `roles`, `permissions` | RBAC |
+| Customer | `customers` | `PERSON` \| `COMPANY` |
+| Vehicle | `vehicles` | + `vehicle_mileage_logs` |
+| Fleet | `fleets`, `fleet_vehicles` | N:M histórica |
+| ServiceType | `service_types` | código configurable |
+| ServiceOrder | `service_orders` | estados con máquina de transiciones |
+| ServiceOrderItem | `service_order_items` | + product usages |
+| Product | `products` | stock actual |
+| InventoryMovement | `inventory_movements` | ENTRY/EXIT/ADJUSTMENT/RETURN/TRANSFER |
+| Attachment | `attachments` | storage externo + metadata |
+| MaintenanceSchedule | `maintenance_schedules` | reglas + estado evaluado |
+| AuditLog | `audit_logs` | append-only |
+
+## Relación conceptual
+
+```text
+businesses
+ ├── users
+ ├── customers
+ │    └── vehicles
+ ├── fleets
+ │    └── fleet_vehicles → vehicles
+ ├── service_types
+ ├── service_orders
+ │    ├── service_order_items
+ │    └── attachments
+ ├── products
+ │    └── inventory_movements
+ ├── maintenance_schedules
+ └── audit_logs
+```
+
+## Efectos al completar una orden (CAMBIO_ACEITE u otros)
+
+1. Transicionar orden a `COMPLETED` y fijar `closedAt`.
+2. Actualizar `vehicle.currentMileage` y crear `vehicle_mileage_logs`.
+3. Crear movimientos `EXIT` por cada producto usado (transacción atómica).
+4. Upsert `maintenance_schedules` según regla.
+5. Escribir `audit_logs`.
+6. (MVP2) Encolar notificación `MAINTENANCE_SCHEDULED` / `SERVICE_COMPLETED`.
+
+## Ambientes
+
+| Env | Frontend | Backend |
+|---|---|---|
+| DEV | `useMocks: true` (actual) | opcional |
+| QA/PROD | `useMocks: false` + `apiBaseUrl` | JWT + storage + DB |

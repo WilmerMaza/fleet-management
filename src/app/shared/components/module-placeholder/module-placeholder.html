@@ -1,0 +1,19 @@
+<div class="page-header">
+  <div>
+    <h1>{{ title() }}</h1>
+    <p>{{ description() }}</p>
+  </div>
+  <a class="btn ghost" routerLink="/app/plan">Ver en el plan</a>
+</div>
+
+<div class="card placeholder-card">
+  <p class="status">{{ status() }}</p>
+  <p>
+    Contrato backend documentado en
+    <code>{{ contractDoc() }}</code>.
+  </p>
+  <p class="hint">
+    Este placeholder valida navegación, permisos, lazy loading y el Design System
+    sin implementar aún la lógica de negocio.
+  </p>
+</div>

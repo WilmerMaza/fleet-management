@@ -1,0 +1,172 @@
+<div class="page-header">
+  <div>
+    <h1>Nueva orden · flujo cambio de aceite</h1>
+    <p>Wizard MVP: cliente → vehículo → servicio/productos → evidencias → cierre.</p>
+  </div>
+  <a class="btn ghost" routerLink="/app/orders">Volver al listado</a>
+</div>
+
+<nav class="wizard-steps" aria-label="Progreso del wizard">
+  @for (label of steps; track label; let i = $index) {
+    <div
+      class="wizard-step"
+      [class.active]="step() === i + 1"
+      [class.done]="step() > i + 1"
+      [attr.aria-current]="step() === i + 1 ? 'step' : null"
+    >
+      <span class="wizard-step-index">{{ i + 1 }}</span>
+      <span class="wizard-step-label">{{ label }}</span>
+    </div>
+  }
+</nav>
+
+@if (loadingCatalog()) {
+  <fleet-skeleton variant="detail" [rows]="4" />
+} @else {
+  <div class="card wizard-tip">
+    <strong>Paso {{ step() }} de 4 · {{ steps[step() - 1] }}</strong>
+    <p class="empty">
+      Tip: Juan Pérez → ABC123 · ABC Flotas → XYZ456. Agrega aceite/filtro en el paso 2.
+    </p>
+  </div>
+
+  <form class="card" [formGroup]="form">
+    @if (step() === 1) {
+      <h2>1. Cliente y vehículo</h2>
+      <div class="form-grid">
+        <label>
+          Cliente
+          <select formControlName="customerId" (change)="onCustomerChange()">
+            <option value="">Seleccione…</option>
+            @for (c of customers(); track c.id) {
+              <option [value]="c.id">{{ customerName(c) }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Vehículo
+          <select formControlName="vehicleId" (change)="onVehicleChange()">
+            <option value="">
+              {{ selectedCustomerId() ? 'Seleccione…' : 'Primero elige un cliente' }}
+            </option>
+            @for (v of filteredVehicles(); track v.id) {
+              <option [value]="v.id">{{ v.plate }} — {{ v.brand }} {{ v.line }}</option>
+            }
+          </select>
+        </label>
+        <label>Kilometraje actual <input type="number" formControlName="mileage" /></label>
+      </div>
+      @if (selectedCustomerId() && filteredVehicles().length === 0) {
+        <p class="error" role="alert">Este cliente no tiene vehículos. Crea uno en Vehículos y vuelve.</p>
+      }
+    }
+
+    @if (step() === 2) {
+      <h2>2. Servicio y productos</h2>
+      <div class="form-grid">
+        <label>
+          Tipo de servicio
+          <select formControlName="serviceTypeId">
+            @for (s of serviceTypes(); track s.id) {
+              <option [value]="s.id">{{ s.name }} ({{ s.code }})</option>
+            }
+          </select>
+        </label>
+        <label>
+          Producto (opcional)
+          <select formControlName="productId">
+            <option value="">Seleccione…</option>
+            @for (p of products(); track p.id) {
+              <option [value]="p.id">
+                {{ p.name }} · stock {{ p.stock | number }} {{ p.unit }}
+              </option>
+            }
+          </select>
+        </label>
+        <label>Cantidad <input type="number" formControlName="productQty" /></label>
+        <div class="form-actions">
+          <button class="btn ghost" type="button" (click)="addProduct()">Agregar producto</button>
+        </div>
+      </div>
+      <ul>
+        @for (p of selectedProducts(); track p.productId) {
+          <li>{{ p.productName }} — {{ p.quantity }} {{ p.unit }}</li>
+        } @empty {
+          <li class="empty">Sin productos (opcional). Puedes continuar y completar igual.</li>
+        }
+      </ul>
+    }
+
+    @if (step() === 3) {
+      <h2>3. Observaciones y próximo mantenimiento</h2>
+      <div class="form-grid">
+        <label class="span-full">
+          Observaciones
+          <textarea rows="3" formControlName="observations"></textarea>
+        </label>
+        <label>Próx. km <input type="number" formControlName="nextMaintenanceMileage" /></label>
+        <label>Próx. fecha <input type="date" formControlName="nextMaintenanceDate" /></label>
+        <label>
+          Regla
+          <select formControlName="maintenanceRule">
+            <option value="WHICHEVER_FIRST">Lo que ocurra primero</option>
+            <option value="MILEAGE">Solo kilometraje</option>
+            <option value="TIME">Solo tiempo</option>
+          </select>
+        </label>
+        <label>Etiqueta de evidencia <input formControlName="evidenceLabel" /></label>
+      </div>
+    }
+
+    @if (step() === 4) {
+      <h2>4. Confirmar y completar</h2>
+      <p>
+        Al confirmar se creará la orden, se registrará la evidencia, se descontará inventario (si
+        agregaste productos), se actualizará kilometraje y se programará el próximo mantenimiento.
+      </p>
+      @if (confirmationSummary(); as s) {
+        <ul class="confirm-summary">
+          <li><strong>Cliente:</strong> {{ s.customerLabel }}</li>
+          <li><strong>Vehículo:</strong> {{ s.vehicleLabel }}</li>
+          <li><strong>Servicio:</strong> {{ s.serviceLabel }}</li>
+          <li><strong>Kilometraje:</strong> {{ s.mileage | number }} km</li>
+          <li>
+            <strong>Productos:</strong>
+            @if (s.products.length) {
+              {{ s.products.length }}
+              <ul>
+                @for (p of s.products; track p.productId) {
+                  <li>{{ p.productName }} — {{ p.quantity }} {{ p.unit }}</li>
+                }
+              </ul>
+            } @else {
+              ninguno
+            }
+          </li>
+          <li>
+            <strong>Próximo mantenimiento:</strong>
+            {{ s.nextKm | number }} km · {{ s.nextDate || 'sin fecha' }} ({{ s.ruleLabel }})
+          </li>
+          <li><strong>Evidencia:</strong> {{ s.evidenceLabel }}</li>
+        </ul>
+      }
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="form-actions">
+      @if (step() > 1) {
+        <button class="btn ghost" type="button" (click)="back()">Atrás</button>
+      }
+      @if (step() < 4) {
+        <button class="btn" type="button" (click)="next()">Siguiente</button>
+      } @else {
+        <button class="btn accent" type="button" [disabled]="saving()" (click)="complete()">
+          {{ saving() ? 'Procesando…' : 'Finalizar orden' }}
+        </button>
+      }
+    </div>
+  </form>
+}

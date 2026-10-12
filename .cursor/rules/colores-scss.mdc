@@ -1,0 +1,30 @@
+---
+description: Colores SCSS — usar $color-* de src/styles/_colors.scss (KONTI)
+globs: "**/*.{scss,css}"
+alwaysApply: true
+---
+
+# Colores SCSS KONTI
+
+## Fuente
+
+- `src/styles/_colors.scss`
+- Import: `@use 'styles/colors' as *;`
+- `includePaths: ["./src"]` en `angular.json`
+- Manual: `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`
+
+## Paleta seed
+
+- Ink `#0F172A` · Secondary/CTA `#0F5B5B` · Accent `#19C3B1` · Spot `#52B021`
+- Canvas `#F7F9FA` · Warning `#F4A340` · Success `#16A34A` · Danger `#DC3E42`
+
+## Reglas
+
+1. Usar `$color-*` (y tokens de spacing/radius/motion), no hex repetidos.
+2. Al editar un archivo con hardcoded, reemplazar por token equivalente.
+3. Nuevo color semántico o 2+ usos → añadir a `_colors.scss` con nombre por propósito.
+4. CSS vars de componente (`--fleet-*`, `--konti-*`, `--mat-sys-*`) se **asignan** desde SCSS tokens.
+5. No reintroducir navy `#0F2744` ni ámbar `#F0B429`.
+6. Verde de marca ≠ verde de éxito.
+
+Lista: leer `_colors.scss`.

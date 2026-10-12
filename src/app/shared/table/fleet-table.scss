@@ -1,0 +1,154 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+@use 'styles/elevation' as *;
+
+.fleet-table-wrap {
+  overflow: auto;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $elevation-1;
+}
+
+.fleet-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+:host ::ng-deep {
+  .fleet-table .mat-mdc-header-row {
+    height: 2.5rem;
+    background: $color-surface-muted;
+  }
+
+  .fleet-table .mat-mdc-row {
+    height: 3rem;
+    transition: background $motion-fast $easing-standard;
+  }
+
+  .fleet-table .mat-mdc-row:hover {
+    background: $color-primary-soft;
+  }
+
+  .fleet-table .mat-mdc-row.clickable {
+    cursor: pointer;
+  }
+
+  .fleet-table .mat-mdc-row.clickable:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: -2px;
+  }
+
+  .fleet-table .mat-mdc-header-cell,
+  .fleet-table .mat-mdc-cell {
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid $color-border;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fleet-table .mat-mdc-header-cell {
+    color: $color-text-primary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom-color: $color-border-strong;
+    opacity: 0.72;
+  }
+
+  .fleet-table .mat-mdc-cell {
+    color: $color-text-primary;
+    font-size: $font-size-md;
+  }
+
+  .fleet-table .mat-mdc-row:last-child .mat-mdc-cell {
+    border-bottom: none;
+  }
+
+  .mat-mdc-paginator {
+    border-top: 1px solid $color-border;
+    background: $color-surface;
+  }
+}
+
+.cell-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.2rem 0.6rem;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: 1.35;
+  background: $color-primary-soft;
+  color: $color-primary;
+  border: 1px solid transparent;
+}
+
+.fleet-chip.tone-ok {
+  background: $color-success-soft;
+  color: $color-success;
+  border-color: color-mix(in srgb, $color-success 22%, transparent);
+}
+
+.fleet-chip.tone-muted {
+  background: $color-surface-muted;
+  color: $color-text-primary;
+  border-color: $color-border;
+}
+
+.fleet-chip.tone-warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+  border-color: color-mix(in srgb, $color-warning 28%, transparent);
+}
+
+.fleet-chip.tone-danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+  border-color: color-mix(in srgb, $color-danger 22%, transparent);
+}
+
+.actions-cell {
+  text-align: right;
+}
+
+.row-action {
+  border: none;
+  background: transparent;
+  color: $color-primary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: $radius-sm;
+}
+
+.row-action:hover {
+  background: $color-primary-soft;
+}
+
+.row-action.danger {
+  color: $color-danger;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: $font-family-mono;
+}

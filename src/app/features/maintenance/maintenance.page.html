@@ -1,0 +1,38 @@
+<div class="page-header">
+  <div>
+    <h1>Mantenimientos programados</h1>
+    <p>Evaluación por kilometraje, tiempo o lo que ocurra primero.</p>
+  </div>
+</div>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="6" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin mantenimientos'"
+    [description]="
+      filtersActive()
+        ? 'Ningún mantenimiento coincide con los filtros. Limpia la búsqueda o cambia el estado.'
+        : 'Completa una orden de servicio para generar programaciones por reglas.'
+    "
+  />
+} @else {
+  <fleet-table
+    [columns]="columns"
+    [data]="filteredItems()"
+    [actions]="actions"
+    [showPaginator]="filteredItems().length > 10"
+    [total]="filteredItems().length"
+    [clickableRows]="true"
+    (actionClick)="onAction($event)"
+    (rowClick)="onRowClick($event)"
+  />
+}

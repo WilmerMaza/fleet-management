@@ -1,0 +1,23 @@
+---
+description: Documentación de código — JSDoc español qué hace y por qué
+alwaysApply: true
+---
+
+# Documentación de código
+
+Archivos nuevos o modificados sustancialmente: bloque JSDoc al inicio (antes de imports) en **español**.
+
+```typescript
+/**
+ * [Rol en una línea].
+ *
+ * [Qué hace.]
+ *
+ * [Por qué / decisión de diseño.]
+ *
+ * [Opcional: relacionados.]
+ */
+```
+
+- Sí: propósito, flujos, side effects, validaciones no triviales.
+- No: comentarios que repiten el nombre del método.

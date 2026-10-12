@@ -1,0 +1,58 @@
+<fleet-page-header
+  title="Dashboard"
+  description="Indicadores operativos del MVP 1 (datos mock)."
+>
+  <a class="btn ghost" routerLink="/app/plan">Ver plan completo</a>
+  <a class="btn accent" routerLink="/app/orders/new">Nueva orden · cambio de aceite</a>
+</fleet-page-header>
+
+@if (loading()) {
+  <fleet-skeleton variant="detail" [rows]="6" />
+} @else if (loadError(); as err) {
+  <fleet-error-state title="Error al cargar el dashboard" [message]="err" (retry)="reload()" />
+} @else {
+  <div class="card plan-card">
+    <div class="grid cols-3">
+      <div class="stat">
+        <span>Avance del plan</span>
+        <strong>{{ plan.pct }}%</strong>
+      </div>
+      <div class="stat">
+        <span>Fases hechas</span>
+        <strong>{{ plan.done }}/{{ plan.total }}</strong>
+      </div>
+      <div class="stat">
+        <span>Pendientes</span>
+        <strong>{{ plan.planned }}</strong>
+      </div>
+    </div>
+    <p class="plan-note">
+      MVP 1 operativo con mocks. MVP 2/3 y expansión están documentados en el plan y en
+      <code>docs/api-contracts/</code>.
+    </p>
+  </div>
+
+  <div class="grid cols-4 stats-grid">
+    <a class="card stat" routerLink="/app/customers"
+      ><span>Clientes</span><strong>{{ stats().customers }}</strong></a
+    >
+    <a class="card stat" routerLink="/app/vehicles"
+      ><span>Vehículos</span><strong>{{ stats().vehicles }}</strong></a
+    >
+    <a class="card stat" routerLink="/app/orders"
+      ><span>Órdenes abiertas</span><strong>{{ stats().openOrders }}</strong></a
+    >
+    <a class="card stat" routerLink="/app/orders"
+      ><span>Órdenes completadas</span><strong>{{ stats().completedOrders }}</strong></a
+    >
+    <a class="card stat" routerLink="/app/inventory"
+      ><span>Stock bajo</span><strong>{{ stats().lowStock }}</strong></a
+    >
+    <a class="card stat" routerLink="/app/maintenance"
+      ><span>Mant. próximos</span><strong>{{ stats().upcomingMaintenance }}</strong></a
+    >
+    <a class="card stat" routerLink="/app/maintenance"
+      ><span>Mant. vencidos</span><strong>{{ stats().overdueMaintenance }}</strong></a
+    >
+  </div>
+}

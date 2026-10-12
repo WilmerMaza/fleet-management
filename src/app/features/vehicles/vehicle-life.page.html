@@ -1,0 +1,70 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" [rows]="6" />
+} @else if (loadError(); as err) {
+  <fleet-error-state title="Error al cargar la hoja de vida" [message]="err" (retry)="reload()" />
+} @else if (history(); as h) {
+  <fleet-page-header
+    [title]="h.vehicle.brand + ' ' + h.vehicle.line + ' · ' + h.vehicle.plate"
+    [description]="'Kilometraje actual: ' + (h.vehicle.currentMileage | number) + ' km'"
+  >
+    <a class="btn ghost" routerLink="/app/vehicles">Volver</a>
+  </fleet-page-header>
+
+  <div class="grid cols-2">
+    <section class="card">
+      <h2>Línea de tiempo</h2>
+      <div class="timeline">
+        @for (item of h.items; track item.id) {
+          <div class="timeline-item">
+            <small>{{ item.occurredAt | date: 'yyyy-MM-dd HH:mm' }}</small>
+            <div>
+              <strong>{{ item.title }}</strong>
+              @if (item.description) {
+                <p>{{ item.description }}</p>
+              }
+              <fleet-badge [label]="lifeTypeLabel[item.type] || item.type" tone="muted" />
+              @if (item.mileage != null) {
+                <fleet-badge [label]="(item.mileage | number) + ' km'" tone="neutral" />
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="empty">Sin eventos aún. Completa una orden para generar historial.</p>
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mantenimientos programados</h2>
+      @for (s of schedules(); track s.id) {
+        <div class="schedule-item">
+          <strong>{{ s.serviceTypeCode }}</strong>
+          <div>
+            <fleet-badge [label]="statusLabel[s.status]" [tone]="statusTone(s.status)" />
+          </div>
+          <p>
+            Próx:
+            {{ s.nextDueMileage != null ? (s.nextDueMileage | number) + ' km' : '—' }}
+            ·
+            {{ s.nextDueDate || '—' }}
+          </p>
+          <small>Regla: {{ ruleLabel[s.ruleType] || s.ruleType }}</small>
+        </div>
+      } @empty {
+        <p class="empty">Sin mantenimientos programados.</p>
+      }
+
+      <h2 class="evidences-title">Evidencias del vehículo</h2>
+      @for (e of evidences(); track e.id) {
+        <div>
+          <a [href]="e.url" target="_blank" rel="noopener noreferrer">
+            {{ e.label || e.fileName }}
+            <span class="sr-only">(se abre en una ventana nueva)</span>
+          </a>
+        </div>
+      } @empty {
+        <p class="empty">Sin evidencias directas del vehículo.</p>
+      }
+    </section>
+  </div>
+}

@@ -1,0 +1,57 @@
+// Design tokens de color — KONTI Design System
+// Fuentes:
+//   design-system/assets/KONTI Brand Identity Styleguide.png
+//   design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
+
+// Neutros
+$color-canvas: #f7f9fa;
+$color-surface: #ffffff;
+$color-surface-muted: #f1f5f9;
+$color-surface-dark: #1e293b;
+$color-border: #e2e8f0;
+$color-border-strong: #cbd5e1;
+
+// Texto
+$color-text-primary: #0f172a;
+$color-text-secondary: #64748b;
+$color-text-on-primary: #ffffff;
+$color-text-on-accent: #ffffff;
+
+// Marca KONTI (styleguide)
+$color-ink: #0f172a; // Primary — confianza, solidez
+$color-primary: #0f5b5b; // Secondary — movilidad, tecnología (CTA)
+$color-primary-pressed: #0a4545;
+$color-primary-soft: #d1fae5;
+$color-primary-overlay: rgba(15, 91, 91, 0.1);
+
+$color-accent: #19c3b1; // Acción, progreso
+$color-accent-pressed: #14a899;
+$color-accent-soft: rgba(25, 195, 177, 0.14);
+
+$color-brand-spot: #52b021; // Punto del símbolo (isologo)
+$color-brand-soft: #d1fae5; // Fondos / resaltes
+
+// Navegación / chrome oscuro
+$color-nav: #0f172a;
+$color-nav-muted: #94a3b8;
+$color-nav-hover: rgba(25, 195, 177, 0.12);
+$color-nav-active: #0f5b5b;
+
+// Semánticos (estados funcionales — no identidad)
+$color-success: #16a34a;
+$color-success-soft: #dcfce7;
+$color-warning: #f4a340;
+$color-warning-soft: #fff4e5;
+$color-danger: #dc3e42;
+$color-danger-soft: #fee2e2;
+$color-info: #2563eb;
+$color-info-soft: #dbeafe;
+
+$color-scrim: rgba(15, 23, 42, 0.45);
+$color-shadow: rgba(15, 23, 42, 0.08);
+
+// Alias semánticos de dominio (trazabilidad / cumplimiento)
+$color-status-ok: $color-success;
+$color-status-due: $color-warning;
+$color-status-overdue: $color-danger;
+$color-status-draft: $color-text-secondary;

@@ -1,0 +1,19 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/z-index' as *;
+
+.fleet-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-text-secondary;
+  padding: $spacing-md;
+}
+
+.fleet-loading.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: $z-dropdown;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+}

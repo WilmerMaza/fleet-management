@@ -1,0 +1,28 @@
+@use 'styles/spacing' as *;
+@use 'styles/colors' as *;
+
+.schedule-item {
+  margin-bottom: $spacing-sm;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $color-border;
+}
+
+.evidences-title {
+  margin-top: $spacing-lg;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+fleet-badge {
+  margin-right: $spacing-2xs;
+}

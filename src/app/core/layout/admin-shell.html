@@ -1,0 +1,103 @@
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+<div class="shell" [class.nav-open]="navOpen()">
+  @if (isMobile() && navOpen()) {
+    <button
+      type="button"
+      class="nav-backdrop"
+      aria-label="Cerrar menú"
+      (click)="closeNav()"
+    ></button>
+  }
+
+  <aside
+    id="app-nav"
+    class="sidebar"
+    [attr.aria-hidden]="isMobile() && !navOpen() ? 'true' : null"
+  >
+    <div class="brand">
+      <img
+        class="brand-mark"
+        src="/brand/konti-symbol-on-dark.png"
+        width="40"
+        height="40"
+        alt=""
+      />
+      <div>
+        <strong>KONTI</strong>
+        <small>{{ auth.business()?.name }}</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      @for (section of primarySections(); track section) {
+        <div class="nav-section">
+          <p class="nav-section-title">{{ section }}</p>
+          @for (item of itemsFor(section); track item.id) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: item.route.endsWith('/dashboard') }"
+              ariaCurrentWhenActive="page"
+              >{{ item.label }}</a
+            >
+          }
+        </div>
+      }
+
+      @if (secondaryItems().length) {
+        <div class="nav-section nav-section-secondary">
+          <button
+            type="button"
+            class="nav-section-toggle"
+            [attr.aria-expanded]="secondaryExpanded()"
+            (click)="toggleSecondary()"
+          >
+            {{ secondaryExpanded() ? 'Ocultar' : 'Mostrar' }} próximos módulos
+          </button>
+          @if (secondaryExpanded()) {
+            <p class="nav-section-title">{{ 'Próximamente' }}</p>
+            @for (item of secondaryItems(); track item.id) {
+              <a
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+                >{{ item.label }}</a
+              >
+            }
+          }
+        </div>
+      }
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-start">
+        @if (isMobile()) {
+          <button
+            type="button"
+            class="btn ghost menu-toggle"
+            [attr.aria-expanded]="navOpen()"
+            aria-controls="app-nav"
+            (click)="toggleNav()"
+          >
+            Menú
+          </button>
+        }
+        <p class="muted">Más que mantenimiento. Es continuidad.</p>
+      </div>
+      <div class="user-box">
+        <div>
+          <strong>{{ auth.user()?.fullName }}</strong>
+          <small>{{ auth.user()?.roleCodes?.join(', ') }}</small>
+        </div>
+        <button type="button" class="btn ghost" (click)="logout()">Salir</button>
+      </div>
+    </header>
+    <main id="main-content" class="content" tabindex="-1">
+      <router-outlet />
+      <fleet-toast-host />
+    </main>
+  </div>
+</div>

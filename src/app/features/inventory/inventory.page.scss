@@ -1,0 +1,55 @@
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.create-card {
+  margin-bottom: $spacing-md;
+}
+
+:host .page-header {
+  align-items: center;
+}
+
+:host .page-header h1 {
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+:host .btn.accent {
+  border-radius: $radius-sm;
+  padding: 0.55rem 1rem;
+}
+
+.section-title {
+  margin: 0 0 $spacing-sm;
+  font-size: 1rem;
+  color: $color-text-primary;
+}
+
+.inventory-layout {
+  align-items: start;
+}
+
+.entry-card {
+  margin-top: $spacing-md;
+
+  h3 {
+    margin: 0 0 $spacing-sm;
+    font-size: 0.95rem;
+  }
+
+  select {
+    max-width: 14rem;
+  }
+
+  input[type='number'] {
+    max-width: 6rem;
+  }
+}
+
+:host ::ng-deep .col-name .cell-text {
+  font-weight: 600;
+  font-family: $font-family-mono;
+  font-size: 0.88rem;
+}

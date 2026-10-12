@@ -1,0 +1,38 @@
+---
+description: Diseño UI KONTI — MASTER + Material como infra, identidad propia, sin tocar lógica
+alwaysApply: true
+---
+
+# Design System KONTI
+
+Al crear o estilizar UI:
+
+1. Leer `design-system/MASTER.md`, `design-system/DESIGN.md` y `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`.
+2. Seguir `docs/DESIGN_PLAYBOOK.md`.
+3. Skills (prioridad ante conflictos: gana MASTER / manual KONTI):
+   - `.cursor/skills/redesign-existing-projects/SKILL.md`
+   - `.cursor/skills/frontend-design/SKILL.md`
+   - `.cursor/skills/ui-ux-pro-max/SKILL.md`
+4. Árbol de decisión: `docs/README-skills-diseno.md`.
+
+## Stack
+
+- Angular Material + CDK = infraestructura (a11y, overlays, tables, forms).
+- Identidad = tokens SCSS KONTI (`src/styles/_*.scss`).
+- Sin Tailwind, React, shadcn.
+- **No** copiar look Micovi ni legacy navy/ámbar.
+- Marca: Verde Petrol `#0F5B5B` + Acento `#19C3B1` · Tipografía Inter + Manrope.
+
+## Límites design-only
+
+- No cambiar lógica de negocio, repositorios ni contratos API.
+- Solo plantillas, estilos, tokens y markup de presentación.
+- Idioma UI: español.
+
+## Checklist
+
+- Densidad cabina; tablas > cards decorativas
+- Skeleton para listas; spinner solo mutaciones cortas
+- Semántica con color **y** etiqueta (marca ≠ success)
+- Motion 150–250 ms
+- Distribución: poco verde de marca, muchos neutros

@@ -1,0 +1,74 @@
+<div class="page-header">
+  <div>
+    <h1>Clientes</h1>
+    <p>Persona natural y empresa, aislados por negocio.</p>
+  </div>
+  @if (canWrite()) {
+    <button class="btn accent" type="button" (click)="openForm()">Nuevo cliente</button>
+  }
+</div>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (showForm()) {
+  <div class="card create-card">
+    <form [formGroup]="form" (ngSubmit)="save()" class="form-grid">
+      <label>
+        Tipo
+        <select formControlName="type">
+          <option value="PERSON">Persona</option>
+          <option value="COMPANY">Empresa</option>
+        </select>
+      </label>
+      @if (form.controls.type.value === 'PERSON') {
+        <label>Nombres <input formControlName="firstName" /></label>
+        <label>Apellidos <input formControlName="lastName" /></label>
+        <label>Tipo doc. <input formControlName="documentType" /></label>
+        <label>Número doc. <input formControlName="documentNumber" /></label>
+      } @else {
+        <label>Razón social <input formControlName="legalName" /></label>
+        <label>Nombre comercial <input formControlName="tradeName" /></label>
+        <label>NIT <input formControlName="nit" /></label>
+        <label>Contacto <input formControlName="contactName" /></label>
+      }
+      <label>Teléfono <input formControlName="phone" /></label>
+      <label>Correo <input formControlName="email" /></label>
+      <label>Dirección <input formControlName="address" /></label>
+      <div class="form-actions" style="grid-column: 1 / -1">
+        <button class="btn" type="submit">Guardar</button>
+        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
+      </div>
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+    </form>
+  </div>
+}
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="6" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin clientes'"
+    [description]="
+      filtersActive()
+        ? 'Ningún cliente coincide con los filtros. Ajusta la búsqueda o limpia los filtros.'
+        : 'Aún no hay clientes. Crea el primero para empezar la hoja de vida vehicular.'
+    "
+    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo cliente' : null"
+    (action)="openForm()"
+  />
+} @else {
+  <fleet-table
+    [columns]="columns"
+    [data]="items()"
+    [showPaginator]="items().length > 10"
+    [total]="items().length"
+  />
+}

@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div>
+    <h1>Órdenes de servicio</h1>
+    <p>Núcleo operativo genérico (cambio de aceite es un tipo de servicio).</p>
+  </div>
+  @if (canWrite()) {
+    <a class="btn accent" routerLink="/app/orders/new">Nueva orden</a>
+  }
+</div>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="6" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin órdenes'"
+    [description]="
+      filtersActive()
+        ? 'Ninguna orden coincide con los filtros. Prueba otro estado o número.'
+        : 'Crea la primera orden con el flujo de cambio de aceite u otro servicio del catálogo.'
+    "
+    [actionLabel]="!filtersActive() && canWrite() ? 'Nueva orden' : null"
+    (action)="goNew()"
+  />
+} @else {
+  <fleet-table
+    [columns]="columns"
+    [data]="items()"
+    [actions]="actions"
+    [showPaginator]="items().length > 10"
+    [total]="items().length"
+    [clickableRows]="true"
+    (actionClick)="onAction($event)"
+    (rowClick)="onRowClick($event)"
+  />
+}

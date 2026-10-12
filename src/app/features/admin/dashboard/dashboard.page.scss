@@ -1,0 +1,27 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+
+.plan-card {
+  margin-bottom: $spacing-md;
+}
+
+.plan-note {
+  margin: $spacing-sm 0 0;
+  color: $color-text-secondary;
+}
+
+.stats-grid .stat {
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.stats-grid .stat:hover {
+  border-color: $color-primary;
+}
+
+@media (max-width: 900px) {
+  .stats-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

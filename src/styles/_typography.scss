@@ -1,0 +1,25 @@
+// Tipografía KONTI — Inter (producto) + Manrope (marca)
+// Fuente: design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
+
+$font-family-brand: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+$font-family-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+$font-family-mono: 'Inter', ui-monospace, monospace;
+
+// Escala tipográfica (aprox. px → rem @ 16)
+$font-size-xs: 0.75rem; // Caption 12
+$font-size-sm: 0.875rem; // Body small 14
+$font-size-md: 1rem; // Body 16
+$font-size-lg: 1.125rem; // H4 18
+$font-size-xl: 1.25rem; // H3 20
+$font-size-2xl: 1.5rem; // H2 24
+$font-size-3xl: 2rem; // H1 32
+$font-size-display: 2.5rem; // Display 40
+$font-size-kpi: 2rem; // KPI 28–36
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.45;

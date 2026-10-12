@@ -1,0 +1,95 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+
+.wizard-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.wizard-step {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-text-secondary;
+  min-width: 0;
+}
+
+.wizard-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: $radius-pill;
+  background: $color-surface-muted;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  flex-shrink: 0;
+}
+
+.wizard-step-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wizard-step.active {
+  border-color: $color-primary;
+  color: $color-text-primary;
+  box-shadow: inset 0 0 0 1px $color-primary;
+}
+
+.wizard-step.active .wizard-step-index {
+  background: $color-primary;
+  color: $color-text-on-primary;
+}
+
+.wizard-step.done {
+  border-color: $color-accent;
+  color: $color-text-primary;
+}
+
+.wizard-step.done .wizard-step-index {
+  background: $color-accent-soft;
+  color: $color-primary;
+}
+
+.wizard-tip {
+  margin-bottom: $spacing-md;
+}
+
+.wizard-tip .empty {
+  margin: $spacing-2xs 0 0;
+}
+
+.span-full {
+  grid-column: 1 / -1;
+}
+
+.confirm-summary {
+  margin: $spacing-md 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: $spacing-2xs;
+}
+
+.confirm-summary ul {
+  margin: $spacing-2xs 0 0;
+}
+
+@media (max-width: 900px) {
+  .wizard-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}

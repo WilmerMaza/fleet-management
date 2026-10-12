@@ -1,0 +1,9 @@
+<div class="fleet-error" role="alert">
+  <h2>{{ title() }}</h2>
+  <p>{{ message() }}</p>
+  @if (showRetry()) {
+    <button mat-stroked-button color="warn" type="button" (click)="retry.emit()">
+      {{ retryLabel() }}
+    </button>
+  }
+</div>

@@ -1,0 +1,57 @@
+<div class="page-header">
+  <div>
+    <h1>Catálogo de servicios</h1>
+    <p>Tipos configurables por negocio. CAMBIO_ACEITE es solo un código.</p>
+  </div>
+  @if (canWrite()) {
+    <button class="btn accent" type="button" (click)="showForm.set(true)">Nuevo tipo</button>
+  }
+</div>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (showForm() && canWrite()) {
+  <div class="card create-card">
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
+      <label>Código <input formControlName="code" placeholder="REVISION_FRENOS" /></label>
+      <label>Nombre <input formControlName="name" /></label>
+      <label>Categoría <input formControlName="category" /></label>
+      <label>Descripción <input formControlName="description" /></label>
+      @if (formError()) {
+        <p class="error" role="alert" style="grid-column: 1 / -1">{{ formError() }}</p>
+      }
+      <div class="form-actions" style="grid-column: 1 / -1">
+        <button class="btn" type="submit">Guardar</button>
+        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
+      </div>
+    </form>
+  </div>
+}
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="5" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin tipos de servicio'"
+    [description]="
+      filtersActive()
+        ? 'Ningún tipo coincide con los filtros. Limpia la búsqueda o cambia el estado.'
+        : 'Define el catálogo genérico del negocio (sin tablas especiales por servicio).'
+    "
+    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo tipo' : null"
+    (action)="showForm.set(true)"
+  />
+} @else {
+  <fleet-table
+    [columns]="columns"
+    [data]="filteredItems()"
+    [showPaginator]="filteredItems().length > 10"
+    [total]="filteredItems().length"
+  />
+}

@@ -1,0 +1,90 @@
+<div class="fleet-table-wrap">
+  <table mat-table [dataSource]="data()" class="fleet-table">
+    @for (col of columns(); track col.key) {
+      <ng-container [matColumnDef]="col.key">
+        <th mat-header-cell *matHeaderCellDef>{{ col.header }}</th>
+        <td mat-cell *matCellDef="let row" [class]="col.className">
+          @switch (col.type) {
+            @case ('number') {
+              <span class="tabular-nums">{{ cellValue(row, col) }}</span>
+            }
+            @case ('badge') {
+              <span class="fleet-chip" [ngClass]="col.cellClass?.(row) || null">
+                {{ cellValue(row, col) }}
+              </span>
+            }
+            @default {
+              <span class="cell-text" [ngClass]="col.cellClass?.(row) || null">
+                {{ cellValue(row, col) }}
+              </span>
+            }
+          }
+        </td>
+      </ng-container>
+    }
+
+    @if (actions().length) {
+      <ng-container matColumnDef="_actions">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let row" class="actions-cell">
+          @if (visibleActions(row); as acts) {
+            @if (acts.length === 1) {
+              <button
+                class="row-action"
+                type="button"
+                [class.danger]="acts[0].danger"
+                (click)="actionClick.emit({ action: acts[0], row }); $event.stopPropagation()"
+              >
+                {{ acts[0].label }}
+              </button>
+            } @else if (acts.length > 1) {
+              <button
+                mat-icon-button
+                type="button"
+                aria-label="Más acciones de la fila"
+                [matMenuTriggerFor]="menu"
+                (click)="$event.stopPropagation()"
+              >
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                @for (act of acts; track act.id) {
+                  <button
+                    mat-menu-item
+                    type="button"
+                    [class.danger]="act.danger"
+                    (click)="actionClick.emit({ action: act, row })"
+                  >
+                    {{ act.label }}
+                  </button>
+                }
+              </mat-menu>
+            }
+          }
+        </td>
+      </ng-container>
+    }
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns()"
+      [class.clickable]="clickableRows()"
+      [attr.tabindex]="clickableRows() ? 0 : null"
+      [attr.role]="clickableRows() ? 'button' : null"
+      (click)="onRowActivate(row)"
+      (keydown)="onRowKeydown($event, row)"
+    ></tr>
+  </table>
+
+  @if (showPaginator()) {
+    <mat-paginator
+      [length]="total() || data().length"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      (page)="onPage($event)"
+      showFirstLastButtons
+    />
+  }
+</div>

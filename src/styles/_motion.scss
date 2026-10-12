@@ -1,0 +1,8 @@
+// Motion KONTI — discreto, orientado a feedback
+// 100–150 ms micro · 150–250 ms componentes · 250–350 ms paneles
+$motion-fast: 120ms;
+$motion-base: 180ms;
+$motion-slow: 250ms;
+$motion-panel: 300ms;
+$easing-standard: cubic-bezier(0.2, 0, 0, 1);
+$easing-emphasized: cubic-bezier(0.2, 0, 0, 1);

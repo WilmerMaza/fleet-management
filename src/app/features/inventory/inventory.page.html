@@ -1,0 +1,103 @@
+<div class="page-header">
+  <div>
+    <h1>Inventario</h1>
+    <p>Productos, existencias y movimientos. Se descuenta al completar órdenes.</p>
+  </div>
+  @if (canWrite()) {
+    <button class="btn accent" type="button" (click)="showForm.set(true)">Nuevo producto</button>
+  }
+</div>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (showForm() && canWrite()) {
+  <div class="card create-card">
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="saveProduct()">
+      <label>SKU <input formControlName="sku" /></label>
+      <label>Nombre <input formControlName="name" /></label>
+      <label>Categoría <input formControlName="category" /></label>
+      <label>Unidad <input formControlName="unit" /></label>
+      <label>Stock <input type="number" formControlName="stock" /></label>
+      <label>Stock mínimo <input type="number" formControlName="minStock" /></label>
+      @if (formError()) {
+        <p class="error" role="alert" style="grid-column: 1 / -1">{{ formError() }}</p>
+      }
+      <div class="form-actions" style="grid-column: 1 / -1">
+        <button class="btn" type="submit">Guardar</button>
+        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
+      </div>
+    </form>
+  </div>
+}
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="5" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin productos'"
+    [description]="
+      filtersActive()
+        ? 'Ningún producto coincide con los filtros. Ajusta la búsqueda o el nivel de stock.'
+        : 'Agrega el primer producto para controlar existencias y descuentos en órdenes.'
+    "
+    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo producto' : null"
+    (action)="showForm.set(true)"
+  />
+} @else {
+  <div class="grid cols-2 inventory-layout">
+    <section>
+      <h2 class="section-title">Productos</h2>
+      <fleet-table
+        [columns]="productColumns"
+        [data]="filteredProducts()"
+        [showPaginator]="filteredProducts().length > 10"
+        [total]="filteredProducts().length"
+      />
+
+      @if (canWrite()) {
+        <div class="card entry-card">
+          <h3>Ingreso rápido</h3>
+          <form class="toolbar" [formGroup]="entryForm" (ngSubmit)="registerEntry()">
+            <label>
+              Producto
+              <select formControlName="productId">
+                <option value="">Seleccione…</option>
+                @for (p of products(); track p.id) {
+                  <option [value]="p.id">{{ p.name }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Cantidad
+              <input type="number" formControlName="quantity" aria-label="Cantidad a ingresar" />
+            </label>
+            <button class="btn" type="submit">Registrar entrada</button>
+          </form>
+        </div>
+      }
+    </section>
+
+    <section>
+      <h2 class="section-title">Movimientos</h2>
+      @if (movements().length === 0) {
+        <fleet-empty-state
+          title="Sin movimientos"
+          description="Los ingresos y salidas aparecerán aquí."
+        />
+      } @else {
+        <fleet-table
+          [columns]="movementColumns"
+          [data]="movements()"
+          [showPaginator]="movements().length > 10"
+          [total]="movements().length"
+        />
+      }
+    </section>
+  </div>
+}

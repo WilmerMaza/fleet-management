@@ -1,0 +1,66 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" [rows]="5" />
+} @else if (loadError(); as err) {
+  <fleet-error-state title="Error al cargar la orden" [message]="err" (retry)="reload()" />
+} @else if (order(); as o) {
+  <fleet-page-header
+    [title]="'Orden #' + o.orderNumber"
+    [description]="(o.openedAt | date: 'short') || null"
+  >
+    <fleet-badge [label]="statusLabel[o.status]" [tone]="statusTone(o.status)" />
+    <a class="btn ghost" routerLink="/app/orders">Listado</a>
+    <a class="btn accent" [routerLink]="['/app/vehicles', o.vehicleId]">Ver hoja de vida</a>
+  </fleet-page-header>
+
+  @if (o.status === 'COMPLETED') {
+    <div class="card completed-banner">
+      <strong>Orden completada.</strong>
+      Revisa el historial del vehículo (servicios, mantenimiento y evidencias) con
+      <em>Ver hoja de vida</em>.
+    </div>
+  }
+
+  <div class="grid cols-2">
+    <section class="card">
+      <p><strong>Kilometraje:</strong> {{ o.mileage | number }} km</p>
+      <p><strong>Observaciones:</strong> {{ o.observations || '—' }}</p>
+      <p>
+        <strong>Próximo mantenimiento:</strong>
+        {{ o.nextMaintenanceMileage ? (o.nextMaintenanceMileage | number) + ' km' : '—' }}
+        /
+        {{ o.nextMaintenanceDate || '—' }}
+        ({{ o.maintenanceRule ? ruleLabel[o.maintenanceRule] || o.maintenanceRule : '—' }})
+      </p>
+      <h3>Servicios</h3>
+      @for (item of o.items; track item.id) {
+        <div class="service-item">
+          <strong>{{ item.serviceTypeName }}</strong>
+          <ul>
+            @for (p of item.productUsages; track p.productId) {
+              <li>{{ p.productName }} — {{ p.quantity }} {{ p.unit }}</li>
+            } @empty {
+              <li class="empty">Sin productos en este ítem</li>
+            }
+          </ul>
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <h3>Evidencias</h3>
+      @for (e of evidences(); track e.id) {
+        <div class="evidence-item">
+          <a [href]="e.url" target="_blank" rel="noopener noreferrer">
+            {{ e.label || e.fileName }}
+            <span class="sr-only">(se abre en una ventana nueva)</span>
+          </a>
+          <div>
+            <small>{{ e.uploadedAt | date: 'short' }}</small>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty">Sin evidencias</p>
+      }
+    </section>
+  </div>
+}
