@@ -1,17 +1,21 @@
 /**
  * Mantenimientos programados — shared UI Fleet.
+ *
+ * La placa enlaza a la hoja de vida del vehículo (vía accesible); el clic en
+ * la fila es un atajo de ratón (DECISIONS.md n.º 22 A). No hay alta: las
+ * programaciones salen de evaluar órdenes. La próxima fecha usa
+ * `FLEET_DATE_FORMAT` y `LOCALE_ID`. El filtro es en cliente y no recarga.
  */
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { formatDate } from '@angular/common';
+import { Component, computed, inject, LOCALE_ID, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { vehicleLifePath } from '../../core/navigation/routes';
 import {
   MAINTENANCE_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
-import {
-  MaintenanceSchedule,
-  Vehicle,
-} from '../../data-access/models';
+import { MaintenanceSchedule, Vehicle } from '../../data-access/models';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import {
@@ -20,11 +24,10 @@ import {
   hasActiveFilters,
 } from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
+import { FLEET_DATE_FORMAT } from '../../shared/format/fleet-date-format';
+import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
-import {
-  FleetTableAction,
-  FleetTableColumn,
-} from '../../shared/table/fleet-table.models';
+import { FleetTableAction, FleetTableColumn } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
 import {
   MAINTENANCE_RULE_LABEL,
@@ -35,6 +38,7 @@ import {
 @Component({
   selector: 'app-maintenance-page',
   imports: [
+    FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
     FleetSkeletonComponent,
@@ -49,6 +53,7 @@ export class MaintenancePage implements OnInit {
   private readonly maintenance = inject(MAINTENANCE_REPOSITORY);
   private readonly vehicles = inject(VEHICLE_REPOSITORY);
   private readonly router = inject(Router);
+  private readonly locale = inject(LOCALE_ID);
 
   readonly items = signal<MaintenanceSchedule[]>([]);
   readonly vehicleMap = signal<Record<string, Vehicle>>({});
@@ -77,6 +82,13 @@ export class MaintenancePage implements OnInit {
   readonly isEmpty = computed(
     () => !this.loading() && !this.loadError() && this.filteredItems().length === 0,
   );
+  readonly resultSummary = computed(() => {
+    if (this.loading() || this.loadError()) {
+      return null;
+    }
+    const total = this.filteredItems().length;
+    return `${total.toLocaleString('es-CO')} ${total === 1 ? 'mantenimiento' : 'mantenimientos'}`;
+  });
 
   readonly filterControls: FleetFilterControl[] = [
     {
@@ -104,6 +116,7 @@ export class MaintenancePage implements OnInit {
       header: 'Vehículo',
       value: (m) => this.plate(m.vehicleId),
       className: 'col-name',
+      link: (m) => vehicleLifePath(m.vehicleId),
     },
     {
       key: 'service',
@@ -119,13 +132,13 @@ export class MaintenancePage implements OnInit {
       key: 'nextKm',
       header: 'Próx. km',
       type: 'number',
-      value: (m) =>
-        m.nextDueMileage != null ? m.nextDueMileage.toLocaleString('es-CO') : '—',
+      value: (m) => (m.nextDueMileage != null ? m.nextDueMileage.toLocaleString('es-CO') : '—'),
     },
     {
       key: 'nextDate',
       header: 'Próx. fecha',
-      value: (m) => m.nextDueDate || '—',
+      value: (m) =>
+        m.nextDueDate ? formatDate(m.nextDueDate, FLEET_DATE_FORMAT, this.locale) : '—',
     },
     {
       key: 'status',
@@ -175,7 +188,10 @@ export class MaintenancePage implements OnInit {
     return this.vehicleMap()[vehicleId]?.plate || vehicleId;
   }
 
-  onAction(event: { action: FleetTableAction<MaintenanceSchedule>; row: MaintenanceSchedule }): void {
+  onAction(event: {
+    action: FleetTableAction<MaintenanceSchedule>;
+    row: MaintenanceSchedule;
+  }): void {
     if (event.action.id === 'life') {
       void this.router.navigate(['/app/vehicles', event.row.vehicleId]);
     }

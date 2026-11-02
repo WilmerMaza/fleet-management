@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -17,6 +18,7 @@ import { planStats } from '../../plan/plan.data';
 @Component({
   selector: 'app-dashboard-page',
   imports: [
+    MatButtonModule,
     RouterLink,
     FleetPageHeaderComponent,
     FleetSkeletonComponent,
@@ -58,7 +60,7 @@ export class DashboardPage implements OnInit {
     forkJoin({
       customers: this.customers.list(businessId),
       vehicles: this.vehicles.list(businessId),
-      orders: this.orders.list(businessId),
+      orders: this.orders.list(businessId, { pageSize: 200 }),
       products: this.inventory.listProducts(businessId),
       maintenance: this.maintenance.evaluate(businessId),
     }).subscribe({

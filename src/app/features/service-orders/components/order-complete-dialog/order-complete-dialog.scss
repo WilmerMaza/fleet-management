@@ -1,0 +1,144 @@
+/**
+ * Diálogo de cierre: hechos (km) separados de la decisión y de las consecuencias.
+ */
+@use 'styles/colors' as *;
+@use 'styles/controls' as *;
+@use 'styles/radius' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+
+h2[mat-dialog-title] {
+  color: $color-text-primary;
+  margin-bottom: $spacing-2xs;
+}
+
+.complete-ref {
+  margin: 0 0 $spacing-md;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.complete-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: $spacing-sm;
+  margin: 0 0 $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+
+  div {
+    margin: 0;
+  }
+
+  dt {
+    margin: 0 0 $spacing-2xs;
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-text-primary;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    font-variant-numeric: tabular-nums;
+    line-height: $line-height-tight;
+  }
+}
+
+.complete-lead {
+  margin: 0 0 $spacing-sm;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+}
+
+.complete-input {
+  display: flex;
+  align-items: stretch;
+}
+
+.complete-input input {
+  @include control-field;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.complete-suffix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 $spacing-sm;
+  border: 1px solid $color-control-border;
+  border-left: 0;
+  border-radius: 0 $radius-md $radius-md 0;
+  background: $color-surface-muted;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.complete-input:focus-within .complete-suffix {
+  border-color: $color-control-border-focus;
+}
+
+.complete-input:has(input[aria-invalid='true']) .complete-suffix {
+  border-color: $color-control-border-invalid;
+}
+
+.complete-hint {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+}
+
+.complete-error-slot {
+  min-height: 1.25rem;
+}
+
+.complete-error {
+  margin: 0;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+}
+
+.complete-effects-title {
+  margin: $spacing-md 0 $spacing-2xs;
+  color: $color-text-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+}
+
+.complete-effects {
+  margin: 0;
+  padding-left: $spacing-md;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+
+  li + li {
+    margin-top: $spacing-2xs;
+  }
+}
+
+mat-dialog-actions {
+  gap: $spacing-sm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .complete-input input {
+    transition: none;
+  }
+}

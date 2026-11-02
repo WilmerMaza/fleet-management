@@ -1,0 +1,166 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <app-fleet-load-error [message]="message" (retry)="retry()" />
+} @else if (fleet(); as f) {
+  <fleet-page-header [title]="title()" [description]="description()">
+    <fleet-badge fleetHeaderMeta [label]="statusLabel()" [tone]="statusTone()" />
+    @if (canWrite()) {
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="statusPending()"
+        [attr.aria-busy]="statusPending() ? 'true' : null"
+        (click)="toggleStatus()"
+      >
+        {{ statusActionLabel() }}
+      </button>
+      <a mat-flat-button class="fleet-press" [routerLink]="editPath()">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">edit</mat-icon>
+        Editar
+      </a>
+    }
+  </fleet-page-header>
+
+  @if (summary(); as s) {
+    <section class="ops-strip" aria-labelledby="fleet-ops-title">
+      <h2 id="fleet-ops-title" class="visually-hidden">Resumen operativo</h2>
+      <dl class="ops-stats">
+        <div>
+          <dt>Asignados</dt>
+          <dd class="tabular-nums">{{ s.vehicleCount }}</dd>
+        </div>
+        <div>
+          <dt>Al día</dt>
+          <dd class="tabular-nums">{{ s.onTrack }}</dd>
+        </div>
+        <div>
+          <dt>Próximo mantenimiento</dt>
+          <dd class="tabular-nums">{{ s.upcoming }}</dd>
+        </div>
+        <div>
+          <dt>Con vencimiento</dt>
+          <dd class="tabular-nums">{{ s.overdue }}</dd>
+        </div>
+      </dl>
+      <p class="ops-hint">
+        Al día, próximo y vencimiento cuentan vehículos según sus programaciones de mantenimiento,
+        no documentos ni órdenes.
+      </p>
+    </section>
+  }
+
+  <section class="detail-vehicles" aria-labelledby="fleet-vehicles-title">
+    <header class="detail-vehicles-header">
+      <h2 id="fleet-vehicles-title" class="detail-section-title">Vehículos asignados</h2>
+      @if (vehiclesSummary(); as count) {
+        <span class="detail-vehicles-count">{{ count }}</span>
+      }
+    </header>
+
+    @if (canWrite()) {
+      <form class="assign-bar" [formGroup]="assignForm" (ngSubmit)="assign()">
+        <div class="form-field assign-field">
+          <label class="fleet-field-label" for="fleet-assign-vehicle">Asignar vehículo</label>
+          <select
+            id="fleet-assign-vehicle"
+            formControlName="vehicleId"
+            aria-required="true"
+            [attr.aria-describedby]="eligibleEmpty() ? 'fleet-assign-empty' : null"
+          >
+            <option value="">Seleccione…</option>
+            @for (v of eligible() ?? []; track v.id) {
+              <option [value]="v.id">
+                {{ v.plate }} · {{ v.brand }} {{ v.line }}
+                @if (v.fleetId) {
+                  (otra flota)
+                }
+              </option>
+            }
+          </select>
+        </div>
+        <button
+          mat-flat-button
+          type="submit"
+          class="fleet-press"
+          [disabled]="assigning() || eligibleEmpty()"
+          [attr.aria-busy]="assigning() ? 'true' : null"
+        >
+          @if (assigning()) {
+            Asignando…
+          } @else {
+            Asignar
+          }
+        </button>
+      </form>
+      @if (eligibleError(); as message) {
+        <p class="assign-note" role="alert">{{ message }}</p>
+      } @else if (eligibleEmpty()) {
+        <p id="fleet-assign-empty" class="assign-note">
+          No hay vehículos activos de este cliente disponibles para asignar.
+          @if (canViewVehicles()) {
+            <a [routerLink]="vehiclesPath">Ir a Vehículos</a>
+          }
+        </p>
+      }
+    }
+
+    <div class="detail-vehicles-results" [attr.aria-busy]="vehiclesLoading()">
+      @if (vehiclesReloading() && !vehiclesError()) {
+        <mat-progress-bar
+          class="reload-bar"
+          mode="indeterminate"
+          aria-label="Actualizando vehículos de la flota"
+        />
+      }
+
+      @if (vehiclesError(); as message) {
+        <fleet-error-state
+          title="No se pudieron cargar los vehículos"
+          [message]="message"
+          (retry)="retryVehicles()"
+        />
+      } @else if (vehicles(); as page) {
+        @if (page.items.length === 0) {
+          <fleet-empty-state
+            icon="directions_car"
+            title="Sin vehículos"
+            description="Esta flota no tiene vehículos asignados."
+          />
+        } @else {
+          <fleet-table
+            [columns]="vehicleColumns()"
+            [data]="page.items"
+            [actions]="vehicleActions()"
+            [total]="page.total"
+            [pageSize]="page.pageSize"
+            [pageIndex]="page.page - 1"
+            [showPaginator]="vehiclesShowPaginator()"
+            [hidePageSize]="true"
+            [rowLabel]="vehicleRowLabel"
+            (pageChange)="onVehiclesPage($event)"
+            (actionClick)="onVehicleAction($event)"
+          />
+        }
+      } @else {
+        <fleet-skeleton variant="table" [rows]="3" />
+      }
+    </div>
+  </section>
+
+  <footer class="detail-record">
+    <span>
+      Creada el
+      <time class="tabular-nums" [attr.datetime]="f.createdAt">{{
+        f.createdAt | date: dateTimeFormat
+      }}</time>
+    </span>
+    <span class="detail-record-separator" aria-hidden="true">·</span>
+    <span>
+      Última actualización
+      <time class="tabular-nums" [attr.datetime]="f.updatedAt">{{
+        f.updatedAt | date: dateTimeFormat
+      }}</time>
+    </span>
+  </footer>
+}

@@ -9,11 +9,16 @@ export const APP_PATHS = {
   plan: 'app/plan',
   users: 'app/users',
   customers: 'app/customers',
+  customersNew: 'app/customers/new',
   vehicles: 'app/vehicles',
+  vehiclesNew: 'app/vehicles/new',
   fleets: 'app/fleets',
+  fleetsNew: 'app/fleets/new',
   serviceCatalog: 'app/service-catalog',
   orders: 'app/orders',
   ordersNew: 'app/orders/new',
+  sales: 'app/sales',
+  salesNew: 'app/sales/new',
   inventory: 'app/inventory',
   maintenance: 'app/maintenance',
   notifications: 'app/notifications',
@@ -29,11 +34,16 @@ export const APP_ROUTES = {
   plan: `/${APP_PATHS.plan}`,
   users: `/${APP_PATHS.users}`,
   customers: `/${APP_PATHS.customers}`,
+  customersNew: `/${APP_PATHS.customersNew}`,
   vehicles: `/${APP_PATHS.vehicles}`,
+  vehiclesNew: `/${APP_PATHS.vehiclesNew}`,
   fleets: `/${APP_PATHS.fleets}`,
+  fleetsNew: `/${APP_PATHS.fleetsNew}`,
   serviceCatalog: `/${APP_PATHS.serviceCatalog}`,
   orders: `/${APP_PATHS.orders}`,
   ordersNew: `/${APP_PATHS.ordersNew}`,
+  sales: `/${APP_PATHS.sales}`,
+  salesNew: `/${APP_PATHS.salesNew}`,
   inventory: `/${APP_PATHS.inventory}`,
   maintenance: `/${APP_PATHS.maintenance}`,
   notifications: `/${APP_PATHS.notifications}`,
@@ -43,10 +53,34 @@ export const APP_ROUTES = {
   portalFleet: `/${APP_PATHS.portalFleet}`,
 } as const;
 
+export function customerDetailPath(id: string): string {
+  return `/${APP_PATHS.customers}/${id}`;
+}
+
+export function customerEditPath(id: string): string {
+  return `/${APP_PATHS.customers}/${id}/edit`;
+}
+
 export function vehicleLifePath(id: string): string {
   return `/${APP_PATHS.vehicles}/${id}`;
 }
 
+export function vehicleEditPath(id: string): string {
+  return `/${APP_PATHS.vehicles}/${id}/edit`;
+}
+
 export function orderDetailPath(id: string): string {
   return `/${APP_PATHS.orders}/${id}`;
+}
+
+export function saleDetailPath(id: string): string {
+  return `/${APP_PATHS.sales}/${id}`;
+}
+
+export function fleetDetailPath(id: string): string {
+  return `/${APP_PATHS.fleets}/${id}`;
+}
+
+export function fleetEditPath(id: string): string {
+  return `/${APP_PATHS.fleets}/${id}/edit`;
 }

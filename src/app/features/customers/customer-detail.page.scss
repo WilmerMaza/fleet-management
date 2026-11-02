@@ -1,0 +1,177 @@
+/**
+ * Consulta de cliente: una tarjeta a todo el ancho con los grupos de datos y
+ * el registro como pie compacto, y la sección de vehículos debajo.
+ *
+ * Los datos van en 1 columna en móvil, 2 desde 640 px y 3 desde 1024 px;
+ * Dirección ocupa la fila completa. Los valores parten palabras largas
+ * (correos, razones sociales) para no desbordar.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/z-index' as *;
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.detail-card {
+  display: grid;
+  gap: $spacing-lg;
+  padding: $spacing-lg $spacing-xl;
+  margin-bottom: $spacing-xl;
+}
+
+.detail-group + .detail-group {
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border;
+}
+
+.detail-group-title {
+  margin: 0 0 $spacing-md;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+  margin: 0;
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.detail-item {
+  display: grid;
+  gap: $spacing-2xs;
+  align-content: start;
+  min-width: 0;
+
+  dt {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-text-primary;
+    overflow-wrap: anywhere;
+  }
+}
+
+.detail-item-wide {
+  grid-column: 1 / -1;
+}
+
+.detail-link {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  border-radius: $radius-sm;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.detail-empty {
+  color: $color-text-secondary;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Registro: pie compacto separado por hairline (AU-D6 A). */
+.detail-record {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: $spacing-xs;
+  row-gap: $spacing-2xs;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  time {
+    color: $color-text-primary;
+  }
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .detail-card {
+    padding: $spacing-md;
+  }
+
+  /* En una columna cada fecha va en su línea: el separador sobra. */
+  .detail-record {
+    flex-direction: column;
+  }
+
+  .detail-record-separator {
+    display: none;
+  }
+}
+
+/* Vehículos */
+.detail-vehicles-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.detail-section-title {
+  margin: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.detail-vehicles-count {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.detail-vehicles-results {
+  position: relative;
+}
+
+.reload-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: $z-base;
+  border-radius: $radius-md $radius-md 0 0;
+  overflow: hidden;
+  --mat-progress-bar-active-indicator-color: #{$color-primary};
+  --mat-progress-bar-track-color: #{$color-primary-soft};
+}
+
+/* La placa es el enlace a la hoja de vida: conserva el petrol de `.cell-link`. */
+:host ::ng-deep .col-plate .cell-text {
+  font-weight: $font-weight-semibold;
+}
+
+.mat-mdc-outlined-button[disabled] {
+  cursor: progress;
+}

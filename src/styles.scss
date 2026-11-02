@@ -1,7 +1,16 @@
 /**
- * Tokens CSS globales + tema Material tematizado con identidad KONTI.
+ * Tokens CSS globales, tema Material con identidad KONTI y primitivas globales.
  *
  * Material = infraestructura. KONTI Design System = identidad.
+ * Primitivas (DECISIONS.md fase F1): anillo de foco único (IT-5), una sola
+ * especificación de control de 40 px (IT-4, CL-4), `.btn` y variantes (D2,
+ * D3, IT-11), encabezados de producto en Inter (D4, n.º 8), `th` sin
+ * mayúsculas (IT-2, D12) y badges con pares AA (D3).
+ *
+ * Las reglas de controles y el foco base usan `:where()` (especificidad 0)
+ * para que cualquier estilo de componente —p. ej. los campos del Login— siga
+ * mandando sobre la primitiva global.
+ *
  * Fuente: design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
  */
 @use '@angular/material' as mat;
@@ -11,6 +20,11 @@
 @use 'styles/radius' as *;
 @use 'styles/elevation' as *;
 @use 'styles/motion' as *;
+@use 'styles/focus' as *;
+@use 'styles/controls' as *;
+@use 'styles/status-tones' as *;
+@use 'styles/breakpoints' as bp;
+@use 'styles/z-index' as *;
 
 html {
   @include mat.theme(
@@ -24,6 +38,16 @@ html {
       density: -1,
     )
   );
+}
+
+/* Barra vertical siempre presente con el shell montado: evita el salto
+   horizontal al paginar en /app/** sin afectar al Login (DECISIONS.md n.º 32,
+   revisado en n.º 42). No usar `scrollbar-gutter: stable`: sin scroll, Chrome
+   no descuenta el hueco en `documentElement.clientWidth` (con el que posiciona
+   la CDK) pero sí en los elementos fijos, y los menús y el backdrop se
+   desajustaban 15 px. Con una barra real ambos anchos coinciden. */
+html:has(app-admin-shell) {
+  overflow-y: scroll;
 }
 
 :root {
@@ -49,6 +73,8 @@ html {
   --fleet-danger: #{$color-danger};
   --fleet-radius-md: #{$radius-md};
   --fleet-motion: #{$motion-base};
+  --fleet-focus-ring: #{$color-focus-ring};
+  --fleet-control-border: #{$color-control-border};
 
   --konti-nav: #{$color-nav};
   --konti-ink: #{$color-ink};
@@ -74,8 +100,15 @@ html {
   --mat-sys-on-surface-variant: #{$color-text-secondary};
   --mat-sys-outline: #{$color-border};
   --mat-sys-outline-variant: #{$color-border-strong};
-  --mat-sys-error: #{$color-danger};
+  --mat-sys-error: #{$color-field-error-text};
   --mat-sys-on-error: #{$color-text-on-primary};
+
+  /* Tooltip: ink compacto, 12 px, radio pequeño */
+  --mat-tooltip-container-color: #{$color-text-primary};
+  --mat-tooltip-supporting-text-color: #{$color-text-on-primary};
+  --mat-tooltip-container-shape: #{$radius-sm};
+  --mat-tooltip-supporting-text-size: #{$font-size-xs};
+  --mat-tooltip-supporting-text-font: #{$font-family-sans};
 }
 
 * {
@@ -94,7 +127,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body.nav-drawer-open {
+/* Bloqueo de scroll con el drawer abierto. Va en la raíz: con `overflow-y` en
+   `html`, el `overflow` del body ya no se traslada a la ventana. Al ocultar la
+   barra, el backdrop cubre todo el ancho. */
+html:has(> body.nav-drawer-open) {
   overflow: hidden;
 }
 
@@ -105,12 +141,29 @@ p {
   margin-top: 0;
 }
 
-h1,
-h2,
+/* Encabezados de producto heredan Inter del body (D4, n.º 8). Manrope queda
+   para el wordmark (.brand-title) y el Login, que la fija en sus componentes. */
 .brand-title {
   font-family: $font-family-brand;
 }
 
+/* Foco base para todo lo interactivo; los componentes pueden sustituirlo
+   (p. ej. el shell usa accent sobre el chrome oscuro). */
+:where(a[href], button, summary, [role='button'], [role='link']):focus-visible {
+  @include focus-ring;
+}
+
+/* Botones Material: el foco del tema (capa al 12 %) no llega a 3:1. */
+.mat-mdc-button-base:focus-visible {
+  @include focus-ring;
+}
+
+/* Los ítems viven en un panel con overflow: anillo hacia dentro. */
+.mat-mdc-menu-item:focus-visible {
+  @include focus-ring($offset: $focus-ring-offset-inset);
+}
+
+/* Encabezado legacy: mismo H1 que fleet-page-header (D4) hasta migrar (IT-10). */
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -121,9 +174,10 @@ h2,
 
 .page-header h1 {
   margin-bottom: $spacing-2xs;
-  font-size: $font-size-2xl;
+  font-family: $font-family-sans;
+  font-size: $font-size-3xl;
   font-weight: $font-weight-bold;
-  font-family: $font-family-brand;
+  line-height: $line-height-tight;
 }
 
 .page-header p {
@@ -184,20 +238,24 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid $color-border;
-  border-radius: $radius-md;
-  padding: 0.65rem 0.75rem;
   font: inherit;
-  background: $color-surface;
-  transition: border-color $motion-fast $easing-standard, box-shadow $motion-fast $easing-standard;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: $color-primary;
-  box-shadow: 0 0 0 3px $color-primary-soft;
+/* Control único (IT-4): 40 px, radio md, borde ≥ 3:1, foco con anillo. */
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+  select,
+  textarea
+) {
+  @include control-field;
+}
+
+:where(select:not([multiple])) {
+  @include control-select;
+}
+
+:where(textarea) {
+  @include control-textarea;
 }
 
 label {
@@ -207,28 +265,42 @@ label {
   color: $color-text-secondary;
 }
 
+/* Botón KONTI. Primario = petrol (D2). `font: inherit` conserva el 16 / 600
+   del CTA de cabecera actual; el alto mínimo es el del control (IT-4).
+   Jerarquía: `.btn` primario · `.btn.ghost` secundario · `.btn.tertiary`
+   terciario · `.btn.danger` destructivo · `.btn.accent` destacado no primario ·
+   `.btn.icon` modificador de solo icono. */
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  min-height: $control-height;
+  padding: 0 $spacing-md;
   border: none;
   border-radius: $radius-md;
-  padding: 0.65rem 1rem;
   font: inherit;
   font-weight: $font-weight-semibold;
+  white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   background: $color-primary;
   color: $color-text-on-primary;
-  transition: filter $motion-fast $easing-standard, background $motion-fast $easing-standard;
+  transition:
+    filter $motion-fast $easing-standard,
+    background $motion-fast $easing-standard,
+    border-color $motion-fast $easing-standard;
 }
 
 .btn:hover {
   filter: brightness(1.05);
 }
 
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  filter: none;
+.btn:focus-visible {
+  @include focus-ring;
 }
 
+/* Acción destacada no primaria (IT-11): texto ink sobre accent (8,06). */
 .btn.accent {
   background: $color-accent;
   color: $color-text-on-accent;
@@ -237,12 +309,223 @@ label {
 .btn.ghost {
   background: $color-surface;
   color: $color-primary;
-  border: 1px solid $color-border;
+  border: 1px solid $color-control-border;
+}
+
+.btn.ghost:hover {
+  filter: none;
+  border-color: $color-control-border-hover;
 }
 
 .btn.danger {
-  background: $color-danger;
+  background: $color-danger-strong;
   color: $color-text-on-primary;
+}
+
+/* Terciario: acción discreta sin relleno (p. ej. "Salir"). Texto secundario
+   (AA sobre canvas y surface); el borde aparece solo al interactuar. */
+.btn.tertiary {
+  padding-inline: $spacing-sm;
+  border: 1px solid transparent;
+  background: transparent;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.btn.tertiary:hover {
+  filter: none;
+  border-color: $color-control-border;
+  background: $color-surface;
+  color: $color-text-primary;
+}
+
+/* Solo icono: cuadrado de 40 px; requiere `aria-label`. */
+.btn.icon {
+  width: $control-height;
+  padding: 0;
+}
+
+.btn:active:not(:disabled, [aria-disabled='true']) {
+  filter: brightness(0.94);
+}
+
+.btn.ghost:active:not(:disabled),
+.btn.tertiary:active:not(:disabled) {
+  filter: none;
+  background: $color-surface-muted;
+}
+
+/* Disabled sin opacidad (D3, MASTER §10). El borde va como sombra interior
+   para no cambiar el alto de botones que no tienen borde. */
+.btn:disabled {
+  background: $color-surface;
+  color: $color-text-secondary;
+  box-shadow: inset 0 0 0 1px $color-border-strong;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn.ghost:disabled {
+  border-color: $color-border-strong;
+  box-shadow: none;
+}
+
+/* ── Angular Material con identidad KONTI ─────────────────────
+   Material aporta comportamiento (a11y, ripple, overlays); los tokens fijan
+   la estética para que coincida con `.btn` y el control de 40 px:
+   - `mat-flat-button` = primario petrol, texto blanco, 40 px, radio md.
+   - `mat-stroked-button` = secundario (equivale a `.btn.ghost`).
+   - `mat-button` = terciario (equivale a `.btn.tertiary`).
+   - `.fleet-field` sobre `mat-form-field appearance="outline"` = control de
+     40 px sin floating label (la etiqueta visible va fuera, encima).
+   - Menús: superficie blanca, borde hairline y elevación discreta. */
+:root {
+  --mat-button-filled-container-color: #{$color-primary};
+  --mat-button-filled-label-text-color: #{$color-text-on-primary};
+  --mat-button-filled-state-layer-color: #{$color-text-on-primary};
+  --mat-button-filled-ripple-color: color-mix(in srgb, #{$color-text-on-primary} 16%, transparent);
+  --mat-button-filled-hover-state-layer-opacity: 0.08;
+  --mat-button-filled-pressed-state-layer-opacity: 0.16;
+  --mat-button-filled-disabled-container-color: #{$color-surface};
+  --mat-button-filled-disabled-label-text-color: #{$color-text-secondary};
+
+  --mat-button-outlined-label-text-color: #{$color-primary};
+  --mat-button-outlined-outline-color: #{$color-control-border};
+  --mat-button-outlined-state-layer-color: #{$color-primary};
+
+  --mat-button-text-label-text-color: #{$color-text-secondary};
+  --mat-button-text-state-layer-color: #{$color-text-primary};
+
+  --mat-button-filled-container-shape: #{$radius-md};
+  --mat-button-outlined-container-shape: #{$radius-md};
+  --mat-button-text-container-shape: #{$radius-md};
+  --mat-button-filled-container-height: #{$control-height};
+  --mat-button-outlined-container-height: #{$control-height};
+  --mat-button-text-container-height: #{$control-height};
+  --mat-button-filled-horizontal-padding: #{$spacing-md};
+  --mat-button-outlined-horizontal-padding: #{$spacing-md};
+  --mat-button-text-horizontal-padding: #{$spacing-sm};
+  --mat-button-filled-label-text-font: #{$font-family-sans};
+  --mat-button-outlined-label-text-font: #{$font-family-sans};
+  --mat-button-text-label-text-font: #{$font-family-sans};
+  --mat-button-filled-label-text-size: #{$font-size-sm};
+  --mat-button-outlined-label-text-size: #{$font-size-sm};
+  --mat-button-text-label-text-size: #{$font-size-sm};
+  --mat-button-filled-label-text-weight: #{$font-weight-semibold};
+  --mat-button-outlined-label-text-weight: #{$font-weight-semibold};
+  --mat-button-text-label-text-weight: #{$font-weight-medium};
+  --mat-button-filled-label-text-tracking: normal;
+  --mat-button-outlined-label-text-tracking: normal;
+  --mat-button-text-label-text-tracking: normal;
+
+  --mat-menu-container-shape: #{$radius-md};
+  --mat-menu-container-color: #{$color-surface};
+  --mat-menu-container-elevation-shadow: #{$elevation-2};
+  --mat-menu-item-label-text-font: #{$font-family-sans};
+  --mat-menu-item-label-text-size: #{$font-size-sm};
+  --mat-menu-item-label-text-weight: #{$font-weight-medium};
+  --mat-menu-item-label-text-tracking: normal;
+  --mat-menu-item-label-text-color: #{$color-text-primary};
+  --mat-menu-item-icon-color: #{$color-text-secondary};
+  /* 24 px: coincide con el `mat-icon` por defecto. 20 px recortaba el glifo. */
+  --mat-menu-item-icon-size: #{$spacing-xl};
+  --mat-menu-item-hover-state-layer-color: #{$color-surface-muted};
+  --mat-menu-item-focus-state-layer-color: #{$color-surface-muted};
+  --mat-menu-divider-color: #{$color-border};
+
+  --mat-select-panel-background-color: #{$color-surface};
+  --mat-select-container-elevation-shadow: #{$elevation-2};
+  --mat-option-label-text-font: #{$font-family-sans};
+  --mat-option-label-text-size: #{$font-size-sm};
+  --mat-option-label-text-tracking: normal;
+  --mat-option-label-text-color: #{$color-text-primary};
+  --mat-option-selected-state-label-text-color: #{$color-primary};
+  --mat-option-selected-state-layer-color: #{$color-primary-overlay};
+  --mat-option-hover-state-layer-color: #{$color-surface-muted};
+  --mat-option-focus-state-layer-color: #{$color-surface-muted};
+}
+
+.mat-mdc-unelevated-button:not(:disabled):active {
+  background-color: $color-primary-pressed;
+}
+
+.mat-mdc-unelevated-button:disabled {
+  box-shadow: inset 0 0 0 1px $color-border-strong;
+}
+
+/* Secundario sobre superficie propia, como `.btn.ghost` (legible sobre tintes). */
+.mat-mdc-outlined-button:not(:disabled) {
+  background-color: $color-surface;
+}
+
+.mat-mdc-button-base .mat-icon {
+  font-size: $spacing-lg;
+  width: $spacing-lg;
+  height: $spacing-lg;
+}
+
+/* Campo KONTI sobre mat-form-field (outline). */
+.mat-mdc-form-field.fleet-field {
+  width: 100%;
+  --mat-form-field-container-height: #{$control-height};
+  --mat-form-field-container-vertical-padding: #{$spacing-xs};
+  --mat-form-field-container-text-font: #{$font-family-sans};
+  --mat-form-field-container-text-size: #{$font-size-md};
+  --mat-form-field-container-text-line-height: #{$spacing-xl};
+  --mat-form-field-container-text-tracking: normal;
+  --mat-form-field-container-text-weight: #{$font-weight-regular};
+  --mat-form-field-outlined-container-shape: #{$radius-md};
+  --mat-form-field-outlined-outline-color: #{$color-control-border};
+  --mat-form-field-outlined-hover-outline-color: #{$color-control-border-hover};
+  --mat-form-field-outlined-focus-outline-color: #{$color-focus-ring};
+  --mat-form-field-outlined-outline-width: 1px;
+  --mat-form-field-outlined-focus-outline-width: 2px;
+  --mat-form-field-outlined-input-text-color: #{$color-text-primary};
+  --mat-form-field-outlined-input-text-placeholder-color: #{$color-text-secondary};
+  --mat-form-field-outlined-caret-color: #{$color-primary};
+  --mat-form-field-outlined-error-outline-color: #{$color-control-border-invalid};
+  --mat-form-field-outlined-disabled-outline-color: #{$color-border-strong};
+  --mat-form-field-leading-icon-color: #{$color-text-secondary};
+  --mat-select-trigger-text-font: #{$font-family-sans};
+  --mat-select-trigger-text-size: #{$font-size-md};
+  --mat-select-trigger-text-line-height: #{$spacing-xl};
+  --mat-select-trigger-text-tracking: normal;
+  --mat-select-enabled-trigger-text-color: #{$color-text-primary};
+  --mat-select-placeholder-text-color: #{$color-text-secondary};
+  --mat-select-enabled-arrow-color: #{$color-neutral-text};
+  --mat-select-focused-arrow-color: #{$color-primary};
+
+  .mat-mdc-text-field-wrapper {
+    background: $color-surface;
+  }
+
+  /* Neutraliza la primitiva global de control (min-height, borde, anillo)
+     en el input interno: el contorno lo pinta Material. */
+  .mat-mdc-input-element,
+  .mat-mdc-input-element:hover,
+  .mat-mdc-input-element:focus {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .mat-mdc-form-field-icon-prefix > .mat-icon {
+    padding: 0 $spacing-xs 0 $spacing-sm;
+    font-size: $spacing-lg;
+    width: $spacing-lg;
+    height: $spacing-lg;
+    box-sizing: content-box;
+  }
+}
+
+/* Etiqueta visible encima del campo (patrón KONTI, sin floating label). */
+.fleet-field-label {
+  display: block;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
 }
 
 .table-wrap {
@@ -263,43 +546,36 @@ td {
   vertical-align: top;
 }
 
+/* Capitalización normal (D12, IT-2); texto AA también sobre surface-muted. */
 th {
-  color: $color-text-secondary;
+  color: $color-neutral-text;
   font-weight: $font-weight-semibold;
   font-size: $font-size-xs;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.6rem;
-  border-radius: $radius-sm;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-medium;
-  line-height: 1.35;
-  background: $color-primary-soft;
-  color: $color-primary;
-  border: 1px solid transparent;
+  @include status-pill;
 }
 
 .badge.ok {
-  background: $color-success-soft;
-  color: $color-success;
-  border-color: color-mix(in srgb, $color-success 22%, transparent);
+  @include status-tone(ok);
 }
 
 .badge.warn {
-  background: $color-warning-soft;
-  color: $color-warning;
-  border-color: color-mix(in srgb, $color-warning 28%, transparent);
+  @include status-tone(warn);
 }
 
 .badge.danger {
-  background: $color-danger-soft;
-  color: $color-danger;
-  border-color: color-mix(in srgb, $color-danger 22%, transparent);
+  @include status-tone(danger);
+}
+
+.badge.info {
+  @include status-tone(info);
+}
+
+.badge.neutral,
+.badge.muted {
+  @include status-tone(neutral);
 }
 
 .span-full {
@@ -312,6 +588,29 @@ th {
   gap: 0.85rem;
 }
 
+/* Etiqueta `.fleet-field-label` + control nativo (DX-9 B). */
+.form-field {
+  display: grid;
+  gap: $spacing-2xs;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Recarga con datos ya visibles: la barra no desplaza la tabla. */
+.list-results {
+  position: relative;
+}
+
+.reload-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: $z-base;
+  border-radius: $radius-md $radius-md 0 0;
+  overflow: hidden;
+  --mat-progress-bar-active-indicator-color: #{$color-primary};
+  --mat-progress-bar-track-color: #{$color-primary-soft};
+}
+
 .form-actions {
   display: flex;
   gap: $spacing-sm;
@@ -319,7 +618,7 @@ th {
 }
 
 .error {
-  color: $color-danger;
+  color: $color-field-error-text;
   margin: 0.5rem 0 0;
 }
 
@@ -348,6 +647,86 @@ th {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
   font-family: $font-family-mono;
+}
+
+/* Todos los menús (usuario, acciones de fila) comparten borde hairline; los
+   tokens de color, radio y tipografía viven en :root. */
+.mat-mdc-menu-panel {
+  border: 1px solid var(--border);
+}
+
+.mat-mdc-menu-item.danger {
+  --mat-menu-item-label-text-color: #{$color-danger-text};
+  --mat-menu-item-icon-color: #{$color-danger-text};
+}
+
+/* Menú de usuario del topbar: ancho acotado y separado del disparador. */
+.mat-mdc-menu-panel.fleet-user-menu {
+  min-width: 15rem;
+  max-width: 20rem;
+  margin-top: $spacing-2xs;
+}
+
+/* Menú de acciones por fila: compacto, alineado al disparador.
+   El overlay vive fuera del componente: el tamaño del icono se fija aquí. */
+.mat-mdc-menu-panel.fleet-row-menu {
+  min-width: 12.5rem;
+
+  .mat-mdc-menu-item {
+    min-height: $control-height;
+    gap: $spacing-sm;
+  }
+
+  .mat-mdc-menu-item .mat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: $spacing-xl;
+    height: $spacing-xl;
+    margin: 0;
+    overflow: visible;
+    font-size: $spacing-xl;
+    line-height: 1;
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+}
+
+/* Texto recortado en `fleet-table`: overlay en el body, por encima de la tabla. */
+.mat-mdc-tooltip.fleet-cell-tooltip {
+  --mat-tooltip-container-color: #{$color-surface};
+  --mat-tooltip-supporting-text-color: #{$color-text-primary};
+  z-index: $z-tooltip;
+
+  .mdc-tooltip__surface,
+  .mat-mdc-tooltip-surface {
+    max-width: 24rem;
+    padding: $spacing-xs $spacing-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    box-shadow: $elevation-2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: $font-size-sm;
+    line-height: $line-height-tight;
+  }
+}
+
+/* Tooltips del sidebar (matTooltipClass): superficie clara con borde para que
+   no se fundan con el rail oscuro, separados del borde del rail. */
+.mat-mdc-tooltip.fleet-nav-tooltip {
+  --mat-tooltip-container-color: #{$color-surface};
+  --mat-tooltip-supporting-text-color: #{$color-text-primary};
+  margin-inline-start: $spacing-sm;
+
+  .mat-mdc-tooltip-surface {
+    border: 1px solid $color-border;
+    box-shadow: $elevation-2;
+  }
 }
 
 /* Panel del select de filtros Fleet (panelClass) */

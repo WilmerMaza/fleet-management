@@ -1,0 +1,68 @@
+<form novalidate (ngSubmit)="submit()">
+  <h2 id="complete-dialog-title" mat-dialog-title>Completar orden</h2>
+  <mat-dialog-content>
+    <p class="complete-ref">
+      Orden #{{ data.orderNumber }}
+      @if (data.vehicleLabel) {
+        <span aria-hidden="true"> · </span>
+        <span>{{ data.vehicleLabel }}</span>
+      }
+    </p>
+
+    <dl class="complete-facts">
+      <div>
+        <dt>Odómetro del vehículo</dt>
+        <dd class="tabular-nums">{{ minMileage | number }} km</dd>
+      </div>
+      @if (showsOrderMileage) {
+        <div>
+          <dt>Km en la orden</dt>
+          <dd class="tabular-nums">{{ data.orderMileage | number }} km</dd>
+        </div>
+      }
+    </dl>
+
+    <p class="complete-lead">
+      Ingresa el kilometraje al cierre. Debe ser igual o mayor al odómetro del vehículo.
+    </p>
+
+    <div class="form-field">
+      <label class="fleet-field-label" for="complete-mileage">Kilometraje al cierre</label>
+      <div class="complete-input">
+        <input
+          #mileageInput
+          id="complete-mileage"
+          type="number"
+          inputmode="numeric"
+          cdkFocusInitial
+          [min]="minMileage"
+          [formControl]="mileage"
+          [attr.aria-invalid]="mileage.invalid && mileage.touched ? true : null"
+          [attr.aria-describedby]="describedBy"
+        />
+        <span class="complete-suffix" aria-hidden="true">km</span>
+      </div>
+      <p id="complete-mileage-hint" class="complete-hint">Mínimo {{ minMileage | number }} km.</p>
+      <div class="complete-error-slot">
+        @if (mileage.invalid && mileage.touched) {
+          <p id="complete-mileage-error" class="complete-error" role="alert">
+            El cierre no puede ser menor a {{ minMileage | number }} km.
+          </p>
+        }
+      </div>
+    </div>
+
+    <p class="complete-effects-title">Al confirmar</p>
+    <ul class="complete-effects">
+      <li>El odómetro del vehículo queda en este valor.</li>
+      <li>Se descuenta el inventario de los productos usados.</li>
+      <li>La orden pasa a Completada y ya no se puede editar.</li>
+    </ul>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button class="fleet-press" type="button" [mat-dialog-close]="undefined">
+      Cancelar
+    </button>
+    <button mat-flat-button class="fleet-press" type="submit">Completar orden</button>
+  </mat-dialog-actions>
+</form>

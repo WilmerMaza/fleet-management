@@ -1,9 +1,6 @@
-<fleet-page-header
-  title="Dashboard"
-  description="Indicadores operativos del MVP 1 (datos mock)."
->
-  <a class="btn ghost" routerLink="/app/plan">Ver plan completo</a>
-  <a class="btn accent" routerLink="/app/orders/new">Nueva orden · cambio de aceite</a>
+<fleet-page-header title="Dashboard" description="Indicadores operativos del MVP 1 (datos mock).">
+  <a mat-stroked-button routerLink="/app/plan">Ver plan completo</a>
+  <a mat-flat-button routerLink="/app/orders/new">Nueva orden · cambio de aceite</a>
 </fleet-page-header>
 
 @if (loading()) {

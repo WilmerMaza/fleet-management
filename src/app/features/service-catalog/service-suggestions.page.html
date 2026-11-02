@@ -1,0 +1,185 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" [rows]="6" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="reload()" />
+} @else if (service(); as current) {
+  <fleet-page-header
+    [title]="current.name"
+    description="Productos que se proponen al armar una orden. Cambiarlos no modifica las órdenes ya guardadas."
+  >
+    <a mat-stroked-button [routerLink]="catalogPath">Volver al catálogo</a>
+  </fleet-page-header>
+
+  @if (canWrite()) {
+    <form class="add-strip" (ngSubmit)="addSuggestion()">
+      <div class="field">
+        <label class="fleet-field-label" for="suggestion-product">Producto</label>
+        <select id="suggestion-product" name="productId" [(ngModel)]="productId">
+          <option value="">Seleccione…</option>
+          @for (product of activeProducts(); track product.id) {
+            <option [value]="product.id">
+              {{ product.name }} · {{ price(product.price) }} / {{ product.unit }}
+            </option>
+          }
+        </select>
+      </div>
+      <div class="field field-qty">
+        <label class="fleet-field-label" for="suggestion-qty">Cantidad</label>
+        <input
+          id="suggestion-qty"
+          name="quantity"
+          type="number"
+          min="0.01"
+          step="0.01"
+          [(ngModel)]="quantity"
+        />
+      </div>
+      <button mat-flat-button type="submit">Agregar sugerencia</button>
+    </form>
+  }
+
+  @if (formError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  @if (items().length === 0) {
+    <fleet-empty-state
+      title="Sin productos sugeridos"
+      description="Este servicio puede usarse igual. En la orden se agregan los repuestos a mano."
+    />
+  } @else {
+    <ul class="suggestions">
+      @for (item of items(); track item.id) {
+        <li class="suggestion">
+          <div class="suggestion-head">
+            <div>
+              <strong>{{ productOf(item.productId)?.name || item.productId }}</strong>
+              <p class="meta">
+                {{ item.defaultQuantity }} {{ item.unit }} ·
+                {{ price(productOf(item.productId)?.price) }} · Disponible
+                {{ productOf(item.productId)?.stock ?? '—' }}
+              </p>
+            </div>
+            <fleet-badge
+              [label]="item.status === 'ACTIVE' ? 'Activa' : 'Inactiva'"
+              [tone]="item.status === 'ACTIVE' ? 'ok' : 'muted'"
+            />
+          </div>
+          @if (productOf(item.productId)?.status === 'INACTIVE') {
+            <p class="error">Este producto está inactivo y no se recomendará.</p>
+          }
+          @if (canWrite()) {
+            <div class="row-actions">
+              @if (item.status === 'ACTIVE') {
+                <button mat-stroked-button type="button" (click)="setStatus(item, 'INACTIVE')">
+                  Desactivar
+                </button>
+                <button mat-stroked-button type="button" (click)="toggleRule(item.id)">
+                  {{ openRuleFor() === item.id ? 'Cerrar regla' : 'Agregar regla del vehículo' }}
+                </button>
+              } @else {
+                <button mat-stroked-button type="button" (click)="setStatus(item, 'ACTIVE')">
+                  Activar
+                </button>
+              }
+            </div>
+          }
+
+          @if (rulesOf(item.id).length) {
+            <ul class="rules">
+              @for (rule of rulesOf(item.id); track rule.id) {
+                <li>
+                  <span>{{ ruleLabel(rule) }}</span>
+                  <span class="meta">
+                    @if (rule.effect === 'SUBSTITUTE') {
+                      Sustituye por
+                      {{ productOf(rule.substituteProductId || '')?.name || 'otro producto' }}
+                      @if (rule.quantity) {
+                        · {{ rule.quantity }}
+                      }
+                    } @else {
+                      Cantidad {{ rule.quantity }}
+                    }
+                    · {{ rule.status === 'ACTIVE' ? 'Activa' : 'Inactiva' }}
+                  </span>
+                  @if (canWrite() && rule.status === 'ACTIVE') {
+                    <button type="button" class="text-action" (click)="deactivateRule(rule)">
+                      Desactivar regla
+                    </button>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="meta">Sin reglas. Se usa esta cantidad para cualquier vehículo.</p>
+          }
+
+          @if (openRuleFor() === item.id) {
+            <form class="rule-form" (ngSubmit)="addRule(item)">
+              <p class="meta">
+                Deja en blanco lo que no deba limitar. Gana la regla con más datos que coincidan.
+              </p>
+              <div class="rule-grid">
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-brand">Marca</label>
+                  <input id="rule-brand" name="ruleBrand" [(ngModel)]="ruleBrand" />
+                </div>
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-line">Línea (modelo)</label>
+                  <input id="rule-line" name="ruleLine" [(ngModel)]="ruleLine" />
+                </div>
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-year">Año</label>
+                  <input id="rule-year" name="ruleYear" type="number" [(ngModel)]="ruleYear" />
+                </div>
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-engine">Motorización</label>
+                  <input
+                    id="rule-engine"
+                    name="ruleEngine"
+                    [(ngModel)]="ruleEngine"
+                    placeholder="1.8"
+                  />
+                </div>
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-version">Versión</label>
+                  <input id="rule-version" name="ruleVersion" [(ngModel)]="ruleVersion" />
+                </div>
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-effect">Efecto</label>
+                  <select id="rule-effect" name="ruleEffect" [(ngModel)]="ruleEffect">
+                    <option value="ADJUST_QUANTITY">Cambiar cantidad</option>
+                    <option value="SUBSTITUTE">Sustituir producto</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="fleet-field-label" for="rule-qty">Cantidad</label>
+                  <input
+                    id="rule-qty"
+                    name="ruleQuantity"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    [(ngModel)]="ruleQuantity"
+                  />
+                </div>
+                @if (ruleEffect === 'SUBSTITUTE') {
+                  <div class="field">
+                    <label class="fleet-field-label" for="rule-sub">Producto sustituto</label>
+                    <select id="rule-sub" name="ruleSubstituteId" [(ngModel)]="ruleSubstituteId">
+                      <option value="">Seleccione…</option>
+                      @for (product of activeProducts(); track product.id) {
+                        <option [value]="product.id">{{ product.name }}</option>
+                      }
+                    </select>
+                  </div>
+                }
+              </div>
+              <button mat-flat-button type="submit">Guardar regla</button>
+            </form>
+          }
+        </li>
+      }
+    </ul>
+  }
+}

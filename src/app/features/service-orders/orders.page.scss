@@ -1,27 +1,103 @@
+/**
+ * Listado de órdenes: tabla de escritorio y fichas móviles.
+ */
 @use 'styles/spacing' as *;
-@use 'styles/radius' as *;
-@use 'styles/typography' as *;
 @use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+@use 'styles/radius' as *;
 
-:host .page-header {
-  align-items: center;
+.fleet-press {
+  transition: transform $motion-fast $easing-standard;
 }
 
-:host .page-header h1 {
-  letter-spacing: -0.025em;
-  font-weight: 700;
+.fleet-press:active {
+  transform: scale(0.97);
 }
 
-:host .btn.accent {
-  border-radius: $radius-sm;
-  padding: 0.55rem 1rem;
-  text-decoration: none;
-  display: inline-flex;
+@media (hover: hover) and (pointer: fine) {
+  .fleet-press:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-press,
+  .fleet-press:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+.orders-mobile {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: $spacing-sm;
+}
+
+.order-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-2xs;
+  width: 100%;
+  padding: $spacing-md;
+  border: 0;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  width: 100%;
+  gap: $spacing-sm;
+}
+
+.order-card-number {
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-card-vehicle {
+  color: $color-text-primary;
+}
+
+.order-card-services,
+.order-card-cta {
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+}
+
+.order-card-cta {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
 }
 
 :host ::ng-deep .col-name .cell-text {
-  font-weight: 600;
-  font-family: $font-family-mono;
-  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .orders-desktop ::ng-deep .fleet-table-scroll {
+    display: none;
+  }
+
+  .orders-desktop ::ng-deep .fleet-table-wrap {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .orders-mobile {
+    display: grid;
+    margin-bottom: $spacing-sm;
+  }
 }

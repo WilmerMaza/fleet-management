@@ -2,6 +2,7 @@
 // Fuentes:
 //   design-system/assets/KONTI Brand Identity Styleguide.png
 //   design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
+//   design-system/screens/DECISIONS.md D3 (tokens accesibles de estado, foco y controles)
 
 // Neutros
 $color-canvas: #f7f9fa;
@@ -15,7 +16,6 @@ $color-border-strong: #cbd5e1;
 $color-text-primary: #0f172a;
 $color-text-secondary: #64748b;
 $color-text-on-primary: #ffffff;
-$color-text-on-accent: #ffffff;
 
 // Marca KONTI (styleguide)
 $color-ink: #0f172a; // Primary — confianza, solidez
@@ -28,6 +28,9 @@ $color-accent: #19c3b1; // Acción, progreso
 $color-accent-pressed: #14a899;
 $color-accent-soft: rgba(25, 195, 177, 0.14);
 
+// Texto sobre accent: blanco da 2,21; ink da 8,06 (D3).
+$color-text-on-accent: $color-ink;
+
 $color-brand-spot: #52b021; // Punto del símbolo (isologo)
 $color-brand-soft: #d1fae5; // Fondos / resaltes
 
@@ -37,7 +40,8 @@ $color-nav-muted: #94a3b8;
 $color-nav-hover: rgba(25, 195, 177, 0.12);
 $color-nav-active: #0f5b5b;
 
-// Semánticos (estados funcionales — no identidad)
+// Semánticos de relleno (estados funcionales — no identidad).
+// Para puntos, iconos grandes, barras y bordes; no para texto pequeño.
 $color-success: #16a34a;
 $color-success-soft: #dcfce7;
 $color-warning: #f4a340;
@@ -47,11 +51,42 @@ $color-danger-soft: #fee2e2;
 $color-info: #2563eb;
 $color-info-soft: #dbeafe;
 
+// Texto e iconos pequeños sobre su *-soft, blanco o canvas (AA ≥ 4,5; D3)
+$color-success-text: #166534;
+$color-warning-text: #8a5300;
+$color-danger-text: #a12c2f;
+$color-info-text: #1d4ed8;
+
+// Relleno de acción destructiva (.btn.danger): blanco sobre $color-danger da
+// 4,37 (falla AA en 16 px); sobre danger-text da 7,20.
+$color-danger-strong: $color-danger-text;
+
+// Estado neutro (inactivo, borrador; D11)
+$color-neutral-soft: $color-surface-muted;
+$color-neutral-text: #475569;
+
+// Foco (:focus-visible)
+$color-focus-ring: $color-primary;
+$color-focus-ring-on-dark: $color-accent;
+
+// Controles de formulario (input, select, textarea, botón secundario).
+// El borde en reposo debe dar ≥ 3:1 sobre blanco, canvas y surface-muted
+// (WCAG 1.4.11); $color-border / $color-border-strong quedan para separadores.
+$color-control-border: #7a8699;
+$color-control-border-hover: $color-text-secondary;
+$color-control-border-focus: $color-primary;
+$color-control-border-invalid: $color-danger;
+$color-field-error-text: $color-danger-text;
+
 $color-scrim: rgba(15, 23, 42, 0.45);
 $color-shadow: rgba(15, 23, 42, 0.08);
 
-// Alias semánticos de dominio (trazabilidad / cumplimiento)
-$color-status-ok: $color-success;
-$color-status-due: $color-warning;
-$color-status-overdue: $color-danger;
-$color-status-draft: $color-text-secondary;
+// Alias semánticos de dominio (trazabilidad / cumplimiento): pares fondo/texto
+$color-status-ok: $color-success-text;
+$color-status-ok-soft: $color-success-soft;
+$color-status-due: $color-warning-text;
+$color-status-due-soft: $color-warning-soft;
+$color-status-overdue: $color-danger-text;
+$color-status-overdue-soft: $color-danger-soft;
+$color-status-draft: $color-neutral-text;
+$color-status-draft-soft: $color-neutral-soft;

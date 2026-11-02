@@ -3,7 +3,7 @@
     <h1>Plan del producto</h1>
     <p>
       Roadmap completo de KONTI: fases, contratos backend y estado de implementación en la app
-      (frontend + mocks).
+      (frontend + mocks). Snapshot {{ stats.updatedAt }}.
     </p>
   </div>
   <a class="btn accent" routerLink="/app/orders/new">Probar flujo MVP 1</a>
@@ -11,20 +11,39 @@
 
 <div class="grid cols-4" style="margin-bottom: 1rem">
   <div class="card stat">
-    <span>Avance global</span>
+    <span>Plataforma (FE+BE)</span>
+    <strong>{{ stats.platform }}%</strong>
+  </div>
+  <div class="card stat">
+    <span>FE medio por fase</span>
+    <strong>{{ stats.feAvg }}%</strong>
+  </div>
+  <div class="card stat">
+    <span>Backend implementado</span>
+    <strong>{{ stats.backendImpl }}%</strong>
+  </div>
+  <div class="card stat">
+    <span>Fases hechas / parciales</span>
+    <strong>{{ stats.done }}/{{ stats.partial }}</strong>
+  </div>
+</div>
+
+<div class="grid cols-4" style="margin-bottom: 1rem">
+  <div class="card stat">
+    <span>FE MVP 1</span>
+    <strong>{{ snapshot.frontendMvp1 }}%</strong>
+  </div>
+  <div class="card stat">
+    <span>FE MVP 2</span>
+    <strong>{{ snapshot.frontendMvp2 }}%</strong>
+  </div>
+  <div class="card stat">
+    <span>FE MVP 3</span>
+    <strong>{{ snapshot.frontendMvp3 }}%</strong>
+  </div>
+  <div class="card stat">
+    <span>Peso fases (done+½ parcial)</span>
     <strong>{{ stats.pct }}%</strong>
-  </div>
-  <div class="card stat">
-    <span>Fases hechas</span>
-    <strong>{{ stats.done }}/{{ stats.total }}</strong>
-  </div>
-  <div class="card stat">
-    <span>Planificadas</span>
-    <strong>{{ stats.planned }}</strong>
-  </div>
-  <div class="card stat">
-    <span>Parciales</span>
-    <strong>{{ stats.partial }}</strong>
   </div>
 </div>
 
@@ -76,28 +95,18 @@
     @for (g of groups; track g) {
       <button type="button" class="mvp-card" (click)="setFilter(g)">
         <strong>{{ g }}</strong>
-        <span>{{ countByMvp(g).done }}/{{ countByMvp(g).total }} hechas</span>
+        <span>{{ countByMvp(g).done }}/{{ countByMvp(g).total }} con avance</span>
       </button>
     }
   </div>
 </section>
 
 <div class="toolbar">
-  <button
-    type="button"
-    class="btn"
-    [class.ghost]="filter() !== 'ALL'"
-    (click)="setFilter('ALL')"
-  >
+  <button type="button" class="btn" [class.ghost]="filter() !== 'ALL'" (click)="setFilter('ALL')">
     Todas
   </button>
   @for (g of groups; track g) {
-    <button
-      type="button"
-      class="btn"
-      [class.ghost]="filter() !== g"
-      (click)="setFilter(g)"
-    >
+    <button type="button" class="btn" [class.ghost]="filter() !== g" (click)="setFilter(g)">
       {{ g }}
     </button>
   }
@@ -109,11 +118,14 @@
       <header class="phase-head">
         <div>
           <p class="phase-meta">
-            Fase {{ phase.order }} · <span class="badge">{{ phase.mvp }}</span>
+            Fase {{ phase.order }} · <span class="badge">{{ phase.mvp }}</span> · FE
+            {{ phase.fePct }}%
           </p>
           <h3>{{ phase.title }}</h3>
         </div>
-        <span class="badge" [class]="statusClass(phase.status)">{{ statusLabel(phase.status) }}</span>
+        <span class="badge" [class]="statusClass(phase.status)">{{
+          statusLabel(phase.status)
+        }}</span>
       </header>
 
       <div class="grid cols-2">

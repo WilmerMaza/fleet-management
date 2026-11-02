@@ -1,43 +1,84 @@
-<div class="page-header">
-  <div>
-    <h1>Órdenes de servicio</h1>
-    <p>Núcleo operativo genérico (cambio de aceite es un tipo de servicio).</p>
-  </div>
+<fleet-page-header title="Órdenes de servicio" [description]="description">
   @if (canWrite()) {
-    <a class="btn accent" routerLink="/app/orders/new">Nueva orden</a>
+    <a mat-flat-button class="fleet-press" [routerLink]="newOrderPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nueva orden
+    </a>
   }
-</div>
+</fleet-page-header>
 
 <fleet-filters
   [controls]="filterControls"
   [values]="filterValues()"
+  [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"
+  (cleared)="onFiltersCleared()"
 />
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="6" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin órdenes'"
-    [description]="
-      filtersActive()
-        ? 'Ninguna orden coincide con los filtros. Prueba otro estado o número.'
-        : 'Crea la primera orden con el flujo de cambio de aceite u otro servicio del catálogo.'
-    "
-    [actionLabel]="!filtersActive() && canWrite() ? 'Nueva orden' : null"
-    (action)="goNew()"
-  />
-} @else {
-  <fleet-table
-    [columns]="columns"
-    [data]="items()"
-    [actions]="actions"
-    [showPaginator]="items().length > 10"
-    [total]="items().length"
-    [clickableRows]="true"
-    (actionClick)="onAction($event)"
-    (rowClick)="onRowClick($event)"
-  />
-}
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando órdenes" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="retry()" />
+  } @else if (!result()) {
+    <fleet-skeleton variant="table" [rows]="skeletonRows" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin órdenes'"
+      [description]="
+        filtersActive()
+          ? 'Ninguna orden coincide. Prueba otro número, placa o estado.'
+          : 'Crea una orden con los servicios del catálogo y el técnico la ejecuta desde la ficha.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nueva orden' : null"
+      (action)="goNew()"
+    />
+  } @else {
+    <ul class="orders-mobile">
+      @for (row of items(); track row.id) {
+        <li>
+          <button type="button" class="order-card fleet-press" (click)="openOrder(row)">
+            <span class="order-card-top">
+              <span class="order-card-number">#{{ row.orderNumber }}</span>
+              <fleet-badge [label]="statusLabel[row.status]" [tone]="statusTone(row.status)" />
+            </span>
+            <span class="order-card-vehicle">{{
+              row.vehicleLabel || row.vehiclePlate || 'Sin vehículo'
+            }}</span>
+            <span class="order-card-services">
+              {{ row.items.map((i) => i.serviceTypeName).join(', ') || 'Sin servicios' }}
+            </span>
+            <span class="order-card-cta">
+              {{
+                row.status === 'OPEN' || row.status === 'IN_PROGRESS'
+                  ? 'Continuar trabajo'
+                  : 'Abrir orden'
+              }}
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="orders-desktop">
+      <fleet-table
+        [columns]="columns"
+        [data]="items()"
+        [total]="total()"
+        [pageSize]="pageSize()"
+        [pageIndex]="pageIndex()"
+        [pageSizeOptions]="pageSizeOptions"
+        [showPaginator]="showPaginator()"
+        [hidePageSize]="false"
+        [clickableRows]="true"
+        [sortBy]="sortBy()"
+        [sortDir]="sortDir()"
+        (rowClick)="onRowClick($event)"
+        (pageChange)="onPageChange($event)"
+        (sortChange)="onSortChange($event)"
+      />
+    </div>
+  }
+</div>

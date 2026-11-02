@@ -3,14 +3,15 @@
   <p>{{ data.message }}</p>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button type="button" (click)="cancel()">
+  <button mat-stroked-button type="button" [mat-dialog-close]="false">
     {{ data.cancelLabel || 'Cancelar' }}
   </button>
   <button
     mat-flat-button
     type="button"
-    [color]="data.danger ? 'warn' : 'primary'"
-    (click)="confirm()"
+    class="fleet-confirm-primary"
+    [class.is-danger]="data.danger"
+    [mat-dialog-close]="true"
   >
     {{ data.confirmLabel || 'Confirmar' }}
   </button>

@@ -1,5 +1,8 @@
 /**
  * Skeleton de lista/detalle — preferido frente a spinner global.
+ *
+ * Tonos neutros (sin verde de marca). En listados, `rows` debe coincidir con
+ * el tamaño de página para que el alto se parezca al de la tabla (IT-9, CL-12).
  */
 import { Component, computed, input } from '@angular/core';
 

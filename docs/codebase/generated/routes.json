@@ -1,0 +1,802 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-02T22:25:07.026Z",
+  "routes": [
+    {
+      "path": "/",
+      "pathSegment": "",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": "app/dashboard",
+      "component": null,
+      "lazy": false,
+      "loadComponent": null,
+      "canActivate": [],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/auth/login",
+      "pathSegment": "auth/login",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/auth/pages/login/login.page",
+        "resolved": "src/app/features/auth/pages/login/login.page.ts",
+        "symbol": "LoginPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "guestGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app",
+      "pathSegment": "app",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./core/layout/admin-shell",
+        "resolved": "src/app/core/layout/admin-shell.ts",
+        "symbol": "AdminShell",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "authGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app",
+      "pathSegment": "",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": "dashboard",
+      "component": null,
+      "lazy": false,
+      "loadComponent": null,
+      "canActivate": [],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/dashboard",
+      "pathSegment": "dashboard",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/admin/dashboard/dashboard.page",
+        "resolved": "src/app/features/admin/dashboard/dashboard.page.ts",
+        "symbol": "DashboardPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/plan",
+      "pathSegment": "plan",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/plan/plan.page",
+        "resolved": "src/app/features/plan/plan.page.ts",
+        "symbol": "PlanPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/users",
+      "pathSegment": "users",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/admin/users/users.page",
+        "resolved": "src/app/features/admin/users/users.page.ts",
+        "symbol": "UsersPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/customers",
+      "pathSegment": "customers",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/customers/customers.page",
+        "resolved": "src/app/features/customers/customers.page.ts",
+        "symbol": "CustomersPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard",
+        "customerListContextGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Clientes · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/customers/new",
+      "pathSegment": "customers/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/customers/customer-form.page",
+        "resolved": "src/app/features/customers/customer-form.page.ts",
+        "symbol": "CustomerFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Nuevo cliente · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/customers/:id",
+      "pathSegment": "customers/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/customers/customer-detail.page",
+        "resolved": "src/app/features/customers/customer-detail.page.ts",
+        "symbol": "CustomerDetailPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Cliente · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/customers/:id/edit",
+      "pathSegment": "customers/:id/edit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/customers/customer-form.page",
+        "resolved": "src/app/features/customers/customer-form.page.ts",
+        "symbol": "CustomerFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Editar cliente · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/vehicles",
+      "pathSegment": "vehicles",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/vehicles/vehicles.page",
+        "resolved": "src/app/features/vehicles/vehicles.page.ts",
+        "symbol": "VehiclesPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Vehículos · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/vehicles/new",
+      "pathSegment": "vehicles/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/vehicles/vehicle-form.page",
+        "resolved": "src/app/features/vehicles/vehicle-form.page.ts",
+        "symbol": "VehicleFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Nuevo vehículo · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/vehicles/:id",
+      "pathSegment": "vehicles/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/vehicles/vehicle-life.page",
+        "resolved": "src/app/features/vehicles/vehicle-life.page.ts",
+        "symbol": "VehicleLifePage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Hoja de vida · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/vehicles/:id/edit",
+      "pathSegment": "vehicles/:id/edit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/vehicles/vehicle-form.page",
+        "resolved": "src/app/features/vehicles/vehicle-form.page.ts",
+        "symbol": "VehicleFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Editar vehículo · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/fleets",
+      "pathSegment": "fleets",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/fleets/fleets.page",
+        "resolved": "src/app/features/fleets/fleets.page.ts",
+        "symbol": "FleetsPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard",
+        "fleetListContextGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Flotas · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/fleets/new",
+      "pathSegment": "fleets/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/fleets/fleet-form.page",
+        "resolved": "src/app/features/fleets/fleet-form.page.ts",
+        "symbol": "FleetFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Nueva flota · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/fleets/:id",
+      "pathSegment": "fleets/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/fleets/fleet-detail.page",
+        "resolved": "src/app/features/fleets/fleet-detail.page.ts",
+        "symbol": "FleetDetailPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Flota · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/fleets/:id/edit",
+      "pathSegment": "fleets/:id/edit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/fleets/fleet-form.page",
+        "resolved": "src/app/features/fleets/fleet-form.page.ts",
+        "symbol": "FleetFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Editar flota · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/service-catalog",
+      "pathSegment": "service-catalog",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/service-catalog/service-catalog.page",
+        "resolved": "src/app/features/service-catalog/service-catalog.page.ts",
+        "symbol": "ServiceCatalogPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/service-catalog/:id",
+      "pathSegment": "service-catalog/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/service-catalog/service-suggestions.page",
+        "resolved": "src/app/features/service-catalog/service-suggestions.page.ts",
+        "symbol": "ServiceSuggestionsPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Productos sugeridos · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/orders",
+      "pathSegment": "orders",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/service-orders/orders.page",
+        "resolved": "src/app/features/service-orders/orders.page.ts",
+        "symbol": "OrdersPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard",
+        "orderListContextGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Órdenes · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/orders/new",
+      "pathSegment": "orders/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/service-orders/order-wizard.page",
+        "resolved": "src/app/features/service-orders/order-wizard.page.ts",
+        "symbol": "OrderWizardPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/orders/:id",
+      "pathSegment": "orders/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/service-orders/order-detail.page",
+        "resolved": "src/app/features/service-orders/order-detail.page.ts",
+        "symbol": "OrderDetailPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/sales",
+      "pathSegment": "sales",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/sales/sales.page",
+        "resolved": "src/app/features/sales/sales.page.ts",
+        "symbol": "SalesPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Ventas · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/sales/new",
+      "pathSegment": "sales/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/sales/sale-form.page",
+        "resolved": "src/app/features/sales/sale-form.page.ts",
+        "symbol": "SaleFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Nueva venta · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/sales/:id",
+      "pathSegment": "sales/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/sales/sale-detail.page",
+        "resolved": "src/app/features/sales/sale-detail.page.ts",
+        "symbol": "SaleDetailPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Venta · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory",
+      "pathSegment": "inventory",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/inventory.page",
+        "resolved": "src/app/features/inventory/inventory.page.ts",
+        "symbol": "InventoryPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/maintenance",
+      "pathSegment": "maintenance",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/maintenance/maintenance.page",
+        "resolved": "src/app/features/maintenance/maintenance.page.ts",
+        "symbol": "MaintenancePage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/notifications",
+      "pathSegment": "notifications",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": null,
+        "resolved": null,
+        "symbol": "loadModulePlaceholder",
+        "loaderKind": "identifier",
+        "note": "loadComponent apunta a un identificador; resolver destino en el archivo de rutas."
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/documents",
+      "pathSegment": "documents",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": null,
+        "resolved": null,
+        "symbol": "loadModulePlaceholder",
+        "loaderKind": "identifier",
+        "note": "loadComponent apunta a un identificador; resolver destino en el archivo de rutas."
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/reports",
+      "pathSegment": "reports",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": null,
+        "resolved": null,
+        "symbol": "loadModulePlaceholder",
+        "loaderKind": "identifier",
+        "note": "loadComponent apunta a un identificador; resolver destino en el archivo de rutas."
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/portal-customer",
+      "pathSegment": "portal-customer",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": null,
+        "resolved": null,
+        "symbol": "loadModulePlaceholder",
+        "loaderKind": "identifier",
+        "note": "loadComponent apunta a un identificador; resolver destino en el archivo de rutas."
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/portal-fleet",
+      "pathSegment": "portal-fleet",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": null,
+        "resolved": null,
+        "symbol": "loadModulePlaceholder",
+        "loaderKind": "identifier",
+        "note": "loadComponent apunta a un identificador; resolver destino en el archivo de rutas."
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/**",
+      "pathSegment": "**",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": "app/dashboard",
+      "component": null,
+      "lazy": false,
+      "loadComponent": null,
+      "canActivate": [],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    }
+  ]
+}

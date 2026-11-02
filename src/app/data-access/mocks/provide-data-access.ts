@@ -8,6 +8,8 @@ import {
   INVENTORY_REPOSITORY,
   MAINTENANCE_REPOSITORY,
   SERVICE_CATALOG_REPOSITORY,
+  SERVICE_SUGGESTION_REPOSITORY,
+  SALE_REPOSITORY,
   SERVICE_ORDER_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../tokens/repositories.tokens';
@@ -20,6 +22,8 @@ import { ServiceOrderMockRepository } from './service-order-mock.repository';
 import { InventoryMockRepository } from './inventory-mock.repository';
 import { AttachmentMockRepository } from './attachment-mock.repository';
 import { MaintenanceMockRepository } from './maintenance-mock.repository';
+import { ServiceSuggestionMockRepository } from './service-suggestion-mock.repository';
+import { SaleMockRepository } from './sale-mock.repository';
 
 export function provideDataAccess(): Provider[] {
   if (!environment.useMocks) {
@@ -37,5 +41,7 @@ export function provideDataAccess(): Provider[] {
     { provide: INVENTORY_REPOSITORY, useClass: InventoryMockRepository },
     { provide: ATTACHMENT_REPOSITORY, useClass: AttachmentMockRepository },
     { provide: MAINTENANCE_REPOSITORY, useClass: MaintenanceMockRepository },
+    { provide: SERVICE_SUGGESTION_REPOSITORY, useClass: ServiceSuggestionMockRepository },
+    { provide: SALE_REPOSITORY, useClass: SaleMockRepository },
   ];
 }

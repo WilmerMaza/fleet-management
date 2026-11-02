@@ -1,30 +1,11 @@
-@use 'styles/colors' as *;
-@use 'styles/spacing' as *;
-@use 'styles/radius' as *;
+/**
+ * Listado de vehículos. Alta y edición son páginas propias.
+ */
 @use 'styles/typography' as *;
 
-.create-card {
-  margin-bottom: $spacing-md;
-}
-
-:host .page-header {
-  align-items: center;
-}
-
-:host .page-header h1 {
-  letter-spacing: -0.025em;
-  font-weight: 700;
-}
-
-:host .btn.accent {
-  border-radius: $radius-sm;
-  padding: 0.55rem 1rem;
-}
-
 :host ::ng-deep .col-name .cell-text {
-  font-weight: 600;
+  font-weight: $font-weight-semibold;
   font-variant-numeric: tabular-nums;
   font-family: $font-family-mono;
   letter-spacing: 0.04em;
-  color: $color-text-primary;
 }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Esquema de tablero">
+  <rect width="320" height="200" fill="#F7F9FA"/>
+  <rect x="24" y="24" width="272" height="152" rx="8" fill="#fff" stroke="#E2E8F0"/>
+  <text x="160" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#64748B">Lectura</text>
+  <text x="160" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="600" fill="#0F172A">84.200 km</text>
+</svg>

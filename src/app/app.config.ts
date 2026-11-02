@@ -1,16 +1,54 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+/**
+ * Configuración raíz de la aplicación.
+ *
+ * Además de router, HTTP y data-access, fija dos convenciones globales de UI:
+ * - `LOCALE_ID` es-CO (DECISIONS.md n.º 21 A): los pipes `date` y `number`
+ *   formatean en español de Colombia. No hay pipe `currency` en el proyecto,
+ *   por eso no se fija `DEFAULT_CURRENCY_CODE`.
+ * - Iconos por ligature en Material Symbols Outlined (n.º 4 A). La hoja de
+ *   la fuente se carga en `index.html`.
+ *
+ * `canceledNavigationResolution: 'computed'`: si un `canDeactivate` cancela
+ * un "Atrás" del navegador (formulario con cambios), el router devuelve el
+ * historial a la posición previa en lugar de reemplazar la entrada.
+ *
+ * `KontiTitleStrategy`: usa `Route.title` cuando existe y restaura el título
+ * de marca si la ruta no declara uno (AU-N3).
+ */
+import { registerLocaleData } from '@angular/common';
+import localeEsCO from '@angular/common/locales/es-CO';
+import {
+  ApplicationConfig,
+  inject,
+  LOCALE_ID,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { MatIconRegistry } from '@angular/material/icon';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideRouter } from '@angular/router';
+import { provideRouter, TitleStrategy, withRouterConfig } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { routes } from './app.routes';
+import { KontiTitleStrategy } from './core/navigation/konti-title.strategy';
 import { provideDataAccess } from './data-access/mocks/provide-data-access';
+
+const APP_LOCALE = 'es-CO';
+/** `mat-ligature-font` conserva el soporte de `fontIcon` de MatIcon. */
+const ICON_FONT_SET_CLASSES = ['material-symbols-outlined', 'mat-ligature-font'] as const;
+
+registerLocaleData(localeEsCO, APP_LOCALE);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideAnimationsAsync(),
-    provideRouter(routes),
+    provideRouter(routes, withRouterConfig({ canceledNavigationResolution: 'computed' })),
+    { provide: TitleStrategy, useClass: KontiTitleStrategy },
     provideHttpClient(),
+    { provide: LOCALE_ID, useValue: APP_LOCALE },
+    provideAppInitializer(() => {
+      inject(MatIconRegistry).setDefaultFontSetClass(...ICON_FONT_SET_CLASSES);
+    }),
     ...provideDataAccess(),
   ],
 };

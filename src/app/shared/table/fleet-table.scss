@@ -4,13 +4,30 @@
 @use 'styles/typography' as *;
 @use 'styles/motion' as *;
 @use 'styles/elevation' as *;
+@use 'styles/focus' as *;
+@use 'styles/controls' as *;
+@use 'styles/status-tones' as *;
 
+/* Botones de icono (paginador, `more_vert`) a 40 × 40 (IT-4, CL-8) sin tocar
+   la densidad −1 del resto de la app. */
+:host {
+  --mat-icon-button-state-layer-size: #{$control-height};
+  --mat-icon-button-icon-color: #{$color-text-secondary};
+  --mat-icon-button-state-layer-color: #{$color-text-primary};
+}
+
+/* El marco recorta al radio; el scroll vive en `.fleet-table-scroll` para que
+   el paginador conserve el ancho visible cuando la tabla se desplaza (D9). */
 .fleet-table-wrap {
-  overflow: auto;
+  overflow: hidden;
   background: $color-surface;
   border: 1px solid $color-border;
   border-radius: $radius-md;
   box-shadow: $elevation-1;
+}
+
+.fleet-table-scroll {
+  overflow: auto;
 }
 
 .fleet-table {
@@ -31,17 +48,22 @@
     transition: background $motion-fast $easing-standard;
   }
 
-  .fleet-table .mat-mdc-row:hover {
-    background: $color-primary-soft;
+  /* Hover neutro (IT-7): el menta de marca se confundía con éxito.
+     Solo puntero fino: en táctil el :hover se queda pegado (AU-M1). */
+  @media (hover: hover) and (pointer: fine) {
+    .fleet-table .mat-mdc-row:hover {
+      background: $color-canvas;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fleet-table .mat-mdc-row {
+      transition: none;
+    }
   }
 
   .fleet-table .mat-mdc-row.clickable {
     cursor: pointer;
-  }
-
-  .fleet-table .mat-mdc-row.clickable:focus-visible {
-    outline: 2px solid $color-primary;
-    outline-offset: -2px;
   }
 
   .fleet-table .mat-mdc-header-cell,
@@ -54,14 +76,15 @@
     white-space: nowrap;
   }
 
+  /* D12: capitalización normal. `none`/`normal` anulan el `th` global de
+     styles.scss. Texto neutral-text sobre surface-muted: 6,92 (IT-8). */
   .fleet-table .mat-mdc-header-cell {
-    color: $color-text-primary;
+    color: $color-neutral-text;
     font-size: $font-size-xs;
     font-weight: $font-weight-medium;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
     border-bottom-color: $color-border-strong;
-    opacity: 0.72;
   }
 
   .fleet-table .mat-mdc-cell {
@@ -73,9 +96,59 @@
     border-bottom: none;
   }
 
+  /* La celda de acciones aloja controles de 40 px sin crecer la fila de 48.
+     Sin elipsis: el espacio en blanco tras el botón pintaba un "…" suelto. */
+  .fleet-table .mat-mdc-cell.actions-cell {
+    padding-block: $spacing-2xs;
+    text-overflow: clip;
+  }
+
+  /* Fondo igual al resto: no se percibe fija hasta que hay scroll. */
+  .fleet-table .mat-mdc-header-cell.mat-mdc-table-sticky {
+    background: $color-surface-muted;
+    z-index: 2;
+  }
+
+  .fleet-table .mat-mdc-cell.mat-mdc-table-sticky {
+    background: $color-surface;
+    z-index: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fleet-table .mat-mdc-row:hover .mat-mdc-cell.mat-mdc-table-sticky {
+      background: $color-canvas;
+    }
+  }
+
+  .fleet-table .mat-mdc-table-sticky-border-elem-left,
+  .fleet-table .mat-mdc-table-sticky-border-elem-right {
+    box-shadow: none;
+    transition: box-shadow $motion-base $easing-standard;
+  }
+
+  .fleet-table-scroll.is-scrolled-start .fleet-table .mat-mdc-table-sticky-border-elem-left {
+    box-shadow: $spacing-2xs 0 $spacing-sm (-$spacing-2xs) $color-shadow;
+  }
+
+  .fleet-table-scroll.is-scrolled-end .fleet-table .mat-mdc-table-sticky-border-elem-right {
+    box-shadow: (-$spacing-2xs) 0 $spacing-sm (-$spacing-2xs) $color-shadow;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fleet-table .mat-mdc-table-sticky-border-elem-left,
+    .fleet-table .mat-mdc-table-sticky-border-elem-right {
+      transition: none;
+    }
+  }
+
   .mat-mdc-paginator {
     border-top: 1px solid $color-border;
     background: $color-surface;
+  }
+
+  /* El marco recorta (overflow: hidden): anillo hacia dentro. */
+  .mat-mdc-paginator .mat-mdc-icon-button:focus-visible {
+    @include focus-ring($offset: $focus-ring-offset-inset);
   }
 }
 
@@ -84,68 +157,135 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.cell-link {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  border-radius: $radius-sm;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .fleet-chip {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  padding: 0.2rem 0.6rem;
-  border-radius: $radius-sm;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-medium;
-  line-height: 1.35;
-  background: $color-primary-soft;
-  color: $color-primary;
-  border: 1px solid transparent;
+  @include status-pill;
 }
 
 .fleet-chip.tone-ok {
-  background: $color-success-soft;
-  color: $color-success;
-  border-color: color-mix(in srgb, $color-success 22%, transparent);
-}
-
-.fleet-chip.tone-muted {
-  background: $color-surface-muted;
-  color: $color-text-primary;
-  border-color: $color-border;
+  @include status-tone(ok);
 }
 
 .fleet-chip.tone-warn {
-  background: $color-warning-soft;
-  color: $color-warning;
-  border-color: color-mix(in srgb, $color-warning 28%, transparent);
+  @include status-tone(warn);
 }
 
 .fleet-chip.tone-danger {
-  background: $color-danger-soft;
-  color: $color-danger;
-  border-color: color-mix(in srgb, $color-danger 22%, transparent);
+  @include status-tone(danger);
+}
+
+.fleet-chip.tone-info {
+  @include status-tone(info);
+}
+
+/* Inactivo / borrador (D11). */
+.fleet-chip.tone-muted,
+.fleet-chip.tone-neutral {
+  @include status-tone(neutral);
 }
 
 .actions-cell {
   text-align: right;
 }
 
+.col-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  border-radius: $radius-sm;
+}
+
+.col-sort-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+  color: $color-text-secondary;
+}
+
+th[aria-sort='ascending'] .col-sort-icon,
+th[aria-sort='descending'] .col-sort-icon {
+  color: $color-primary;
+}
+
+.fleet-press {
+  transition: transform $motion-fast $easing-standard;
+}
+
+.fleet-press:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .col-sort:hover .col-sort-icon {
+    color: $color-text-primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-press,
+  .fleet-press:active {
+    transition: none;
+    transform: none;
+  }
+}
+
 .row-action {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  min-height: $control-height;
+  padding: 0 $spacing-sm;
   border: none;
+  border-radius: $radius-md;
   background: transparent;
   color: $color-primary;
   font: inherit;
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
+  white-space: nowrap;
   cursor: pointer;
-  padding: 0.25rem 0.4rem;
-  border-radius: $radius-sm;
 }
 
-.row-action:hover {
-  background: $color-primary-soft;
+.row-action-icon {
+  display: inline-flex;
+  width: $spacing-lg;
+  height: $spacing-lg;
+  font-size: $spacing-lg;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-action:hover {
+    background: $color-primary-soft;
+  }
 }
 
 .row-action.danger {
-  color: $color-danger;
+  color: $color-danger-text;
 }
 
 .tabular-nums {

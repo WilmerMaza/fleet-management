@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="lang-selector"
+  [attr.aria-label]="'Idioma: ' + language()"
+  (click)="opened.emit()"
+>
+  <mat-icon class="globe" aria-hidden="true">language</mat-icon>
+  {{ language() }}
+  <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
+</button>

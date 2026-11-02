@@ -76,32 +76,11 @@ export class InventoryMockRepository extends InventoryRepository {
     businessId: string,
     payload: Omit<InventoryMovement, 'id' | 'businessId' | 'balanceAfter' | 'createdAt'>,
   ): Observable<InventoryMovement> {
-    const product = mockDb.products.find((p) => p.id === payload.productId && p.businessId === businessId);
-    if (!product) {
-      return throwError(() => new Error('Producto no encontrado'));
+    try {
+      const movement = mockDb.applyInventoryMovement(businessId, payload);
+      return of(movement).pipe(delay(150));
+    } catch (error) {
+      return throwError(() => error);
     }
-    let nextStock = product.stock;
-    if (payload.type === 'ENTRY' || payload.type === 'RETURN') {
-      nextStock += payload.quantity;
-    } else if (payload.type === 'EXIT' || payload.type === 'TRANSFER') {
-      if (product.stock < payload.quantity) {
-        return throwError(() => new Error('Stock insuficiente'));
-      }
-      nextStock -= payload.quantity;
-    } else if (payload.type === 'ADJUSTMENT') {
-      nextStock = payload.quantity;
-    }
-    const stamp = mockDb.stamp();
-    product.stock = nextStock;
-    product.updatedAt = stamp;
-    const movement: InventoryMovement = {
-      ...payload,
-      id: mockDb.id('im'),
-      businessId,
-      balanceAfter: nextStock,
-      createdAt: stamp,
-    };
-    mockDb.inventoryMovements.unshift(movement);
-    return of(movement).pipe(delay(150));
   }
 }

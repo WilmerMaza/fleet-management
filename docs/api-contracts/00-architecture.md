@@ -47,14 +47,18 @@ Códigos sugeridos: `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_ERROR`
 
 ## Auditoría
 
-Persistir en `audit_logs` al menos:
+Tabla `audit_logs` append-only. Contrato, FKs y metadata: [07-audit.md](./07-audit.md).
+
+Persistir al menos:
 
 - CUSTOMER_CREATED/UPDATED
 - VEHICLE_CREATED/UPDATED / MILEAGE_UPDATED
 - SERVICE_ORDER_CREATED / STATUS_CHANGED / COMPLETED
 - INVENTORY_MOVEMENT_CREATED
-- ATTACHMENT_UPLOADED
+- ATTACHMENT_UPLOADED / ATTACHMENT_DELETED
 - MAINTENANCE_SCHEDULE_UPSERTED
+
+`actor_user_id` = usuario autenticado. En órdenes también se persisten `created_by`, `operator_user_id`, `technician_user_id`, `closed_by_user_id` y fechas `created_at` / `opened_at` / `closed_at`. En evidencias, `uploaded_by` + `uploaded_at` (+ snapshot `uploaded_by_name`).
 
 ## Storage
 

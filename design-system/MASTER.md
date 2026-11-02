@@ -8,11 +8,11 @@
 **Manual de marca:** `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`  
 **Referencia visual:** `design-system/assets/KONTI_manual_marca_visual.png`
 
-| Dial | Nivel | Lectura |
-|------|-------|---------|
+| Dial         | Nivel  | Lectura                                        |
+| ------------ | ------ | ---------------------------------------------- |
 | **Densidad** | `7/10` | Cabina operativa: tablas, km, estados, órdenes |
-| **Motion** | `3/10` | Solo feedback de acción (150–250 ms) |
-| **Variance** | `4/10` | Shell predecible; asimetría leve solo en auth |
+| **Motion**   | `3/10` | Solo feedback de acción (150–250 ms)           |
+| **Variance** | `4/10` | Shell predecible; asimetría leve solo en auth  |
 
 ---
 
@@ -141,14 +141,14 @@ Requiere `stylePreprocessorOptions.includePaths: ["./src"]`.
 
 Paleta seed KONTI (styleguide):
 
-| Token | Hex | Rol |
-|-------|-----|-----|
-| Ink / Primary | `#0F172A` | Confianza, texto, sidebar |
+| Token           | Hex       | Rol                        |
+| --------------- | --------- | -------------------------- |
+| Ink / Primary   | `#0F172A` | Confianza, texto, sidebar  |
 | Secondary (CTA) | `#0F5B5B` | Movilidad, botones primary |
-| Accent | `#19C3B1` | Acción, highlights |
-| Brand spot | `#52B021` | Punto del isologo |
-| Canvas | `#F7F9FA` | Fondo app |
-| Border | `#E2E8F0` | Separadores |
+| Accent          | `#19C3B1` | Acción, highlights         |
+| Brand spot      | `#52B021` | Punto del isologo          |
+| Canvas          | `#F7F9FA` | Fondo app                  |
+| Border          | `#E2E8F0` | Separadores                |
 
 Tipografía: **Manrope** (marca) · **Inter** (producto UI).  
 Assets de producto: `public/brand/` — ver `ASSETS.md`.  
@@ -161,15 +161,19 @@ Detalle en `DESIGN.md` y el manual completo.
 
 Ver `docs/DESIGN_PLAYBOOK.md`. Resumen:
 
-| Estado | Preferencia |
-|--------|-------------|
-| Loading lista | Skeleton |
-| Empty | `fleet-empty-state` + CTA |
-| Error | `fleet-error-state` + reintentar |
-| Mutación corta | Spinner / botón loading |
-| Disabled | contraste AA + no solo opacidad |
+| Estado         | Preferencia                      |
+| -------------- | -------------------------------- |
+| Loading lista  | Skeleton                         |
+| Empty          | `fleet-empty-state` + CTA        |
+| Error          | `fleet-error-state` + reintentar |
+| Mutación corta | Spinner / botón loading          |
+| Disabled       | contraste AA + no solo opacidad  |
 
 Shared: `shared/table`, `filters`, `skeleton`, `empty-state`, `loading`, `error-state`, `dialogs`, `forms`.
+
+Controles (DECISIONS.md n.º 38): acciones con `mat-flat-button` (CTA petrol), `mat-stroked-button` (secundaria) y `mat-button` (terciaria); campos con `mat-form-field appearance="outline"` + clase `.fleet-field` (40 px, etiqueta visible encima); menús con `MatMenu`; tooltips con `MatTooltip`. La identidad sale de los tokens KONTI asignados a las variables `--mat-*` en `styles.scss`, nunca de estilos locales por pantalla. `.btn` queda en Login; `fleet-confirm-dialog` ya usa Material.
+
+Barra del documento (DECISIONS.md n.º 42): con el shell montado la raíz usa `overflow-y: scroll` y los bloqueos de scroll se aplican a `html`, no a `body`. No usar `scrollbar-gutter` en la raíz: desalinea los overlays de la CDK (menús, selects, tooltips) y los elementos fijos. Dentro de contenedores con scroll propio (p. ej. la nav del sidebar) sí se puede usar.
 
 ---
 

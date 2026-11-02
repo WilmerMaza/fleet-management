@@ -1,0 +1,282 @@
+/**
+ * Formulario de cliente a página completa.
+ *
+ * Una superficie (`.card` KONTI) con secciones separadas por hairline. Desde
+ * 1024 px cada sección es una fila de dos columnas: título y descripción a la
+ * izquierda, campos a la derecha en 2 columnas (D5); por debajo todo se apila
+ * en una columna y el cuerpo se limita para no estirar los campos.
+ *
+ * Las etiquetas usan la clase global `.fleet-field-label` (la misma de los
+ * filtros): es `display: block`, así el asterisco sigue al texto en la misma
+ * línea sin tocar la regla global `label { display: grid }` (AU-F1, AU-F3).
+ *
+ * Acciones fijas al pie de la ventana (sticky) para que "Guardar" esté
+ * siempre a mano; en móvil ocupan dos columnas iguales.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+@use 'styles/controls' as *;
+@use 'styles/focus' as *;
+@use 'styles/motion' as *;
+@use 'styles/z-index' as *;
+@use 'styles/breakpoints' as bp;
+
+$section-header-width: 16rem;
+$section-body-max-width: 52rem;
+$section-body-stacked-max-width: 40rem;
+
+:host {
+  display: block;
+}
+
+.customer-form {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $elevation-1;
+}
+
+.form-intro {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-xl 0;
+}
+
+.form-note {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.form-alert-icon {
+  flex-shrink: 0;
+  font-size: $spacing-lg;
+  width: $spacing-lg;
+  height: $spacing-lg;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: $section-header-width minmax(0, 1fr);
+    column-gap: $spacing-2xl;
+  }
+}
+
+.form-section-title {
+  margin: 0 0 $spacing-2xs;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-section-body {
+  display: grid;
+  gap: $spacing-lg;
+  align-content: start;
+  min-width: 0;
+  max-width: $section-body-stacked-max-width;
+
+  @include bp.up(bp.$bp-desktop) {
+    max-width: $section-body-max-width;
+  }
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field {
+  display: grid;
+  gap: $spacing-2xs;
+  align-content: start;
+  min-width: 0;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.field-error {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-field-error-text;
+}
+
+.field-hint {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+/* Tipo de cliente (alta): dos opciones seleccionables con la etiqueta y una pista. */
+.type-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  legend {
+    padding: 0;
+    margin-bottom: $spacing-2xs;
+  }
+}
+
+.type-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-sm;
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.type-option {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  min-height: $control-height;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-control-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  cursor: pointer;
+  transition:
+    border-color $motion-fast $easing-standard,
+    background-color $motion-fast $easing-standard;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: $color-control-border-hover;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.is-selected {
+    border-color: $color-primary;
+    background: $color-primary-overlay;
+  }
+
+  &:has(input:focus-visible) {
+    @include focus-ring;
+  }
+
+  input {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.125rem 0 0;
+    accent-color: $color-primary;
+  }
+}
+
+.type-option-text {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.type-option-label {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.type-option-hint {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+/* Tipo de cliente (edición): solo lectura (DC-9). */
+.type-readonly {
+  display: grid;
+  gap: $spacing-2xs;
+}
+
+.type-readonly-value {
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+/* Acciones: secundaria y primaria al final (convención KONTI), fijas al pie. */
+.form-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: $z-sticky;
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+  border-radius: 0 0 $radius-lg $radius-lg;
+  background: $color-surface;
+}
+
+.form-actions .mdc-button[disabled] {
+  cursor: progress;
+}
+
+.saving-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-intro {
+    padding: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: $spacing-sm $spacing-md;
+  }
+}

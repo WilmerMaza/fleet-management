@@ -79,10 +79,11 @@ Use the following priority order:
 2. `design-system/MASTER.md`
 3. Approved KONTI brand/design documentation
 4. `docs/DESIGN_PLAYBOOK.md`
-5. `ARCHITECTURE.md`
-6. Approved screen specifications
-7. Existing project implementation
-8. Agent assumptions
+5. `docs/codebase/INDEX.md` (mapa de código / capas / módulos) y `.cursor/rules/`
+6. `ARCHITECTURE.md` / `docs/codebase/ARCHITECTURE.md`
+7. Approved screen specifications
+8. Existing project implementation
+9. Agent assumptions
 
 If two sources conflict:
 

@@ -1,0 +1,22 @@
+---
+description: Consultar docs/codebase antes de cambios no triviales; actualizar mapas tras cambios estructurales
+alwaysApply: true
+---
+
+# Codebase Context
+
+Antes de tareas **no triviales** (nuevas features, refactors, cambios en `core/`, `shared/`, `data-access/`, rutas o DI):
+
+1. Leer `docs/codebase/INDEX.md` (no cargar todos los docs).
+2. Localizar el módulo/archivos en `MODULES.md` o `generated/files.json`.
+3. Revisar dependencias relevantes (`DEPENDENCIES.md` / `generated/graph.json` filtrado).
+4. Buscar implementaciones existentes antes de crear otras.
+5. Confirmar relaciones críticas en el **código fuente**.
+6. En código compartido, estimar impacto (consumidores entrantes).
+
+Si el índice falta, falla validación o parece obsoleto: usar la skill `.cursor/skills/codebase-mapping/SKILL.md` (`validate` → `update` o `bootstrap`).
+
+Tras cambios **estructurales**: `npm run code-map:update` y `npm run code-map:validate`.  
+Cambios solo de texto/estilos aislados: no regenerar.
+
+No sustituye las reglas de arquitectura, data-access, navegación ni el design system.

@@ -1,5 +1,9 @@
 /**
  * Estado de error recuperable con acción de reintento.
+ *
+ * Título en `$color-danger-text` (5,89 sobre danger-soft) y "Reintentar" como
+ * `mat-stroked-button` (secundario KONTI: borde de control ≥ 3:1, texto
+ * petrol). Inputs y outputs sin cambios.
  */
 import { Component, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';

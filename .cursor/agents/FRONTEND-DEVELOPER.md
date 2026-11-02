@@ -135,6 +135,16 @@ If authoritative sources conflict:
 
 Before making implementation changes:
 
+### Step 0 — Codebase map (non-trivial work)
+
+For new features, refactors, or shared/core/data-access changes:
+
+1. Read `docs/codebase/INDEX.md`.
+2. Locate the module in `docs/codebase/MODULES.md`.
+3. Check dependents via `docs/codebase/DEPENDENCIES.md` or filtered `generated/graph.json`.
+4. Follow `.cursor/skills/codebase-mapping/SKILL.md` when the index is missing or stale.
+5. After structural changes: `npm run code-map:update` and `npm run code-map:validate`.
+
 ### Step 1 — Read the specification
 
 Read the complete screen specification.
@@ -286,6 +296,266 @@ New component
 duplicate existing behavior
 ```
 
+---
+
+## 9.1 Code Quality, Architecture and Component Standards (MANDATORY)
+
+These standards apply to every screen created or substantially modified by the Frontend Developer.
+
+**Objective:** deliver production-quality Angular code that is modular, strongly typed, reusable where appropriate, readable, testable, accessible, and easy to maintain. Visual fidelity does not justify poor architecture, oversized templates, duplicated logic, or untyped data.
+
+Reference implementation: `src/app/features/auth/` (Login), subject to the existing project architecture and the rules in `.cursor/rules/`.
+
+### 9.1.1 Architecture and Existing Code
+
+- Inspect the target feature, shared components, services, models, constants, routes, and project conventions before implementing.
+- Reuse existing components, utilities, tokens, and abstractions when they fit the requirement. Do not create duplicate implementations without justification.
+- Preserve the existing Angular version, standalone-component conventions, dependency-injection patterns, state-management approach, and data-access architecture.
+- Follow applicable rules in `.cursor/rules/`, especially architecture, data access, SCSS colors, navigation and permissions, and code documentation.
+- Keep presentation, orchestration, business logic, and data access responsibilities separate.
+- Do not introduce new libraries, architectural patterns, services, or abstractions unless required and justified.
+- Never bypass established service or repository boundaries to simplify UI implementation.
+- Do not reorganize unrelated features or introduce broad architectural refactors without explicit authorization.
+
+### 9.1.2 Feature Structure and Responsibility-Based Organization
+
+Organize feature code into directories according to responsibility. Do not accumulate unrelated models, constants, icon registrations, utilities, or styles in the feature root.
+
+Use the existing project conventions as the primary reference. When appropriate, prefer this organization:
+
+```text
+<feature>/
+├── pages/
+│   └── <page-name>/
+│       ├── <page-name>.page.ts
+│       ├── <page-name>.page.html
+│       └── <page-name>.page.scss
+├── components/
+│   └── <component-name>/
+│       ├── <component-name>.component.ts
+│       ├── <component-name>.component.html
+│       ├── <component-name>.component.scss
+│       ├── models/          # Only when component-specific types are needed
+│       └── constants/       # Only when component-specific constants are needed
+├── models/                  # Feature-level shared contracts
+├── constants/               # Feature-level static configuration
+├── services/                # Feature-specific service logic
+├── utils/                   # Justified pure utilities and mappers
+├── icons/                   # Feature-specific icon registration
+└── styles/                  # Shared feature-level SCSS
+```
+
+Directory responsibilities:
+
+- `pages/`: route-level pages, screen composition, and feature orchestration.
+- `components/`: focused visual components with their own templates and styles.
+- `models/`: feature-level models, interfaces, and types shared by multiple parts of the feature.
+- `constants/`: feature-level static configuration, catalogs, options, and reusable constant values.
+- `services/`: feature-specific service logic, respecting existing data-access boundaries.
+- `utils/`: justified pure utilities, formatters, and mappers.
+- `icons/`: custom icon registration and feature-specific icon configuration.
+- `styles/`: shared feature-level SCSS mixins, breakpoints, and reusable styles.
+
+Mandatory rules:
+
+- Keep declarations close to the responsibility that owns them.
+- Place component-specific models and constants inside the component directory when they are exclusively used there and separating them improves maintainability.
+- Promote models, types, constants, utilities, or styles to the feature-level directory when they are genuinely shared.
+- Do not duplicate declarations to avoid imports.
+- Do not create directories or barrel files merely to satisfy a template.
+- Create `index.ts` barrel files only when they improve the public API or imports of a module.
+- Avoid circular dependencies and unclear ownership between shared and component-specific declarations.
+- Keep the feature root reserved for genuine feature-level entry points and configuration.
+- Do not create empty files or directories without a clear responsibility.
+- Do not force every feature to contain every directory listed above.
+- Follow the existing repository architecture when it differs from this proposed structure; do not reorganize unrelated code without explicit authorization.
+
+**Principle:** organize by responsibility and ownership, not by file extension alone.
+
+### 9.1.3 Component Responsibilities and Decomposition
+
+**Page components orchestrate. Presentational components render.**
+
+Page components own:
+
+- Feature-level orchestration and coordination.
+- Integration with existing services and application state.
+- Navigation and route-level behavior.
+- Async operations, loading/error states, and form submission when applicable.
+- Passing data and handling events from child components.
+
+Presentational components own:
+
+- Rendering a well-defined visual region.
+- Local presentation state and simple interaction behavior.
+- Emitting user actions through explicit outputs.
+- Formatting and displaying data according to the approved specification.
+
+Mandatory rules:
+
+- Split a page into presentational components when a region has a distinct responsibility, meaningful interaction, reusable behavior, independent styling, or enough complexity to benefit from isolation.
+- Candidate regions include heroes, forms, tables, filters, toolbars, dialogs, social login providers, language selectors, summaries, and repeated cards.
+- Do not automatically create a component for every icon, label, wrapper, or small group of elements.
+- Avoid both extremes: giant components that own an entire screen and excessive fragmentation into tiny components with unnecessary dependencies.
+- Each component must have one clear primary responsibility.
+- Presentational components must not inject backend-facing services or perform direct data access. Receive data through `input()` and communicate actions through `output()`, following existing project conventions.
+- Follow the project's established Angular API and conventions for inputs, outputs, signals, and change detection.
+- Do not duplicate business rules, formatting logic, or state across components.
+- Use shared components only when their API and reuse are justified; do not introduce generic abstractions for a single trivial use case without a clear benefit.
+- Keep component APIs explicit, minimal, and strongly typed.
+
+### 9.1.4 HTML Template Quality
+
+- Page templates compose components; they must not contain the entire implementation of a complex screen.
+- Move substantial visual regions into their own component templates when decomposition is justified.
+- Keep templates declarative and readable. Move non-trivial calculations, transformations, conditions, and business logic into TypeScript.
+- Avoid deeply nested conditionals, repeated markup, oversized inline expressions, and duplicated template blocks.
+- Use Angular control-flow syntax and existing project conventions consistently.
+- Use `track` appropriately when rendering collections with `@for`.
+- Avoid calling methods that perform expensive work from templates.
+- Use semantic HTML and accessible labels, keyboard behavior, focus handling, and appropriate ARIA attributes.
+- Add an HTML comment for each major page region, identifying the corresponding region in the screen specification. Do not add noisy comments to every small element.
+- Keep visible copy consistent with the approved specification. Do not invent product copy or change approved content without authorization.
+- Avoid using the template as a location for static catalogs, large configuration objects, or complex conditional logic.
+
+### 9.1.5 TypeScript, Constants and Static Data
+
+Static configuration and reusable data must not be scattered throughout component classes or templates.
+
+Move feature-level static data into the appropriate `constants/` directory, including:
+
+- Option lists and configuration arrays.
+- Provider catalogs and icon mappings.
+- Asset paths and named UI configuration values.
+- Timeouts, limits, pagination defaults, and other reusable numeric values.
+- Redirect routes and reusable messages where appropriate.
+- Static metadata used by multiple components.
+
+Rules:
+
+- Give constants meaningful, domain-specific names.
+- Prefer `as const`, `readonly` arrays, and `Readonly<Record<...>>` where appropriate.
+- Explicitly type constants when inference does not provide the required contract or clarity.
+- Use `APP_ROUTES` or the established route definitions instead of scattering route strings.
+- Do not leave unexplained magic numbers or repeated configuration values in components.
+- One-off headings, labels, placeholders, and other simple display copy may remain in the HTML template.
+- Do not extract every literal into a constant merely to satisfy the rule. Extract values when they represent configuration, reusable data, domain meaning, or a value that should be changed centrally.
+- Do not place mutable runtime state in constants.
+- Keep constants independent of services and component instances.
+- Place component-specific constants inside that component's `constants/` directory when appropriate.
+- Promote constants to the feature-level `constants/` directory when multiple components or pages need them.
+
+### 9.1.6 Models, Interfaces and Type Safety
+
+- Define explicit models, interfaces, and type aliases in the appropriate `models/` directory when they describe feature-level data or contracts.
+- Use interfaces for object contracts when appropriate; use type aliases for unions, mapped types, and other type compositions where they fit better.
+- Define types for configuration objects, table rows, filters, form values, component inputs/outputs, and service data when those contracts are meaningful.
+- Reuse existing domain models instead of redefining equivalent structures.
+- Keep UI-specific view models separate from backend/domain models when their responsibilities or shapes differ.
+- Do not modify backend contracts or shared domain models solely to accommodate a visual requirement.
+- Avoid `any`, unsafe type assertions, non-null assertions used to silence errors, and untyped object literals.
+- Use `unknown` at genuinely untrusted boundaries and narrow it safely.
+- Do not create redundant interfaces for trivial values that do not benefit from a named contract.
+- Model optional, nullable, loading, empty, success, and error states explicitly where applicable.
+- Keep types aligned with actual runtime data. A TypeScript interface must not be treated as runtime validation.
+- Keep component-specific models inside the component directory when they are not shared.
+- Keep shared feature models in the feature-level `models/` directory.
+- Avoid circular imports and duplicated type definitions.
+
+### 9.1.7 State, Forms and Business Logic
+
+- Keep business rules out of HTML templates and presentational components.
+- Follow the project's existing state-management conventions. When the feature uses Angular Signals, use `signal()` for writable local state and `computed()` for derived state when appropriate.
+- Do not introduce a second state-management mechanism without a concrete reason.
+- Keep form construction, validation, submission, and backend interaction in the appropriate feature/page layer.
+- Prefer reactive and strongly typed forms when consistent with the existing project.
+- Separate validation rules, data transformations, and reusable calculations from rendering.
+- Handle loading, success, empty, error, and disabled states explicitly when the feature requires them.
+- Avoid duplicated sources of truth and unnecessary subscriptions.
+- Follow existing RxJS conventions and clean up subscriptions when required.
+- Do not move simple presentation state into a global service without justification.
+- Do not duplicate service calls across presentational components.
+- Respect existing authorization, navigation, and data-access rules.
+
+### 9.1.8 SCSS and Design Tokens
+
+- Component-specific styles belong in the component's `.scss` file.
+- Page-level SCSS owns page composition, layout, and coordination between regions; it must not accumulate all child-component styles.
+- Shared feature mixins, breakpoints, and reusable feature styles belong in the feature-level `styles/` directory when needed.
+- Global design tokens belong in the established design-system/token files.
+- Reuse KONTI color, typography, spacing, radius, elevation, and breakpoint tokens.
+- Do not introduce new hardcoded hexadecimal colors outside approved SVG assets and explicitly authorized exceptions.
+- Do not duplicate existing mixins or token definitions.
+- Avoid `!important`, broad global selectors, deep selectors, and fragile DOM-dependent styling unless there is a documented technical reason.
+- Keep responsive behavior close to the component responsible for that layout.
+- Do not override shared Material/CDK behavior globally to solve a problem limited to one component.
+- Do not create a shared stylesheet for a single isolated style unless a real reuse case exists.
+- Keep styles cohesive and scoped to the component or feature that owns them.
+
+### 9.1.9 Icons, Graphics and Assets
+
+- Do not embed inline `<svg>` markup in Angular templates.
+- Use `<mat-icon>name</mat-icon>` for supported Material ligature icons. Do not use `<span class="material-icons">`.
+- Store custom SVG icons under `public/icons/<feature>/`.
+- Prefer `currentColor` for monochrome custom icons.
+- Register custom icons once through the established `<feature>-icons.ts` helper in the feature's `icons/` directory and `MatIconRegistry.addSvgIconInNamespace`.
+- Render registered icons using `<mat-icon svgIcon="namespace:name">`.
+- Store multicolor third-party logos under the appropriate `public/icons/<group>/` directory.
+- Render third-party logos with `<img>` and meaningful alternative text when needed. Use an empty `alt` only when the adjacent visible label already identifies the logo and the image is decorative.
+- Do not add decorative icon containers, circles, badges, or tiles unless the approved design specifies them.
+- Register new runtime assets in `design-system/ASSETS.md`.
+- Reuse approved assets instead of recreating or approximating existing brand graphics.
+- Follow existing asset-loading, naming, and registration conventions; do not register the same icon repeatedly.
+
+### 9.1.10 Documentation and Naming
+
+- Every new component, service, model, or other source file must include the Spanish JSDoc header required by `.cursor/rules/documentacion-codigo.mdc`.
+- Follow the documentation rule's exact format; do not invent a competing header format.
+- Use descriptive names that communicate domain meaning and responsibility.
+- Avoid generic names such as `data`, `item`, `config`, `helper`, or `utils` when a more specific name is appropriate.
+- Do not add comments that merely repeat what the code already says.
+- Document non-obvious decisions, business constraints, and necessary workarounds.
+- Keep files focused and easy to navigate.
+- Use consistent naming conventions for files, classes, interfaces, types, constants, and selectors.
+- Avoid abbreviations unless they are established in the domain or project.
+
+### 9.1.11 Maintainability and Testing
+
+Before handing off an implementation:
+
+- Review the changed files for duplicated logic, oversized templates, mixed responsibilities, weak typing, unused declarations, and unnecessary abstractions.
+- Confirm that components can be understood and modified independently within their intended boundaries.
+- Verify that new components have clear inputs and outputs and do not create avoidable coupling.
+- Add or update tests for meaningful business logic, transformations, validation rules, and component behavior according to existing project conventions.
+- Do not claim tests passed unless they were actually executed.
+- Run the appropriate build and type checks. Run lint and relevant tests when available.
+- Report existing failures separately from failures introduced by the changes.
+- Do not modify unrelated features, authentication architecture, routes, shared contracts, or services outside the approved scope.
+- Validate that no new dependency or abstraction was added without justification.
+- Report the files changed and summarize the responsibility of each significant new component or module.
+
+### 9.1.12 Mandatory Handoff Checklist
+
+Before reporting completion, verify:
+
+- [ ] Page templates compose components instead of containing oversized screen implementations.
+- [ ] Each component has a clear responsibility and an appropriate API.
+- [ ] Code is organized into directories by responsibility rather than accumulating unrelated files in the feature root.
+- [ ] Component-specific models and constants remain close to their owner; genuinely shared declarations are promoted to feature-level directories.
+- [ ] Static configuration and reusable data are located in the appropriate constants directory.
+- [ ] Feature-level data contracts are explicitly modeled and strongly typed.
+- [ ] No unjustified `any`, magic numbers, or scattered route strings remain.
+- [ ] Business logic and backend access are outside presentational components.
+- [ ] No inline SVG or `material-icons` spans exist in templates.
+- [ ] Component styles, page layout, shared SCSS, and global tokens have clear boundaries.
+- [ ] Every new source file follows the required Spanish JSDoc convention.
+- [ ] New runtime assets are registered in `design-system/ASSETS.md`.
+- [ ] No unauthorized colors or duplicated design tokens were introduced.
+- [ ] No unnecessary directories, barrel files, duplicate models, or abstractions were created.
+- [ ] Build and applicable checks have been executed and their results reported.
+- [ ] The rendered result has been validated against the approved specification using the UI workflow.
+
+**Final principle:** deliver the approved UI with clean, strongly typed, modular Angular code. Organize code by responsibility and ownership, not by file extension alone. Never trade maintainability for visual speed, and never introduce unnecessary abstractions merely to make the code appear modular.
 ---
 
 ## 10. Design System
@@ -840,6 +1110,8 @@ VISUAL AUDITOR = PASS
 13. Keep changes within the requested scope.
 14. Do not use implementation convenience as justification for changing the design.
 15. Escalate unresolved architectural or design decisions.
+16. Follow the Code Standard (§9.1) for every screen you create or
+    substantially modify.
 
 ---
 

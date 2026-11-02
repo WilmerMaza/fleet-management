@@ -1,0 +1,10 @@
+<span class="avatar" aria-hidden="true">{{ initials() }}</span>
+<span class="identity-text">
+  <span class="name" [title]="fullName()">{{ fullName() }}</span>
+  @if (detailed() && email()) {
+    <span class="email" [title]="email()">{{ email() }}</span>
+  }
+  @if (roleLabel()) {
+    <span class="role" [title]="roleLabel()">{{ roleLabel() }}</span>
+  }
+</span>

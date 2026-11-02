@@ -1,73 +1,50 @@
-<div class="page-header">
-  <div>
-    <h1>Vehículos</h1>
-    <p>Identidad interna UUID · la placa es solo búsqueda.</p>
-  </div>
+<!-- Región: Header (CTA de alta solo con VehiclesWrite; enlaza a la página de alta) -->
+<fleet-page-header title="Vehículos" [description]="description">
   @if (canWrite()) {
-    <button class="btn accent" type="button" (click)="showForm.set(true)">Nuevo vehículo</button>
+    <a mat-flat-button [routerLink]="newVehiclePath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo vehículo
+    </a>
   }
-</div>
+</fleet-page-header>
 
+<!-- Región: Filtros -->
 <fleet-filters
   [controls]="filterControls"
   [values]="filterValues()"
+  [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"
 />
 
-@if (showForm()) {
-  <div class="card create-card">
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
-      <label>
-        Cliente
-        <select formControlName="customerId">
-          <option value="">Seleccione…</option>
-          @for (c of customers(); track c.id) {
-            <option [value]="c.id">{{ customerName(c) }}</option>
-          }
-        </select>
-      </label>
-      <label>Placa <input formControlName="plate" /></label>
-      <label>Marca <input formControlName="brand" /></label>
-      <label>Línea <input formControlName="line" /></label>
-      <label>Año <input type="number" formControlName="year" /></label>
-      <label>Color <input formControlName="color" /></label>
-      <label>Combustible <input formControlName="fuelType" /></label>
-      <label>Kilometraje <input type="number" formControlName="currentMileage" /></label>
-      <div class="form-actions" style="grid-column: 1 / -1">
-        <button class="btn" type="submit">Guardar</button>
-        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
-      </div>
-      @if (error()) {
-        <p class="error" role="alert">{{ error() }}</p>
-      }
-    </form>
-  </div>
-}
+<!-- Región: Resultados (skeleton inicial, recarga, vacío, error, tabla) -->
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando vehículos" />
+  }
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="6" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin vehículos'"
-    [description]="
-      filtersActive()
-        ? 'Ningún vehículo coincide con los filtros. Ajusta la búsqueda o el estado.'
-        : 'Registra el primer vehículo para construir su hoja de vida digital.'
-    "
-    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo vehículo' : null"
-    (action)="showForm.set(true)"
-  />
-} @else {
-  <fleet-table
-    [columns]="columns"
-    [data]="items()"
-    [actions]="actions"
-    [showPaginator]="items().length > 10"
-    [total]="items().length"
-    [clickableRows]="true"
-    (actionClick)="onAction($event)"
-    (rowClick)="onRowClick($event)"
-  />
-}
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="skeletonRows" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? emptyCopy.filteredTitle : emptyCopy.title"
+      [description]="filtersActive() ? emptyCopy.filteredDescription : emptyCopy.description"
+      [actionLabel]="!filtersActive() && canWrite() ? emptyCopy.action : null"
+      (action)="createVehicle()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns()"
+      [data]="items()"
+      [actions]="rowActions()"
+      [showPaginator]="items().length > 10"
+      [total]="items().length"
+      [hidePageSize]="true"
+      [clickableRows]="true"
+      [rowLabel]="rowLabel"
+      (actionClick)="onAction($event)"
+      (rowClick)="onRowClick($event)"
+    />
+  }
+</div>

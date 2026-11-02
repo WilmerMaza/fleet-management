@@ -1,0 +1,118 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+
+.add-strip,
+.rule-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) 8rem auto;
+  gap: $spacing-sm;
+  align-items: end;
+  margin-bottom: $spacing-md;
+}
+
+.rule-grid {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin-top: $spacing-sm;
+}
+
+.field {
+  display: grid;
+  gap: $spacing-xs;
+}
+
+.suggestions,
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.suggestion,
+.rules li {
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.rules li {
+  background: $color-surface-muted;
+}
+
+.suggestion-head,
+.rules li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.meta {
+  margin: 0.2rem 0 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.error {
+  color: $color-danger;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin: $spacing-sm 0;
+}
+
+.text-action,
+.add-strip button,
+.row-actions button,
+.rule-form button {
+  min-height: 2.75rem;
+}
+
+.text-action {
+  border: 0;
+  background: transparent;
+  color: $color-primary;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rule-form {
+  margin-top: $spacing-sm;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .suggestion {
+    animation: suggestion-in $motion-base $easing-standard;
+  }
+}
+
+@keyframes suggestion-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .add-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestion {
+    animation: none;
+  }
+}

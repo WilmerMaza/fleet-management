@@ -39,7 +39,7 @@ export const INVENTORY_MOVEMENT_LABEL: Record<InventoryMovementType, string> = {
   TRANSFER: 'Transferencia',
 };
 
-export type FleetBadgeTone = 'ok' | 'warn' | 'danger' | 'muted' | 'neutral';
+export type FleetBadgeTone = 'ok' | 'warn' | 'danger' | 'info' | 'muted' | 'neutral';
 
 export function serviceOrderStatusTone(status: ServiceOrderStatus): FleetBadgeTone {
   switch (status) {

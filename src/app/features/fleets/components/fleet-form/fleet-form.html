@@ -1,0 +1,76 @@
+<div class="card create-card">
+  <form class="fleet-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (alertMessage(); as message) {
+      <div class="form-alert" role="alert" tabindex="-1">
+        <p>{{ message }}</p>
+      </div>
+    }
+
+    <section class="form-section" aria-labelledby="fleet-section-identity">
+      <header class="form-section-header">
+        <h2 class="form-section-title" id="fleet-section-identity">Identificación</h2>
+        <p class="form-section-description">
+          El cliente es una empresa. El nombre es el que verás en el listado.
+        </p>
+      </header>
+      <div class="form-section-body">
+        <div class="form-fields">
+          <div class="form-field">
+            <label class="fleet-field-label" for="fleet-customer">
+              Empresa cliente
+              <span class="required-mark" aria-hidden="true"> *</span>
+            </label>
+            @if (editing()) {
+              <p id="fleet-customer" class="readonly-value">{{ selectedCompanyName() }}</p>
+              <span class="field-hint">El cliente no se cambia después del alta.</span>
+            } @else {
+              <select id="fleet-customer" formControlName="customerId" aria-required="true">
+                <option value="">Seleccione…</option>
+                @for (company of companies(); track company.id) {
+                  <option [value]="company.id">{{ customerName(company) }}</option>
+                }
+              </select>
+            }
+          </div>
+          <div class="form-field">
+            <label class="fleet-field-label" for="fleet-name">
+              Nombre
+              <span class="required-mark" aria-hidden="true"> *</span>
+            </label>
+            <input id="fleet-name" formControlName="name" aria-required="true" />
+          </div>
+          <div class="form-field form-field-wide">
+            <label class="fleet-field-label" for="fleet-description">Descripción</label>
+            <input id="fleet-description" formControlName="description" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="cancel()"
+      >
+        Cancelar
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        class="fleet-press"
+        [class.is-saving]="saving()"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+          Guardando…
+        } @else {
+          {{ submitLabel() }}
+        }
+      </button>
+    </div>
+  </form>
+</div>

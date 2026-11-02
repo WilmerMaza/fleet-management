@@ -5,6 +5,7 @@ import {
   PLAN_FLOW,
   PLAN_PHASES,
   PLAN_PRINCIPLES,
+  PLAN_SNAPSHOT,
   PLAN_SUCCESS_CRITERIA,
   PhaseMvp,
   PhaseStatus,
@@ -23,6 +24,7 @@ export class PlanPage {
   readonly principles = PLAN_PRINCIPLES;
   readonly flow = PLAN_FLOW;
   readonly success = PLAN_SUCCESS_CRITERIA;
+  readonly snapshot = PLAN_SNAPSHOT;
   readonly filter = signal<'ALL' | PhaseMvp>('ALL');
 
   readonly stats = planStats();
@@ -64,7 +66,7 @@ export class PlanPage {
     const items = PLAN_PHASES.filter((p) => p.mvp === mvp);
     return {
       total: items.length,
-      done: items.filter((p) => p.status === 'done').length,
+      done: items.filter((p) => p.status === 'done' || p.status === 'partial').length,
     };
   }
 

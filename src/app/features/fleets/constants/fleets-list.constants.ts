@@ -1,0 +1,110 @@
+/**
+ * Copys, filtros, columnas y query params del listado de flotas.
+ *
+ * Relacionados: fleets.page.ts, FLEETS_SPEC.md, docs/api-contracts/04-fleets.md.
+ */
+import { fleetDetailPath } from '../../../core/navigation/routes';
+import { Fleet, FleetListSortBy } from '../../../data-access/models';
+import { FleetFilterControl } from '../../../shared/filters/fleet-filters.models';
+import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-table.models';
+
+export const FLEET_PAGE_DESCRIPTION = 'Agrupación de vehículos por empresa cliente.';
+
+export const FLEET_LIST_DEFAULT_PAGE_SIZE = 25;
+export const FLEET_LIST_PAGE_SIZES = [10, 25, 50, 100] as const;
+export const FLEET_LIST_SKELETON_ROWS = 25;
+export const FLEET_SEARCH_DEBOUNCE_MS = 300;
+export const FLEET_LIST_LOAD_ERROR = 'No se pudieron cargar las flotas.';
+
+export const FLEET_FILTER_KEYS = {
+  search: 'search',
+  status: 'status',
+} as const;
+
+export const FLEET_LIST_URL_PARAMS = {
+  search: 'q',
+  status: 'status',
+  page: 'page',
+  pageSize: 'size',
+  sortBy: 'sort',
+  sortDir: 'dir',
+} as const;
+
+export const FLEET_SORT_FIELDS: readonly FleetListSortBy[] = [
+  'name',
+  'customerName',
+  'vehicleCount',
+  'status',
+];
+
+export const FLEET_FILTER_CONTROLS: FleetFilterControl[] = [
+  {
+    key: FLEET_FILTER_KEYS.search,
+    label: 'Buscar',
+    type: 'text',
+    placeholder: 'Nombre de flota o cliente…',
+  },
+  {
+    key: FLEET_FILTER_KEYS.status,
+    label: 'Estado',
+    type: 'select',
+    options: [
+      { value: 'ACTIVE', label: 'Activa' },
+      { value: 'INACTIVE', label: 'Inactiva' },
+    ],
+  },
+];
+
+export const FLEET_TABLE_COLUMNS: FleetTableColumn<Fleet>[] = [
+  {
+    key: 'name',
+    header: 'Flota',
+    value: (f) => f.name,
+    className: 'col-name',
+    minWidth: '13rem',
+    link: (f) => fleetDetailPath(f.id),
+    ord: true,
+  },
+  {
+    key: 'customer',
+    header: 'Cliente',
+    value: (f) => f.customerName || '—',
+    minWidth: '12rem',
+    ord: 'customerName',
+  },
+  {
+    key: 'vehicleCount',
+    header: 'Vehículos',
+    type: 'number',
+    value: (f) => f.vehicleCount ?? 0,
+    minWidth: '7rem',
+    ord: true,
+  },
+  {
+    key: 'status',
+    header: 'Estado',
+    type: 'badge',
+    value: (f) => (f.status === 'ACTIVE' ? 'Activa' : 'Inactiva'),
+    cellClass: (f) => (f.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
+    minWidth: '7rem',
+    ord: true,
+  },
+];
+
+export const FLEET_ROW_ACTIONS = {
+  view: 'view',
+  edit: 'edit',
+} as const;
+
+const VIEW_ACTION: FleetTableAction<Fleet> = {
+  id: FLEET_ROW_ACTIONS.view,
+  label: 'Ver detalle',
+  icon: 'visibility',
+};
+
+export const FLEET_READ_ACTIONS: FleetTableAction<Fleet>[] = [VIEW_ACTION];
+
+export const FLEET_WRITE_ACTIONS: FleetTableAction<Fleet>[] = [
+  VIEW_ACTION,
+  { id: FLEET_ROW_ACTIONS.edit, label: 'Editar', icon: 'edit' },
+];

@@ -1,57 +1,92 @@
-<div class="page-header">
-  <div>
-    <h1>Catálogo de servicios</h1>
-    <p>Tipos configurables por negocio. CAMBIO_ACEITE es solo un código.</p>
-  </div>
+<!-- Región: Header -->
+<fleet-page-header
+  title="Catálogo de servicios"
+  description="Tipos configurables por negocio. CAMBIO_ACEITE es solo un código."
+>
   @if (canWrite()) {
-    <button class="btn accent" type="button" (click)="showForm.set(true)">Nuevo tipo</button>
+    <button mat-flat-button type="button" (click)="openCreate()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo tipo
+    </button>
   }
-</div>
+</fleet-page-header>
 
+<!-- Región: Filtros -->
 <fleet-filters
   [controls]="filterControls"
   [values]="filterValues()"
+  [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"
 />
 
+<!-- Región: Alta en la página -->
 @if (showForm() && canWrite()) {
-  <div class="card create-card">
+  <div class="card create-card" (keydown.escape)="onCreateEscape($event)">
     <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
-      <label>Código <input formControlName="code" placeholder="REVISION_FRENOS" /></label>
-      <label>Nombre <input formControlName="name" /></label>
-      <label>Categoría <input formControlName="category" /></label>
-      <label>Descripción <input formControlName="description" /></label>
+      <div class="form-field">
+        <label class="fleet-field-label" for="service-code">Código</label>
+        <input
+          id="service-code"
+          formControlName="code"
+          placeholder="REVISION_FRENOS"
+          aria-required="true"
+        />
+      </div>
+      <div class="form-field">
+        <label class="fleet-field-label" for="service-name">Nombre</label>
+        <input id="service-name" formControlName="name" aria-required="true" />
+      </div>
+      <div class="form-field">
+        <label class="fleet-field-label" for="service-category">Categoría</label>
+        <input id="service-category" formControlName="category" />
+      </div>
+      <div class="form-field">
+        <label class="fleet-field-label" for="service-description">Descripción</label>
+        <input id="service-description" formControlName="description" />
+      </div>
       @if (formError()) {
-        <p class="error" role="alert" style="grid-column: 1 / -1">{{ formError() }}</p>
+        <p class="error span-full" role="alert">{{ formError() }}</p>
       }
-      <div class="form-actions" style="grid-column: 1 / -1">
-        <button class="btn" type="submit">Guardar</button>
-        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
+      <div class="form-actions span-full">
+        <button mat-flat-button type="submit">Guardar</button>
+        <button mat-stroked-button type="button" (click)="closeCreate()">Cancelar</button>
       </div>
     </form>
   </div>
 }
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="5" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin tipos de servicio'"
-    [description]="
-      filtersActive()
-        ? 'Ningún tipo coincide con los filtros. Limpia la búsqueda o cambia el estado.'
-        : 'Define el catálogo genérico del negocio (sin tablas especiales por servicio).'
-    "
-    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo tipo' : null"
-    (action)="showForm.set(true)"
-  />
-} @else {
-  <fleet-table
-    [columns]="columns"
-    [data]="filteredItems()"
-    [showPaginator]="filteredItems().length > 10"
-    [total]="filteredItems().length"
-  />
-}
+<!-- Región: Resultados -->
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar
+      class="reload-bar"
+      mode="indeterminate"
+      aria-label="Actualizando el catálogo"
+    />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="10" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin tipos de servicio'"
+      [description]="
+        filtersActive()
+          ? 'Ningún tipo coincide con los filtros. Limpia la búsqueda o cambia el estado.'
+          : 'Define el catálogo genérico del negocio (sin tablas especiales por servicio).'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo tipo' : null"
+      (action)="openCreate()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="filteredItems()"
+      [showPaginator]="filteredItems().length > 10"
+      [total]="filteredItems().length"
+      [hidePageSize]="true"
+    />
+  }
+</div>

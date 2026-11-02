@@ -1,0 +1,13 @@
+dist
+.angular
+coverage
+node_modules
+package-lock.json
+docs/codebase/generated
+docs/codebase/.cache
+public
+*.svg
+*.png
+*.webp
+*.jpg
+*.jpeg

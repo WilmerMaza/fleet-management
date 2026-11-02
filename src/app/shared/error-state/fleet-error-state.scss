@@ -1,18 +1,23 @@
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
 @use 'styles/radius' as *;
+@use 'styles/typography' as *;
 
 .fleet-error {
   padding: $spacing-xl $spacing-md;
   background: $color-danger-soft;
   border: 1px solid $color-danger;
   border-radius: $radius-lg;
-  color: $color-danger;
+  color: $color-text-primary;
 }
 
+/* H4 del manual §9 (18 / 600) en Inter (D4, n.º 8). */
 h2 {
   margin: 0 0 $spacing-xs;
-  font-size: 1.1rem;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-danger-text;
 }
 
 p {

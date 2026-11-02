@@ -1,0 +1,17 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <app-vehicle-load-error [message]="message" (retry)="retry()" />
+} @else {
+  <fleet-page-header [title]="copy.title" [description]="description()" />
+
+  <app-vehicle-form
+    [vehicle]="vehicle()"
+    [customers]="customers()"
+    [saving]="saving()"
+    [serverError]="serverError()"
+    [submitLabel]="copy.submitLabel"
+    (submitted)="onSubmit($event)"
+    (cancelled)="cancel()"
+  />
+}

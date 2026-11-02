@@ -1,70 +1,330 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" [rows]="6" />
+  <fleet-skeleton variant="detail" [rows]="8" />
 } @else if (loadError(); as err) {
-  <fleet-error-state title="Error al cargar la hoja de vida" [message]="err" (retry)="reload()" />
+  <app-vehicle-load-error [message]="err" (retry)="reload()" />
 } @else if (history(); as h) {
   <fleet-page-header
     [title]="h.vehicle.brand + ' ' + h.vehicle.line + ' · ' + h.vehicle.plate"
-    [description]="'Kilometraje actual: ' + (h.vehicle.currentMileage | number) + ' km'"
+    [description]="headerDescription()"
   >
-    <a class="btn ghost" routerLink="/app/vehicles">Volver</a>
+    <fleet-badge fleetHeaderMeta [label]="vehicleStatusLabel()" [tone]="vehicleStatusTone()" />
+    @if (canWrite()) {
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="statusPending()"
+        [attr.aria-busy]="statusPending() ? 'true' : null"
+        (click)="toggleStatus()"
+      >
+        {{ statusActionLabel() }}
+      </button>
+      <a mat-flat-button [routerLink]="editPath()">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">edit</mat-icon>
+        Editar
+      </a>
+    }
   </fleet-page-header>
 
-  <div class="grid cols-2">
-    <section class="card">
-      <h2>Línea de tiempo</h2>
-      <div class="timeline">
-        @for (item of h.items; track item.id) {
-          <div class="timeline-item">
-            <small>{{ item.occurredAt | date: 'yyyy-MM-dd HH:mm' }}</small>
-            <div>
-              <strong>{{ item.title }}</strong>
-              @if (item.description) {
-                <p>{{ item.description }}</p>
+  @if (kpis().length) {
+    <ul class="life-kpis" aria-label="Indicadores del vehículo">
+      @for (kpi of kpis(); track kpi.id) {
+        <li class="life-kpi">
+          @if (kpi.target === 'history') {
+            <a class="life-kpi-link" href="#life-history">
+              <span class="life-kpi-label">{{ kpi.label }}</span>
+              <span class="life-kpi-value tabular-nums">{{ kpi.value }}</span>
+              @if (kpi.hint) {
+                <span class="life-kpi-hint">{{ kpi.hint }}</span>
               }
-              <fleet-badge [label]="lifeTypeLabel[item.type] || item.type" tone="muted" />
-              @if (item.mileage != null) {
-                <fleet-badge [label]="(item.mileage | number) + ' km'" tone="neutral" />
+            </a>
+          } @else if (kpi.target === 'maintenance') {
+            <a class="life-kpi-link" href="#life-maintenance">
+              <span class="life-kpi-label">{{ kpi.label }}</span>
+              <span class="life-kpi-value tabular-nums">{{ kpi.value }}</span>
+              @if (kpi.hint) {
+                <span class="life-kpi-hint">{{ kpi.hint }}</span>
               }
-            </div>
+            </a>
+          } @else {
+            <span class="life-kpi-label">{{ kpi.label }}</span>
+            <span class="life-kpi-value tabular-nums">{{ kpi.value }}</span>
+            @if (kpi.hint) {
+              <span class="life-kpi-hint">{{ kpi.hint }}</span>
+            }
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="life-layout">
+    <section class="card life-panel" id="life-history" aria-labelledby="life-history-title">
+      <header class="life-panel-header">
+        <h2 id="life-history-title">Historial</h2>
+        @if (eventTypes().length > 1) {
+          <div class="life-filters" role="group" aria-label="Filtrar historial por tipo">
+            <button
+              type="button"
+              class="life-filter"
+              [class.is-active]="typeFilter() === ''"
+              [attr.aria-pressed]="typeFilter() === ''"
+              (click)="setTypeFilter('')"
+            >
+              Todos
+            </button>
+            @for (type of eventTypes(); track type) {
+              <button
+                type="button"
+                class="life-filter"
+                [class.is-active]="typeFilter() === type"
+                [attr.aria-pressed]="typeFilter() === type"
+                (click)="setTypeFilter(type)"
+              >
+                {{ typeLabel[type] }}
+              </button>
+            }
           </div>
-        } @empty {
-          <p class="empty">Sin eventos aún. Completa una orden para generar historial.</p>
         }
-      </div>
+      </header>
+
+      <ol class="life-timeline">
+        @for (event of visibleEvents(); track event.item.id) {
+          <li
+            class="life-event"
+            [class.has-files]="event.evidences.length > 0"
+            [attr.data-type]="event.item.type"
+          >
+            <span class="life-event-mark" aria-hidden="true">
+              <mat-icon fontSet="material-symbols-outlined">{{
+                typeIcon[event.item.type]
+              }}</mat-icon>
+            </span>
+            <article class="life-event-body">
+              <header class="life-event-head">
+                <div class="life-event-title-row">
+                  @if (event.href) {
+                    <h3>
+                      <a class="life-event-link" [routerLink]="event.href">{{
+                        event.item.title
+                      }}</a>
+                    </h3>
+                  } @else {
+                    <h3>{{ event.item.title }}</h3>
+                  }
+                  <fleet-badge
+                    [label]="typeLabel[event.item.type]"
+                    [tone]="event.item.type === 'ALERT' ? 'danger' : 'muted'"
+                  />
+                </div>
+                <time class="tabular-nums" [attr.datetime]="event.item.occurredAt">{{
+                  event.item.occurredAt | date: dateTimeFormat
+                }}</time>
+              </header>
+
+              @if (event.item.description) {
+                <p class="life-event-copy">{{ event.item.description }}</p>
+              }
+
+              <dl class="life-event-meta">
+                @if (event.item.registeredAt) {
+                  <div>
+                    <dt>Registro</dt>
+                    <dd>
+                      <time class="tabular-nums" [attr.datetime]="event.item.registeredAt">{{
+                        event.item.registeredAt | date: dateTimeFormat
+                      }}</time>
+                    </dd>
+                  </div>
+                }
+                @if (event.item.actorName) {
+                  <div>
+                    <dt>Registró</dt>
+                    <dd>{{ event.item.actorName }}</dd>
+                  </div>
+                }
+                @if (event.item.operatorName) {
+                  <div>
+                    <dt>Operó</dt>
+                    <dd>{{ event.item.operatorName }}</dd>
+                  </div>
+                }
+                @if (event.item.technicianName) {
+                  <div>
+                    <dt>Técnico</dt>
+                    <dd>{{ event.item.technicianName }}</dd>
+                  </div>
+                }
+                @if (event.sourceLabel) {
+                  <div>
+                    <dt>Fuente</dt>
+                    <dd>{{ event.sourceLabel }}</dd>
+                  </div>
+                }
+                @if (event.previousMileage !== null && event.item.mileage !== null) {
+                  <div>
+                    <dt>Kilometraje</dt>
+                    <dd class="tabular-nums">
+                      {{ event.previousMileage | number }} km → {{ event.item.mileage | number }} km
+                    </dd>
+                  </div>
+                } @else if (event.item.mileage !== null) {
+                  <div>
+                    <dt>Kilometraje</dt>
+                    <dd class="tabular-nums">{{ event.item.mileage | number }} km</dd>
+                  </div>
+                }
+              </dl>
+
+              <section
+                class="life-evidences"
+                [attr.aria-label]="'Evidencias de ' + event.item.title"
+              >
+                <h4>Evidencias</h4>
+                @if (event.evidences.length) {
+                  <ul class="life-evidence-list">
+                    @for (file of visibleEvidences(event); track file.id) {
+                      <li>
+                        <a
+                          class="life-evidence"
+                          [href]="file.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          @if (isImage(file)) {
+                            <img [src]="file.url" [alt]="''" width="72" height="48" />
+                          } @else {
+                            <span class="life-evidence-file" aria-hidden="true">
+                              <mat-icon fontSet="material-symbols-outlined">description</mat-icon>
+                            </span>
+                          }
+                          <span class="life-evidence-copy">
+                            <span class="life-evidence-name">{{
+                              file.label || file.fileName
+                            }}</span>
+                            @if (file.uploadedByName) {
+                              <span class="life-evidence-actor"
+                                >Adjuntó {{ file.uploadedByName }}</span
+                              >
+                            }
+                          </span>
+                          <span class="visually-hidden">(se abre en una ventana nueva)</span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                  @if (event.evidences.length > evidencePreview) {
+                    <button
+                      type="button"
+                      class="life-evidence-more"
+                      (click)="toggleEvidence(event.item.id)"
+                    >
+                      {{
+                        expandedEvidence().has(event.item.id)
+                          ? 'Ocultar evidencias'
+                          : 'Ver evidencias (' + event.evidences.length + ')'
+                      }}
+                    </button>
+                  }
+                } @else {
+                  <p class="life-muted">{{ emptyCopy.evidences }}</p>
+                }
+              </section>
+            </article>
+          </li>
+        } @empty {
+          <li class="life-empty">
+            {{ typeFilter() ? emptyCopy.eventsFiltered : emptyCopy.events }}
+          </li>
+        }
+      </ol>
     </section>
 
-    <section class="card">
-      <h2>Mantenimientos programados</h2>
-      @for (s of schedules(); track s.id) {
-        <div class="schedule-item">
-          <strong>{{ s.serviceTypeCode }}</strong>
-          <div>
-            <fleet-badge [label]="statusLabel[s.status]" [tone]="statusTone(s.status)" />
+    <aside class="life-aside">
+      <section class="card life-panel" id="life-maintenance" aria-labelledby="life-maint-title">
+        <header class="life-panel-header">
+          <h2 id="life-maint-title">Mantenimientos programados</h2>
+          @if (canNavMaintenance()) {
+            <a class="life-aside-link" [routerLink]="maintenancePath">Ver plan</a>
+          }
+        </header>
+        @if (nextSchedule(); as next) {
+          <div class="life-next">
+            <p class="life-next-label">Próximo</p>
+            <p class="life-next-title">{{ next.serviceTypeCode }}</p>
+            <p class="life-next-due tabular-nums">
+              @if (next.nextDueMileage !== null) {
+                {{ next.nextDueMileage | number }} km
+              }
+              @if (next.nextDueMileage !== null && next.nextDueDate) {
+                <span aria-hidden="true"> · </span>
+              }
+              @if (next.nextDueDate) {
+                <time [attr.datetime]="next.nextDueDate">{{
+                  next.nextDueDate | date: dateFormat
+                }}</time>
+              }
+            </p>
+            <fleet-badge [label]="statusLabel[next.status]" [tone]="statusTone(next.status)" />
+            @if (next.lastServiceMileage !== null || next.lastServiceDate) {
+              <p class="life-muted">
+                Último:
+                @if (next.lastServiceMileage !== null) {
+                  {{ next.lastServiceMileage | number }} km
+                }
+                @if (next.lastServiceDate) {
+                  · {{ next.lastServiceDate | date: dateFormat }}
+                }
+              </p>
+            }
+            <p class="life-muted">Regla: {{ ruleLabel[next.ruleType] || next.ruleType }}</p>
           </div>
-          <p>
-            Próx:
-            {{ s.nextDueMileage != null ? (s.nextDueMileage | number) + ' km' : '—' }}
-            ·
-            {{ s.nextDueDate || '—' }}
-          </p>
-          <small>Regla: {{ ruleLabel[s.ruleType] || s.ruleType }}</small>
-        </div>
-      } @empty {
-        <p class="empty">Sin mantenimientos programados.</p>
-      }
+        }
+        @if (schedules().length > (nextSchedule() ? 1 : 0)) {
+          <ul class="life-schedule-list">
+            @for (s of schedules(); track s.id) {
+              @if (s.id !== nextSchedule()?.id) {
+                <li>
+                  <div>
+                    <strong>{{ s.serviceTypeCode }}</strong>
+                    <p class="life-muted tabular-nums">
+                      {{ s.nextDueMileage !== null ? (s.nextDueMileage | number) + ' km' : '—' }}
+                      ·
+                      {{ s.nextDueDate ? (s.nextDueDate | date: dateFormat) : '—' }}
+                    </p>
+                  </div>
+                  <fleet-badge [label]="statusLabel[s.status]" [tone]="statusTone(s.status)" />
+                </li>
+              }
+            }
+          </ul>
+        } @else if (!nextSchedule()) {
+          <p class="life-muted">{{ emptyCopy.maintenance }}</p>
+        }
+      </section>
 
-      <h2 class="evidences-title">Evidencias del vehículo</h2>
-      @for (e of evidences(); track e.id) {
-        <div>
-          <a [href]="e.url" target="_blank" rel="noopener noreferrer">
-            {{ e.label || e.fileName }}
-            <span class="sr-only">(se abre en una ventana nueva)</span>
-          </a>
-        </div>
-      } @empty {
-        <p class="empty">Sin evidencias directas del vehículo.</p>
+      <section class="card life-panel" aria-labelledby="life-docs-title">
+        <header class="life-panel-header">
+          <h2 id="life-docs-title">Documentos</h2>
+          @if (canNavDocuments()) {
+            <a class="life-aside-link" [routerLink]="documentsPath">Ir a documentos</a>
+          }
+        </header>
+        <p class="life-muted">{{ emptyCopy.documents }}</p>
+      </section>
+
+      @if (identityFields().length) {
+        <section class="card life-panel" aria-labelledby="life-id-title">
+          <h2 id="life-id-title">Identificación</h2>
+          <dl class="life-identity">
+            @for (field of identityFields(); track field.label) {
+              <div>
+                <dt>{{ field.label }}</dt>
+                <dd>{{ field.value }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
       }
-    </section>
+    </aside>
   </div>
 }

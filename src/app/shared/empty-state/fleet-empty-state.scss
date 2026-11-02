@@ -1,6 +1,7 @@
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
 @use 'styles/radius' as *;
+@use 'styles/typography' as *;
 
 .fleet-empty {
   text-align: center;
@@ -10,19 +11,21 @@
   border-radius: $radius-lg;
 }
 
-.fleet-empty-mark {
-  width: 3rem;
-  height: 3rem;
+.fleet-empty-icon {
+  display: block;
+  width: $spacing-3xl;
+  height: $spacing-3xl;
   margin: 0 auto $spacing-md;
-  border-radius: $radius-md;
-  background: $color-primary-soft;
-  border: 2px solid $color-primary;
-  opacity: 0.5;
+  font-size: $spacing-3xl;
+  color: $color-text-secondary;
 }
 
+/* H4 del manual §9 (18 / 600) en Inter (D4, n.º 8). */
 h2 {
   margin: 0 0 $spacing-xs;
-  font-size: 1.15rem;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
   color: $color-text-primary;
 }
 

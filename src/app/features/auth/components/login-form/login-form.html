@@ -1,0 +1,82 @@
+<form class="login-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <!-- Encabezado: "Inicia sesión" + hint (alineado a la izquierda) -->
+  <header class="login-header">
+    <h2>Inicia sesión</h2>
+    <p class="hint">Accede a tu plataforma y continúa gestionando la vida de tus vehículos.</p>
+  </header>
+
+  <!-- Campo: correo electrónico -->
+  <div class="field">
+    <label class="sr-only" for="login-email">Correo electrónico</label>
+    <div class="input-wrap" [class.invalid]="isInvalid('email')">
+      <mat-icon class="leading" aria-hidden="true">mail_outline</mat-icon>
+      <input
+        id="login-email"
+        type="email"
+        formControlName="email"
+        placeholder="Correo electrónico"
+        autocomplete="username"
+        [attr.aria-invalid]="isInvalid('email')"
+      />
+    </div>
+    @if (isInvalid('email')) {
+      <span class="field-error">{{ messages.invalidEmail }}</span>
+    }
+  </div>
+
+  <!-- Campo: contraseña con toggle de visibilidad -->
+  <div class="field">
+    <label class="sr-only" for="login-password">Contraseña</label>
+    <div class="input-wrap" [class.invalid]="isInvalid('password')">
+      <mat-icon class="leading" aria-hidden="true">lock_outline</mat-icon>
+      <input
+        id="login-password"
+        [type]="showPassword() ? 'text' : 'password'"
+        formControlName="password"
+        placeholder="Contraseña"
+        autocomplete="current-password"
+        [attr.aria-invalid]="isInvalid('password')"
+      />
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        (click)="togglePassword()"
+      >
+        <mat-icon aria-hidden="true">{{
+          showPassword() ? 'visibility_off' : 'visibility'
+        }}</mat-icon>
+      </button>
+    </div>
+    @if (isInvalid('password')) {
+      <span class="field-error">{{ messages.passwordRequired }}</span>
+    }
+  </div>
+
+  <!-- Fila meta: recordarme + recuperar contraseña -->
+  <div class="form-row">
+    <label class="checkbox">
+      <input type="checkbox" formControlName="rememberMe" />
+      <span>Recordarme</span>
+    </label>
+    <button type="button" class="text-link" (click)="forgotPassword.emit()">
+      ¿Olvidaste tu contraseña?
+    </button>
+  </div>
+
+  <!-- Mensajes: error de validación/autenticación y avisos -->
+  @if (displayError()) {
+    <p class="error" role="alert">{{ displayError() }}</p>
+  }
+  @if (notice()) {
+    <p class="notice" role="status">{{ notice() }}</p>
+  }
+
+  <!-- CTA primario: pill acento con flecha -->
+  <button class="btn accent submit" type="submit" [disabled]="loading()">
+    <span>{{ loading() ? messages.submitting : 'Iniciar sesión' }}</span>
+    @if (!loading()) {
+      <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+    }
+  </button>
+</form>

@@ -1,74 +1,59 @@
-<div class="page-header">
-  <div>
-    <h1>Clientes</h1>
-    <p>Persona natural y empresa, aislados por negocio.</p>
-  </div>
+<!-- Región: Header (DC-14 B; CTA primario único con escritura, enlaza a la página de alta) -->
+<fleet-page-header title="Clientes" [description]="description">
   @if (canWrite()) {
-    <button class="btn accent" type="button" (click)="openForm()">Nuevo cliente</button>
+    <a mat-flat-button [routerLink]="newCustomerPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo cliente
+    </a>
   }
-</div>
+</fleet-page-header>
 
+<!-- Región: Filtros (Buscar con debounce; Tipo de cliente, Estado y Limpiar inmediatos) -->
 <fleet-filters
   [controls]="filterControls"
   [values]="filterValues()"
+  [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"
+  (cleared)="onFiltersCleared()"
 />
 
-@if (showForm()) {
-  <div class="card create-card">
-    <form [formGroup]="form" (ngSubmit)="save()" class="form-grid">
-      <label>
-        Tipo
-        <select formControlName="type">
-          <option value="PERSON">Persona</option>
-          <option value="COMPANY">Empresa</option>
-        </select>
-      </label>
-      @if (form.controls.type.value === 'PERSON') {
-        <label>Nombres <input formControlName="firstName" /></label>
-        <label>Apellidos <input formControlName="lastName" /></label>
-        <label>Tipo doc. <input formControlName="documentType" /></label>
-        <label>Número doc. <input formControlName="documentNumber" /></label>
-      } @else {
-        <label>Razón social <input formControlName="legalName" /></label>
-        <label>Nombre comercial <input formControlName="tradeName" /></label>
-        <label>NIT <input formControlName="nit" /></label>
-        <label>Contacto <input formControlName="contactName" /></label>
-      }
-      <label>Teléfono <input formControlName="phone" /></label>
-      <label>Correo <input formControlName="email" /></label>
-      <label>Dirección <input formControlName="address" /></label>
-      <div class="form-actions" style="grid-column: 1 / -1">
-        <button class="btn" type="submit">Guardar</button>
-        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
-      </div>
-      @if (error()) {
-        <p class="error" role="alert">{{ error() }}</p>
-      }
-    </form>
-  </div>
-}
+<!-- Región: Resultados (spec States → Listado: skeleton inicial, recarga, vacío, error, tabla) -->
+<div class="customers-results" #results tabindex="-1" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando clientes" />
+  }
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="6" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin clientes'"
-    [description]="
-      filtersActive()
-        ? 'Ningún cliente coincide con los filtros. Ajusta la búsqueda o limpia los filtros.'
-        : 'Aún no hay clientes. Crea el primero para empezar la hoja de vida vehicular.'
-    "
-    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo cliente' : null"
-    (action)="openForm()"
-  />
-} @else {
-  <fleet-table
-    [columns]="columns"
-    [data]="items()"
-    [showPaginator]="items().length > 10"
-    [total]="items().length"
-  />
-}
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="retry()" />
+  } @else if (!result()) {
+    <fleet-skeleton variant="table" [rows]="skeletonRows" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin clientes'"
+      [description]="
+        filtersActive()
+          ? 'Ningún cliente coincide con los filtros. Ajusta la búsqueda o limpia los filtros.'
+          : 'Aún no hay clientes. Crea el primero para empezar la hoja de vida vehicular.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo cliente' : null"
+      (action)="createCustomer()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="items()"
+      [actions]="rowActions()"
+      [rowLabel]="rowLabel"
+      [total]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [showPaginator]="showPaginator()"
+      [hidePageSize]="true"
+      [sortBy]="sortBy()"
+      [sortDir]="sortDir()"
+      (actionClick)="onRowAction($event)"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)"
+    />
+  }
+</div>

@@ -1,9 +1,17 @@
+/**
+ * Mock de vehículos. `getLifeHistory` proyecta actores (quién registró, operó,
+ * técnico) desde FKs de la orden y nombres de `mockDb.users`.
+ *
+ * Relacionados: docs/api-contracts/03-vehicles.md, 07-audit.md.
+ */
 import { Injectable } from '@angular/core';
 import { delay, Observable, of, throwError } from 'rxjs';
 import { VehicleRepository } from '../repositories/vehicle.repository';
 import {
-  ListQuery,
+  MaintenanceScheduleStatus,
+  VehicleListQuery,
   Paginated,
+  ServiceOrderStatus,
   Vehicle,
   VehicleLifeHistory,
   VehicleLifeHistoryItem,
@@ -13,16 +21,16 @@ import { mockDb } from './mock-db';
 
 @Injectable()
 export class VehicleMockRepository extends VehicleRepository {
-  list(
-    businessId: string,
-    query: ListQuery & { plate?: string; customerId?: string } = {},
-  ): Observable<Paginated<Vehicle>> {
+  list(businessId: string, query: VehicleListQuery = {}): Observable<Paginated<Vehicle>> {
     let items = mockDb.vehicles.filter((v) => v.businessId === businessId);
     if (query.status) {
       items = items.filter((v) => v.status === query.status);
     }
     if (query.customerId) {
       items = items.filter((v) => v.customerId === query.customerId);
+    }
+    if (query.fleetId) {
+      items = items.filter((v) => v.fleetId === query.fleetId);
     }
     if (query.plate) {
       items = items.filter((v) => v.plate.toLowerCase().includes(query.plate!.toLowerCase()));
@@ -117,12 +125,21 @@ export class VehicleMockRepository extends VehicleRepository {
       items.push({
         id: order.id,
         type: 'SERVICE',
-        title: `Orden ${order.orderNumber} — ${order.status}`,
+        title: `Orden ${order.orderNumber} — ${orderStatusLabel(order.status)}`,
         description: order.items.map((i) => i.serviceTypeName).join(', '),
         occurredAt: order.closedAt || order.openedAt,
+        registeredAt: order.createdAt,
         mileage: order.mileage,
         relatedEntityType: 'SERVICE_ORDER',
         relatedEntityId: order.id,
+        actorUserId: order.createdBy,
+        actorName: mockDb.userName(order.createdBy),
+        operatorUserId: order.operatorUserId,
+        operatorName: mockDb.userName(order.operatorUserId),
+        technicianUserId: order.technicianUserId,
+        technicianName: mockDb.userName(order.technicianUserId),
+        closedByUserId: order.closedByUserId,
+        closedByName: mockDb.userName(order.closedByUserId),
       });
     }
 
@@ -130,7 +147,7 @@ export class VehicleMockRepository extends VehicleRepository {
       items.push({
         id: m.id,
         type: 'MAINTENANCE',
-        title: `Mantenimiento ${m.serviceTypeCode} — ${m.status}`,
+        title: `Mantenimiento ${m.serviceTypeCode} — ${maintenanceStatusLabel(m.status)}`,
         description: [
           m.nextDueMileage != null ? `Próx. ${m.nextDueMileage} km` : null,
           m.nextDueDate ? `Próx. ${m.nextDueDate}` : null,
@@ -154,6 +171,8 @@ export class VehicleMockRepository extends VehicleRepository {
         occurredAt: a.uploadedAt,
         relatedEntityType: 'ATTACHMENT',
         relatedEntityId: a.id,
+        actorUserId: a.uploadedBy,
+        actorName: a.uploadedByName || mockDb.userName(a.uploadedBy),
       });
     }
 
@@ -162,9 +181,10 @@ export class VehicleMockRepository extends VehicleRepository {
         id: log.id,
         type: 'MILEAGE',
         title: `Kilometraje ${log.mileage.toLocaleString('es-CO')} km`,
-        description: `Fuente: ${log.source}`,
         occurredAt: log.recordedAt,
         mileage: log.mileage,
+        actorUserId: log.recordedBy,
+        actorName: mockDb.userName(log.recordedBy),
       });
     }
 
@@ -177,4 +197,28 @@ export class VehicleMockRepository extends VehicleRepository {
       mockDb.mileageLogs.filter((l) => l.businessId === businessId && l.vehicleId === vehicleId),
     ).pipe(delay(100));
   }
+}
+
+const ORDER_STATUS_ES: Record<ServiceOrderStatus, string> = {
+  DRAFT: 'Borrador',
+  OPEN: 'Abierta',
+  IN_PROGRESS: 'En progreso',
+  COMPLETED: 'Completada',
+  CANCELLED: 'Cancelada',
+};
+
+const MAINT_STATUS_ES: Record<MaintenanceScheduleStatus, string> = {
+  SCHEDULED: 'Programado',
+  UPCOMING: 'Próximo',
+  OVERDUE: 'Vencido',
+  DONE: 'Hecho',
+  CANCELLED: 'Cancelado',
+};
+
+function orderStatusLabel(status: ServiceOrderStatus): string {
+  return ORDER_STATUS_ES[status] ?? status;
+}
+
+function maintenanceStatusLabel(status: MaintenanceScheduleStatus): string {
+  return MAINT_STATUS_ES[status] ?? status;
 }

@@ -1,18 +1,17 @@
-<div class="page-header">
-  <div>
-    <h1>Mantenimientos programados</h1>
-    <p>Evaluación por kilometraje, tiempo o lo que ocurra primero.</p>
-  </div>
-</div>
+<fleet-page-header
+  title="Mantenimientos programados"
+  description="Evaluación por kilometraje, tiempo o lo que ocurra primero."
+/>
 
 <fleet-filters
   [controls]="filterControls"
   [values]="filterValues()"
+  [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"
 />
 
 @if (loading()) {
-  <fleet-skeleton variant="table" [rows]="6" />
+  <fleet-skeleton variant="table" [rows]="10" />
 } @else if (loadError()) {
   <fleet-error-state [message]="loadError()!" (retry)="reload()" />
 } @else if (isEmpty()) {
@@ -31,6 +30,7 @@
     [actions]="actions"
     [showPaginator]="filteredItems().length > 10"
     [total]="filteredItems().length"
+    [hidePageSize]="true"
     [clickableRows]="true"
     (actionClick)="onAction($event)"
     (rowClick)="onRowClick($event)"

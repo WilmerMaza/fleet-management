@@ -1,10 +1,7 @@
-<div class="page-header">
-  <div>
-    <h1>Nueva orden · flujo cambio de aceite</h1>
-    <p>Wizard MVP: cliente → vehículo → servicio/productos → evidencias → cierre.</p>
-  </div>
-  <a class="btn ghost" routerLink="/app/orders">Volver al listado</a>
-</div>
+<fleet-page-header
+  title="Nueva orden"
+  description="Elige cliente, vehículo y los servicios del catálogo. La evidencia y el cierre se hacen en la ficha."
+/>
 
 <nav class="wizard-steps" aria-label="Progreso del wizard">
   @for (label of steps; track label; let i = $index) {
@@ -26,7 +23,7 @@
   <div class="card wizard-tip">
     <strong>Paso {{ step() }} de 4 · {{ steps[step() - 1] }}</strong>
     <p class="empty">
-      Tip: Juan Pérez → ABC123 · ABC Flotas → XYZ456. Agrega aceite/filtro en el paso 2.
+      Tip: Juan Pérez → ABC123 · ABC Flotas → XYZ456. Puedes añadir más de un servicio.
     </p>
   </div>
 
@@ -34,18 +31,18 @@
     @if (step() === 1) {
       <h2>1. Cliente y vehículo</h2>
       <div class="form-grid">
-        <label>
-          Cliente
-          <select formControlName="customerId" (change)="onCustomerChange()">
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-customer">Cliente</label>
+          <select id="order-customer" formControlName="customerId" (change)="onCustomerChange()">
             <option value="">Seleccione…</option>
             @for (c of customers(); track c.id) {
               <option [value]="c.id">{{ customerName(c) }}</option>
             }
           </select>
-        </label>
-        <label>
-          Vehículo
-          <select formControlName="vehicleId" (change)="onVehicleChange()">
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-vehicle">Vehículo</label>
+          <select id="order-vehicle" formControlName="vehicleId" (change)="onVehicleChange()">
             <option value="">
               {{ selectedCustomerId() ? 'Seleccione…' : 'Primero elige un cliente' }}
             </option>
@@ -53,101 +50,162 @@
               <option [value]="v.id">{{ v.plate }} — {{ v.brand }} {{ v.line }}</option>
             }
           </select>
-        </label>
-        <label>Kilometraje actual <input type="number" formControlName="mileage" /></label>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-mileage">Kilometraje actual</label>
+          <input id="order-mileage" type="number" formControlName="mileage" />
+        </div>
       </div>
       @if (selectedCustomerId() && filteredVehicles().length === 0) {
-        <p class="error" role="alert">Este cliente no tiene vehículos. Crea uno en Vehículos y vuelve.</p>
+        <p class="error" role="alert">
+          Este cliente no tiene vehículos. Crea uno en Vehículos y vuelve.
+        </p>
       }
     }
 
     @if (step() === 2) {
       <h2>2. Servicio y productos</h2>
       <div class="form-grid">
-        <label>
-          Tipo de servicio
-          <select formControlName="serviceTypeId">
-            @for (s of serviceTypes(); track s.id) {
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-service">Tipo de servicio</label>
+          <select id="order-service" formControlName="serviceTypeId">
+            <option value="">Seleccione…</option>
+            @for (s of availableServiceTypes(); track s.id) {
               <option [value]="s.id">{{ s.name }} ({{ s.code }})</option>
             }
           </select>
-        </label>
-        <label>
-          Producto (opcional)
-          <select formControlName="productId">
-            <option value="">Seleccione…</option>
-            @for (p of products(); track p.id) {
-              <option [value]="p.id">
-                {{ p.name }} · stock {{ p.stock | number }} {{ p.unit }}
-              </option>
-            }
-          </select>
-        </label>
-        <label>Cantidad <input type="number" formControlName="productQty" /></label>
+        </div>
         <div class="form-actions">
-          <button class="btn ghost" type="button" (click)="addProduct()">Agregar producto</button>
+          <button mat-stroked-button type="button" (click)="addService()">Agregar servicio</button>
         </div>
       </div>
-      <ul>
-        @for (p of selectedProducts(); track p.productId) {
-          <li>{{ p.productName }} — {{ p.quantity }} {{ p.unit }}</li>
+      <ul class="service-picks">
+        @for (item of selectedItems(); track item.id) {
+          <li>
+            <button
+              type="button"
+              class="service-pick"
+              [class.is-active]="activeItemId() === item.id"
+              (click)="activeItemId.set(item.id)"
+            >
+              {{ item.serviceTypeName }}
+              @if (item.productUsages.length) {
+                · {{ item.productUsages.length }} producto(s)
+              }
+            </button>
+            <button type="button" class="linkish" (click)="removeService(item.id)">Quitar</button>
+          </li>
         } @empty {
-          <li class="empty">Sin productos (opcional). Puedes continuar y completar igual.</li>
+          <li class="empty">Añade al menos un servicio del catálogo.</li>
         }
       </ul>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-product">Producto (opcional)</label>
+          <select id="order-product" formControlName="productId">
+            <option value="">Seleccione…</option>
+            @for (p of products(); track p.id) {
+              @if (p.status === 'ACTIVE') {
+                <option [value]="p.id">
+                  {{ p.name }} · {{ price(p.price) }} · stock {{ p.stock | number }} {{ p.unit }}
+                </option>
+              }
+            }
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-qty">Cantidad</label>
+          <input id="order-qty" type="number" formControlName="productQty" />
+        </div>
+        <div class="form-actions">
+          <button mat-stroked-button type="button" (click)="addProduct()">Agregar producto</button>
+        </div>
+      </div>
+      @if (hint()) {
+        <p class="empty">{{ hint() }}</p>
+      }
+      @if (activeItem(); as current) {
+        <h3>{{ current.serviceTypeName }}</h3>
+        <app-order-product-lines
+          [lines]="current.productUsages"
+          [products]="products()"
+          [editable]="true"
+          (plannedChange)="onPlanned($event.productId, $event.quantity)"
+          (remove)="onRemoveUsage($event)"
+          (replace)="onReplaceUsage($event.productId, $event.nextProductId)"
+        />
+      }
+      <p class="empty">
+        Estimado de repuestos: {{ price(estimate().total) }}
+        @if (estimate().unpriced) {
+          · {{ estimate().unpriced }} línea(s) sin precio de catálogo
+        }
+        . Crear la orden no descuenta inventario.
+      </p>
     }
 
     @if (step() === 3) {
       <h2>3. Observaciones y próximo mantenimiento</h2>
       <div class="form-grid">
-        <label class="span-full">
-          Observaciones
-          <textarea rows="3" formControlName="observations"></textarea>
-        </label>
-        <label>Próx. km <input type="number" formControlName="nextMaintenanceMileage" /></label>
-        <label>Próx. fecha <input type="date" formControlName="nextMaintenanceDate" /></label>
-        <label>
-          Regla
-          <select formControlName="maintenanceRule">
+        <div class="form-field span-full">
+          <label class="fleet-field-label" for="order-observations">Observaciones</label>
+          <textarea id="order-observations" rows="3" formControlName="observations"></textarea>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-next-km">Próx. km</label>
+          <input id="order-next-km" type="number" formControlName="nextMaintenanceMileage" />
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-next-date">Próx. fecha</label>
+          <input id="order-next-date" type="date" formControlName="nextMaintenanceDate" />
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="order-rule">Regla</label>
+          <select id="order-rule" formControlName="maintenanceRule">
             <option value="WHICHEVER_FIRST">Lo que ocurra primero</option>
             <option value="MILEAGE">Solo kilometraje</option>
             <option value="TIME">Solo tiempo</option>
           </select>
-        </label>
-        <label>Etiqueta de evidencia <input formControlName="evidenceLabel" /></label>
+        </div>
       </div>
     }
 
     @if (step() === 4) {
-      <h2>4. Confirmar y completar</h2>
+      <h2>4. Confirmar y crear</h2>
       <p>
-        Al confirmar se creará la orden, se registrará la evidencia, se descontará inventario (si
-        agregaste productos), se actualizará kilometraje y se programará el próximo mantenimiento.
+        Se abrirá la orden en estado Abierta. El inventario y el kilometraje se aplican al completar
+        desde la ficha, no ahora.
       </p>
       @if (confirmationSummary(); as s) {
         <ul class="confirm-summary">
           <li><strong>Cliente:</strong> {{ s.customerLabel }}</li>
           <li><strong>Vehículo:</strong> {{ s.vehicleLabel }}</li>
-          <li><strong>Servicio:</strong> {{ s.serviceLabel }}</li>
-          <li><strong>Kilometraje:</strong> {{ s.mileage | number }} km</li>
           <li>
-            <strong>Productos:</strong>
-            @if (s.products.length) {
-              {{ s.products.length }}
-              <ul>
-                @for (p of s.products; track p.productId) {
-                  <li>{{ p.productName }} — {{ p.quantity }} {{ p.unit }}</li>
-                }
-              </ul>
-            } @else {
-              ninguno
-            }
+            <strong>Servicios:</strong>
+            {{ s.services.join(', ') || '—' }}
           </li>
+          <li><strong>Kilometraje:</strong> {{ s.mileage | number }} km</li>
+          @for (item of s.items; track item.id) {
+            <li>
+              <strong>{{ item.serviceTypeName }}:</strong>
+              @if (item.productUsages.length) {
+                <ul>
+                  @for (p of item.productUsages; track p.productId) {
+                    <li>
+                      {{ p.productName }} — {{ p.quantity }} {{ p.unit }} · {{ price(p.unitPrice) }}
+                    </li>
+                  }
+                </ul>
+              } @else {
+                sin productos
+              }
+            </li>
+          }
+          <li><strong>Estimado de repuestos:</strong> {{ price(estimate().total) }}</li>
           <li>
             <strong>Próximo mantenimiento:</strong>
             {{ s.nextKm | number }} km · {{ s.nextDate || 'sin fecha' }} ({{ s.ruleLabel }})
           </li>
-          <li><strong>Evidencia:</strong> {{ s.evidenceLabel }}</li>
         </ul>
       }
     }
@@ -158,13 +216,13 @@
 
     <div class="form-actions">
       @if (step() > 1) {
-        <button class="btn ghost" type="button" (click)="back()">Atrás</button>
+        <button mat-stroked-button type="button" (click)="back()">Atrás</button>
       }
       @if (step() < 4) {
-        <button class="btn" type="button" (click)="next()">Siguiente</button>
+        <button mat-flat-button type="button" (click)="next()">Siguiente</button>
       } @else {
-        <button class="btn accent" type="button" [disabled]="saving()" (click)="complete()">
-          {{ saving() ? 'Procesando…' : 'Finalizar orden' }}
+        <button mat-flat-button type="button" [disabled]="saving()" (click)="complete()">
+          {{ saving() ? 'Procesando…' : 'Crear orden' }}
         </button>
       }
     </div>

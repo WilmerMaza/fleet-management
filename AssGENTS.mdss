@@ -69,6 +69,10 @@ npm run build      # debe pasar
 Demo: `admin@fleet.local` / `demo123`  
 Flujo: Login → órdenes → nueva orden (wizard) → completar.
 
+## Mapa de código
+
+Canonical: [`AGENTS.md`](AGENTS.md) · Índice: [`docs/codebase/INDEX.md`](docs/codebase/INDEX.md) · Skill: [`.cursor/skills/codebase-mapping/SKILL.md`](.cursor/skills/codebase-mapping/SKILL.md)
+
 ## Referencias
 
 | Doc | Uso |
@@ -78,4 +82,5 @@ Flujo: Login → órdenes → nueva orden (wizard) → completar.
 | `design-system/assets/` | Referencias visuales de marca |
 | `docs/PLAN_EJECUCION_COMPLETO.md` | Fases de producto |
 | `docs/domain-model.md` | Entidades |
-| `AGENTS.md` | Este archivo |
+| `docs/codebase/INDEX.md` | Mapa de código para agentes |
+| `AGENTS.md` | Documento canónico de agentes (preferir sobre este archivo) |

@@ -1,5 +1,8 @@
 /**
  * Usuarios del negocio — shared UI Fleet.
+ *
+ * Solo lectura: no hay alta ni acciones de fila. El filtro es en cliente. El
+ * resumen cuenta los usuarios ya filtrados tras una carga correcta.
  */
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -13,6 +16,7 @@ import {
   hasActiveFilters,
 } from '../../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../../shared/filters/fleet-filters';
+import { FleetPageHeaderComponent } from '../../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../../shared/skeleton/fleet-skeleton';
 import { FleetTableColumn } from '../../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../../shared/table/fleet-table';
@@ -20,6 +24,7 @@ import { FleetTableComponent } from '../../../shared/table/fleet-table';
 @Component({
   selector: 'app-users-page',
   imports: [
+    FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
     FleetSkeletonComponent,
@@ -60,6 +65,13 @@ export class UsersPage implements OnInit {
   readonly isEmpty = computed(
     () => !this.loading() && !this.loadError() && this.filteredUsers().length === 0,
   );
+  readonly resultSummary = computed(() => {
+    if (this.loading() || this.loadError()) {
+      return null;
+    }
+    const total = this.filteredUsers().length;
+    return `${total.toLocaleString('es-CO')} ${total === 1 ? 'usuario' : 'usuarios'}`;
+  });
 
   readonly filterControls: FleetFilterControl[] = [
     {
@@ -97,7 +109,7 @@ export class UsersPage implements OnInit {
       header: 'Estado',
       type: 'badge',
       value: (u) => (u.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
-      cellClass: (u) => (u.status === 'ACTIVE' ? 'tone-ok' : 'tone-warn'),
+      cellClass: (u) => (u.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
     },
   ];
 

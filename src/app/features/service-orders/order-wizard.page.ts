@@ -1,30 +1,51 @@
+/**
+ * Asistente de alta de una orden de servicio (`/app/orders/new`).
+ *
+ * Cuatro pasos: cliente y vehículo, uno o más servicios del catálogo,
+ * observaciones y confirmación. Crea la orden en OPEN; la ejecución,
+ * evidencias y cierre viven en la ficha. Sin `unsavedChangesGuard`.
+ */
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { switchMap } from 'rxjs';
+import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import {
-  ATTACHMENT_REPOSITORY,
   CUSTOMER_REPOSITORY,
   INVENTORY_REPOSITORY,
   SERVICE_CATALOG_REPOSITORY,
   SERVICE_ORDER_REPOSITORY,
+  SERVICE_SUGGESTION_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
 import {
   Customer,
   Product,
+  ResolvedServiceProduct,
+  ServiceOrderItem,
+  ServiceOrderProductUsage,
   ServiceType,
   Vehicle,
   customerDisplayName,
+  plannedQuantityOf,
 } from '../../data-access/models';
+import { formatCatalogPrice } from '../../shared/format/catalog-price';
+import { OrderProductLinesComponent } from './components/order-product-lines/order-product-lines';
+import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 
 @Component({
   selector: 'app-order-wizard-page',
-  imports: [ReactiveFormsModule, DecimalPipe, RouterLink, FleetSkeletonComponent],
+  imports: [
+    MatButtonModule,
+    ReactiveFormsModule,
+    DecimalPipe,
+    FleetPageHeaderComponent,
+    FleetSkeletonComponent,
+    OrderProductLinesComponent,
+  ],
   templateUrl: './order-wizard.page.html',
   styleUrl: './order-wizard.page.scss',
 })
@@ -37,8 +58,8 @@ export class OrderWizardPage implements OnInit {
   private readonly vehiclesRepo = inject(VEHICLE_REPOSITORY);
   private readonly catalogRepo = inject(SERVICE_CATALOG_REPOSITORY);
   private readonly productsRepo = inject(INVENTORY_REPOSITORY);
+  private readonly suggestionsRepo = inject(SERVICE_SUGGESTION_REPOSITORY);
   private readonly ordersRepo = inject(SERVICE_ORDER_REPOSITORY);
-  private readonly attachmentsRepo = inject(ATTACHMENT_REPOSITORY);
 
   readonly step = signal(1);
   readonly customers = signal<Customer[]>([]);
@@ -46,7 +67,9 @@ export class OrderWizardPage implements OnInit {
   readonly serviceTypes = signal<ServiceType[]>([]);
   readonly products = signal<Product[]>([]);
   readonly error = signal<string | null>(null);
+  readonly hint = signal<string | null>(null);
   readonly saving = signal(false);
+  readonly price = formatCatalogPrice;
   readonly customerName = customerDisplayName;
 
   /** Tracks form selection so vehicle filter re-renders (form values alone are not signals). */
@@ -57,19 +80,34 @@ export class OrderWizardPage implements OnInit {
     customerId: ['', Validators.required],
     vehicleId: ['', Validators.required],
     mileage: [0, [Validators.required, Validators.min(1)]],
-    serviceTypeId: ['', Validators.required],
+    serviceTypeId: [''],
     productId: [''],
     productQty: [1],
     observations: [''],
     nextMaintenanceMileage: [0],
     nextMaintenanceDate: [''],
     maintenanceRule: ['WHICHEVER_FIRST' as 'MILEAGE' | 'TIME' | 'WHICHEVER_FIRST'],
-    evidenceLabel: ['kilometraje'],
   });
 
-  readonly selectedProducts = signal<
-    { productId: string; productName: string; sku?: string; quantity: number; unit: string }[]
-  >([]);
+  readonly selectedItems = signal<ServiceOrderItem[]>([]);
+  readonly activeItemId = signal('');
+  readonly activeItem = computed(
+    () => this.selectedItems().find((item) => item.id === this.activeItemId()) ?? null,
+  );
+  readonly estimate = computed(() => {
+    let total = 0;
+    let unpriced = 0;
+    for (const item of this.selectedItems()) {
+      for (const usage of item.productUsages) {
+        if (usage.unitPrice == null) {
+          unpriced += 1;
+          continue;
+        }
+        total += plannedQuantityOf(usage) * usage.unitPrice;
+      }
+    }
+    return { total, unpriced };
+  });
 
   readonly filteredVehicles = computed(() => {
     const customerId = this.selectedCustomerId();
@@ -89,19 +127,16 @@ export class OrderWizardPage implements OnInit {
     return this.vehicles().find((v) => v.id === id) ?? null;
   });
 
-  readonly selectedServiceType = computed(() => {
-    void this.step();
-    const id = this.form.controls.serviceTypeId.value;
-    return this.serviceTypes().find((s) => s.id === id) ?? null;
+  readonly availableServiceTypes = computed(() => {
+    const taken = new Set(this.selectedItems().map((item) => item.serviceTypeId));
+    return this.serviceTypes().filter((type) => type.status === 'ACTIVE' && !taken.has(type.id));
   });
 
   readonly confirmationSummary = computed(() => {
-    // Depend on step so values refresh when entering confirm step.
     void this.step();
     const customer = this.selectedCustomer();
     const vehicle = this.selectedVehicle();
-    const service = this.selectedServiceType();
-    const products = this.selectedProducts();
+    const items = this.selectedItems();
     const v = this.form.getRawValue();
     const rule = v.maintenanceRule as 'MILEAGE' | 'TIME' | 'WHICHEVER_FIRST';
     const ruleLabel =
@@ -112,16 +147,13 @@ export class OrderWizardPage implements OnInit {
           : 'Lo que ocurra primero';
     return {
       customerLabel: customer ? this.customerName(customer) : '—',
-      vehicleLabel: vehicle
-        ? `${vehicle.plate} — ${vehicle.brand} ${vehicle.line}`
-        : '—',
-      serviceLabel: service ? `${service.name} (${service.code})` : '—',
+      vehicleLabel: vehicle ? `${vehicle.plate} — ${vehicle.brand} ${vehicle.line}` : '—',
+      services: items.map((item) => item.serviceTypeName),
       mileage: v.mileage,
-      products,
+      items,
       nextKm: v.nextMaintenanceMileage,
       nextDate: v.nextMaintenanceDate,
       ruleLabel,
-      evidenceLabel: v.evidenceLabel || 'evidencia',
     };
   });
 
@@ -154,10 +186,6 @@ export class OrderWizardPage implements OnInit {
     this.catalogRepo.list(businessId).subscribe({
       next: (items) => {
         this.serviceTypes.set(items);
-        const oil = items.find((s) => s.code === 'CAMBIO_ACEITE');
-        if (oil) {
-          this.form.patchValue({ serviceTypeId: oil.id });
-        }
         done();
       },
       error: () => done(),
@@ -189,14 +217,90 @@ export class OrderWizardPage implements OnInit {
     this.selectedVehicleId.set(vehicleId);
     const vehicle = this.vehicles().find((v) => v.id === vehicleId);
     if (vehicle) {
-      const nextKm = vehicle.currentMileage + 10000;
-      const d = new Date();
-      d.setMonth(d.getMonth() + 6);
-      this.form.patchValue({
-        mileage: vehicle.currentMileage,
-        nextMaintenanceMileage: nextKm,
-        nextMaintenanceDate: d.toISOString().slice(0, 10),
+      this.form.patchValue({ mileage: vehicle.currentMileage });
+      this.applyMaintenanceDefaults();
+    }
+  }
+
+  addService(): void {
+    const id = this.form.controls.serviceTypeId.value;
+    const type = this.serviceTypes().find((s) => s.id === id);
+    if (!type) {
+      this.error.set('Selecciona un tipo de servicio');
+      return;
+    }
+    if (this.selectedItems().some((item) => item.serviceTypeId === type.id)) {
+      this.error.set('Ese servicio ya está en la orden');
+      return;
+    }
+    this.error.set(null);
+    this.hint.set(null);
+    const vehicle = this.selectedVehicle();
+    this.suggestionsRepo
+      .resolve(this.auth.businessId(), type.id, {
+        brand: vehicle?.brand,
+        line: vehicle?.line,
+        year: vehicle?.year,
+        engineCapacity: vehicle?.engineCapacity,
+        version: vehicle?.version,
+      })
+      .subscribe({
+        next: (lines) =>
+          this.pushService(
+            type,
+            lines.map((line) => this.usageFromSuggestion(line)),
+          ),
+        error: () => {
+          this.hint.set(
+            'No se pudieron consultar las sugerencias. Puedes agregar productos a mano.',
+          );
+          this.pushService(type, []);
+        },
       });
+  }
+
+  private pushService(type: ServiceType, productUsages: ServiceOrderProductUsage[]): void {
+    const item: ServiceOrderItem = {
+      id: `item-${type.id}`,
+      serviceTypeId: type.id,
+      serviceTypeCode: type.code,
+      serviceTypeName: type.name,
+      origin: 'INITIAL',
+      executionStatus: 'PLANNED',
+      productUsages,
+    };
+    this.selectedItems.update((items) => [...items, item]);
+    this.activeItemId.set(item.id);
+    this.form.patchValue({ serviceTypeId: '' });
+    if (!productUsages.length) {
+      this.hint.set(
+        'Este servicio no tiene sugerencias para el vehículo. Puedes continuar y agregar productos a mano.',
+      );
+    }
+    this.applyMaintenanceDefaults();
+  }
+
+  private usageFromSuggestion(line: ResolvedServiceProduct): ServiceOrderProductUsage {
+    return {
+      productId: line.productId,
+      productName: line.productName,
+      sku: line.sku,
+      quantity: line.quantity,
+      plannedQuantity: line.quantity,
+      suggestedQuantity: line.quantity,
+      reservedQuantity: 0,
+      unit: line.unit,
+      unitPrice: line.unitPrice,
+      source: line.source === 'VEHICLE' ? 'SUGGESTED_VEHICLE' : 'SUGGESTED_GENERAL',
+      suggestionId: line.suggestionId,
+      ruleId: line.ruleId,
+    };
+  }
+
+  removeService(id: string): void {
+    this.selectedItems.update((items) => items.filter((item) => item.id !== id));
+    if (this.activeItemId() === id) {
+      this.activeItemId.set(this.selectedItems()[0]?.id ?? '');
     }
   }
 
@@ -204,30 +308,99 @@ export class OrderWizardPage implements OnInit {
     const productId = this.form.controls.productId.value;
     const qty = Number(this.form.controls.productQty.value || 0);
     const product = this.products().find((p) => p.id === productId);
-    if (!product || qty <= 0) {
-      this.error.set('Selecciona un producto y una cantidad válida');
+    const itemId = this.activeItemId();
+    if (!itemId) {
+      this.error.set('Agrega un servicio antes de asignar productos');
+      return;
+    }
+    if (!product || product.status !== 'ACTIVE' || qty <= 0) {
+      this.error.set('Selecciona un producto activo y una cantidad válida');
       return;
     }
     this.error.set(null);
-    const existing = this.selectedProducts().find((p) => p.productId === productId);
-    if (existing) {
-      this.selectedProducts.set(
-        this.selectedProducts().map((p) =>
-          p.productId === productId ? { ...p, quantity: p.quantity + qty } : p,
-        ),
-      );
-    } else {
-      this.selectedProducts.set([
-        ...this.selectedProducts(),
-        {
-          productId: product.id,
-          productName: product.name,
-          sku: product.sku,
-          quantity: qty,
-          unit: product.unit,
-        },
-      ]);
+    this.selectedItems.update((items) =>
+      items.map((item) => {
+        if (item.id !== itemId) {
+          return item;
+        }
+        const existing = item.productUsages.find((p) => p.productId === productId);
+        const productUsages = existing
+          ? item.productUsages.map((p) =>
+              p.productId === productId
+                ? {
+                    ...p,
+                    quantity: plannedQuantityOf(p) + qty,
+                    plannedQuantity: plannedQuantityOf(p) + qty,
+                  }
+                : p,
+            )
+          : [
+              ...item.productUsages,
+              {
+                productId: product.id,
+                productName: product.name,
+                sku: product.sku,
+                quantity: qty,
+                plannedQuantity: qty,
+                reservedQuantity: 0,
+                unit: product.unit,
+                unitPrice: product.price,
+                source: 'MANUAL' as const,
+              },
+            ];
+        return { ...item, productUsages };
+      }),
+    );
+  }
+
+  onPlanned(productId: string, quantity: number): void {
+    this.patchActive((item) => ({
+      ...item,
+      productUsages: item.productUsages.map((usage) =>
+        usage.productId === productId ? { ...usage, quantity, plannedQuantity: quantity } : usage,
+      ),
+    }));
+  }
+
+  onRemoveUsage(productId: string): void {
+    this.patchActive((item) => ({
+      ...item,
+      productUsages: item.productUsages.filter((usage) => usage.productId !== productId),
+    }));
+  }
+
+  onReplaceUsage(productId: string, nextProductId: string): void {
+    const product = this.products().find((item) => item.id === nextProductId);
+    if (!product || product.status !== 'ACTIVE') {
+      this.error.set('Elige un producto activo.');
+      return;
     }
+    this.error.set(null);
+    this.patchActive((item) => ({
+      ...item,
+      productUsages: item.productUsages.map((usage) =>
+        usage.productId === productId
+          ? {
+              ...usage,
+              productId: product.id,
+              productName: product.name,
+              sku: product.sku,
+              unit: product.unit,
+              unitPrice: product.price,
+              source: 'MANUAL',
+              suggestionId: undefined,
+              ruleId: undefined,
+            }
+          : usage,
+      ),
+    }));
+  }
+
+  private patchActive(mapItem: (item: ServiceOrderItem) => ServiceOrderItem): void {
+    const itemId = this.activeItemId();
+    this.selectedItems.update((items) =>
+      items.map((item) => (item.id === itemId ? mapItem(item) : item)),
+    );
   }
 
   next(): void {
@@ -242,7 +415,7 @@ export class OrderWizardPage implements OnInit {
         return;
       }
     }
-    if (this.step() === 2 && !this.form.controls.serviceTypeId.value) {
+    if (this.step() === 2 && this.selectedItems().length === 0) {
       this.error.set('Selecciona al menos un tipo de servicio');
       return;
     }
@@ -260,9 +433,9 @@ export class OrderWizardPage implements OnInit {
     const businessId = this.auth.businessId();
     const user = this.auth.requireUser();
     const v = this.form.getRawValue();
-    const serviceType = this.serviceTypes().find((s) => s.id === v.serviceTypeId);
-    if (!serviceType) {
-      this.error.set('Tipo de servicio inválido');
+    const items = this.selectedItems();
+    if (!items.length) {
+      this.error.set('Selecciona al menos un tipo de servicio');
       this.saving.set(false);
       return;
     }
@@ -286,54 +459,45 @@ export class OrderWizardPage implements OnInit {
       .create(businessId, {
         customerId: v.customerId,
         vehicleId: v.vehicleId,
-        status: 'IN_PROGRESS',
+        status: 'OPEN',
         openedAt: new Date().toISOString(),
         mileage,
-        technicianUserId: 'user-tech',
+        technicianUserId: this.auth.hasRole('TECHNICIAN') ? user.id : 'user-tech',
         operatorUserId: user.id,
+        createdBy: user.id,
         observations: v.observations || undefined,
         nextMaintenanceMileage: Number(v.nextMaintenanceMileage) || null,
         nextMaintenanceDate: v.nextMaintenanceDate || null,
         maintenanceRule: v.maintenanceRule,
-        items: [
-          {
-            id: `item-${Date.now()}`,
-            serviceTypeId: serviceType.id,
-            serviceTypeCode: serviceType.code,
-            serviceTypeName: serviceType.name,
-            productUsages: this.selectedProducts(),
-          },
-        ],
+        items,
       })
-      .pipe(
-        switchMap((order) => {
-          const label = v.evidenceLabel || 'evidencia';
-          return this.attachmentsRepo
-            .upload(businessId, {
-              entityType: 'SERVICE_ORDER',
-              entityId: order.id,
-              fileName: `${label}.jpg`,
-              mimeType: 'image/jpeg',
-              sizeBytes: 120000,
-              uploadedBy: user.id,
-              label,
-              dataUrl: `https://placehold.co/800x500/0F5B5B/19C3B1?text=${encodeURIComponent(label)}`,
-            })
-            .pipe(switchMap(() => this.ordersRepo.complete(businessId, order.id)));
-        }),
-      )
       .subscribe({
-        next: (completed) => {
+        next: (created) => {
           this.saving.set(false);
-          this.toast.success(`Orden #${completed.orderNumber} completada`);
-          void this.router.navigate(['/app/orders', completed.id], {
-            queryParams: { vehicleId: completed.vehicleId },
-          });
+          this.toast.success(`Orden #${created.orderNumber} creada`);
+          void this.router.navigate(['/app/orders', created.id]);
         },
         error: (err: Error) => {
           this.saving.set(false);
-          this.error.set(err.message || 'No se pudo completar la orden');
+          this.error.set(err.message || 'No se pudo crear la orden');
         },
       });
+  }
+
+  private applyMaintenanceDefaults(): void {
+    const vehicle = this.selectedVehicle();
+    const first = this.selectedItems()[0];
+    const type = this.serviceTypes().find((s) => s.id === first?.serviceTypeId);
+    const everyKm = (type?.parameters?.['defaultEveryKm'] as number) || 10000;
+    const everyMonths = (type?.parameters?.['defaultEveryMonths'] as number) || 6;
+    if (!vehicle) {
+      return;
+    }
+    const d = new Date();
+    d.setMonth(d.getMonth() + everyMonths);
+    this.form.patchValue({
+      nextMaintenanceMileage: vehicle.currentMileage + everyKm,
+      nextMaintenanceDate: d.toISOString().slice(0, 10),
+    });
   }
 }

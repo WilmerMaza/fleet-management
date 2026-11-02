@@ -1,0 +1,14 @@
+<!-- Separador "o continúa con" -->
+<div class="divider" role="separator">
+  <span>o continúa con</span>
+</div>
+
+<!-- Botones outline por proveedor (2 columnas también en móvil) -->
+<div class="providers">
+  @for (provider of providers(); track provider.id) {
+    <button type="button" class="btn provider-btn" (click)="selected.emit(provider)">
+      <img class="provider-logo" [src]="provider.logoSrc" alt="" width="18" height="18" />
+      {{ provider.label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,125 @@
+/**
+ * Breadcrumbs: 14 px, enlaces en texto secundario (hover/foco en petrol),
+ * sin padding lateral para que el primer paso arranque en el borde del título,
+ * página actual en texto primario 600 truncada con elipsis. Los separadores
+ * son chevrons de 16 px en neutro y "Inicio" lleva un icono `home` decorativo.
+ * En móvil solo queda el paso padre como enlace de retroceso con chevron a la
+ * izquierda (sin icono de inicio).
+ */
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/motion' as *;
+@use 'styles/focus' as *;
+@use 'styles/breakpoints' as bp;
+
+$separator-size: $spacing-md;
+$back-icon-size: $spacing-lg;
+// Área táctil mínima del enlace sin alterar la altura visual de la línea.
+$link-target-height: $spacing-2xl;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.breadcrumbs-list {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: $font-size-sm;
+  line-height: $line-height-tight;
+}
+
+.breadcrumbs-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+
+  &:last-child {
+    flex-shrink: 1;
+  }
+}
+
+.breadcrumbs-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: $link-target-height;
+  border-radius: $radius-sm;
+  color: $color-text-secondary;
+  text-decoration: none;
+  transition: color $motion-fast $easing-standard;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.breadcrumbs-static {
+  color: $color-text-secondary;
+}
+
+.breadcrumbs-back {
+  display: none;
+  width: $back-icon-size;
+  height: $back-icon-size;
+  font-size: $back-icon-size;
+}
+
+// Icono decorativo del primer paso (Inicio), en la línea del texto.
+.breadcrumbs-home {
+  flex-shrink: 0;
+  width: $separator-size;
+  height: $separator-size;
+  margin-right: $spacing-2xs;
+  font-size: $separator-size;
+}
+
+.breadcrumbs-separator {
+  flex-shrink: 0;
+  width: $separator-size;
+  height: $separator-size;
+  margin-inline: $spacing-xs;
+  font-size: $separator-size;
+  color: $color-neutral-text;
+}
+
+.breadcrumbs-current {
+  overflow: hidden;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .breadcrumbs.is-shallow {
+    display: none;
+  }
+
+  .breadcrumbs-item:not(.is-parent),
+  .breadcrumbs-separator,
+  .breadcrumbs-home {
+    display: none;
+  }
+
+  .breadcrumbs-back {
+    display: inline-block;
+  }
+
+  .breadcrumbs-link {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+}

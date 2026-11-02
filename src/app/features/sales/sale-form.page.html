@@ -1,0 +1,103 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" [rows]="6" />
+} @else {
+  <fleet-page-header
+    title="Nueva venta"
+    description="Elige cliente y productos. Guardar el borrador no descuenta inventario."
+  >
+    <a mat-stroked-button [routerLink]="listPath">Volver al listado</a>
+  </fleet-page-header>
+
+  <section class="block">
+    <h2>Cliente</h2>
+    <label class="check">
+      <input type="checkbox" [(ngModel)]="finalConsumer" />
+      Consumidor final
+    </label>
+    @if (!finalConsumer) {
+      <label class="fleet-field-label" for="sale-customer">Cliente registrado</label>
+      <select id="sale-customer" [(ngModel)]="customerId">
+        <option value="">Seleccione…</option>
+        @for (customer of customers(); track customer.id) {
+          <option [value]="customer.id">{{ customerName(customer) }}</option>
+        }
+      </select>
+    }
+  </section>
+
+  <section class="block">
+    <h2>Productos</h2>
+    <label class="fleet-field-label" for="sale-search">Buscar por nombre o SKU</label>
+    <input id="sale-search" type="search" [(ngModel)]="search" placeholder="Aceite, filtro…" />
+    <div class="add-row">
+      <label class="fleet-field-label" for="sale-product">Producto</label>
+      <select id="sale-product" [(ngModel)]="productId">
+        <option value="">Seleccione…</option>
+        @for (product of visibleProducts(); track product.id) {
+          <option [value]="product.id">
+            {{ product.name }} · {{ product.sku }} ·
+            {{ money(product.price || 0, currencyCode()) }} / {{ product.unit }} · Disponible
+            {{ product.stock }}
+          </option>
+        }
+      </select>
+      <label class="fleet-field-label" for="sale-qty">Cantidad</label>
+      <input id="sale-qty" [(ngModel)]="quantity" inputmode="decimal" />
+      <button mat-stroked-button type="button" (click)="addProduct()">Agregar</button>
+    </div>
+    <ul class="lines">
+      @for (line of lines(); track line.productId) {
+        <li class="line">
+          <div>
+            <strong>{{ line.name }}</strong>
+            <p>
+              {{ line.sku }} · {{ money(line.unitPriceMinor, line.currencyCode) }} /
+              {{ line.unit }} · Disponible {{ line.stockLabel }}
+            </p>
+          </div>
+          <label class="fleet-field-label" [attr.for]="'qty-' + line.productId">Cantidad</label>
+          <input
+            [id]="'qty-' + line.productId"
+            [ngModel]="line.quantity"
+            (ngModelChange)="setQuantity(line.productId, $event)"
+            inputmode="decimal"
+          />
+          <button type="button" class="text-action" (click)="remove(line.productId)">Quitar</button>
+        </li>
+      } @empty {
+        <li>Todavía no hay productos.</li>
+      }
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Resumen</h2>
+    <p>Subtotal {{ money(totals().gross, totals().currencyCode) }}</p>
+    <p>Descuentos {{ money(totals().discount, totals().currencyCode) }}</p>
+    <p>Impuestos: sin tarifa configurada. No se calcula un impuesto.</p>
+    @if (totals().invalid) {
+      <p>Hay una cantidad que todavía no se puede totalizar.</p>
+    }
+    <p>
+      <strong
+        >Total {{ money(totals().total, totals().currencyCode) }}
+        {{ totals().currencyCode }}</strong
+      >
+    </p>
+  </section>
+
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  <div class="actions">
+    <button mat-stroked-button type="button" [disabled]="saving()" (click)="save(false)">
+      Guardar borrador
+    </button>
+    @if (canConfirm) {
+      <button mat-flat-button type="button" [disabled]="saving()" (click)="save(true)">
+        Confirmar venta
+      </button>
+    }
+  </div>
+}

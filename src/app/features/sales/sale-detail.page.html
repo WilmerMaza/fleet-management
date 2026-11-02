@@ -1,0 +1,208 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" [rows]="8" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="reload()" />
+} @else if (view(); as current) {
+  <fleet-page-header
+    [title]="'Venta ' + current.sale.saleNumber"
+    description="Operación comercial. El inventario y la factura son registros distintos."
+  >
+    <a mat-stroked-button [routerLink]="listPath">Volver al listado</a>
+  </fleet-page-header>
+
+  <section class="block">
+    <h2>Estado</h2>
+    <p>
+      <fleet-badge [label]="statusLabel(current.sale.status)" tone="info" />
+      <fleet-badge [label]="paymentLabel(current.sale.paymentStatus)" tone="muted" />
+      <fleet-badge label="Sin factura electrónica" tone="muted" />
+    </p>
+    <p>{{ when(current.sale.createdAt) }} · {{ current.sale.customer.displayName }}</p>
+    <p>
+      {{ current.sale.customer.identificationType || 'Sin tipo de identificación' }}
+      {{ current.sale.customer.identificationNumber || '' }}
+    </p>
+    <p>
+      {{ current.sale.customer.address || 'Sin dirección' }} ·
+      {{ current.sale.customer.email || 'Sin correo' }} ·
+      {{ current.sale.customer.phone || 'Sin teléfono' }}
+    </p>
+    <p>Moneda {{ current.sale.currencyCode }}</p>
+    <p>Creada por {{ current.sale.createdByName || '—' }}</p>
+    @if (current.sale.confirmedByName) {
+      <p>Confirmada por {{ current.sale.confirmedByName }}</p>
+    }
+    @if (!current.sellerProfile) {
+      <p>
+        La empresa no tiene datos de facturación configurados. No hacen falta para completar esta
+        venta.
+      </p>
+    }
+  </section>
+
+  <section class="block">
+    <h2>Productos</h2>
+    <ul class="lines">
+      @for (line of current.sale.lines; track line.id) {
+        <li class="line">
+          <strong>{{ line.productName }}</strong>
+          <p>
+            {{ line.sku }} · {{ line.unit }} · Precio de catálogo
+            {{ money(line.catalogUnitPriceMinor, line.currencyCode) }}
+          </p>
+          <p>
+            Precio aplicado {{ money(line.unitPriceMinor, line.currencyCode) }}
+            @if (line.priceOverridden) {
+              · modificado
+            }
+          </p>
+          <p>
+            Descuento {{ money(line.discountMinor, line.currencyCode) }} · Impuesto
+            {{ money(line.taxAmountMinor, line.currencyCode) }}
+          </p>
+          <p>Total {{ money(line.lineTotalMinor, line.currencyCode) }}</p>
+          @if (current.sale.status === 'DRAFT' && canDraft) {
+            <label class="fleet-field-label" [attr.for]="'qty-' + line.id">Cantidad</label>
+            <input
+              [id]="'qty-' + line.id"
+              [value]="quantity(line.quantityMillis)"
+              (change)="saveQuantity(line.id, $any($event.target).value)"
+            />
+            @if (canPrice) {
+              <label class="fleet-field-label" [attr.for]="'price-' + line.id"
+                >Precio aplicado</label
+              >
+              <input
+                [id]="'price-' + line.id"
+                type="number"
+                [value]="line.unitPriceMinor"
+                (change)="savePrice(line.id, $any($event.target).value)"
+              />
+            }
+            @if (canDiscount) {
+              <label class="fleet-field-label" [attr.for]="'discount-' + line.id">Descuento</label>
+              <input
+                [id]="'discount-' + line.id"
+                type="number"
+                [value]="line.discountMinor"
+                (change)="saveDiscount(line.id, $any($event.target).value)"
+              />
+            }
+            <button type="button" class="text-action" (click)="remove(line.id)">Quitar</button>
+          } @else {
+            <p>Cantidad {{ quantity(line.quantityMillis) }} {{ line.unit }}</p>
+          }
+        </li>
+      }
+    </ul>
+    @if (current.sale.status === 'DRAFT' && canDraft) {
+      <label class="fleet-field-label" for="extra-product">Agregar producto</label>
+      <select id="extra-product" [(ngModel)]="extraProductId">
+        <option value="">Seleccione…</option>
+        @for (product of products(); track product.id) {
+          <option [value]="product.id">
+            {{ product.name }} · Disponible {{ product.stock }} {{ product.unit }}
+          </option>
+        }
+      </select>
+      <label class="fleet-field-label" for="extra-qty">Cantidad</label>
+      <input id="extra-qty" [(ngModel)]="extraQty" />
+      <button mat-stroked-button type="button" (click)="addProduct()">Agregar</button>
+    }
+  </section>
+
+  <section class="block">
+    <h2>Totales</h2>
+    <p>
+      Subtotal
+      {{ money(current.sale.grossMinor, current.sale.currencyCode, current.sale.currencyScale) }}
+    </p>
+    <p>
+      Descuentos
+      {{ money(current.sale.discountMinor, current.sale.currencyCode, current.sale.currencyScale) }}
+    </p>
+    <p>
+      Impuestos
+      {{
+        money(current.sale.taxAmountMinor, current.sale.currencyCode, current.sale.currencyScale)
+      }}. No hay tarifa configurada.
+    </p>
+    <p>
+      <strong
+        >Total
+        {{ money(current.sale.totalMinor, current.sale.currencyCode, current.sale.currencyScale) }}
+        {{ current.sale.currencyCode }}</strong
+      >
+    </p>
+    <p>
+      Pagado {{ money(current.paidMinor, current.sale.currencyCode, current.sale.currencyScale) }}
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>Pagos</h2>
+    @for (payment of current.payments; track payment.id) {
+      <p>
+        {{ money(payment.amountMinor, payment.currencyCode) }} · {{ methodLabel(payment.method) }} ·
+        {{ when(payment.paidAt) }}
+      </p>
+    } @empty {
+      <p>Sin pagos. Confirmar la venta no la marca como pagada.</p>
+    }
+    @if (current.sale.status === 'CONFIRMED' && canPay && current.sale.paymentStatus !== 'PAID') {
+      <label class="fleet-field-label" for="pay-amount">Valor del pago</label>
+      <input id="pay-amount" type="number" [(ngModel)]="paymentAmount" />
+      <label class="fleet-field-label" for="pay-method">Medio</label>
+      <select id="pay-method" [(ngModel)]="paymentMethod">
+        <option value="CASH">Efectivo</option>
+        <option value="TRANSFER">Transferencia</option>
+        <option value="OTHER">Otro</option>
+      </select>
+      <button mat-stroked-button type="button" (click)="pay()">Registrar pago</button>
+    }
+  </section>
+
+  <section class="block">
+    <h2>Inventario</h2>
+    @for (movement of current.movements; track movement.id) {
+      <p>
+        {{ movementLabel(movement.type) }} · {{ productOf(movement.productId) }} ·
+        {{ movement.quantity }} · saldo {{ movement.balanceAfter }} · {{ when(movement.createdAt) }}
+        @if (movement.reversesMovementId) {
+          · compensa un movimiento anterior
+        }
+      </p>
+    } @empty {
+      <p>Un borrador no genera salidas.</p>
+    }
+  </section>
+
+  <section class="block">
+    <h2>Historial</h2>
+    @for (log of current.activity; track log.id) {
+      <p>
+        {{ activityLabel(log.action) }} · {{ log.metadata?.actorName || log.actorUserId }} ·
+        {{ when(log.createdAt) }}
+      </p>
+    }
+  </section>
+
+  @if (workError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+
+  <div class="actions">
+    @if (current.sale.status === 'DRAFT' && canConfirm) {
+      <button mat-flat-button type="button" (click)="confirm()">Confirmar venta</button>
+    }
+    @if (current.sale.status !== 'CANCELLED' && canCancel) {
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="returnToStock" />
+        La mercancía volvió al inventario
+      </label>
+      <label class="fleet-field-label" for="cancel-note">Nota de cancelación</label>
+      <input id="cancel-note" [(ngModel)]="cancelNote" />
+      <button mat-stroked-button type="button" (click)="cancel()">Cancelar venta</button>
+    }
+  </div>
+}

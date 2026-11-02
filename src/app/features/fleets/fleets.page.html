@@ -1,110 +1,58 @@
-<div class="page-header">
-  <div>
-    <h1>Flotas</h1>
-    <p>Agrupación de vehículos por empresa cliente.</p>
-  </div>
+<fleet-page-header title="Flotas" [description]="description">
   @if (canWrite()) {
-    <button class="btn accent" type="button" (click)="showForm.set(true)">Nueva flota</button>
+    <a mat-flat-button class="fleet-press" [routerLink]="newFleetPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nueva flota
+    </a>
   }
-</div>
+</fleet-page-header>
 
 <fleet-filters
   [controls]="filterControls"
   [values]="filterValues()"
+  [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"
+  (cleared)="onFiltersCleared()"
 />
 
-@if (showForm() && canWrite()) {
-  <div class="card create-card">
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
-      <label>
-        Empresa cliente
-        <select formControlName="customerId">
-          <option value="">Seleccione…</option>
-          @for (c of customers(); track c.id) {
-            @if (c.type === 'COMPANY') {
-              <option [value]="c.id">{{ customerName(c) }}</option>
-            }
-          }
-        </select>
-      </label>
-      <label>Nombre <input formControlName="name" /></label>
-      <label class="span-full">Descripción <input formControlName="description" /></label>
-      @if (formError()) {
-        <p class="error" role="alert" style="grid-column: 1 / -1">{{ formError() }}</p>
-      }
-      <div class="form-actions" style="grid-column: 1 / -1">
-        <button class="btn" type="submit">Guardar</button>
-        <button class="btn ghost" type="button" (click)="showForm.set(false)">Cancelar</button>
-      </div>
-    </form>
-  </div>
-}
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando flotas" />
+  }
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="5" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin flotas'"
-    [description]="
-      filtersActive()
-        ? 'Ninguna flota coincide con la búsqueda. Prueba otros criterios.'
-        : 'Crea una flota para agrupar vehículos de un cliente empresa.'
-    "
-    [actionLabel]="!filtersActive() && canWrite() ? 'Nueva flota' : null"
-    (action)="showForm.set(true)"
-  />
-} @else {
-  <div class="grid cols-2 fleets-layout">
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="retry()" />
+  } @else if (!result()) {
+    <fleet-skeleton variant="table" [rows]="skeletonRows" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin flotas'"
+      [description]="
+        filtersActive()
+          ? 'Ninguna flota coincide con la búsqueda. Prueba otros criterios.'
+          : 'Crea una flota para agrupar vehículos de un cliente empresa.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nueva flota' : null"
+      (action)="goNew()"
+    />
+  } @else {
     <fleet-table
       [columns]="columns"
-      [data]="filteredFleets()"
-      [actions]="actions"
-      [showPaginator]="filteredFleets().length > 10"
-      [total]="filteredFleets().length"
+      [data]="items()"
+      [actions]="actions()"
+      [total]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="pageSizeOptions"
+      [showPaginator]="showPaginator()"
+      [hidePageSize]="false"
       [clickableRows]="true"
+      [sortBy]="sortBy()"
+      [sortDir]="sortDir()"
       (actionClick)="onAction($event)"
       (rowClick)="onRowClick($event)"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)"
     />
-
-    <div class="card detail-panel">
-      @if (summary(); as s) {
-        <h2>{{ s.fleet.name }}</h2>
-        <div class="grid cols-3">
-          <div class="stat"><span>Vehículos</span><strong>{{ s.vehicleCount }}</strong></div>
-          <div class="stat"><span>Al día</span><strong>{{ s.onTrack }}</strong></div>
-          <div class="stat"><span>Próximos</span><strong>{{ s.upcoming }}</strong></div>
-          <div class="stat"><span>Vencidos</span><strong>{{ s.overdue }}</strong></div>
-        </div>
-
-        <h3>Vehículos asignados</h3>
-        <ul>
-          @for (v of fleetVehicles(); track v.id) {
-            <li>{{ v.plate }} — {{ v.brand }} {{ v.line }}</li>
-          } @empty {
-            <li class="empty">Sin vehículos</li>
-          }
-        </ul>
-
-        @if (canWrite()) {
-          <form [formGroup]="assignForm" (ngSubmit)="assign()" class="toolbar assign-bar">
-            <label class="assign-label">
-              Asignar vehículo
-              <select formControlName="vehicleId">
-                <option value="">Seleccione…</option>
-                @for (v of vehicles(); track v.id) {
-                  <option [value]="v.id">{{ v.plate }}</option>
-                }
-              </select>
-            </label>
-            <button class="btn" type="submit">Asignar</button>
-          </form>
-        }
-      } @else {
-        <p class="empty">Selecciona una flota para ver el resumen.</p>
-      }
-    </div>
-  </div>
-}
+  }
+</div>

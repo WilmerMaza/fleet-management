@@ -1,0 +1,43 @@
+@if (items().length > 1) {
+  <nav class="breadcrumbs" [class.is-shallow]="shallow()" aria-label="Ruta de navegación">
+    <ol class="breadcrumbs-list">
+      @for (item of items(); track $index; let last = $last, first = $first) {
+        <li class="breadcrumbs-item" [class.is-parent]="$index === parentIndex()">
+          @if (last) {
+            <span class="breadcrumbs-current" aria-current="page" [title]="item.label">{{
+              item.label
+            }}</span>
+          } @else {
+            @if (item.url) {
+              <a class="breadcrumbs-link" [routerLink]="item.url">
+                <mat-icon
+                  class="breadcrumbs-back"
+                  fontSet="material-symbols-outlined"
+                  aria-hidden="true"
+                  >chevron_left</mat-icon
+                >
+                @if (first) {
+                  <mat-icon
+                    class="breadcrumbs-home"
+                    fontSet="material-symbols-outlined"
+                    aria-hidden="true"
+                    >home</mat-icon
+                  >
+                }
+                <span class="breadcrumbs-text">{{ item.label }}</span>
+              </a>
+            } @else {
+              <span class="breadcrumbs-text breadcrumbs-static">{{ item.label }}</span>
+            }
+            <mat-icon
+              class="breadcrumbs-separator"
+              fontSet="material-symbols-outlined"
+              aria-hidden="true"
+              >chevron_right</mat-icon
+            >
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}

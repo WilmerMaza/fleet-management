@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320" role="img" aria-label="Esquema de documento">
+  <rect width="240" height="320" fill="#F7F9FA"/>
+  <rect x="28" y="24" width="184" height="272" rx="4" fill="#fff" stroke="#E2E8F0"/>
+  <rect x="48" y="56" width="144" height="8" fill="#E2E8F0"/>
+  <rect x="48" y="80" width="112" height="8" fill="#E2E8F0"/>
+  <rect x="48" y="104" width="128" height="8" fill="#E2E8F0"/>
+  <text x="120" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#64748B">PDF</text>
+</svg>

@@ -1,12 +1,7 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 
-:host .page-header h1 {
-  letter-spacing: -0.025em;
-  font-weight: 700;
-}
-
 :host ::ng-deep .col-name .cell-text {
-  font-weight: 600;
+  font-weight: $font-weight-semibold;
   color: $color-text-primary;
 }

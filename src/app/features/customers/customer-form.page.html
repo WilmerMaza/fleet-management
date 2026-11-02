@@ -1,0 +1,18 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <app-customer-load-error [message]="message" (retry)="retry()" />
+} @else {
+  <!-- Región: Cabecera (el contexto de navegación lo dan los breadcrumbs del shell) -->
+  <fleet-page-header [title]="copy.title" [description]="description()" />
+
+  <!-- Región: Formulario (secciones, errores en línea y acciones fijas al pie) -->
+  <app-customer-form
+    [customer]="customer()"
+    [saving]="saving()"
+    [serverError]="serverError()"
+    [submitLabel]="copy.submitLabel"
+    (submitted)="onSubmit($event)"
+    (cancelled)="cancel()"
+  />
+}

@@ -1,0 +1,33 @@
+// Piezas SCSS compartidas por la página Login y sus componentes.
+// Uso: @use '<ruta>/login-shared' as login;
+
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+// Breakpoint de apilado foto + sheet (decisión documentada en LOGIN_SPEC: 900px).
+$stack-breakpoint: 900px;
+
+// Alto del selector de idioma; la página reserva esta franja sobre la card.
+$lang-band: 2.25rem;
+
+@mixin stacked {
+  @media (max-width: $stack-breakpoint) {
+    @content;
+  }
+}
+
+@mixin text-link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-accent;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-accent-pressed;
+    text-decoration: underline;
+  }
+}

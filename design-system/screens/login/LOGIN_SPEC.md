@@ -104,45 +104,45 @@ Alineación en la card **desktop**:
 
 ## Anatomy
 
-| Zone | Content | Component | Notes | Evidence |
-|---|---|---|---|---|
-| Page | Split hero + panel | layout de página auth | Sin sidenav | KNOWN |
-| Hero media | Foto carretera/SUV amanecer | `background-image` | `/brand/login-hero.jpg` documentado | KNOWN path; match visual ESTIMATED |
-| Hero overlay | Viñeta oscura izquierda | capa CSS | Para contraste del texto | KNOWN |
-| Hero brand | Símbolo + KONTI + tagline | lockup on-dark | Arriba-izquierda | KNOWN |
-| Hero H1 | Titular 2–3 líneas | heading Manrope | Última frase en acento | KNOWN |
-| Hero sub | Párrafo beneficios | body Inter | Blanco semitransparente | KNOWN |
-| Features | 4 filas icono+texto | lista | Solo desktop | KNOWN |
-| Diagonal | Banda teal | shape / SVG | Entre foto y card | KNOWN |
-| Lang | Globe + Español + chevron | botón/select compacto | Solo desktop, fuera de card | KNOWN |
-| Card | Superficie blanca + sombra | panel elevado | Flota sobre diagonal | KNOWN |
-| Card brand | Símbolo + KONTI + tagline | lockup on-light | Solo desktop | KNOWN |
-| Header form | Inicia sesión + hint | heading + body | Móvil: primer bloque de la card | KNOWN |
-| Email | Icono sobre + placeholder | input | Sin label visible | KNOWN |
-| Password | Candado + placeholder + ojo | input + toggle | Ojo visible en ambas vistas | KNOWN |
-| Meta row | Recordarme + forgot | checkbox + link | Defaults distintos entre vistas del mockup | KNOWN UI; default REQUIRES_DECISION |
-| Submit | Iniciar sesión → | botón filled pill | Color acento | KNOWN |
-| Divider | o continúa con | texto + líneas | | KNOWN |
-| Social | Google \| Microsoft | 2 botones outline | Marcas oficiales de los proveedores | KNOWN |
-| Footer | ¿No tienes…? Contáctanos | texto + link | | KNOWN |
+| Zone         | Content                     | Component             | Notes                                      | Evidence                            |
+| ------------ | --------------------------- | --------------------- | ------------------------------------------ | ----------------------------------- |
+| Page         | Split hero + panel          | layout de página auth | Sin sidenav                                | KNOWN                               |
+| Hero media   | Foto carretera/SUV amanecer | `background-image`    | `/brand/login-hero.jpg` documentado        | KNOWN path; match visual ESTIMATED  |
+| Hero overlay | Viñeta oscura izquierda     | capa CSS              | Para contraste del texto                   | KNOWN                               |
+| Hero brand   | Símbolo + KONTI + tagline   | lockup on-dark        | Arriba-izquierda                           | KNOWN                               |
+| Hero H1      | Titular 2–3 líneas          | heading Manrope       | Última frase en acento                     | KNOWN                               |
+| Hero sub     | Párrafo beneficios          | body Inter            | Blanco semitransparente                    | KNOWN                               |
+| Features     | 4 filas icono+texto         | lista                 | Solo desktop                               | KNOWN                               |
+| Diagonal     | Banda teal                  | shape / SVG           | Entre foto y card                          | KNOWN                               |
+| Lang         | Globe + Español + chevron   | botón/select compacto | Solo desktop, fuera de card                | KNOWN                               |
+| Card         | Superficie blanca + sombra  | panel elevado         | Flota sobre diagonal                       | KNOWN                               |
+| Card brand   | Símbolo + KONTI + tagline   | lockup on-light       | Solo desktop                               | KNOWN                               |
+| Header form  | Inicia sesión + hint        | heading + body        | Móvil: primer bloque de la card            | KNOWN                               |
+| Email        | Icono sobre + placeholder   | input                 | Sin label visible                          | KNOWN                               |
+| Password     | Candado + placeholder + ojo | input + toggle        | Ojo visible en ambas vistas                | KNOWN                               |
+| Meta row     | Recordarme + forgot         | checkbox + link       | Defaults distintos entre vistas del mockup | KNOWN UI; default REQUIRES_DECISION |
+| Submit       | Iniciar sesión →            | botón filled pill     | Color acento                               | KNOWN                               |
+| Divider      | o continúa con              | texto + líneas        |                                            | KNOWN                               |
+| Social       | Google \| Microsoft         | 2 botones outline     | Marcas oficiales de los proveedores        | KNOWN                               |
+| Footer       | ¿No tienes…? Contáctanos    | texto + link          |                                            | KNOWN                               |
 
 ## Components
 
-| Component | Existing/New | Priority | Notes |
-|---|---|---|---|
-| Login page layout | Existente (`LoginPage`) | CRITICAL | Reutilizar página; ajustar presentación al spec. No crear feature nueva. |
-| Brand lockup | Existente (markup en página) | CRITICAL | Dos variantes: on-dark (hero) y on-light (card desktop). |
-| Feature list | Existente | HIGH | Iconos del mockup van en **círculo outline**, no glifo suelto. |
-| Language selector | Existente | HIGH | Visible desktop; oculto móvil según mockup. Menú abierto `NOT_DEFINED`. |
-| Login card | Existente | CRITICAL | |
-| Text fields (email/password) | Custom en página (no Material form-field obligatorio) | HIGH | Placeholder como label visual. Material/CDK opcional para a11y; look KONTI. |
-| Password visibility toggle | Existente | HIGH | Visible en mockup. |
-| Checkbox Recordarme | Nativo / custom | MEDIUM | |
-| Primary CTA | Botón página | CRITICAL | Pill, flecha a la derecha del texto. |
-| Social buttons | Existente | HIGH | Outline, logos oficiales, dos columnas. |
-| Text links | Existente | HIGH | Color acento. |
-| Demo hint | Existente en código | CRITICAL (ocultar) | **No está en el mockup.** No forma parte del diseño aprobado. |
-| iOS status bar | N/A | — | No implementar. |
+| Component                    | Existing/New                                          | Priority           | Notes                                                                                                   |
+| ---------------------------- | ----------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------- |
+| Login page layout            | Existente (`LoginPage`)                               | CRITICAL           | Reutilizar página; ajustar presentación al spec. No crear feature nueva.                                |
+| Brand lockup                 | Existente (markup en página)                          | CRITICAL           | Dos variantes: on-dark (hero) y on-light (card desktop).                                                |
+| Feature list                 | Existente                                             | HIGH               | Glifo outline **suelto, sin círculo** (~28px). Decisión de producto 2026-10-11, alineada con el mockup. |
+| Language selector            | Existente                                             | HIGH               | Visible desktop; oculto móvil según mockup. Menú abierto `NOT_DEFINED`.                                 |
+| Login card                   | Existente                                             | CRITICAL           |                                                                                                         |
+| Text fields (email/password) | Custom en página (no Material form-field obligatorio) | HIGH               | Placeholder como label visual. Material/CDK opcional para a11y; look KONTI.                             |
+| Password visibility toggle   | Existente                                             | HIGH               | Visible en mockup.                                                                                      |
+| Checkbox Recordarme          | Nativo / custom                                       | MEDIUM             |                                                                                                         |
+| Primary CTA                  | Botón página                                          | CRITICAL           | Pill, flecha a la derecha del texto.                                                                    |
+| Social buttons               | Existente                                             | HIGH               | Outline, logos oficiales, dos columnas.                                                                 |
+| Text links                   | Existente                                             | HIGH               | Color acento.                                                                                           |
+| Demo hint                    | Existente en código                                   | CRITICAL (ocultar) | **No está en el mockup.** No forma parte del diseño aprobado.                                           |
+| iOS status bar               | N/A                                                   | —                  | No implementar.                                                                                         |
 
 No crear un design-system component nuevo si la página auth ya concentra estos bloques. Clerk-ui-skills informa densidad/estructura de auth (card, social, inputs), **no** colores púrpura ni Inter-only.
 
@@ -153,25 +153,25 @@ Familias del sistema (no introducir otras):
 - Marca / titulares login: `$font-family-brand` → **Manrope**.
 - UI de formulario: `$font-family-sans` → **Inter**.
 
-| Element | Font | Size | Weight | Line Height | Status |
-|---|---|---|---|---|---|
-| Hero wordmark KONTI | Manrope | ~22–28px | 700 | ~1.0, tracking amplio | ESTIMATED |
-| Hero tagline | Inter o Manrope medium | ~11–13px | 500 | 1.25, 2 líneas | ESTIMATED |
-| Hero H1 | Manrope | ~36–46px desktop | 700 | ~1.1, tracking levemente negativo | ESTIMATED |
-| Hero H1 emphasis | Manrope | igual H1 | 700 | color acento | KNOWN color role |
-| Hero sub | Inter | ~15–16px | 400 | ~1.5 | ESTIMATED |
-| Feature title | Inter | ~14–15px | 600 | 1.25 | ESTIMATED |
-| Feature detail | Inter | ~12–13px | 400 | 1.35, opacidad menor | ESTIMATED |
-| Card wordmark | Manrope | ~28–32px | 700 | 1.0, tracking amplio | ESTIMATED |
-| Card tagline | Inter | ~12–13px | 500 | 1.3 | ESTIMATED |
-| “Inicia sesión” | Manrope | ~22–26px | 700 | 1.2 | ESTIMATED |
-| Hint | Inter | ~13–14px | 400 | 1.45, muted | ESTIMATED |
-| Input text / placeholder | Inter | ~14–15px | 400 | — | ESTIMATED |
-| Recordarme / links / footer | Inter | ~13–14px | 400 / 600 links | — | ESTIMATED |
-| CTA | Inter | ~15–16px | 600 | — | ESTIMATED |
-| Divider | Inter | ~12px | 400 | muted | ESTIMATED |
-| Social labels | Inter | ~14px | 500 | — | ESTIMATED |
-| Lang selector | Inter | ~13–14px | 500 | — | ESTIMATED |
+| Element                     | Font                   | Size             | Weight          | Line Height                       | Status           |
+| --------------------------- | ---------------------- | ---------------- | --------------- | --------------------------------- | ---------------- |
+| Hero wordmark KONTI         | Manrope                | ~22–28px         | 700             | ~1.0, tracking amplio             | ESTIMATED        |
+| Hero tagline                | Inter o Manrope medium | ~11–13px         | 500             | 1.25, 2 líneas                    | ESTIMATED        |
+| Hero H1                     | Manrope                | ~36–46px desktop | 700             | ~1.1, tracking levemente negativo | ESTIMATED        |
+| Hero H1 emphasis            | Manrope                | igual H1         | 700             | color acento                      | KNOWN color role |
+| Hero sub                    | Inter                  | ~15–16px         | 400             | ~1.5                              | ESTIMATED        |
+| Feature title               | Inter                  | ~14–15px         | 600             | 1.25                              | ESTIMATED        |
+| Feature detail              | Inter                  | ~12–13px         | 400             | 1.35, opacidad menor              | ESTIMATED        |
+| Card wordmark               | Manrope                | ~28–32px         | 700             | 1.0, tracking amplio              | ESTIMATED        |
+| Card tagline                | Inter                  | ~12–13px         | 500             | 1.3                               | ESTIMATED        |
+| “Inicia sesión”             | Manrope                | ~22–26px         | 700             | 1.2                               | ESTIMATED        |
+| Hint                        | Inter                  | ~13–14px         | 400             | 1.45, muted                       | ESTIMATED        |
+| Input text / placeholder    | Inter                  | ~14–15px         | 400             | —                                 | ESTIMATED        |
+| Recordarme / links / footer | Inter                  | ~13–14px         | 400 / 600 links | —                                 | ESTIMATED        |
+| CTA                         | Inter                  | ~15–16px         | 600             | —                                 | ESTIMATED        |
+| Divider                     | Inter                  | ~12px            | 400             | muted                             | ESTIMATED        |
+| Social labels               | Inter                  | ~14px            | 500             | —                                 | ESTIMATED        |
+| Lang selector               | Inter                  | ~13–14px         | 500             | —                                 | ESTIMATED        |
 
 Copy **exacto** (KNOWN, mockup):
 
@@ -193,22 +193,22 @@ Copy **exacto** (KNOWN, mockup):
 
 Mapear al sistema; no crear hex nuevos. Verde de marca ≠ success.
 
-| Element | Token | Value | Status |
-|---|---|---|---|
-| Texto hero principal | `$color-text-on-primary` | `#FFFFFF` | KNOWN |
-| Énfasis H1, links, CTA fill, diagonal | `$color-accent` | `#19C3B1` | KNOWN visual; mapeo INFERRED (más cercano) |
-| Overlay hero | scrim / gradiente a `$color-ink` | `#0F172A` con alpha | ESTIMATED alpha |
-| Tagline/sub/features secondary on photo | blanco ~70–88% | — | ESTIMATED |
-| Panel / page behind card | `$color-canvas` | `#F7F9FA` | INFERRED (mockup blanco-frío) |
-| Card / inputs fill | `$color-surface` | `#FFFFFF` | KNOWN |
-| Wordmark card / títulos form | `$color-ink` / `$color-text-primary` | `#0F172A` | KNOWN |
-| Hint, placeholders, Recordarme, divider | `$color-text-secondary` | `#64748B` | INFERRED |
-| Bordes input / social | `$color-border` | `#E2E8F0` | INFERRED |
-| CTA texto | `$color-text-on-accent` | `#FFFFFF` | KNOWN |
-| Spot del isologo | `$color-brand-spot` | `#52B021` | KNOWN (marca) |
-| Petrol en diagonal (capa) | `$color-primary` | `#0F5B5B` | INFERRED (capa más oscura del mockup) |
-| Soft en shapes | `$color-primary-soft` / `#D1FAE5` | exist. | INFERRED (SVG actual) |
-| Error de validación | `$color-danger` | `#DC3E42` | NOT_DEFINED en mockup; token de sistema si se muestra error |
+| Element                                 | Token                                | Value               | Status                                                      |
+| --------------------------------------- | ------------------------------------ | ------------------- | ----------------------------------------------------------- |
+| Texto hero principal                    | `$color-text-on-primary`             | `#FFFFFF`           | KNOWN                                                       |
+| Énfasis H1, links, CTA fill, diagonal   | `$color-accent`                      | `#19C3B1`           | KNOWN visual; mapeo INFERRED (más cercano)                  |
+| Overlay hero                            | scrim / gradiente a `$color-ink`     | `#0F172A` con alpha | ESTIMATED alpha                                             |
+| Tagline/sub/features secondary on photo | blanco ~70–88%                       | —                   | ESTIMATED                                                   |
+| Panel / page behind card                | `$color-canvas`                      | `#F7F9FA`           | INFERRED (mockup blanco-frío)                               |
+| Card / inputs fill                      | `$color-surface`                     | `#FFFFFF`           | KNOWN                                                       |
+| Wordmark card / títulos form            | `$color-ink` / `$color-text-primary` | `#0F172A`           | KNOWN                                                       |
+| Hint, placeholders, Recordarme, divider | `$color-text-secondary`              | `#64748B`           | INFERRED                                                    |
+| Bordes input / social                   | `$color-border`                      | `#E2E8F0`           | INFERRED                                                    |
+| CTA texto                               | `$color-text-on-accent`              | `#FFFFFF`           | KNOWN                                                       |
+| Spot del isologo                        | `$color-brand-spot`                  | `#52B021`           | KNOWN (marca)                                               |
+| Petrol en diagonal (capa)               | `$color-primary`                     | `#0F5B5B`           | INFERRED (capa más oscura del mockup)                       |
+| Soft en shapes                          | `$color-primary-soft` / `#D1FAE5`    | exist.              | INFERRED (SVG actual)                                       |
+| Error de validación                     | `$color-danger`                      | `#DC3E42`           | NOT_DEFINED en mockup; token de sistema si se muestra error |
 
 ### DESIGN CONFLICT — rol del CTA
 
@@ -240,19 +240,19 @@ Escala: `$spacing-*` (múltiplos de 4). Valores de pantalla `ESTIMATED`.
 
 ## Dimensions
 
-| Item | Guidance | Status |
-|---|---|---|
-| Split width | Hero dominante ~2/3 | ESTIMATED |
-| Card max-width desktop | Contenido estrecho, ~360–400px | ESTIMATED |
-| Card radius | Grande; `$radius-2xl` (20px) es el tope del manual; el mockup puede leerse ~20–24px | ESTIMATED + posible tensión con radio 20px del sistema |
-| Input height | ~44–48px, radio ~8–12px (`$radius-md` / `$radius-lg`) | ESTIMATED |
-| CTA height | ~48px, **pill** (`$radius-pill`) — más redondo que los inputs | KNOWN shape; size ESTIMATED |
-| Social height | Similar a input, radio como input (no pill) | ESTIMATED |
-| Hero symbol | ~36–44px | ESTIMATED |
-| Card symbol desktop | Mayor que el del hero (~56–72px) | ESTIMATED |
-| Feature icon circle | ~32–36px diámetro, stroke fino claro | ESTIMATED |
-| Lang control | Compacto, chip/pill outline | ESTIMATED |
-| Touch targets | Playbook ≥ 40px | INFERRED (sistema, no mockup) |
+| Item                   | Guidance                                                                            | Status                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Split width            | Hero dominante ~2/3                                                                 | ESTIMATED                                              |
+| Card max-width desktop | Contenido estrecho, ~360–400px                                                      | ESTIMATED                                              |
+| Card radius            | Grande; `$radius-2xl` (20px) es el tope del manual; el mockup puede leerse ~20–24px | ESTIMATED + posible tensión con radio 20px del sistema |
+| Input height           | ~44–48px, radio ~8–12px (`$radius-md` / `$radius-lg`)                               | ESTIMATED                                              |
+| CTA height             | ~48px, **pill** (`$radius-pill`) — más redondo que los inputs                       | KNOWN shape; size ESTIMATED                            |
+| Social height          | Similar a input, radio como input (no pill)                                         | ESTIMATED                                              |
+| Hero symbol            | ~36–44px                                                                            | ESTIMATED                                              |
+| Card symbol desktop    | Mayor que el del hero (~56–72px)                                                    | ESTIMATED                                              |
+| Feature icon           | Glifo outline ~28px, sin contenedor (decisión de producto 2026-10-11)               | ESTIMATED tamaño; KNOWN sin círculo                    |
+| Lang control           | Compacto, chip/pill outline                                                         | ESTIMATED                                              |
+| Touch targets          | Playbook ≥ 40px                                                                     | INFERRED (sistema, no mockup)                          |
 
 Tensión radios: el manual dice 8px inputs / 12px cards / 20px especiales. El mockup usa card muy redondeada y CTA pill. Mapear: card → `$radius-2xl` (especial); CTA → `$radius-pill` (token existente); inputs → `$radius-md` o `$radius-lg` según se acerque más al PNG. No inventar un radio fuera de escala sin necesidad; si 20px no alcanza el look de la card, marcar implementación vs mockup para el auditor — no crear token nuevo en este análisis.
 
@@ -260,19 +260,19 @@ Sombra de la card: visible, media, hacia abajo. El manual prioriza border+fondo 
 
 ## Assets
 
-| Asset | Source | Usage | Status |
-|---|---|---|---|
-| Hero photo | `public/brand/login-hero.jpg` → `/brand/login-hero.jpg` | Fondo hero; `cover`, ancla hacia el vehículo/carretera | Path KNOWN (ASSETS.md). Correspondencia con el PNG `ESTIMATED` (hay que verificar crop: SUV negro, guardarraíl, bosque, amanecer). |
-| Shapes diagonal | `public/brand/login-shapes.svg` | Banda teal en la junta foto/panel | Archivo KNOWN. Fidelidad al PNG `ESTIMATED` / posible gap (el mockup es una diagonal más nítida y saturada). |
-| Symbol on-dark | `/brand/konti-symbol-on-dark.png` (también SVG) | Lockup hero desktop + móvil | KNOWN |
-| Symbol on-light | `/brand/konti-symbol.png` | Lockup card desktop | KNOWN |
-| Wordmark | Texto “KONTI” (no imagen de lockup completo) | Junto al símbolo | KNOWN (el mockup es símbolo + texto, no PNG horizontal entero) |
-| Photo campaign ref | `design-system/assets/Amanecer alpino junto al lago.png` | Referencia de marca, **no** runtime | KNOWN docs |
-| Google / Microsoft marks | Logos de marca de proveedor (inline SVG actual) | Botones sociales | KNOWN necesidad; asset concreto = implementación existente |
-| Feature icons | Outline car, document, two-cars, bell, **dentro de círculo** | Solo desktop | KNOWN estilo; set exacto `INFERRED` (Material `directions_car`, `description`, `groups` vs `directions_car` flota, `notifications_none`). El mockup de flota es **dos vehículos**, no grupo de personas. |
-| Language globe | Icono outline globo + chevron | Desktop | KNOWN |
-| Mail / lock / eye | Outline en inputs | Ambas vistas | KNOWN |
-| Arrow CTA | Flecha hacia la derecha | CTA | KNOWN |
+| Asset                    | Source                                                   | Usage                                                  | Status                                                                                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero photo               | `public/brand/login-hero.jpg` → `/brand/login-hero.jpg`  | Fondo hero; `cover`, ancla hacia el vehículo/carretera | Path KNOWN (ASSETS.md). Correspondencia con el PNG `ESTIMATED` (hay que verificar crop: SUV negro, guardarraíl, bosque, amanecer).                                                                              |
+| Shapes diagonal          | `public/brand/login-shapes.svg`                          | Banda teal en la junta foto/panel                      | Archivo KNOWN. Fidelidad al PNG `ESTIMATED` / posible gap (el mockup es una diagonal más nítida y saturada).                                                                                                    |
+| Symbol on-dark           | `/brand/konti-symbol-on-dark.png` (también SVG)          | Lockup hero desktop + móvil                            | KNOWN                                                                                                                                                                                                           |
+| Symbol on-light          | `/brand/konti-symbol.png`                                | Lockup card desktop                                    | KNOWN                                                                                                                                                                                                           |
+| Wordmark                 | Texto “KONTI” (no imagen de lockup completo)             | Junto al símbolo                                       | KNOWN (el mockup es símbolo + texto, no PNG horizontal entero)                                                                                                                                                  |
+| Photo campaign ref       | `design-system/assets/Amanecer alpino junto al lago.png` | Referencia de marca, **no** runtime                    | KNOWN docs                                                                                                                                                                                                      |
+| Google / Microsoft marks | Logos de marca de proveedor (inline SVG actual)          | Botones sociales                                       | KNOWN necesidad; asset concreto = implementación existente                                                                                                                                                      |
+| Feature icons            | Outline car, document, two-cars, bell, **sin círculo**   | Solo desktop                                           | SVG en `public/icons/login/` (`car`, `document`, `fleet`, `bell`), vía `mat-icon` + `MatIconRegistry`. El de flota es **dos vehículos**, no grupo de personas. Sin círculo por decisión de producto 2026-10-11. |
+| Language globe           | Icono outline globo + chevron                            | Desktop                                                | KNOWN                                                                                                                                                                                                           |
+| Mail / lock / eye        | Outline en inputs                                        | Ambas vistas                                           | KNOWN                                                                                                                                                                                                           |
+| Arrow CTA                | Flecha hacia la derecha                                  | CTA                                                    | KNOWN                                                                                                                                                                                                           |
 
 `MISSING_ASSET`: ninguno de marca obligatorio si se usan los paths de `ASSETS.md`. Verificar en implementación que `login-hero.jpg` y PNGs del símbolo existen (confirmado en disco).
 
@@ -280,50 +280,50 @@ No sustituir la foto por otra sin aprobación.
 
 ## States
 
-| State | Spec |
-|---|---|
-| Default | Mockup desktop: campos vacíos con placeholder; Recordarme **desmarcado**; CTA enabled. Mockup móvil: Recordarme **marcado**. |
-| Hover | `NOT_DEFINED` en mockup. Playbook: 150–250 ms. No especificar color de hover como requisito del diseño aprobado. |
-| Focus | `NOT_DEFINED` en mockup. Sistema: anillo `$color-primary` / `$color-primary-soft` es implementación actual, no el PNG. |
-| Active / pressed | `NOT_DEFINED`. |
-| Disabled | `NOT_DEFINED` en mockup. |
-| Loading | `NOT_DEFINED` en mockup. Playbook: spinner en el botón en mutación corta. Copy actual “Entrando…” es de código, no del PNG. |
-| Error de campo | `NOT_DEFINED` en mockup. Playbook + implementación: mensaje bajo el campo en español. |
-| Error de auth | `NOT_DEFINED` en mockup. |
-| Success | N/A (navega fuera). |
-| Empty | N/A. |
-| Password visible | Icono de ojo presente; estado “texto visible” `NOT_DEFINED` visualmente (solo el control). |
-| Lang open | `NOT_DEFINED`. |
+| State                     | Spec                                                                                                                                                             |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default                   | Mockup desktop: campos vacíos con placeholder; Recordarme **desmarcado**; CTA enabled. Mockup móvil: Recordarme **marcado**.                                     |
+| Hover                     | `NOT_DEFINED` en mockup. Playbook: 150–250 ms. No especificar color de hover como requisito del diseño aprobado.                                                 |
+| Focus                     | `NOT_DEFINED` en mockup. Sistema: anillo `$color-primary` / `$color-primary-soft` es implementación actual, no el PNG.                                           |
+| Active / pressed          | `NOT_DEFINED`.                                                                                                                                                   |
+| Disabled                  | `NOT_DEFINED` en mockup.                                                                                                                                         |
+| Loading                   | `NOT_DEFINED` en mockup. Playbook: spinner en el botón en mutación corta. Copy actual “Entrando…” es de código, no del PNG.                                      |
+| Error de campo            | `NOT_DEFINED` en mockup. Playbook + implementación: mensaje bajo el campo en español.                                                                            |
+| Error de auth             | `NOT_DEFINED` en mockup.                                                                                                                                         |
+| Success                   | N/A (navega fuera).                                                                                                                                              |
+| Empty                     | N/A.                                                                                                                                                             |
+| Password visible          | Icono de ojo presente; estado “texto visible” `NOT_DEFINED` visualmente (solo el control).                                                                       |
+| Lang open                 | `NOT_DEFINED`.                                                                                                                                                   |
 | Social / forgot / contact | En código actual: mensaje “próximamente”. Comportamiento de negocio **no** está en el mockup (`NOT_DEFINED` como flujo). Visual: los controles sí deben existir. |
 
 ## Interactions
 
 Solo lo respaldado:
 
-| Control | Evidence | Behavior to specify |
-|---|---|---|
-| Submit | Mockup (botón) + implementación | Enviar correo/contraseña. Destino post-login = implementación (`/app/dashboard`), no el PNG. |
-| Toggle password | Mockup (ojo) + código | Mostrar/ocultar. |
-| Recordarme | Mockup (checkbox) | Control visible. Persistencia real `UNKNOWN` / código existente. |
-| ¿Olvidaste tu contraseña? | Mockup (link) | Visible. Destino `NOT_DEFINED` en diseño (código: stub). |
-| Google / Microsoft | Mockup (botones) | Visibles. Auth real `NOT_DEFINED` (código: stub). |
-| Contáctanos | Mockup (link) | Visible. Destino `NOT_DEFINED` (código: stub). |
-| Español | Mockup desktop | Visible. Cambio de idioma `NOT_DEFINED`. |
-| Features / hero | Mockup | Estáticos, no son navegación. |
+| Control                   | Evidence                        | Behavior to specify                                                                          |
+| ------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------- |
+| Submit                    | Mockup (botón) + implementación | Enviar correo/contraseña. Destino post-login = implementación (`/app/dashboard`), no el PNG. |
+| Toggle password           | Mockup (ojo) + código           | Mostrar/ocultar.                                                                             |
+| Recordarme                | Mockup (checkbox)               | Control visible. Persistencia real `UNKNOWN` / código existente.                             |
+| ¿Olvidaste tu contraseña? | Mockup (link)                   | Visible. Destino `NOT_DEFINED` en diseño (código: stub).                                     |
+| Google / Microsoft        | Mockup (botones)                | Visibles. Auth real `NOT_DEFINED` (código: stub).                                            |
+| Contáctanos               | Mockup (link)                   | Visible. Destino `NOT_DEFINED` (código: stub).                                               |
+| Español                   | Mockup desktop                  | Visible. Cambio de idioma `NOT_DEFINED`.                                                     |
+| Features / hero           | Mockup                          | Estáticos, no son navegación.                                                                |
 
 No inventar registro self-serve: el copy dice contactar, no “Crear cuenta”.
 
 ## Responsive behavior (evidenciado)
 
-| Cambio | Desktop | Mobile | Status |
-|---|---|---|---|
-| Estructura | Split horizontal | Stack: foto / sheet | KNOWN |
-| H1 + sub + features | Visibles | Ocultos | KNOWN |
-| Lockup | Hero + card | Solo sobre la foto | KNOWN |
-| Idioma | Visible | Oculto | KNOWN |
-| Card radius | Todas las esquinas | Solo superiores; full-width | KNOWN |
-| Social | 2 columnas | 2 columnas en el mockup (no stacked) | KNOWN (el código actual apila a `420px` — diverge si el viewport del PNG cabe en 2 cols) |
-| Form row | checkbox \| link en una fila | misma fila en el PNG | KNOWN |
+| Cambio              | Desktop                      | Mobile                               | Status                                                                                   |
+| ------------------- | ---------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Estructura          | Split horizontal             | Stack: foto / sheet                  | KNOWN                                                                                    |
+| H1 + sub + features | Visibles                     | Ocultos                              | KNOWN                                                                                    |
+| Lockup              | Hero + card                  | Solo sobre la foto                   | KNOWN                                                                                    |
+| Idioma              | Visible                      | Oculto                               | KNOWN                                                                                    |
+| Card radius         | Todas las esquinas           | Solo superiores; full-width          | KNOWN                                                                                    |
+| Social              | 2 columnas                   | 2 columnas en el mockup (no stacked) | KNOWN (el código actual apila a `420px` — diverge si el viewport del PNG cabe en 2 cols) |
+| Form row            | checkbox \| link en una fila | misma fila en el PNG                 | KNOWN                                                                                    |
 
 Tablet: `NOT_DEFINED`.
 
@@ -337,7 +337,7 @@ Tablet: `NOT_DEFINED`.
 - Lockup on-dark en hero (desktop y móvil).
 - Lockup on-light **solo en card desktop**; ausente en card móvil.
 - Titular con énfasis acento “en un solo lugar.”
-- Cuatro features solo en desktop, con icono circular.
+- Cuatro features solo en desktop, con glifo outline sin círculo.
 - Card blanca elevada; CTA pill acento + flecha.
 - Ausencia de hint de credenciales demo.
 - Stack móvil foto + sheet; sin idioma, sin marketing copy.
@@ -461,7 +461,7 @@ Critical fidelity:
 - Desktop card lockup vs mobile photo lockup
 - Hide marketing block and language on mobile
 - Accent pill CTA, left-aligned form heading
-- Feature circular outline icons; fleet = vehicles not people
+- Feature outline icons without circle (~28px); fleet = vehicles not people
 - Remove demo credentials from the approved UI
 
 Open decisions:

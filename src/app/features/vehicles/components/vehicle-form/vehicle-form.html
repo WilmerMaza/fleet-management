@@ -1,0 +1,72 @@
+<div class="card create-card">
+  <form class="vehicle-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (alertMessage(); as message) {
+      <div class="form-alert" role="alert">
+        <p>{{ message }}</p>
+      </div>
+    }
+
+    @for (section of sections; track section.id) {
+      <section class="form-section" [attr.aria-labelledby]="sectionTitleId(section.id)">
+        <header class="form-section-header">
+          <h2 class="form-section-title" [id]="sectionTitleId(section.id)">{{ section.title }}</h2>
+          <p class="form-section-description">{{ section.description }}</p>
+        </header>
+        <div class="form-section-body">
+          <div class="form-fields">
+            @for (field of fieldsOf(section.id); track field.name) {
+              <div class="form-field">
+                <label class="fleet-field-label" [for]="field.id">
+                  {{ field.label }}
+                  @if (field.required) {
+                    <span class="required-mark" aria-hidden="true"> *</span>
+                  }
+                </label>
+                @if (field.control === 'select') {
+                  <select [id]="field.id" [formControlName]="field.name" aria-required="true">
+                    <option value="">Seleccione…</option>
+                    @for (customer of customers(); track customer.id) {
+                      <option [value]="customer.id">{{ customerName(customer) }}</option>
+                    }
+                  </select>
+                } @else {
+                  <input
+                    [id]="field.id"
+                    [type]="field.inputType ?? 'text'"
+                    [formControlName]="field.name"
+                    [attr.aria-required]="field.required ? 'true' : null"
+                  />
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <div class="form-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="cancel()"
+      >
+        Cancelar
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        [class.is-saving]="saving()"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+          Guardando…
+        } @else {
+          {{ submitLabel() }}
+        }
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,119 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <app-customer-load-error [message]="message" (retry)="retry()" />
+} @else if (customer(); as c) {
+  <!-- Región: Cabecera (nombre + estado; tipo · documento; secundaria y primaria al final) -->
+  <fleet-page-header [title]="title()" [description]="description()">
+    <fleet-badge fleetHeaderMeta [label]="statusLabel()" [tone]="statusTone()" />
+    @if (canWrite()) {
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="statusPending()"
+        [attr.aria-busy]="statusPending() ? 'true' : null"
+        (click)="toggleStatus()"
+      >
+        {{ statusActionLabel() }}
+      </button>
+      <a mat-flat-button [routerLink]="editPath()">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">edit</mat-icon>
+        Editar
+      </a>
+    }
+  </fleet-page-header>
+
+  <!-- Región: Datos del cliente (Identificación y Contacto) con el registro como pie -->
+  <section class="card detail-card" aria-label="Datos del cliente">
+    @for (group of groups(); track group.id) {
+      <div class="detail-group" role="group" [attr.aria-labelledby]="'customer-' + group.id">
+        <h2 class="detail-group-title" [id]="'customer-' + group.id">{{ group.title }}</h2>
+        <dl class="detail-list">
+          @for (field of group.fields; track field.label) {
+            <div class="detail-item" [class.detail-item-wide]="field.wide">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (field.value) {
+                  @if (field.href) {
+                    <a class="detail-link" [href]="field.href">{{ field.value }}</a>
+                  } @else {
+                    {{ field.value }}
+                  }
+                } @else {
+                  <span class="detail-empty" aria-hidden="true">—</span>
+                  <span class="visually-hidden">Sin registrar</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+
+    <footer class="detail-record">
+      <span>
+        Creado el
+        <time class="tabular-nums" [attr.datetime]="c.createdAt">{{
+          c.createdAt | date: dateTimeFormat
+        }}</time>
+      </span>
+      <span class="detail-record-separator" aria-hidden="true">·</span>
+      <span>
+        Última actualización
+        <time class="tabular-nums" [attr.datetime]="c.updatedAt">{{
+          c.updatedAt | date: dateTimeFormat
+        }}</time>
+      </span>
+    </footer>
+  </section>
+
+  <!-- Región: Vehículos del cliente (relación Vehicle.customerId, DC-3) -->
+  <section class="detail-vehicles" aria-labelledby="customer-vehicles-title">
+    <header class="detail-vehicles-header">
+      <h2 id="customer-vehicles-title" class="detail-section-title">Vehículos</h2>
+      @if (vehiclesSummary(); as summary) {
+        <span class="detail-vehicles-count">{{ summary }}</span>
+      }
+    </header>
+
+    <div class="detail-vehicles-results" [attr.aria-busy]="vehiclesLoading()">
+      @if (vehiclesReloading() && !vehiclesError()) {
+        <mat-progress-bar
+          class="reload-bar"
+          mode="indeterminate"
+          aria-label="Actualizando vehículos"
+        />
+      }
+
+      @if (vehiclesError(); as message) {
+        <fleet-error-state
+          title="No se pudieron cargar los vehículos"
+          [message]="message"
+          (retry)="retryVehicles()"
+        />
+      } @else if (vehicles(); as page) {
+        @if (page.items.length === 0) {
+          <fleet-empty-state
+            icon="directions_car"
+            title="Sin vehículos"
+            description="Este cliente no tiene vehículos registrados."
+          />
+        } @else {
+          <fleet-table
+            [columns]="vehicleColumns()"
+            [data]="page.items"
+            [total]="page.total"
+            [pageSize]="page.pageSize"
+            [pageIndex]="page.page - 1"
+            [showPaginator]="vehiclesShowPaginator()"
+            [hidePageSize]="true"
+            [rowLabel]="vehicleRowLabel"
+            (pageChange)="onVehiclesPage($event)"
+          />
+        }
+      } @else {
+        <fleet-skeleton variant="table" [rows]="3" />
+      }
+    </div>
+  </section>
+}

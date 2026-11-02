@@ -1,0 +1,71 @@
+// Especificación única de control KONTI (IT-4, CL-4, D3): input, select y
+// textarea comparten alto, radio, borde y estados. La consumen la regla global
+// de styles.scss y cualquier componente que pinte un control propio.
+@use 'sass:meta';
+@use 'sass:string';
+@use 'colors' as *;
+@use 'spacing' as *;
+@use 'radius' as *;
+@use 'motion' as *;
+@use 'focus' as *;
+
+$control-height: $spacing-3xl;
+$control-padding-x: $spacing-sm;
+$control-chevron-space: $spacing-3xl;
+
+// Chevron del select generado desde el token: sin hex fuera de _colors.scss.
+$_chevron-color: string.slice(meta.inspect($color-neutral-text), 2);
+$control-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23#{$_chevron-color}' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+
+@mixin control-field {
+  min-height: $control-height;
+  padding: 0 $control-padding-x;
+  border: 1px solid $color-control-border;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  color: $color-text-primary;
+  transition:
+    border-color $motion-fast $easing-standard,
+    box-shadow $motion-fast $easing-standard;
+
+  &::placeholder {
+    color: $color-text-secondary;
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: $color-control-border-hover;
+  }
+
+  // Borde + 1 px de sombra = anillo de 2 px en $color-focus-ring (≥ 3:1).
+  &:focus {
+    outline: none;
+    border-color: $color-control-border-focus;
+    box-shadow: 0 0 0 1px $color-focus-ring;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-control-border-invalid;
+  }
+
+  &:disabled {
+    border-color: $color-border-strong;
+    background-color: $color-surface-muted;
+    color: $color-text-secondary;
+    cursor: not-allowed;
+  }
+}
+
+@mixin control-select {
+  appearance: none;
+  padding-right: $control-chevron-space;
+  background-image: $control-select-chevron;
+  background-repeat: no-repeat;
+  background-position: right $control-padding-x center;
+  cursor: pointer;
+}
+
+@mixin control-textarea {
+  padding-block: $spacing-xs;
+  resize: vertical;
+}

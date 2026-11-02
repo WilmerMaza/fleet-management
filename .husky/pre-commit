@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+# 1) ESLint + Prettier solo sobre archivos staged
+npx lint-staged
+
+# 2) Actualizar y validar mapa de código; re-stage docs/codebase
+node tools/git-hooks/pre-commit-code-map.mjs

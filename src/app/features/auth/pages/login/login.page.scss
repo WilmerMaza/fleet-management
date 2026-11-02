@@ -1,0 +1,190 @@
+// Layout de página del Login: grid split, capas decorativas, panel y card.
+// Los estilos de cada bloque viven en su componente (components/*).
+
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+@use 'styles/motion' as *;
+@use '../../styles/login-shared' as login;
+
+// Geometría desktop: la foto termina en el borde izquierdo de la card para que
+// el SUV (anclado a la derecha de la foto) no quede bajo la banda ni la card.
+$login-panel-width: max(25rem, 36%);
+$login-card-width: clamp(22.5rem, 28vw, 25rem);
+$login-panel-gutter: $spacing-lg;
+$login-media-width: calc(100% - #{$login-panel-gutter} - #{$login-card-width} + #{$spacing-md});
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $login-panel-width;
+  align-items: stretch;
+  overflow: hidden;
+  background: $color-canvas;
+}
+
+// --- Capas decorativas ---
+
+.stage-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: $login-media-width;
+  z-index: 0;
+  background: url('/brand/login-hero.jpg') 100% center / cover no-repeat;
+  pointer-events: none;
+}
+
+.stage-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: $login-media-width;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba($color-ink, 0.82) 0%,
+    rgba($color-ink, 0.58) 32%,
+    rgba($color-ink, 0.18) 58%,
+    rgba($color-ink, 0) 78%
+  );
+}
+
+.stage-shapes {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(#{$login-panel-gutter} + #{$login-card-width} + 9rem);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-shapes-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+// --- Panel de autenticación ---
+
+.panel {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  // Franja superior reservada al selector de idioma: la card nunca lo solapa.
+  padding: calc(#{$spacing-lg} + #{login.$lang-band} + #{$spacing-md}) $login-panel-gutter
+    $spacing-xl;
+  background: transparent;
+}
+
+.panel-lang {
+  position: absolute;
+  top: $spacing-lg;
+  right: $login-panel-gutter;
+  z-index: 5;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: $login-card-width;
+  max-width: 100%;
+  display: grid;
+  gap: $spacing-md;
+  background: $color-surface;
+  border-radius: $radius-2xl;
+  box-shadow: $elevation-3;
+  padding: $spacing-2xl $spacing-xl $spacing-xl;
+  animation: login-card-in $motion-base $easing-standard both;
+}
+
+@keyframes login-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-brand {
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto $spacing-xs;
+}
+
+.footer-text {
+  margin: 0.15rem 0 0;
+  text-align: center;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.text-link {
+  @include login.text-link;
+}
+
+// --- Móvil: foto arriba + sheet ---
+
+@include login.stacked {
+  .login-page {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40vh auto;
+  }
+
+  .stage-media,
+  .stage-overlay {
+    width: 100%;
+    height: 42%;
+    bottom: auto;
+  }
+
+  .stage-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba($color-ink, 0.55) 0%,
+      rgba($color-ink, 0.22) 55%,
+      rgba($color-ink, 0) 100%
+    );
+  }
+
+  .stage-media {
+    background-position: 72% center;
+  }
+
+  .stage-shapes,
+  .panel-lang,
+  .card-brand {
+    display: none;
+  }
+
+  .panel {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    margin-top: -1.75rem;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: none;
+    border-radius: $radius-2xl $radius-2xl 0 0;
+    min-height: calc(60vh + 1.75rem);
+    padding: $spacing-xl $spacing-lg $spacing-2xl;
+  }
+}

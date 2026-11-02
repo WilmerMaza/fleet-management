@@ -1,5 +1,9 @@
 /**
  * Host de toasts — montar una vez en el shell.
+ *
+ * Texto siempre en `$color-text-primary` (AA sobre cualquier fondo *-soft);
+ * el tono se comunica con fondo y borde semánticos (D3) además del mensaje.
+ * El botón de cerrar no usa opacidad para mantener su contraste.
  */
 import { Component, inject } from '@angular/core';
 import { FleetToastService } from './fleet-toast.service';
@@ -49,6 +53,7 @@ import { FleetToastService } from './fleet-toast.service';
       background: $color-surface;
       border: 1px solid $color-border;
       box-shadow: $elevation-2;
+      color: $color-text-primary;
       font-size: $font-size-sm;
       animation: toast-in $motion-base $easing-standard;
     }
@@ -64,17 +69,23 @@ import { FleetToastService } from './fleet-toast.service';
     }
 
     .tone-info {
-      border-color: color-mix(in srgb, $color-primary 30%, $color-border);
+      border-color: color-mix(in srgb, $color-info 30%, $color-border);
     }
 
     .dismiss {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: $spacing-xl;
+      min-height: $spacing-xl;
       border: none;
+      border-radius: $radius-sm;
       background: transparent;
       cursor: pointer;
       font-size: 1.1rem;
       line-height: 1;
-      color: inherit;
-      opacity: 0.7;
+      color: $color-neutral-text;
       padding: 0;
     }
 

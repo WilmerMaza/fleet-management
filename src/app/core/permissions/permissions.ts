@@ -26,6 +26,17 @@ export const FleetPermission = {
   ServiceCatalogWrite: 'service_catalog.write',
   OrdersWrite: 'orders.write',
   OrdersComplete: 'orders.complete',
+  /** Registrar la decisión del cliente sobre un servicio agregado en ejecución. */
+  OrdersAuthorize: 'orders.authorize',
+  NavSales: 'nav.sales',
+  SalesCreate: 'sales.create',
+  SalesDraftWrite: 'sales.draft.write',
+  SalesConfirm: 'sales.confirm',
+  SalesPriceOverride: 'sales.price.override',
+  SalesDiscount: 'sales.discount',
+  SalesPayment: 'sales.payment.write',
+  SalesCancel: 'sales.cancel',
+  SalesSensitive: 'sales.sensitive.read',
   InventoryWrite: 'inventory.write',
   UsersAdmin: 'users.admin',
 } as const;

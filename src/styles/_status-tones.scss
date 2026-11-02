@@ -1,0 +1,57 @@
+// Tonos de estado KONTI (D3, D11): un único mapa para `.badge` global,
+// `fleet-badge` y los chips de `fleet-table`. Texto *-text sobre *-soft (AA);
+// el borde usa el relleno semántico (≈ 40 %) para que el chip conserve su
+// contorno sobre el hover de fila (canvas) y sobre surface-muted.
+@use 'sass:map';
+@use 'colors' as *;
+@use 'radius' as *;
+@use 'typography' as *;
+
+$status-tones: (
+  ok: (
+    background: $color-success-soft,
+    text: $color-success-text,
+    border: color-mix(in srgb, $color-success 40%, transparent),
+  ),
+  warn: (
+    background: $color-warning-soft,
+    text: $color-warning-text,
+    border: color-mix(in srgb, $color-warning 45%, transparent),
+  ),
+  danger: (
+    background: $color-danger-soft,
+    text: $color-danger-text,
+    border: color-mix(in srgb, $color-danger 38%, transparent),
+  ),
+  info: (
+    background: $color-info-soft,
+    text: $color-info-text,
+    border: color-mix(in srgb, $color-info 38%, transparent),
+  ),
+  neutral: (
+    background: $color-neutral-soft,
+    text: $color-neutral-text,
+    border: $color-border,
+  ),
+);
+
+@mixin status-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: 1.35;
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+@mixin status-tone($name) {
+  $tone: map.get($status-tones, $name);
+  background: map.get($tone, background);
+  color: map.get($tone, text);
+  border-color: map.get($tone, border);
+}

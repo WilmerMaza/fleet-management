@@ -2,34 +2,81 @@
  * Tabla densa config-driven sobre MatTable.
  *
  * Material aporta a11y/paginación; estilos Fleet definen la identidad.
+ *
+ * Los anchos mínimos por columna (`FleetTableColumn.minWidth`) y
+ * `hidePageSize` son opcionales: sin ellos la tabla conserva el layout fijo al
+ * 100 % y el selector de tamaño de página que usan todas las pantallas.
+ *
+ * Navegación desde filas (DECISIONS.md n.º 22, opción A): la vía accesible es
+ * el enlace de la celda principal (`FleetTableColumn.link`). `clickableRows`
+ * solo añade el clic de ratón en toda la fila; la fila no es foco ni botón,
+ * porque contiene otros controles (enlace, acciones) y un `role="button"` no
+ * puede anidarlos (WCAG 4.1.2).
+ *
+ * Los textos en español del paginador se proveen aquí y no en `app.config.ts`:
+ * así `MatPaginatorIntl` no entra en el bundle inicial.
+ *
+ * Acciones de fila: `rowLabel` nombra el menú por fila ("Acciones de Juan
+ * Pérez") y `focusRowActions()` devuelve el foco a su disparador cuando una
+ * acción abre un diálogo desde `mat-menu` (el ítem se destruye al cerrarse y
+ * MatDialog no puede restaurar el foco solo). Si `FleetTableAction.icon` está
+ * definido, se pinta un `mat-icon` decorativo (`aria-hidden`) junto a la
+ * etiqueta visible.
+ *
+ * `FleetTableColumn.sticky` fija columnas al scroll horizontal (`start` /
+ * `end`). La sombra del borde solo aparece al desplazar.
+ *
+ * Texto recortado: `fleetOverflowTooltip` muestra el valor completo al pasar
+ * el puntero, solo si la celda desborda.
+ *
+ * Orden: solo columnas con `ord`. La tabla no reordena `data`; emite
+ * `sortChange` para que el repositorio ordene el conjunto y pagine.
  */
 import { NgClass } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
+import { RouterLink } from '@angular/router';
+import { FleetOverflowTooltipDirective } from './fleet-overflow-tooltip';
+import { provideFleetPaginatorIntl } from './fleet-paginator-intl';
 import {
   FleetTableAction,
   FleetTableColumn,
+  FleetTableLinkCommands,
   FleetTablePageEvent,
+  FleetTableSortDir,
+  FleetTableSortEvent,
+  fleetTableSortField,
 } from './fleet-table.models';
+
+/**
+ * Mínimo de la columna Acciones: la cabecera "Acciones" (12 px) más el padding
+ * de celda (2 × 16 px) necesita ≈ 86 px; con menos se trunca a "Acci…".
+ */
+const FLEET_TABLE_ACTIONS_MIN_WIDTH = '6rem';
 
 @Component({
   selector: 'fleet-table',
   imports: [
     NgClass,
+    RouterLink,
     MatTableModule,
     MatPaginatorModule,
     MatMenuModule,
     MatButtonModule,
     MatIconModule,
+    FleetOverflowTooltipDirective,
   ],
+  providers: [provideFleetPaginatorIntl()],
   templateUrl: './fleet-table.html',
   styleUrl: './fleet-table.scss',
 })
 export class FleetTableComponent<T extends object = Record<string, unknown>> {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   readonly columns = input.required<FleetTableColumn<T>[]>();
   readonly data = input.required<T[]>();
   readonly actions = input<FleetTableAction<T>[]>([]);
@@ -38,12 +85,48 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
   readonly pageIndex = input(0);
   readonly trackByKey = input<keyof T | string>('id');
   readonly showPaginator = input(true);
-  /** When true, rows are keyboard-focusable and emit rowClick on Enter/Space. */
+  /** Oculta el selector "Elementos por página" cuando el tamaño lo fija el servidor. */
+  readonly hidePageSize = input(false);
+  /** Tamaños del selector; por defecto el de Material histórico de la tabla. */
+  readonly pageSizeOptions = input<readonly number[]>([5, 10, 25, 50]);
+  /**
+   * Atajo de ratón: clic en cualquier punto de la fila emite `rowClick`.
+   * El acceso por teclado debe darlo un enlace (`FleetTableColumn.link`) o una
+   * acción de fila con el mismo destino.
+   */
   readonly clickableRows = input(false);
+  /** Nombre visible de la fila para el `aria-label` de su menú de acciones. */
+  readonly rowLabel = input<((row: T) => string) | null>(null);
+  /** Hay desplazamiento horizontal: la sombra de sticky solo se pinta entonces. */
+  readonly scrolledStart = signal(false);
+  readonly scrolledEnd = signal(false);
+
+  /** Suma de los `minWidth` declarados, o `null` para no alterar el layout. */
+  readonly tableMinWidth = computed(() => {
+    const widths = this.columns()
+      .map((c) => c.minWidth)
+      .filter((w): w is string => !!w);
+    if (!widths.length) {
+      return null;
+    }
+    if (this.actions().length) {
+      widths.push(FLEET_TABLE_ACTIONS_MIN_WIDTH);
+    }
+    return `calc(${widths.join(' + ')})`;
+  });
+
+  /** Ancho de la columna Acciones: solo cuando la tabla usa anchos mínimos. */
+  readonly actionsColumnWidth = computed(() =>
+    this.tableMinWidth() ? FLEET_TABLE_ACTIONS_MIN_WIDTH : null,
+  );
 
   readonly actionClick = output<{ action: FleetTableAction<T>; row: T }>();
   readonly pageChange = output<FleetTablePageEvent>();
   readonly rowClick = output<T>();
+  /** Orden activo del conjunto (lo pinta la cabecera; no se aplica a `data`). */
+  readonly sortBy = input<string | null>(null);
+  readonly sortDir = input<FleetTableSortDir>('asc');
+  readonly sortChange = output<FleetTableSortEvent>();
 
   displayedColumns(): string[] {
     const keys = this.columns().map((c) => c.key);
@@ -60,22 +143,49 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
     return (row as Record<string, unknown>)[col.key];
   }
 
+  cellLink(row: T, col: FleetTableColumn<T>): FleetTableLinkCommands | null {
+    return col.link?.(row) ?? null;
+  }
+
+  cellTooltip(row: T, col: FleetTableColumn<T>): string {
+    const value = this.cellValue(row, col);
+    if (value == null) {
+      return '';
+    }
+    const text = String(value).trim();
+    return text === '—' ? '' : text;
+  }
+
   visibleActions(row: T): FleetTableAction<T>[] {
     return this.actions().filter((a) => (a.visible ? a.visible(row) : true));
   }
 
-  onRowActivate(row: T): void {
-    if (this.clickableRows()) {
-      this.rowClick.emit(row);
-    }
+  rowKey(row: T): string {
+    return String((row as Record<string, unknown>)[this.trackByKey() as string] ?? '');
   }
 
-  onRowKeydown(event: KeyboardEvent, row: T): void {
-    if (!this.clickableRows()) {
-      return;
-    }
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
+  actionsTriggerLabel(row: T): string {
+    const label = this.rowLabel()?.(row);
+    return label ? `Acciones de ${label}` : 'Más acciones de la fila';
+  }
+
+  /** Enfoca el disparador de acciones de la fila `key`; `false` si la fila ya no está. */
+  focusRowActions(key: string): boolean {
+    const trigger = [
+      ...this.host.nativeElement.querySelectorAll<HTMLElement>('[data-row-actions]'),
+    ].find((el) => el.dataset['rowActions'] === key);
+    trigger?.focus();
+    return !!trigger;
+  }
+
+  onTableScroll(event: Event): void {
+    const el = event.currentTarget as HTMLElement;
+    this.scrolledStart.set(el.scrollLeft > 1);
+    this.scrolledEnd.set(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  }
+
+  onRowActivate(row: T): void {
+    if (this.clickableRows()) {
       this.rowClick.emit(row);
     }
   }
@@ -85,5 +195,41 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
       pageIndex: event.pageIndex,
       pageSize: event.pageSize,
     });
+  }
+
+  sortField(column: FleetTableColumn<T>): string | null {
+    return fleetTableSortField(column);
+  }
+
+  ariaSort(column: FleetTableColumn<T>): 'ascending' | 'descending' | 'none' | null {
+    const field = this.sortField(column);
+    if (!field) {
+      return null;
+    }
+    if (this.sortBy() !== field) {
+      return 'none';
+    }
+    return this.sortDir() === 'desc' ? 'descending' : 'ascending';
+  }
+
+  sortIcon(column: FleetTableColumn<T>): string {
+    const state = this.ariaSort(column);
+    if (state === 'ascending') {
+      return 'arrow_upward';
+    }
+    if (state === 'descending') {
+      return 'arrow_downward';
+    }
+    return 'unfold_more';
+  }
+
+  onSort(column: FleetTableColumn<T>): void {
+    const field = this.sortField(column);
+    if (!field) {
+      return;
+    }
+    const nextDir: FleetTableSortDir =
+      this.sortBy() === field && this.sortDir() === 'asc' ? 'desc' : 'asc';
+    this.sortChange.emit({ sortBy: field, sortDir: nextDir });
   }
 }

@@ -19,6 +19,7 @@ Plataforma de gestión y trazabilidad vehicular (Angular 22).
 - **Assets de marca (docs):** [`design-system/assets/`](design-system/assets/) · [`design-system/ASSETS.md`](design-system/ASSETS.md)
 - **Playbook UI:** [`docs/DESIGN_PLAYBOOK.md`](docs/DESIGN_PLAYBOOK.md)
 - **Agentes IA:** [`AGENTS.md`](AGENTS.md)
+- **Mapa de código (agentes):** [`docs/codebase/INDEX.md`](docs/codebase/INDEX.md)
 - **Plan de ejecución:** [`docs/PLAN_EJECUCION_COMPLETO.md`](docs/PLAN_EJECUCION_COMPLETO.md)
 - Modelo de dominio: [`docs/domain-model.md`](docs/domain-model.md)
 - Skills de diseño: [`docs/README-skills-diseno.md`](docs/README-skills-diseno.md)
@@ -31,6 +32,25 @@ nvm use 22
 npm install
 npm start
 ```
+
+### Mapa de arquitectura (agentes)
+
+```bash
+npm run code-map:bootstrap   # primer índice → docs/codebase/
+npm run code-map:update      # incremental
+npm run code-map:validate
+npm run test:code-map
+```
+
+### Lint, formato y pre-commit
+
+```bash
+npm run lint           # ESLint (src)
+npm run format:check   # Prettier
+npm run format         # Prettier --write
+```
+
+Husky corre en cada commit: ESLint + Prettier (staged) y actualiza el code-map.
 
 Abrir `http://localhost:4200`
 

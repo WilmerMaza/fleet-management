@@ -2,12 +2,12 @@
 
 Documento de ejecución técnica y funcional para completar **todo el sistema**.
 
-- **Producto:** Fleet Management  
-- **Repo frontend:** `/home/renlt367/wilmer/fleet-management`  
-- **Fuente funcional:** `plataforma_gestion_trazabilidad_vehicular.md`  
-- **Contratos API por dominio:** `docs/api-contracts/`  
-- **Modelo de dominio:** `docs/domain-model.md`  
-- **Enfoque actual:** frontend Angular con mocks; backend por implementar según este plan  
+- **Producto:** Fleet Management
+- **Repo frontend:** `/home/renlt367/wilmer/fleet-management`
+- **Fuente funcional:** `plataforma_gestion_trazabilidad_vehicular.md`
+- **Contratos API por dominio:** `docs/api-contracts/`
+- **Modelo de dominio:** `docs/domain-model.md`
+- **Enfoque actual:** frontend Angular con mocks; backend por implementar según este plan
 
 ---
 
@@ -17,14 +17,14 @@ Este archivo es la **guía de ejecución** para llegar de cero a plataforma comp
 
 Para cada fase encontrarás:
 
-1. Objetivo y resultado esperado  
-2. Qué ya está hecho en el frontend (mocks)  
-3. Qué falta en frontend  
-4. Qué debe hacer el backend (detalle)  
-5. Entidades / datos  
-6. Reglas de negocio  
-7. Criterios de aceptación  
-8. Dependencias  
+1. Objetivo y resultado esperado
+2. Qué ya está hecho en el frontend (mocks)
+3. Qué falta en frontend
+4. Qué debe hacer el backend (detalle)
+5. Entidades / datos
+6. Reglas de negocio
+7. Criterios de aceptación
+8. Dependencias
 
 **Orden obligatorio:** no saltar fases del núcleo (0–11) antes de estabilizar MVP 1.
 
@@ -36,13 +36,13 @@ No construir un sistema exclusivo de cambios de aceite.
 
 Construir una **Plataforma de Gestión y Trazabilidad Vehicular** cuya hoja de vida digital del vehículo concentre:
 
-- servicios y órdenes  
-- productos/inventario  
-- evidencias  
-- mantenimientos  
-- documentos (SOAT, RTM, seguros, impuestos)  
-- alertas/notificaciones  
-- flotas y portales  
+- servicios y órdenes
+- productos/inventario
+- evidencias
+- mantenimientos
+- documentos (SOAT, RTM, seguros, impuestos)
+- alertas/notificaciones
+- flotas y portales
 
 El cambio de aceite es el **primer caso de uso**, no el núcleo de datos.
 
@@ -54,43 +54,96 @@ Cliente → Vehículo/Flota → Orden/Servicio → Evidencias → Historial → 
 
 ### Principios de arquitectura
 
-| # | Principio | Implicación |
-|---|---|---|
-| 1 | Modularidad | Cada dominio es módulo independiente |
-| 2 | Núcleo genérico de servicios | No existe tabla `oil_changes` |
-| 3 | Multiempresa desde el inicio | Todo operativo lleva `business_id` |
-| 4 | Evidencias transversales | Polymórficas por entidad |
-| 5 | Mantenimiento por reglas | km / tiempo / lo que ocurra primero / custom |
-| 6 | Auditoría | Quién hizo qué, cuándo |
-| 7 | Crecimiento sin romper núcleo | SOAT/llantas/baterías reutilizan componentes |
+| #   | Principio                     | Implicación                                  |
+| --- | ----------------------------- | -------------------------------------------- |
+| 1   | Modularidad                   | Cada dominio es módulo independiente         |
+| 2   | Núcleo genérico de servicios  | No existe tabla `oil_changes`                |
+| 3   | Multiempresa desde el inicio  | Todo operativo lleva `business_id`           |
+| 4   | Evidencias transversales      | Polymórficas por entidad                     |
+| 5   | Mantenimiento por reglas      | km / tiempo / lo que ocurra primero / custom |
+| 6   | Auditoría                     | Quién hizo qué, cuándo                       |
+| 7   | Crecimiento sin romper núcleo | SOAT/llantas/baterías reutilizan componentes |
 
 ---
 
 ## 2. Estado actual del proyecto (baseline)
 
-### Hecho en frontend (mocks)
+> **Snapshot:** 2026-10-27 · Fuente: código en `src/app` + `design-system/screens` + `docs/api-contracts`.  
+> Mock ≠ HTTP. Stub ≠ implementado. Ver también `/app/plan` en la app.
 
-- Scaffold Angular + shell admin  
-- Auth mock + roles  
-- Clientes, vehículos, flotas  
-- Catálogo de servicios  
-- Órdenes + wizard cambio de aceite  
-- Evidencias mock  
-- Inventario + descuento al completar  
-- Hoja de vida  
-- Mantenimiento programado (evaluación básica)  
-- Stubs de notificaciones, documentos, reportes, portales  
-- Contratos API documentados en `docs/api-contracts/`  
+### Dashboard de avance
+
+| Ámbito                               |   Avance | Lectura                                     |
+| ------------------------------------ | -------: | ------------------------------------------- |
+| **Frontend MVP 1** (fases 0–11)      | **~70%** | Núcleo operativo con mocks; demo E2E viable |
+| **Frontend MVP 2** (fases 12–14)     |  **~6%** | Solo stubs + dashboard admin básico         |
+| **Frontend MVP 3** (fases 15–18)     |  **~2%** | Stub documentos                             |
+| **Frontend expansión** (fases 19–24) |  **~1%** | Stub reportes + página plan                 |
+| **Frontend transversal** (0–24)      | **~34%** | Ponderado por fases                         |
+| **Contratos API** (docs)             | **~95%** | Núcleo + stubs documentados                 |
+| **Backend implementado**             |  **~0%** | Sin proyecto API en el repo                 |
+| **Plataforma completa** (FE+BE)      | **~19%** | ~50% FE / ~50% BE sobre roadmap 0–24        |
+
+```text
+FE MVP1     ████████████████████░░░░░░░░  70%
+FE MVP2     ██░░░░░░░░░░░░░░░░░░░░░░░░░░   6%
+FE MVP3     █░░░░░░░░░░░░░░░░░░░░░░░░░░░   2%
+FE Expans.  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░   1%
+Backend     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%
+Plataforma  █████░░░░░░░░░░░░░░░░░░░░░░░  19%
+```
+
+### Por fase (frontend mocks)
+
+|  Fase | Módulo                            |  FE | Estado                                                                           |
+| ----: | --------------------------------- | --: | -------------------------------------------------------------------------------- |
+|     0 | Arquitectura base                 | 78% | Parcial — falta interceptor HTTP, errores API, feature flags                     |
+|     1 | Identidad y acceso                | 68% | Parcial — login KONTI + guards + listado users; sin forgot/multi-negocio/CRUD    |
+|     2 | Clientes                          | 88% | Casi listo — CRUD, detalle, validaciones, inactivar; falta bloqueo en órdenes    |
+|     3 | Vehículos                         | 76% | Parcial — CRUD + km; ficha técnica incompleta; sin historial propietarios        |
+|     4 | Flotas                            | 90% | Casi listo — crear/asignar/**desasignar**/summary; falta dashboard rico          |
+|     5 | Catálogo servicios                | 52% | Parcial — listar/crear; sin editar params ni activar/desactivar UI               |
+|     6 | Órdenes                           | 72% | Parcial — listado/detalle/wizard/estados; edición limitada; sin selector técnico |
+|     7 | Cambio de aceite                  | 82% | Casi listo — wizard E2E mock; sin PDF; upload = dataUrl mock                     |
+|     8 | Evidencias                        | 68% | Parcial — galería + selector/preview; sin eliminar/reordenar UI                  |
+|     9 | Inventario                        | 68% | Parcial — productos/ENTRY/movimientos/alerta; sin ajuste/transfer/return         |
+|    10 | Hoja de vida                      | 78% | Parcial — timeline rediseñado + filtro tipo; docs/alertas/año pendientes         |
+|    11 | Mantenimiento                     | 58% | Parcial — listado + evaluar; sin editor reglas ni marcar DONE                    |
+|    12 | Notificaciones                    |  3% | Stub                                                                             |
+|    13 | Portal particular                 |  3% | Stub                                                                             |
+|    14 | Portal empresa                    |  5% | Stub (+ KPIs admin aparte)                                                       |
+| 15–18 | Documentos / SOAT / RTM / seguros |  2% | Stub                                                                             |
+| 19–24 | Expansión                         |  1% | Planificado                                                                      |
+
+### Hecho en frontend (mocks) — actualizado
+
+- Scaffold Angular 22 + shell admin KONTI + breadcrumbs + permisos en rutas
+- Auth mock + login rediseñado (componentes modulares) + roles/guards
+- **Clientes** CRUD completo (listado, alta/edición, detalle, inactivar, unsaved-changes)
+- **Vehículos** CRUD + inactivar + **hoja de vida** rediseñada (timeline/KPIs/evidencias)
+- **Flotas** listado/form/detalle con asignar y **desasignar** + summary
+- Catálogo de servicios (listar/crear)
+- Órdenes + wizard cambio de aceite + transiciones de estado + actividad/auditoría
+- Evidencias mock (completar + selector archivo → preview)
+- Inventario + descuento al completar
+- Mantenimiento programado (listado + evaluación)
+- Design system: specs por módulo + auditorías visuales (clientes, flotas, vehículos, shell, login…)
+- Mapa de código (`docs/codebase/`) + skill codebase-mapping
+- Contrato `07-audit.md` + modelo `audit.model.ts` en mocks
+- Stubs de notificaciones, documentos, reportes, portales
+- Contratos API documentados en `docs/api-contracts/`
 
 ### No hecho (pendiente global)
 
-- Backend real (API, DB, storage, cola)  
-- Persistencia real (los mocks se pierden al recargar)  
-- Notificaciones reales  
-- Portales particular/empresa productivos  
-- Documentos SOAT/RTM/seguros  
-- Llantas, baterías, marketplace  
-- Reportes avanzados  
+- Backend real (API, DB, storage, cola)
+- Persistencia real (los mocks se pierden al recargar)
+- `XxxHttpRepository` + interceptor Bearer / `X-Business-Id`
+- Notificaciones reales
+- Portales particular/empresa productivos
+- Documentos SOAT/RTM/seguros
+- Cierre de huecos MVP1 (catálogo edit, ficha vehículo completa, DONE mantenimiento, etc.)
+- Llantas, baterías, marketplace
+- Reportes avanzados
 
 ---
 
@@ -126,18 +179,18 @@ X-Business-Id: <uuid>
 
 ### Ambientes
 
-| Ambiente | Frontend | Backend |
-|---|---|---|
-| DEV | `useMocks: true` (hoy) o API local | local |
-| QA | `useMocks: false` | staging |
-| PROD | `useMocks: false` | producción |
+| Ambiente | Frontend                           | Backend    |
+| -------- | ---------------------------------- | ---------- |
+| DEV      | `useMocks: true` (hoy) o API local | local      |
+| QA       | `useMocks: false`                  | staging    |
+| PROD     | `useMocks: false`                  | producción |
 
 ### Patrón de datos en Angular (ya definido)
 
-1. Interfaces TypeScript = contrato de dominio  
-2. `XxxRepository` abstracto  
-3. `XxxMockRepository` ahora  
-4. `XxxHttpRepository` después (sin reescribir UI)  
+1. Interfaces TypeScript = contrato de dominio
+2. `XxxRepository` abstracto
+3. `XxxMockRepository` ahora
+4. `XxxHttpRepository` después (sin reescribir UI)
 
 ---
 
@@ -184,14 +237,14 @@ Usar entidades independientes.
 
 ## 5. Roles y permisos iniciales
 
-| Rol | Alcance |
-|---|---|
-| ADMIN | Acceso completo al negocio |
-| OPERATOR | Clientes, vehículos, órdenes, historial |
-| TECHNICIAN | Órdenes asignadas, trabajos, evidencias |
-| INVENTORY | Productos y movimientos |
+| Rol           | Alcance                                   |
+| ------------- | ----------------------------------------- |
+| ADMIN         | Acceso completo al negocio                |
+| OPERATOR      | Clientes, vehículos, órdenes, historial   |
+| TECHNICIAN    | Órdenes asignadas, trabajos, evidencias   |
+| INVENTORY     | Productos y movimientos                   |
 | FLEET_MANAGER | Flotas, mantenimientos, alertas, reportes |
-| CUSTOMER | Solo sus vehículos/historial (portal) |
+| CUSTOMER      | Solo sus vehículos/historial (portal)     |
 
 ---
 
@@ -240,10 +293,12 @@ Preparar terreno FE/BE sin rehacer después.
 
 - [x] Estructura modular `core/shared/data-access/features`
 - [x] Environments + switch mocks
-- [x] Layout admin
+- [x] Layout admin (shell KONTI, breadcrumbs, title strategy)
+- [x] Mapa de código / convenciones (`docs/codebase/`)
 - [ ] Interceptor HTTP real (Bearer + X-Business-Id)
 - [ ] Manejo global de errores API
 - [ ] Feature flags por ambiente
+- [ ] `XxxHttpRepository` cableado cuando `useMocks: false`
 
 ### Backend — construir
 
@@ -259,9 +314,9 @@ Preparar terreno FE/BE sin rehacer después.
 
 ### Criterios de aceptación
 
-- Un request sin `businessId` válido → 403  
-- Un usuario de negocio A no lee datos de B  
-- Storage acepta JPG/PNG/PDF con límite de tamaño  
+- Un request sin `businessId` válido → 403
+- Un usuario de negocio A no lee datos de B
+- Storage acepta JPG/PNG/PDF con límite de tamaño
 
 ### Contrato
 
@@ -277,10 +332,10 @@ Cada usuario entra al contexto correcto de su negocio.
 
 ### Frontend — estado / faltante
 
-- [x] Login mock
-- [x] Guards básicos
-- [x] Listado usuarios
-- [ ] Forgot password UI
+- [x] Login mock rediseñado KONTI (componentes + specs + `LOGIN_SPEC`)
+- [x] Guards (`auth`, `guest`, `permission`) + unsaved-changes en formularios
+- [x] Listado usuarios (lectura + filtros; sin CRUD)
+- [ ] Forgot password UI (hoy mensaje “pendiente”)
 - [ ] Selección multi-negocio si el usuario pertenece a varios
 - [ ] CRUD usuarios/roles real contra API
 
@@ -297,16 +352,16 @@ Endpoints:
 
 ### Reglas
 
-- Password hasheado  
-- Refresh rotativo  
-- Usuario `INACTIVE` no autentica  
-- CUSTOMER no entra al panel operación  
+- Password hasheado
+- Refresh rotativo
+- Usuario `INACTIVE` no autentica
+- CUSTOMER no entra al panel operación
 
 ### Criterios
 
-- Login inválido → 401  
-- Token expirado → refresh o 401  
-- Aislamiento total por negocio  
+- Login inválido → 401
+- Token expirado → refresh o 401
+- Aislamiento total por negocio
 
 ### Contrato
 
@@ -322,9 +377,12 @@ Identificar propietario/responsable del vehículo (persona o empresa).
 
 ### Frontend — estado / faltante
 
-- [x] CRUD básico PERSON/COMPANY + búsqueda
-- [ ] Pantalla detalle + historial básico de vehículos asociados
-- [ ] Validaciones estrictas de formulario
+- [x] CRUD PERSON/COMPANY + búsqueda (listado, alta, edición)
+- [x] Pantalla detalle + vehículos asociados
+- [x] Validaciones de formulario + inactivar/activar con confirmación
+- [x] Specs + auditoría visual (`CUSTOMERS_SPEC`, `CUSTOMERS_CRUD_AUDIT`)
+- [ ] Bloqueo/warning de cliente inactivo al crear órdenes
+- [ ] Historial de órdenes del cliente en detalle
 
 ### Backend — construir
 
@@ -335,12 +393,12 @@ Identificar propietario/responsable del vehículo (persona o empresa).
 ### Campos mínimos
 
 **PERSON:** tipo/número doc, nombres, apellidos, teléfono, correo, dirección, estado  
-**COMPANY:** NIT, razón social, nombre comercial, contacto, teléfono, correo, dirección, estado  
+**COMPANY:** NIT, razón social, nombre comercial, contacto, teléfono, correo, dirección, estado
 
 ### Criterios
 
-- No duplicar documento/NIT en el mismo negocio  
-- Cliente inactivo no se usa en nuevas órdenes (warning o bloqueo)  
+- No duplicar documento/NIT en el mismo negocio
+- Cliente inactivo no se usa en nuevas órdenes (warning o bloqueo)
 
 ### Contrato
 
@@ -356,9 +414,10 @@ Cada vehículo tiene identidad propia (hoja de vida base).
 
 ### Frontend — estado / faltante
 
-- [x] CRUD + búsqueda + km
-- [x] Relación con cliente
-- [ ] Edición completa de ficha técnica
+- [x] CRUD + búsqueda + km + inactivar/activar
+- [x] Relación con cliente + enlace a hoja de vida
+- [x] Specs + auditoría visual hoja de vida (`VEHICLES_SPEC`)
+- [ ] Edición completa de ficha técnica (VIN, tipo, capacidad motor en form)
 - [ ] Historial de propietarios (si se requiere)
 
 ### Backend — construir
@@ -374,13 +433,13 @@ placa, VIN, marca, línea, modelo, año, tipo, color, combustible, capacidad mot
 
 ### Reglas
 
-- Km no puede bajar salvo ajuste ADMIN auditado  
-- Toda actualización de km genera log  
+- Km no puede bajar salvo ajuste ADMIN auditado
+- Toda actualización de km genera log
 
 ### Criterios
 
-- Buscar por placa funciona  
-- Dos negocios pueden tener la misma placa sin colisión global  
+- Buscar por placa funciona
+- Dos negocios pueden tener la misma placa sin colisión global
 
 ### Contrato
 
@@ -396,8 +455,9 @@ Empresa puede agrupar vehículos y consultar individual/grupal.
 
 ### Frontend — estado / faltante
 
-- [x] Crear flota, asignar, resumen básico
-- [ ] Desasignar UI completa
+- [x] Crear/editar flota, listado con filtros
+- [x] Asignar + desasignar UI + resumen `getSummary`
+- [x] Specs + auditoría visual (`FLEETS_SPEC`)
 - [ ] Dashboard consolidado rico (costos, docs, etc. en fases posteriores)
 
 ### Backend — construir
@@ -408,8 +468,8 @@ Empresa puede agrupar vehículos y consultar individual/grupal.
 
 ### Criterios
 
-- Un vehículo activo en una sola flota a la vez  
-- Summary coherente con mantenimientos  
+- Un vehículo activo en una sola flota a la vez
+- Summary coherente con mantenimientos
 
 ### Contrato
 
@@ -425,9 +485,10 @@ La app no depende de una sola clase de mantenimiento.
 
 ### Frontend — estado / faltante
 
-- [x] Listar/crear tipos
+- [x] Listar/crear tipos + filtro por estado
+- [x] Spec (`SERVICE_CATALOG_SPEC`)
 - [ ] Editar parámetros (everyKm, everyMonths) en UI
-- [ ] Activar/desactivar
+- [ ] Activar/desactivar post-alta en UI
 
 ### Backend — construir
 
@@ -446,8 +507,8 @@ Futuros: `SOAT`, `TECNOMECANICA`, `SEGURO`, `IMPUESTO`
 
 ### Criterios
 
-- Crear nuevo tipo sin migración de esquema  
-- Desactivar no borra historial  
+- Crear nuevo tipo sin migración de esquema
+- Desactivar no borra historial
 
 ### Contrato
 
@@ -464,8 +525,9 @@ Proceso operativo formal de atención.
 ### Frontend — estado / faltante
 
 - [x] Listado, detalle, creación vía wizard
-- [ ] Edición de orden abierta
-- [ ] Cambio de estado manual UI
+- [x] Cambio de estado manual UI (transiciones validadas en mock)
+- [x] Actividad / auditoría en detalle de orden
+- [~] Edición de orden abierta (solo observaciones; no ítems/cliente/vehículo)
 - [ ] Asignación de técnico desde catálogo de usuarios
 
 ### Backend — construir
@@ -487,8 +549,8 @@ número, negocio, cliente, vehículo, apertura/cierre, km, técnico, operador, e
 
 ### Criterios
 
-- Transición inválida → 409/422  
-- No editar COMPLETED/CANCELLED  
+- Transición inválida → 409/422
+- No editar COMPLETED/CANCELLED
 
 ### Contrato
 
@@ -522,26 +584,26 @@ Registrar/buscar cliente
 
 ### Frontend — estado / faltante
 
-- [x] Wizard completo con mocks
-- [ ] Upload real de archivos
+- [x] Wizard completo con mocks (E2E demo)
+- [~] Upload de archivos (selector + preview → dataUrl mock; sin storage firmado)
 - [ ] Impresión/PDF de orden (opcional)
 
 ### Backend — `POST .../service-orders/{id}/complete` (transacción atómica)
 
-1. Validar estado  
-2. Validar km ≥ actual  
-3. Actualizar vehículo + mileage log  
-4. EXIT de inventario por productos  
-5. Upsert `maintenance_schedules`  
-6. Cerrar orden  
-7. `audit_logs`  
-8. Encolar eventos de notificación (Fase 12)  
+1. Validar estado
+2. Validar km ≥ actual
+3. Actualizar vehículo + mileage log
+4. EXIT de inventario por productos
+5. Upsert `maintenance_schedules`
+6. Cerrar orden
+7. `audit_logs`
+8. Encolar eventos de notificación (Fase 12)
 
 ### Criterios
 
-- Stock insuficiente → rollback total  
-- Tras completar, hoja de vida muestra el evento  
-- Próximo mantenimiento visible (km y/o fecha)  
+- Stock insuficiente → rollback total
+- Tras completar, hoja de vida muestra el evento
+- Próximo mantenimiento visible (km y/o fecha)
 
 ---
 
@@ -555,8 +617,9 @@ Cada servicio/documento puede auditarse visualmente.
 
 - [x] Evidencia mock al completar orden
 - [x] Galería en detalle/hoja de vida
-- [ ] Selector de archivo real + preview
-- [ ] Eliminar/reordenar evidencias
+- [x] Selector de archivo + preview (persistencia mock)
+- [ ] Eliminar/reordenar evidencias en UI
+- [ ] Upload a storage real (URLs firmadas)
 
 ### Backend — construir
 
@@ -567,8 +630,8 @@ Cada servicio/documento puede auditarse visualmente.
 
 ### Criterios
 
-- Evidencia asociada a la entidad correcta  
-- CUSTOMER solo ve evidencias autorizadas  
+- Evidencia asociada a la entidad correcta
+- CUSTOMER solo ve evidencias autorizadas
 
 ### Contrato
 
@@ -584,7 +647,8 @@ Consumo real de productos trazado y reutilizable por cualquier servicio.
 
 ### Frontend — estado / faltante
 
-- [x] Productos, entradas, movimientos, alerta min stock
+- [x] Productos, entradas (`ENTRY`), movimientos, alerta min stock
+- [x] Spec (`INVENTORY_SPEC`)
 - [ ] Ajustes/transferencias UI
 - [ ] Devoluciones
 
@@ -594,14 +658,14 @@ Movimientos: `ENTRY | EXIT | ADJUSTMENT | RETURN | TRANSFER`
 
 Reglas:
 
-- Stock nunca negativo  
-- Cierre de orden genera EXIT relacionados  
-- ADJUSTMENT solo INVENTORY/ADMIN  
+- Stock nunca negativo
+- Cierre de orden genera EXIT relacionados
+- ADJUSTMENT solo INVENTORY/ADMIN
 
 ### Criterios
 
-- Completar orden descuenta exactamente una vez  
-- Stock bajo detectable para notificaciones  
+- Completar orden descuenta exactamente una vez
+- Stock bajo detectable para notificaciones
 
 ### Contrato
 
@@ -617,21 +681,23 @@ Timeline unificado del ciclo de vida.
 
 ### Secciones requeridas
 
-- Información general  
-- Propietario / flota  
-- Historial de servicios  
-- Mantenimientos  
-- Documentos  
-- Evidencias  
-- Inventario utilizado  
-- Alertas  
-- Próximas actividades  
+- Información general
+- Propietario / flota
+- Historial de servicios
+- Mantenimientos
+- Documentos
+- Evidencias
+- Inventario utilizado
+- Alertas
+- Próximas actividades
 
 ### Frontend — estado / faltante
 
-- [x] Timeline básico (servicios, mantenimiento, km, evidencias)
+- [x] Timeline rediseñado (servicios, mantenimiento, km, evidencias) + KPIs
+- [x] Filtro por tipo de evento
+- [x] Specs + auditoría visual before/after
 - [ ] Documentos/alertas cuando existan módulos
-- [ ] Filtros por tipo/año
+- [ ] Filtro por año
 
 ### Backend
 
@@ -639,8 +705,8 @@ Timeline unificado del ciclo de vida.
 
 ### Criterios
 
-- Tras una orden completada, el evento aparece sin recargar datos “a mano”  
-- Incluye mileage logs con fuente  
+- Tras una orden completada, el evento aparece sin recargar datos “a mano”
+- Incluye mileage logs con fuente
 
 ### Contrato
 
@@ -656,14 +722,15 @@ Anticipar próximos servicios por reglas.
 
 ### Reglas
 
-- Cada X km  
-- Cada Y meses  
-- Combinada: lo que ocurra primero  
-- Custom  
+- Cada X km
+- Cada Y meses
+- Combinada: lo que ocurra primero
+- Custom
 
 ### Frontend — estado / faltante
 
-- [x] Listado + evaluación básica
+- [x] Listado + evaluación básica (`evaluate`)
+- [x] Spec (`MAINTENANCE_SPEC`)
 - [ ] Editor de reglas por vehículo
 - [ ] Marcar DONE manualmente
 
@@ -676,8 +743,8 @@ Anticipar próximos servicios por reglas.
 
 ### Criterios
 
-- Evaluate marca OVERDUE correctamente  
-- Completar CAMBIO_ACEITE crea/actualiza schedule  
+- Evaluate marca OVERDUE correctamente
+- Completar CAMBIO_ACEITE crea/actualiza schedule
 
 ### Contrato
 
@@ -699,11 +766,11 @@ IN_APP → EMAIL → WHATSAPP → SMS → PUSH
 
 ### Eventos iniciales
 
-- Próximo mantenimiento / vencido  
-- SOAT / RTM / seguro por vencer  
-- Stock bajo  
-- Servicio completado  
-- Orden lista  
+- Próximo mantenimiento / vencido
+- SOAT / RTM / seguro por vencer
+- Stock bajo
+- Servicio completado
+- Orden lista
 
 ### Frontend — construir
 
@@ -721,8 +788,8 @@ Idempotencia por `eventType + relatedEntityId + channel + window`
 
 ### Criterios
 
-- Completar orden puede generar notificación pendiente  
-- Evaluate de mantenimiento genera UPCOMING/OVERDUE  
+- Completar orden puede generar notificación pendiente
+- Evaluate de mantenimiento genera UPCOMING/OVERDUE
 
 ### Contrato
 
@@ -755,8 +822,8 @@ Inicio · Mis vehículos · Historial · Mantenimientos · Documentos · Notific
 
 ### Criterios
 
-- Un customer no ve vehículos de otro  
-- Evidencias filtradas por permiso  
+- Un customer no ve vehículos de otro
+- Evidencias filtradas por permiso
 
 ### Contrato
 
@@ -825,15 +892,15 @@ Status: VALID | EXPIRING | EXPIRED | UNKNOWN
 
 ### Construir sobre Fase 15
 
-- Registro número/póliza  
-- Vigencia  
-- Evidencia PDF  
-- Alertas de vencimiento  
-- Historial de renovaciones  
+- Registro número/póliza
+- Vigencia
+- Evidencia PDF
+- Alertas de vencimiento
+- Historial de renovaciones
 
 ### Criterios
 
-- Vehículo con SOAT vencido aparece en alertas de flota/portal  
+- Vehículo con SOAT vencido aparece en alertas de flota/portal
 
 ---
 
@@ -841,11 +908,11 @@ Status: VALID | EXPIRING | EXPIRED | UNKNOWN
 
 ### Construir
 
-- Registro  
-- Vigencia  
-- Resultado (aprobado/rechazado/condicional)  
-- Evidencia  
-- Alertas  
+- Registro
+- Vigencia
+- Resultado (aprobado/rechazado/condicional)
+- Evidencia
+- Alertas
 
 ---
 
@@ -853,12 +920,12 @@ Status: VALID | EXPIRING | EXPIRED | UNKNOWN
 
 ### Construir
 
-- Pólizas  
-- Aseguradora  
-- Vigencias  
-- Coberturas  
-- Documentos  
-- Alertas  
+- Pólizas
+- Aseguradora
+- Vigencias
+- Coberturas
+- Documentos
+- Alertas
 
 ---
 
@@ -866,11 +933,11 @@ Status: VALID | EXPIRING | EXPIRED | UNKNOWN
 
 ### Construir
 
-- Inventario de llantas por vehículo  
-- Posición  
-- Instalación / retiro  
-- Kilometraje al montar/desmontar  
-- Historial  
+- Inventario de llantas por vehículo
+- Posición
+- Instalación / retiro
+- Kilometraje al montar/desmontar
+- Historial
 
 Reutilizar: órdenes, evidencias, inventario, hoja de vida.
 
@@ -880,10 +947,10 @@ Reutilizar: órdenes, evidencias, inventario, hoja de vida.
 
 ### Construir
 
-- Registro / serial  
-- Instalación  
-- Garantía  
-- Historial  
+- Registro / serial
+- Instalación
+- Garantía
+- Historial
 
 ---
 
@@ -891,10 +958,10 @@ Reutilizar: órdenes, evidencias, inventario, hoja de vida.
 
 ### Construir
 
-- Plantillas  
-- Planes por tipo de vehículo  
-- Servicios asociados  
-- Reglas km/tiempo masivas  
+- Plantillas
+- Planes por tipo de vehículo
+- Servicios asociados
+- Reglas km/tiempo masivas
 
 ---
 
@@ -902,12 +969,12 @@ Reutilizar: órdenes, evidencias, inventario, hoja de vida.
 
 ### Construir
 
-- Costos por vehículo/flota/periodo  
-- Consumo de inventario  
-- Servicios por tipo  
-- Mantenimiento por estado  
-- Documentos por vencer  
-- KPIs dashboard  
+- Costos por vehículo/flota/periodo
+- Consumo de inventario
+- Servicios por tipo
+- Mantenimiento por estado
+- Documentos por vencer
+- KPIs dashboard
 
 Preferir consultas/vistas read-only, no mezclar reporting pesado en el path de escritura.
 
@@ -921,10 +988,10 @@ Preferir consultas/vistas read-only, no mezclar reporting pesado en el path de e
 
 ### Construir
 
-- Proveedores  
-- Categorías  
-- Contactos  
-- Servicios/productos ofrecidos  
+- Proveedores
+- Categorías
+- Contactos
+- Servicios/productos ofrecidos
 
 ---
 
@@ -932,11 +999,11 @@ Preferir consultas/vistas read-only, no mezclar reporting pesado en el path de e
 
 ### Solo cuando el núcleo esté estable
 
-- Catálogo de servicios aliados  
-- Cotizaciones  
-- Solicitudes de servicio  
-- Integraciones externas  
-- Comisiones posibles  
+- Catálogo de servicios aliados
+- Cotizaciones
+- Solicitudes de servicio
+- Integraciones externas
+- Comisiones posibles
 
 ### Contrato stub
 
@@ -946,13 +1013,13 @@ Preferir consultas/vistas read-only, no mezclar reporting pesado en el path de e
 
 ## 7. Reglas de negocio globales (checklist permanente)
 
-1. La placa no es la única identidad del vehículo.  
-2. El kilometraje tiene historial.  
-3. Los documentos tienen vigencia (archivo + fechas + estado).  
-4. Los servicios generan historial (no solo update del vehículo).  
-5. Inventario y servicios están relacionados.  
-6. Las notificaciones derivan de eventos/reglas.  
-7. Todo módulo crece sin romper el núcleo.  
+1. La placa no es la única identidad del vehículo.
+2. El kilometraje tiene historial.
+3. Los documentos tienen vigencia (archivo + fechas + estado).
+4. Los servicios generan historial (no solo update del vehículo).
+5. Inventario y servicios están relacionados.
+6. Las notificaciones derivan de eventos/reglas.
+7. Todo módulo crece sin romper el núcleo.
 
 ---
 
@@ -960,12 +1027,12 @@ Preferir consultas/vistas read-only, no mezclar reporting pesado en el path de e
 
 Registrar al menos:
 
-- Quién creó/modificó vehículo y kilometraje  
-- Quién creó/cerró orden  
-- Quién registró servicio  
-- Quién modificó inventario  
-- Quién subió evidencia  
-- Quién cambió vencimientos documentales  
+- Quién creó/modificó vehículo y kilometraje
+- Quién creó/cerró orden
+- Quién registró servicio
+- Quién modificó inventario
+- Quién subió evidencia
+- Quién cambió vencimientos documentales
 
 ---
 
@@ -973,52 +1040,46 @@ Registrar al menos:
 
 ### Sprint focus sugerido
 
-| Bloque | Fases | Meta |
-|---|---|---|
-| A | 0–1 | API auth + tenancy real |
-| B | 2–5 | Maestros persistentes |
-| C | 6–9 | Órdenes + aceite + inventario + evidencias reales |
-| D | 10–11 | Hoja de vida + mantenimiento + cron |
-| E | 12–14 | Notificaciones + portales |
-| F | 15–18 | Documentos legales |
-| G | 19–24 | Expansión |
+| Bloque | Fases | Meta                                              |
+| ------ | ----- | ------------------------------------------------- |
+| A      | 0–1   | API auth + tenancy real                           |
+| B      | 2–5   | Maestros persistentes                             |
+| C      | 6–9   | Órdenes + aceite + inventario + evidencias reales |
+| D      | 10–11 | Hoja de vida + mantenimiento + cron               |
+| E      | 12–14 | Notificaciones + portales                         |
+| F      | 15–18 | Documentos legales                                |
+| G      | 19–24 | Expansión                                         |
 
 ### Definition of Done por fase
 
-- [ ] FE conectado a HTTP repository (sin mock)  
-- [ ] Endpoints documentados y cumplidos  
-- [ ] Reglas de negocio testeadas  
-- [ ] Auditoría escrita  
-- [ ] Criterios de aceptación verificados en QA  
-- [ ] Datos aislados por `businessId`  
+- [ ] FE conectado a HTTP repository (sin mock)
+- [ ] Endpoints documentados y cumplidos
+- [ ] Reglas de negocio testeadas
+- [ ] Auditoría escrita
+- [ ] Criterios de aceptación verificados en QA
+- [ ] Datos aislados por `businessId`
 
 ---
 
 ## 10. Próximo paso técnico inmediato (prioridad)
 
-Antes de seguir pantallas nuevas, el siguiente entregable backend debe ser el **diseño técnico del núcleo**:
+### Situación (2026-10-27)
 
-1. Modelo entidad-relación  
-2. Tablas definitivas + campos  
-3. Relaciones y cardinalidades  
-4. Estados de cada entidad  
-5. Reglas de negocio  
-6. Permisos por rol  
-7. Endpoints/API (ya iniciados en `docs/api-contracts/`)  
-8. Estructura módulos backend  
-9. Estructura módulos frontend (ya base)  
-10. Estrategia archivos/evidencias  
-11. Estrategia notificaciones  
-12. Estrategia multiempresa  
-13. Roadmap técnico de implementación (este documento)  
+- **MVP 1 FE+mocks ~70%:** demo operable (login → clientes/vehículos/flotas → wizard aceite → hoja de vida).
+- **Backend ~0%:** el cuello de botella ya no es “pantallas vacías”, sino **persistencia real**.
+- Huecos FE MVP1 restantes: catálogo (edit/estado), ficha vehículo completa, técnico en órdenes, DONE mantenimiento, interceptor HTTP.
 
-Luego:
+### Prioridad recomendada
 
-1. Implementar Fases 0–1 en backend real  
-2. Reemplazar mocks de auth/users  
-3. Persistencia de clientes/vehículos  
-4. Completar flujo cambio de aceite contra API  
-5. Congelar MVP 1 y abrir MVP 2  
+**A — Cerrar MVP 1 FE (opcional, paralelo):** catálogo edit/activar, ficha vehículo, selector técnico, marcar DONE.  
+**B — Arrancar backend (crítico):**
+
+1. Modelo entidad-relación definitivo (contratos ya en `docs/api-contracts/`)
+2. Proyecto API + migraciones + multitenancy
+3. Fases 0–1: auth JWT + RBAC + `audit_logs`
+4. `XxxHttpRepository` + interceptor Bearer / `X-Business-Id`
+5. Persistencia clientes → vehículos → órdenes → completar aceite
+6. Congelar MVP 1 y abrir MVP 2 (notificaciones + portales)
 
 ---
 
@@ -1037,23 +1098,23 @@ Empezar pequeño (cambio de aceite) y crecer hasta plataforma integral **sin ree
 
 ## 12. Índice de contratos backend
 
-| Fase | Documento |
-|---|---|
-| 0 | `docs/api-contracts/00-architecture.md` |
-| 1 | `docs/api-contracts/01-auth.md` |
-| 2 | `docs/api-contracts/02-customers.md` |
-| 3 | `docs/api-contracts/03-vehicles.md` |
-| 4 | `docs/api-contracts/04-fleets.md` |
-| 5 | `docs/api-contracts/05-service-catalog.md` |
-| 6–7 | `docs/api-contracts/06-service-orders.md` |
-| 8 | `docs/api-contracts/08-attachments.md` |
-| 9 | `docs/api-contracts/09-inventory.md` |
-| 11 | `docs/api-contracts/11-maintenance.md` |
-| 12 | `docs/api-contracts/12-notifications.md` |
-| 13 | `docs/api-contracts/13-portal-customer.md` |
-| 14 | `docs/api-contracts/14-portal-fleet.md` |
-| 15–18 | `docs/api-contracts/15-documents.md` |
-| 22 | `docs/api-contracts/22-reports.md` |
-| 19–24 | `docs/api-contracts/24-expansion.md` |
+| Fase  | Documento                                  |
+| ----- | ------------------------------------------ |
+| 0     | `docs/api-contracts/00-architecture.md`    |
+| 1     | `docs/api-contracts/01-auth.md`            |
+| 2     | `docs/api-contracts/02-customers.md`       |
+| 3     | `docs/api-contracts/03-vehicles.md`        |
+| 4     | `docs/api-contracts/04-fleets.md`          |
+| 5     | `docs/api-contracts/05-service-catalog.md` |
+| 6–7   | `docs/api-contracts/06-service-orders.md`  |
+| 8     | `docs/api-contracts/08-attachments.md`     |
+| 9     | `docs/api-contracts/09-inventory.md`       |
+| 11    | `docs/api-contracts/11-maintenance.md`     |
+| 12    | `docs/api-contracts/12-notifications.md`   |
+| 13    | `docs/api-contracts/13-portal-customer.md` |
+| 14    | `docs/api-contracts/14-portal-fleet.md`    |
+| 15–18 | `docs/api-contracts/15-documents.md`       |
+| 22    | `docs/api-contracts/22-reports.md`         |
+| 19–24 | `docs/api-contracts/24-expansion.md`       |
 
 Índice general: `docs/api-contracts/README.md`

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1100" fill="none" preserveAspectRatio="none">
-  <polygon points="-20,0 210,0 70,1100 -80,1100" fill="#0F5B5B" fill-opacity="0.55"/>
-  <polygon points="20,0 300,0 95,1100 -30,1100" fill="#19C3B1" fill-opacity="0.92"/>
-  <polygon points="170,0 310,0 130,1100 55,1100" fill="#D1FAE5" fill-opacity="0.28"/>
+  <polygon points="60,0 120,0 108,1100 96,1100" fill="#19C3B1" fill-opacity="0.28"/>
+  <polygon points="96,0 210,0 150,1100 134,1100" fill="#19C3B1"/>
+  <polygon points="86,0 104,0 140,1100 132,1100" fill="#0F5B5B" fill-opacity="0.45"/>
+  <polygon points="150,0 210,0 150,1100 146,1100" fill="#D1FAE5" fill-opacity="0.22"/>
 </svg>

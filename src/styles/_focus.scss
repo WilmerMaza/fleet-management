@@ -1,0 +1,13 @@
+// Anillo de foco KONTI (IT-5, D3): 2 px con offset 2 px sobre fondos claros.
+// Dentro de contenedores con `overflow: hidden` usar `$focus-ring-offset-inset`
+// para que el anillo no se recorte.
+@use 'colors' as *;
+
+$focus-ring-width: 2px;
+$focus-ring-offset: 2px;
+$focus-ring-offset-inset: -2px;
+
+@mixin focus-ring($color: $color-focus-ring, $offset: $focus-ring-offset) {
+  outline: $focus-ring-width solid $color;
+  outline-offset: $offset;
+}

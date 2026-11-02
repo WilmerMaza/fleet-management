@@ -1,0 +1,154 @@
+/**
+ * Alta y edición de flota en página propia.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/motion' as *;
+@use 'styles/breakpoints' as bp;
+
+$section-header-width: 16rem;
+$section-body-max-width: 52rem;
+$section-body-stacked-max-width: 40rem;
+
+:host {
+  display: block;
+}
+
+.create-card {
+  margin-bottom: $spacing-md;
+  padding: 0;
+}
+
+.form-alert {
+  margin: $spacing-xl $spacing-xl 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: $section-header-width minmax(0, 1fr);
+    column-gap: $spacing-2xl;
+    align-items: start;
+  }
+}
+
+.form-section-title {
+  margin: 0 0 $spacing-2xs;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-section-body {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  max-width: $section-body-stacked-max-width;
+
+  @include bp.up(bp.$bp-desktop) {
+    max-width: $section-body-max-width;
+  }
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field-wide {
+  @include bp.up(bp.$bp-desktop) {
+    grid-column: 1 / -1;
+  }
+}
+
+.readonly-value {
+  margin: 0;
+  color: $color-text-primary;
+}
+
+.field-hint {
+  display: block;
+  margin-top: $spacing-2xs;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+}
+
+.saving-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+.fleet-press {
+  transition: transform $motion-fast $easing-standard;
+}
+
+.fleet-press:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fleet-press:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-press,
+  .fleet-press:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-alert {
+    margin: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: $spacing-sm $spacing-md;
+  }
+}

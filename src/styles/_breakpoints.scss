@@ -1,0 +1,19 @@
+// Breakpoints KONTI — manual §25 y DECISIONS.md D5.
+// Rangos: Mobile < 640 · Tablet 640–1023 · Desktop 1024–1439 · Large ≥ 1440.
+// `down()` resta 0,02 px para no solapar con `up()` en el umbral exacto.
+
+$bp-tablet: 640px;
+$bp-desktop: 1024px;
+$bp-large: 1440px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}

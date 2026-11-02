@@ -1,31 +1,54 @@
 <div class="fleet-filters" role="search">
   @for (ctrl of controls(); track ctrl.key) {
-    <label class="filter-control" [class.filter-grow]="ctrl.type === 'text'">
-      <span class="filter-label">{{ ctrl.label }}</span>
+    <div class="filter-control" [class.filter-grow]="ctrl.type === 'text'">
       @if (ctrl.type === 'text') {
-        <input
-          class="filter-input"
-          type="search"
-          [placeholder]="ctrl.placeholder || ''"
-          [ngModel]="values()[ctrl.key] || ''"
-          (ngModelChange)="patch(ctrl.key, $event)"
-        />
+        <label class="fleet-field-label" [id]="labelId(ctrl)" [for]="fieldId(ctrl)">{{
+          ctrl.label
+        }}</label>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="fleet-field">
+          <mat-icon matIconPrefix fontSet="material-symbols-outlined" aria-hidden="true"
+            >search</mat-icon
+          >
+          <input
+            matInput
+            class="filter-input"
+            type="search"
+            autocomplete="off"
+            [id]="fieldId(ctrl)"
+            [placeholder]="ctrl.placeholder || ''"
+            [ngModel]="values()[ctrl.key] || ''"
+            (ngModelChange)="patch(ctrl.key, $event)"
+          />
+        </mat-form-field>
       } @else {
-        <select
-          class="filter-input filter-select"
-          [ngModel]="values()[ctrl.key] || ''"
-          (ngModelChange)="patch(ctrl.key, $event)"
-        >
-          <option value="">Todos</option>
-          @for (opt of ctrl.options || []; track opt.value) {
-            <option [value]="opt.value">{{ opt.label }}</option>
-          }
-        </select>
+        <span class="fleet-field-label" [id]="labelId(ctrl)">{{ ctrl.label }}</span>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="fleet-field">
+          <mat-select
+            class="filter-select"
+            panelClass="fleet-select-panel"
+            [id]="fieldId(ctrl)"
+            [aria-labelledby]="labelId(ctrl)"
+            [value]="values()[ctrl.key] || ''"
+            (selectionChange)="onSelect(ctrl.key, $event)"
+          >
+            <mat-option value="">Todos</mat-option>
+            @for (opt of ctrl.options || []; track opt.value) {
+              <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
       }
-    </label>
+    </div>
+  }
+
+  @if (summary(); as text) {
+    <p class="filter-summary" aria-live="polite">{{ text }}</p>
   }
 
   @if (hasActive()) {
-    <button class="filter-clear" type="button" (click)="clear()">Limpiar</button>
+    <button mat-stroked-button class="filter-clear" type="button" (click)="clear()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">restart_alt</mat-icon>
+      Limpiar filtros
+    </button>
   }
 </div>

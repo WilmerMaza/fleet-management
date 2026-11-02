@@ -1,69 +1,143 @@
+<!-- Skip link: primer enfocable, lleva a #main-content -->
 <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-<div class="shell" [class.nav-open]="navOpen()">
-  @if (isMobile() && navOpen()) {
+<div class="shell" [class.nav-open]="navOpen()" [class.is-collapsed]="railCollapsed()">
+  <!-- Backdrop del drawer (solo modo móvil con drawer abierto) -->
+  @if (drawerOpen()) {
     <button
       type="button"
       class="nav-backdrop"
       aria-label="Cerrar menú"
-      (click)="closeNav()"
+      (click)="closeNav('toggle')"
     ></button>
   }
 
+  <!-- Sidebar: marca + navegación filtrada por permisos (drawer modal en móvil,
+       rail de iconos contraíble en escritorio) -->
   <aside
+    #sidebar
     id="app-nav"
     class="sidebar"
-    [attr.aria-hidden]="isMobile() && !navOpen() ? 'true' : null"
+    [attr.inert]="drawerHidden() ? '' : null"
+    [attr.aria-hidden]="drawerHidden() ? 'true' : null"
+    [attr.role]="drawerOpen() ? 'dialog' : null"
+    [attr.aria-modal]="drawerOpen() ? 'true' : null"
+    [attr.aria-label]="drawerOpen() ? 'Menú principal' : null"
   >
-    <div class="brand">
-      <img
-        class="brand-mark"
-        src="/brand/konti-symbol-on-dark.png"
-        width="40"
-        height="40"
-        alt=""
-      />
-      <div>
-        <strong>KONTI</strong>
-        <small>{{ auth.business()?.name }}</small>
+    <!-- Cabecera del sidebar (patrón Gmail): el control de escritorio es lo
+         primero y no cambia de sitio entre estados; queda centrado sobre el eje
+         de los iconos (x = 36). Expandido: control · símbolo · KONTI y negocio
+         en una fila de 64 px. Colapsado: control arriba y símbolo debajo, ambos
+         dentro de la cabecera y separados de la navegación por el divisor.
+         Punto de integración: el selector de sede iría bajo la marca cuando
+         exista la entidad Sede (APP_SHELL_SPEC.md → "Capacidades futuras"). -->
+    <div class="sidebar-header">
+      @if (!isMobile()) {
+        <button
+          mat-icon-button
+          type="button"
+          class="sidebar-toggle"
+          aria-controls="app-nav"
+          [attr.aria-expanded]="!railCollapsed()"
+          [attr.aria-label]="railCollapsed() ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+          [matTooltip]="railCollapsed() ? 'Expandir menú' : 'Contraer menú'"
+          matTooltipPosition="right"
+          matTooltipClass="fleet-nav-tooltip"
+          (click)="toggleSidebar()"
+        >
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
+            railCollapsed() ? 'left_panel_open' : 'left_panel_close'
+          }}</mat-icon>
+        </button>
+      }
+
+      <div class="brand">
+        <img
+          class="brand-mark"
+          src="/brand/konti-symbol-on-dark.svg"
+          width="32"
+          height="32"
+          alt="KONTI"
+        />
+        <div class="brand-text">
+          <strong aria-hidden="true">KONTI</strong>
+          <small>{{ auth.business()?.name }}</small>
+        </div>
       </div>
     </div>
 
     <nav class="sidebar-nav" aria-label="Navegación principal">
-      @for (section of primarySections(); track section) {
-        <div class="nav-section">
-          <p class="nav-section-title">{{ section }}</p>
-          @for (item of itemsFor(section); track item.id) {
+      <!-- Lista principal agrupada por secciones con encabezado -->
+      @for (section of primarySections(); track section.id) {
+        <div class="nav-section" role="group" [attr.aria-labelledby]="'nav-section-' + section.id">
+          <p class="nav-section-title" [id]="'nav-section-' + section.id">{{ section.label }}</p>
+          @for (item of section.items; track item.id) {
             <a
               [routerLink]="item.route"
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: item.route.endsWith('/dashboard') }"
               ariaCurrentWhenActive="page"
-              >{{ item.label }}</a
+              [attr.aria-label]="railCollapsed() ? item.label : null"
+              [matTooltip]="item.label"
+              matTooltipPosition="right"
+              matTooltipClass="fleet-nav-tooltip"
+              [matTooltipDisabled]="!railCollapsed()"
+              (click)="onNavItemClick()"
             >
+              <mat-icon class="nav-icon" fontSet="material-symbols-outlined" aria-hidden="true">{{
+                item.icon
+              }}</mat-icon>
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
           }
         </div>
       }
 
+      <!-- Grupo plegable de módulos próximos (placeholders con ruta) -->
       @if (secondaryItems().length) {
         <div class="nav-section nav-section-secondary">
           <button
             type="button"
             class="nav-section-toggle"
             [attr.aria-expanded]="secondaryExpanded()"
+            [attr.aria-label]="
+              railCollapsed()
+                ? (secondaryExpanded() ? 'Ocultar' : 'Mostrar') + ' próximos módulos'
+                : null
+            "
+            [matTooltip]="(secondaryExpanded() ? 'Ocultar' : 'Mostrar') + ' próximos módulos'"
+            matTooltipPosition="right"
+            matTooltipClass="fleet-nav-tooltip"
+            [matTooltipDisabled]="!railCollapsed()"
             (click)="toggleSecondary()"
           >
-            {{ secondaryExpanded() ? 'Ocultar' : 'Mostrar' }} próximos módulos
+            <!-- En el rail: "más" (no un chevron) para no confundirlo con expandir el sidebar -->
+            <mat-icon class="nav-icon" fontSet="material-symbols-outlined" aria-hidden="true">{{
+              secondaryExpanded() ? 'expand_less' : railCollapsed() ? 'more_horiz' : 'expand_more'
+            }}</mat-icon>
+            <span class="nav-label"
+              >{{ secondaryExpanded() ? 'Ocultar' : 'Mostrar' }} próximos módulos</span
+            >
           </button>
           @if (secondaryExpanded()) {
-            <p class="nav-section-title">{{ 'Próximamente' }}</p>
+            <p class="nav-section-title">Próximamente</p>
             @for (item of secondaryItems(); track item.id) {
               <a
                 [routerLink]="item.route"
                 routerLinkActive="active"
                 ariaCurrentWhenActive="page"
-                >{{ item.label }}</a
+                [attr.aria-label]="railCollapsed() ? item.label : null"
+                [matTooltip]="item.label"
+                matTooltipPosition="right"
+                matTooltipClass="fleet-nav-tooltip"
+                [matTooltipDisabled]="!railCollapsed()"
+                (click)="onNavItemClick()"
               >
+                <mat-icon class="nav-icon" fontSet="material-symbols-outlined" aria-hidden="true">{{
+                  item.icon
+                }}</mat-icon>
+                <span class="nav-label">{{ item.label }}</span>
+              </a>
             }
           }
         </div>
@@ -72,30 +146,86 @@
   </aside>
 
   <div class="main">
+    <!-- Topbar sticky a todo el ancho; su contenido comparte contenedor con main (D10, SH-1) -->
     <header class="topbar">
-      <div class="topbar-start">
-        @if (isMobile()) {
-          <button
-            type="button"
-            class="btn ghost menu-toggle"
-            [attr.aria-expanded]="navOpen()"
-            aria-controls="app-nav"
-            (click)="toggleNav()"
-          >
-            Menú
-          </button>
-        }
-        <p class="muted">Más que mantenimiento. Es continuidad.</p>
-      </div>
-      <div class="user-box">
-        <div>
-          <strong>{{ auth.user()?.fullName }}</strong>
-          <small>{{ auth.user()?.roleCodes?.join(', ') }}</small>
+      <div class="shell-container topbar-inner">
+        <!-- 1. Control del sidebar en móvil (en escritorio vive en la cabecera del sidebar) -->
+        <div class="topbar-start">
+          @if (isMobile()) {
+            <button
+              #menuToggle
+              mat-icon-button
+              type="button"
+              class="topbar-icon-button menu-toggle"
+              aria-controls="app-nav"
+              [attr.aria-expanded]="navOpen()"
+              [attr.aria-label]="navOpen() ? 'Cerrar menú' : 'Abrir menú'"
+              matTooltip="Abrir menú"
+              [matTooltipDisabled]="navOpen()"
+              (click)="toggleNav()"
+            >
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">menu</mat-icon>
+            </button>
+          }
         </div>
-        <button type="button" class="btn ghost" (click)="logout()">Salir</button>
+
+        <!-- 2. Búsqueda global: punto de integración; no se renderiza hasta tener
+             contrato (APP_SHELL_SPEC.md → "Capacidades futuras"). -->
+
+        <div class="topbar-end">
+          <!-- 3. Notificaciones: enlaza al módulo existente; sin contador ni
+               indicador porque no hay estado real de pendientes. -->
+          @if (canSeeNotifications()) {
+            <a
+              mat-icon-button
+              class="topbar-icon-button"
+              [routerLink]="notificationsRoute"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              aria-label="Notificaciones"
+              matTooltip="Notificaciones"
+            >
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                >notifications</mat-icon
+              >
+            </a>
+          }
+
+          <!-- 4. Usuario: MatMenuTrigger con avatar, nombre, rol y chevron -->
+          <button type="button" class="user-trigger" [matMenuTriggerFor]="userMenu">
+            <fleet-user-identity
+              [fullName]="auth.user()?.fullName ?? ''"
+              [roleLabel]="roleLabel()"
+            />
+            <mat-icon class="user-chevron" fontSet="material-symbols-outlined" aria-hidden="true"
+              >expand_more</mat-icon
+            >
+          </button>
+
+          <mat-menu #userMenu="matMenu" xPosition="before" class="fleet-user-menu">
+            <!-- Cabecera informativa: el clic no cierra el menú -->
+            <div class="user-menu-header" (click)="$event.stopPropagation()">
+              <fleet-user-identity
+                [detailed]="true"
+                [fullName]="auth.user()?.fullName ?? ''"
+                [email]="userEmail()"
+                [roleLabel]="roleLabel()"
+              />
+            </div>
+            <mat-divider />
+            <button mat-menu-item type="button" (click)="logout()">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">logout</mat-icon>
+              <span>Cerrar sesión</span>
+            </button>
+          </mat-menu>
+        </div>
       </div>
     </header>
-    <main id="main-content" class="content" tabindex="-1">
+
+    <!-- Área de contenido: máximo 1440 px centrado (D10). Breadcrumbs una sola
+         vez, antes del título de cada página y alineadas con el contenido. -->
+    <main #mainContent id="main-content" class="shell-container content" tabindex="-1">
+      <fleet-breadcrumbs class="content-breadcrumbs" [items]="breadcrumbs.items()" />
       <router-outlet />
       <fleet-toast-host />
     </main>

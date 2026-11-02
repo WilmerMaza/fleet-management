@@ -1,13 +1,24 @@
 /**
  * Inventario — productos y movimientos con shared UI.
+ *
+ * El alta de producto y el ingreso rápido siguen en tarjetas de la página.
+ * El descarte del alta pregunta solo si hay cambios. La recarga con productos
+ * ya visibles no vuelve al skeleton. El filtro es en cliente y no recarga.
  */
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { finalize } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import { INVENTORY_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
 import { InventoryMovement, Product } from '../../data-access/models';
+import { CUSTOMER_DISCARD_CONFIRM } from '../customers/constants/customer-form.constants';
+import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import {
@@ -16,6 +27,7 @@ import {
   hasActiveFilters,
 } from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
+import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetTableColumn } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
@@ -27,7 +39,11 @@ import {
 @Component({
   selector: 'app-inventory-page',
   imports: [
+    MatButtonModule,
+    MatIconModule,
+    MatProgressBarModule,
     ReactiveFormsModule,
+    FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
     FleetSkeletonComponent,
@@ -42,10 +58,15 @@ export class InventoryPage implements OnInit {
   private readonly repo = inject(INVENTORY_REPOSITORY);
   private readonly fb = inject(FormBuilder);
   private readonly permissions = inject(PermissionService);
+  private readonly dialogs = inject(FleetDialogService);
+  private readonly destroyRef = inject(DestroyRef);
+  private openedForm: ReturnType<InventoryPage['form']['getRawValue']> | null = null;
+  private discardOpen = false;
 
   readonly products = signal<Product[]>([]);
   readonly movements = signal<InventoryMovement[]>([]);
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly showForm = signal(false);
   readonly formError = signal<string | null>(null);
@@ -54,8 +75,16 @@ export class InventoryPage implements OnInit {
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.InventoryWrite));
   readonly filtersActive = computed(() => hasActiveFilters(this.filterValues()));
   readonly isEmpty = computed(
-    () => !this.loading() && !this.loadError() && this.filteredProducts().length === 0,
+    () => this.loaded() && !this.loadError() && this.filteredProducts().length === 0,
   );
+  readonly reloading = computed(() => this.loading() && this.loaded());
+  readonly resultSummary = computed(() => {
+    if (!this.loaded() || this.loadError()) {
+      return null;
+    }
+    const total = this.filteredProducts().length;
+    return `${total.toLocaleString('es-CO')} ${total === 1 ? 'producto' : 'productos'}`;
+  });
 
   readonly filteredProducts = computed(() => {
     const f = this.filterValues();
@@ -169,6 +198,42 @@ export class InventoryPage implements OnInit {
     this.filterValues.set(values);
   }
 
+  openCreate(): void {
+    if (!this.showForm()) {
+      this.formError.set(null);
+      this.openedForm = { ...this.form.getRawValue() };
+    }
+    this.showForm.set(true);
+  }
+
+  closeCreate(): void {
+    if (this.discardOpen) {
+      return;
+    }
+    if (!this.formHasChanges()) {
+      this.hideCreate();
+      return;
+    }
+    this.discardOpen = true;
+    this.dialogs
+      .confirm(CUSTOMER_DISCARD_CONFIRM)
+      .pipe(
+        finalize(() => (this.discardOpen = false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((discard) => {
+        if (discard && this.openedForm) {
+          this.form.reset(this.openedForm);
+          this.hideCreate();
+        }
+      });
+  }
+
+  onCreateEscape(event: Event): void {
+    event.stopPropagation();
+    this.closeCreate();
+  }
+
   reload(): void {
     this.loading.set(true);
     this.loadError.set(null);
@@ -176,6 +241,7 @@ export class InventoryPage implements OnInit {
     this.repo.listProducts(businessId).subscribe({
       next: (r) => {
         this.products.set(r.items);
+        this.loaded.set(true);
         this.loading.set(false);
       },
       error: (err: Error) => {
@@ -206,7 +272,7 @@ export class InventoryPage implements OnInit {
       })
       .subscribe({
         next: () => {
-          this.showForm.set(false);
+          this.hideCreate();
           this.reload();
         },
         error: (err: Error) => this.formError.set(err.message || 'No se pudo crear el producto'),
@@ -232,5 +298,17 @@ export class InventoryPage implements OnInit {
 
   productName(id: string): string {
     return this.products().find((p) => p.id === id)?.name || id;
+  }
+
+  private formHasChanges(): boolean {
+    return (
+      this.openedForm != null &&
+      JSON.stringify(this.form.getRawValue()) !== JSON.stringify(this.openedForm)
+    );
+  }
+
+  private hideCreate(): void {
+    this.showForm.set(false);
+    this.formError.set(null);
   }
 }

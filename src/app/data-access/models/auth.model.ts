@@ -1,12 +1,7 @@
 import { Auditable, EntityStatus } from './common.model';
 
 export type RoleCode =
-  | 'ADMIN'
-  | 'OPERATOR'
-  | 'TECHNICIAN'
-  | 'INVENTORY'
-  | 'FLEET_MANAGER'
-  | 'CUSTOMER';
+  'ADMIN' | 'OPERATOR' | 'TECHNICIAN' | 'INVENTORY' | 'FLEET_MANAGER' | 'CUSTOMER';
 
 export interface Business extends Auditable {
   id: string;
@@ -51,15 +46,4 @@ export interface LoginRequest {
   email: string;
   password: string;
   businessId?: string;
-}
-
-export interface AuditLog {
-  id: string;
-  businessId: string;
-  actorUserId: string;
-  action: string;
-  entityType: string;
-  entityId: string;
-  metadata?: Record<string, unknown>;
-  createdAt: string;
 }

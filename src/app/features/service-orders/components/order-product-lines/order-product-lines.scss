@@ -1,0 +1,94 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+
+.lines {
+  list-style: none;
+  margin: $spacing-sm 0 0;
+  padding: 0;
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.line-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.8fr);
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+}
+
+.meta,
+.empty {
+  margin: 0.15rem 0 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.line-actions {
+  display: grid;
+  gap: $spacing-xs;
+  align-content: start;
+}
+
+.line-actions input,
+.line-actions select,
+.text-action {
+  min-height: 2.75rem;
+}
+
+.text-action {
+  justify-self: start;
+  padding: 0 $spacing-sm;
+  border: 0;
+  background: transparent;
+  color: $color-primary;
+  font: inherit;
+  cursor: pointer;
+}
+
+.text-action:focus-visible,
+.line-actions input:focus-visible,
+.line-actions select:focus-visible {
+  outline: 2px solid $color-focus-ring;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-action:hover {
+    background: $color-primary-overlay;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line-card {
+    animation: line-in $motion-base $easing-standard;
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .line-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-card {
+    animation: none;
+  }
+}

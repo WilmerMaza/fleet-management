@@ -1,0 +1,98 @@
+<ul class="lines">
+  @for (line of lines(); track line.productId) {
+    <li class="line-card">
+      <div class="line-main">
+        <strong>{{ line.productName }}</strong>
+        <p class="meta">
+          {{ sourceLabel(line) }}
+          @if (line.sku) {
+            · {{ line.sku }}
+          }
+        </p>
+        <p class="meta">
+          Precio al agregar: {{ price(line.unitPrice) }}
+          @if (lineTotal(line); as total) {
+            · Estimado {{ price(total) }}
+          }
+        </p>
+        <p class="meta">
+          @if (stockOf(line.productId); as stock) {
+            Disponible ahora: {{ stock }} {{ line.unit }}
+            @if (planned(line) > stock) {
+              · No alcanza para el cierre
+            }
+          } @else {
+            Disponible ahora: —
+          }
+        </p>
+        @if (line.suggestedQuantity !== undefined && line.suggestedQuantity !== null) {
+          <p class="meta">Sugerido: {{ line.suggestedQuantity }} {{ line.unit }}</p>
+        }
+        @if (line.consumedQuantity !== undefined && line.consumedQuantity !== null) {
+          <p class="meta">
+            Usado: {{ line.consumedQuantity }} {{ line.unit }}
+            @if (line.unusedQuantity !== undefined && line.unusedQuantity !== null) {
+              · Sin usar: {{ line.unusedQuantity }} {{ line.unit }}
+            }
+          </p>
+        }
+      </div>
+      <div class="line-actions">
+        <label class="fleet-field-label" [attr.for]="fieldId(line, 'qty')">Previsto</label>
+        @if (editable()) {
+          <input
+            [id]="fieldId(line, 'qty')"
+            type="number"
+            min="0.01"
+            step="0.01"
+            [value]="planned(line)"
+            (change)="onPlanned(line, $event)"
+          />
+        } @else {
+          <p>{{ planned(line) }} {{ line.unit }}</p>
+        }
+        @if (editable()) {
+          <label class="fleet-field-label" [attr.for]="fieldId(line, 'swap')"
+            >Cambiar producto</label
+          >
+          <select [id]="fieldId(line, 'swap')" (change)="onReplace(line, $event)">
+            <option [value]="line.productId">{{ line.productName }}</option>
+            @for (product of activeProducts(); track product.id) {
+              @if (product.id !== line.productId) {
+                <option [value]="product.id">{{ product.name }}</option>
+              }
+            }
+          </select>
+          <button type="button" class="text-action" (click)="remove.emit(line.productId)">
+            Quitar
+          </button>
+        }
+        @if (consumption()) {
+          <label class="fleet-field-label" [attr.for]="fieldId(line, 'used')">Usado</label>
+          <input
+            [id]="fieldId(line, 'used')"
+            #used
+            type="number"
+            min="0"
+            step="0.01"
+            [value]="line.consumedQuantity ?? 0"
+          />
+          <label class="fleet-field-label" [attr.for]="fieldId(line, 'unused')">Sin usar</label>
+          <input
+            [id]="fieldId(line, 'unused')"
+            #unused
+            type="number"
+            min="0"
+            step="0.01"
+            [value]="line.unusedQuantity ?? 0"
+          />
+          <button type="button" class="text-action" (click)="saveConsumption(line, used, unused)">
+            Registrar uso
+          </button>
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="empty">Sin productos. Puedes continuar y agregarlos a mano.</li>
+  }
+</ul>

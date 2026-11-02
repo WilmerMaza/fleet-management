@@ -39,6 +39,13 @@ testem.log
 /typings
 __screenshots__/
 
+# Codebase mapping — caché incremental (los mapas publicados en docs/codebase/ sí se versionan)
+/docs/codebase/.cache/
+
+# Python
+__pycache__/
+*.pyc
+
 # System files
 .DS_Store
 Thumbs.db

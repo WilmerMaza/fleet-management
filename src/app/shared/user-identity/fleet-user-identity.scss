@@ -1,0 +1,97 @@
+/**
+ * Estilos de fleet-user-identity: avatar circular de 32 px con iniciales,
+ * nombre 14/600 y rol 12/400 (sin opacity: el rol queda en 4,51:1 sobre el
+ * canvas). El host encoge (min-width: 0) para que el contenedor decida el
+ * ancho y el texto se trunque con elipsis. La variante detallada (cabecera
+ * del menú de usuario) sube el avatar a 40 px, añade el correo y nunca oculta
+ * el texto.
+ */
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+
+$avatar-size: $spacing-2xl;
+$avatar-size-detailed: $spacing-3xl;
+$bp-compact-max: 639.98px;
+
+:host {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  user-select: none;
+}
+
+.identity-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name,
+.email,
+.role {
+  overflow: hidden;
+  line-height: $line-height-tight;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.email,
+.role {
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+}
+
+:host(.is-detailed) {
+  gap: $spacing-sm;
+
+  .avatar {
+    width: $avatar-size-detailed;
+    height: $avatar-size-detailed;
+    font-size: $font-size-sm;
+  }
+
+  .identity-text {
+    gap: $spacing-2xs;
+  }
+}
+
+// Compacta en móvil: el texto se oculta solo a la vista (sigue en el árbol de
+// accesibilidad) y queda el avatar.
+@media (max-width: $bp-compact-max) {
+  :host(:not(.is-detailed)) .identity-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

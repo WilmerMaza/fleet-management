@@ -1,0 +1,96 @@
+@use 'styles/spacing' as *;
+@use 'styles/colors' as *;
+@use 'styles/motion' as *;
+
+.block {
+  display: grid;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.block h2 {
+  margin: 0;
+}
+
+.block input:not([type='checkbox']),
+.block select,
+.actions button {
+  min-height: 2.75rem;
+}
+
+.add-row,
+.actions {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  justify-self: start;
+  width: max-content;
+  gap: $spacing-sm;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.line {
+  display: grid;
+  gap: $spacing-2xs;
+  padding: $spacing-md;
+  background: $color-surface-muted;
+  animation: sale-line-in $motion-base $easing-standard;
+}
+
+.line p,
+.error {
+  margin: 0;
+}
+
+.text-action {
+  justify-self: start;
+  min-height: 2.75rem;
+  background: transparent;
+  color: $color-primary;
+}
+
+@keyframes sale-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .add-row {
+    grid-template-columns: 1fr 8rem auto;
+    align-items: end;
+  }
+
+  .add-row .fleet-field-label:first-of-type {
+    grid-column: 1 / -1;
+  }
+}

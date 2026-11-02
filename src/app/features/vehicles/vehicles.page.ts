@@ -1,36 +1,57 @@
 /**
- * Listado de vehículos — shared UI Fleet (filters/table/states).
+ * Listado de vehículos con acceso a alta, hoja de vida, edición e (in)activación.
+ *
+ * La placa enlaza a la hoja de vida (n.º 22). Alta y edición son páginas
+ * (`/app/vehicles/new`, `/app/vehicles/:id/edit`). Inactivar/Activar siguen
+ * en la fila vía `VehicleActionsService`. La primera carga usa skeleton; una
+ * recarga con datos ya visibles deja la tabla montada.
+ *
+ * Relacionados: constants/vehicles-list.constants.ts, VEHICLES_SPEC.md.
  */
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Component, computed, DestroyRef, inject, OnInit, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../core/auth/auth.service';
+import { APP_ROUTES, vehicleEditPath, vehicleLifePath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
+import { Customer, customerDisplayName, Vehicle } from '../../data-access/models';
 import {
   CUSTOMER_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
-import { Customer, Vehicle, customerDisplayName } from '../../data-access/models';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
-import {
-  FleetFilterControl,
-  FleetFilterValues,
-  hasActiveFilters,
-} from '../../shared/filters/fleet-filters.models';
+import { FleetFilterValues, hasActiveFilters } from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
+import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
-import {
-  FleetTableAction,
-  FleetTableColumn,
-} from '../../shared/table/fleet-table.models';
+import { FleetTableAction } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
+import {
+  VEHICLE_EMPTY,
+  VEHICLE_FILTER_CONTROLS,
+  VEHICLE_LIST_LOAD_ERROR,
+  VEHICLE_LIST_SKELETON_ROWS,
+  VEHICLE_PAGE_DESCRIPTION,
+  VEHICLE_READ_ACTIONS,
+  VEHICLE_ROW_ACTIONS,
+  VEHICLE_WRITE_ACTIONS,
+  vehicleTableColumns,
+} from './constants/vehicles-list.constants';
+import { VehicleActionsService } from './services/vehicle-actions.service';
 
 @Component({
   selector: 'app-vehicles-page',
   imports: [
-    ReactiveFormsModule,
+    RouterLink,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressBarModule,
+    FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
     FleetSkeletonComponent,
@@ -44,97 +65,58 @@ export class VehiclesPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly repo = inject(VEHICLE_REPOSITORY);
   private readonly customersRepo = inject(CUSTOMER_REPOSITORY);
-  private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly permissions = inject(PermissionService);
+  private readonly actions = inject(VehicleActionsService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly table = viewChild(FleetTableComponent);
+
+  readonly newVehiclePath = APP_ROUTES.vehiclesNew;
+  readonly description = VEHICLE_PAGE_DESCRIPTION;
+  readonly filterControls = VEHICLE_FILTER_CONTROLS;
+  readonly emptyCopy = VEHICLE_EMPTY;
+  readonly skeletonRows = VEHICLE_LIST_SKELETON_ROWS;
+  readonly rowLabel = (row: Vehicle) => row.plate;
 
   readonly items = signal<Vehicle[]>([]);
   readonly customers = signal<Customer[]>([]);
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
-  readonly showForm = signal(false);
-  readonly error = signal<string | null>(null);
   readonly filterValues = signal<FleetFilterValues>({ search: '', status: '' });
 
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.VehiclesWrite));
+  readonly rowActions = computed(() =>
+    this.canWrite() ? VEHICLE_WRITE_ACTIONS : VEHICLE_READ_ACTIONS,
+  );
   readonly filtersActive = computed(() => hasActiveFilters(this.filterValues()));
-  readonly isEmpty = computed(() => !this.loading() && !this.loadError() && this.items().length === 0);
-  readonly customerName = customerDisplayName;
-
-  readonly filterControls: FleetFilterControl[] = [
-    {
-      key: 'search',
-      label: 'Buscar',
-      type: 'text',
-      placeholder: 'Placa, marca, VIN…',
-    },
-    {
-      key: 'status',
-      label: 'Estado',
-      type: 'select',
-      options: [
-        { value: 'ACTIVE', label: 'Activo' },
-        { value: 'INACTIVE', label: 'Inactivo' },
-      ],
-    },
-  ];
-
-  readonly columns: FleetTableColumn<Vehicle>[] = [
-    {
-      key: 'plate',
-      header: 'Placa',
-      value: (v) => v.plate,
-      className: 'col-name',
-    },
-    {
-      key: 'vehicle',
-      header: 'Vehículo',
-      value: (v) => `${v.brand} ${v.line}${v.year ? ` ${v.year}` : ''}`,
-    },
-    {
-      key: 'customer',
-      header: 'Cliente',
-      value: (v) => this.customerLabel(v.customerId),
-    },
-    {
-      key: 'mileage',
-      header: 'Km',
-      type: 'number',
-      value: (v) => v.currentMileage.toLocaleString('es-CO'),
-    },
-    {
-      key: 'status',
-      header: 'Estado',
-      type: 'badge',
-      value: (v) => (v.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
-      cellClass: (v) => (v.status === 'ACTIVE' ? 'tone-ok' : 'tone-warn'),
-    },
-  ];
-
-  readonly actions: FleetTableAction<Vehicle>[] = [
-    { id: 'life', label: 'Hoja de vida' },
-  ];
-
-  readonly form = this.fb.nonNullable.group({
-    customerId: ['', Validators.required],
-    plate: ['', Validators.required],
-    brand: ['', Validators.required],
-    line: ['', Validators.required],
-    year: [2020],
-    color: [''],
-    fuelType: ['GASOLINA'],
-    currentMileage: [0, Validators.required],
-    status: ['ACTIVE' as const],
+  readonly isEmpty = computed(
+    () => this.loaded() && !this.loadError() && this.items().length === 0,
+  );
+  readonly reloading = computed(() => this.loading() && this.loaded());
+  readonly columns = computed(() => vehicleTableColumns((id) => this.customerLabel(id)));
+  readonly resultSummary = computed(() => {
+    if (!this.loaded() || this.loadError()) {
+      return null;
+    }
+    const total = this.items().length;
+    return `${total.toLocaleString('es-CO')} ${total === 1 ? 'vehículo' : 'vehículos'}`;
   });
 
   ngOnInit(): void {
-    this.customersRepo.list(this.auth.businessId()).subscribe((res) => this.customers.set(res.items));
+    this.customersRepo
+      .list(this.auth.businessId())
+      .subscribe((res) => this.customers.set(res.items));
     this.reload();
   }
 
   onFiltersChange(values: FleetFilterValues): void {
     this.filterValues.set(values);
     this.reload();
+  }
+
+  createVehicle(): void {
+    void this.router.navigateByUrl(this.newVehiclePath);
   }
 
   reload(): void {
@@ -149,57 +131,47 @@ export class VehiclesPage implements OnInit {
       .subscribe({
         next: (res) => {
           this.items.set(res.items);
+          this.loaded.set(true);
           this.loading.set(false);
         },
         error: (err: Error) => {
-          this.loadError.set(err.message || 'No se pudieron cargar los vehículos.');
+          this.loadError.set(err.message || VEHICLE_LIST_LOAD_ERROR);
           this.loading.set(false);
         },
       });
   }
 
   customerLabel(id: string): string {
-    const c = this.customers().find((x) => x.id === id);
-    return c ? customerDisplayName(c) : id;
+    const customer = this.customers().find((item) => item.id === id);
+    return customer ? customerDisplayName(customer) : id;
   }
 
   onAction(event: { action: FleetTableAction<Vehicle>; row: Vehicle }): void {
-    if (event.action.id === 'life') {
-      void this.router.navigate(['/app/vehicles', event.row.id]);
+    const { action, row } = event;
+    switch (action.id) {
+      case VEHICLE_ROW_ACTIONS.view:
+        void this.router.navigateByUrl(vehicleLifePath(row.id));
+        break;
+      case VEHICLE_ROW_ACTIONS.edit:
+        void this.router.navigateByUrl(vehicleEditPath(row.id));
+        break;
+      case VEHICLE_ROW_ACTIONS.deactivate:
+      case VEHICLE_ROW_ACTIONS.activate:
+        this.actions
+          .changeStatus(row)
+          .pipe(takeUntilDestroyed(this.destroyRef))
+          .subscribe((result) => {
+            if (result.outcome === 'updated') {
+              this.reload();
+            } else {
+              this.table()?.focusRowActions(row.id);
+            }
+          });
+        break;
     }
   }
 
   onRowClick(row: Vehicle): void {
-    void this.router.navigate(['/app/vehicles', row.id]);
-  }
-
-  save(): void {
-    this.error.set(null);
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.error.set('Completa cliente, placa, marca, línea y kilometraje.');
-      return;
-    }
-    const v = this.form.getRawValue();
-    this.repo
-      .create(this.auth.businessId(), {
-        customerId: v.customerId,
-        fleetId: null,
-        plate: v.plate,
-        brand: v.brand,
-        line: v.line,
-        year: v.year,
-        color: v.color || undefined,
-        fuelType: v.fuelType,
-        currentMileage: Number(v.currentMileage),
-        status: v.status,
-      })
-      .subscribe({
-        next: () => {
-          this.showForm.set(false);
-          this.reload();
-        },
-        error: (err: Error) => this.error.set(err.message),
-      });
+    void this.router.navigateByUrl(vehicleLifePath(row.id));
   }
 }

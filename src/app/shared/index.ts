@@ -16,3 +16,6 @@ export * from './page-header/fleet-page-header';
 export * from './toast/fleet-toast.service';
 export * from './toast/fleet-toast-host';
 export * from './status/fleet-status-labels';
+export * from './user-identity/fleet-user-identity';
+export * from './format/fleet-date-format';
+export * from './breadcrumbs/fleet-breadcrumbs';

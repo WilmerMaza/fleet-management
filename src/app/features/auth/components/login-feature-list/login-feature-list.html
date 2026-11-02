@@ -1,0 +1,12 @@
+<ul class="features">
+  @for (feature of features; track feature.label) {
+    <!-- Beneficio: icono outline + copy -->
+    <li class="feature">
+      <mat-icon class="feature-icon" [svgIcon]="feature.svgIcon" />
+      <div class="feature-copy">
+        <strong>{{ feature.label }}</strong>
+        <span>{{ feature.detail }}</span>
+      </div>
+    </li>
+  }
+</ul>

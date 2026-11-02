@@ -1,0 +1,129 @@
+/**
+ * Alta y edición de vehículo en página propia.
+ *
+ * Desde 1024 px cada sección es una fila de dos columnas: título y
+ * descripción a la izquierda (~16rem), campos a la derecha en grilla de 2.
+ * Por debajo el título queda encima y los campos se apilan. Combustible y
+ * kilometraje ocupan solo la primera columna: no usan `span-full`.
+ * Las acciones cierran la tarjeta; no son sticky.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/breakpoints' as bp;
+
+$section-header-width: 16rem;
+$section-body-max-width: 52rem;
+$section-body-stacked-max-width: 40rem;
+
+:host {
+  display: block;
+}
+
+.create-card {
+  margin-bottom: $spacing-md;
+  padding: 0;
+}
+
+.form-alert {
+  margin: $spacing-xl $spacing-xl 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: $section-header-width minmax(0, 1fr);
+    column-gap: $spacing-2xl;
+    align-items: start;
+  }
+}
+
+.form-section-title {
+  margin: 0 0 $spacing-2xs;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-section-body {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  max-width: $section-body-stacked-max-width;
+
+  @include bp.up(bp.$bp-desktop) {
+    max-width: $section-body-max-width;
+  }
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: 0;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+}
+
+.form-actions .mat-mdc-unelevated-button.is-saving,
+.form-actions .mat-mdc-outlined-button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.saving-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-alert {
+    margin: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: $spacing-sm $spacing-md;
+  }
+}

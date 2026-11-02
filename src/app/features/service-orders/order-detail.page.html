@@ -1,66 +1,321 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" [rows]="5" />
+  <fleet-skeleton variant="detail" [rows]="6" />
 } @else if (loadError(); as err) {
   <fleet-error-state title="Error al cargar la orden" [message]="err" (retry)="reload()" />
 } @else if (order(); as o) {
   <fleet-page-header
     [title]="'Orden #' + o.orderNumber"
-    [description]="(o.openedAt | date: 'short') || null"
+    [description]="o.vehicleLabel || o.vehiclePlate || null"
   >
-    <fleet-badge [label]="statusLabel[o.status]" [tone]="statusTone(o.status)" />
-    <a class="btn ghost" routerLink="/app/orders">Listado</a>
-    <a class="btn accent" [routerLink]="['/app/vehicles', o.vehicleId]">Ver hoja de vida</a>
+    <fleet-badge fleetHeaderMeta [label]="statusLabel[o.status]" [tone]="statusTone(o.status)" />
+    <a mat-stroked-button [routerLink]="vehiclePath()">Hoja de vida</a>
+    @for (action of statusActions(); track action.to) {
+      @if (action === primaryAction() && !action.danger) {
+        <button
+          mat-flat-button
+          type="button"
+          class="fleet-press header-action"
+          [disabled]="mutating()"
+          [attr.aria-busy]="mutating() ? 'true' : null"
+          (click)="runStatus(action.to, action.complete, action.danger)"
+        >
+          {{ mutating() ? 'Procesando…' : action.label }}
+        </button>
+      } @else {
+        <button
+          mat-stroked-button
+          type="button"
+          class="fleet-press header-action"
+          [disabled]="mutating()"
+          (click)="runStatus(action.to, action.complete, action.danger)"
+        >
+          {{ action.label }}
+        </button>
+      }
+    }
   </fleet-page-header>
 
-  @if (o.status === 'COMPLETED') {
-    <div class="card completed-banner">
-      <strong>Orden completada.</strong>
-      Revisa el historial del vehículo (servicios, mantenimiento y evidencias) con
-      <em>Ver hoja de vida</em>.
+  <dl class="order-meta">
+    <div>
+      <dt>Cliente</dt>
+      <dd>{{ o.customerName || '—' }}</dd>
     </div>
-  }
+    <div>
+      <dt>Vehículo</dt>
+      <dd>{{ o.vehicleLabel || '—' }}</dd>
+    </div>
+    <div>
+      <dt>Kilometraje</dt>
+      <dd>
+        {{ o.mileage | number }} km
+        @if (vehicleMileage() !== null) {
+          <span class="meta-hint">Vehículo: {{ vehicleMileage() | number }} km</span>
+        }
+        @if (mileageBehindVehicle() && isOpenWork()) {
+          <span class="meta-warn">Al completar registra un km igual o mayor al del vehículo.</span>
+        }
+      </dd>
+    </div>
+    <div>
+      <dt>Técnico</dt>
+      <dd>{{ o.technicianName || '—' }}</dd>
+    </div>
+    <div>
+      <dt>Apertura</dt>
+      <dd>{{ o.openedAt | date: dateTimeFormat }}</dd>
+    </div>
+    @if (o.closedAt) {
+      <div>
+        <dt>Cierre</dt>
+        <dd>{{ o.closedAt | date: dateTimeFormat }}</dd>
+      </div>
+    }
+  </dl>
 
-  <div class="grid cols-2">
-    <section class="card">
-      <p><strong>Kilometraje:</strong> {{ o.mileage | number }} km</p>
-      <p><strong>Observaciones:</strong> {{ o.observations || '—' }}</p>
-      <p>
-        <strong>Próximo mantenimiento:</strong>
-        {{ o.nextMaintenanceMileage ? (o.nextMaintenanceMileage | number) + ' km' : '—' }}
-        /
-        {{ o.nextMaintenanceDate || '—' }}
-        ({{ o.maintenanceRule ? ruleLabel[o.maintenanceRule] || o.maintenanceRule : '—' }})
-      </p>
-      <h3>Servicios</h3>
+  <div class="order-layout">
+    <section class="order-panel" aria-labelledby="order-services-title">
+      <h2 id="order-services-title">Servicios</h2>
       @for (item of o.items; track item.id) {
-        <div class="service-item">
-          <strong>{{ item.serviceTypeName }}</strong>
-          <ul>
-            @for (p of item.productUsages; track p.productId) {
-              <li>{{ p.productName }} — {{ p.quantity }} {{ p.unit }}</li>
-            } @empty {
-              <li class="empty">Sin productos en este ítem</li>
+        <article class="service-block">
+          <h3>{{ item.serviceTypeName }}</h3>
+          <p class="muted">{{ executionLabel(item) }}</p>
+          @if (item.notes) {
+            <p>{{ item.notes }}</p>
+          }
+          <app-order-product-lines
+            [lines]="item.productUsages"
+            [products]="products()"
+            [editable]="canWrite() && isOpenWork()"
+            [consumption]="canWrite() && isOpenWork()"
+            (plannedChange)="onPlanned(item, $event.productId, $event.quantity)"
+            (remove)="onRemoveUsage(item, $event)"
+            (replace)="onReplaceUsage(item, $event.productId, $event.nextProductId)"
+            (consumptionSave)="
+              onConsumption(item, $event.productId, $event.consumedQuantity, $event.unusedQuantity)
+            "
+          />
+          @if (canWrite() && isOpenWork()) {
+            <div class="work-actions">
+              <label class="fleet-field-label" [attr.for]="'extra-product-' + item.id"
+                >Agregar producto</label
+              >
+              <select [id]="'extra-product-' + item.id" [(ngModel)]="extraProductId">
+                <option value="">Seleccione…</option>
+                @for (product of products(); track product.id) {
+                  @if (product.status === 'ACTIVE') {
+                    <option [value]="product.id">
+                      {{ product.name }} · {{ price(product.price) }}
+                    </option>
+                  }
+                }
+              </select>
+              <label class="fleet-field-label" [attr.for]="'extra-qty-' + item.id">Cantidad</label>
+              <input
+                [id]="'extra-qty-' + item.id"
+                type="number"
+                min="0.01"
+                step="0.01"
+                [(ngModel)]="extraQty"
+              />
+              <button mat-stroked-button type="button" (click)="addExtraProduct(item)">
+                Agregar a este servicio
+              </button>
+              @if (item.origin === 'ADDITIONAL') {
+                <button mat-stroked-button type="button" (click)="requestAuth(item)">
+                  Pedir autorización
+                </button>
+                @if (canAuthorize() && item.authorizationId) {
+                  <button mat-stroked-button type="button" (click)="decideAuth(item, 'APPROVED')">
+                    Registrar autorización
+                  </button>
+                  <button mat-stroked-button type="button" (click)="decideAuth(item, 'REJECTED')">
+                    Rechazar
+                  </button>
+                }
+              }
+              <button mat-stroked-button type="button" (click)="recordResult(item, 'DONE')">
+                Marcar realizado
+              </button>
+              <button
+                mat-stroked-button
+                type="button"
+                (click)="recordResult(item, 'NOT_PERFORMED')"
+              >
+                No se realizó
+              </button>
+            </div>
+          }
+        </article>
+      } @empty {
+        <p class="muted">Esta orden no tiene servicios en el catálogo.</p>
+      }
+      @if (canWrite() && isOpenWork()) {
+        <div class="work-actions">
+          <label class="fleet-field-label" for="extra-service">Servicio adicional</label>
+          <select id="extra-service" [(ngModel)]="extraServiceId">
+            <option value="">Seleccione…</option>
+            @for (type of availableServiceTypes(); track type.id) {
+              <option [value]="type.id">{{ type.name }}</option>
             }
-          </ul>
+          </select>
+          <button mat-stroked-button type="button" (click)="addExtraService()">
+            Agregar servicio
+          </button>
         </div>
+      }
+      @if (workError(); as message) {
+        <p class="error" role="alert">{{ message }}</p>
+      }
+
+      @if (o.nextMaintenanceMileage || o.nextMaintenanceDate) {
+        <p class="next-maint">
+          Próximo mantenimiento:
+          {{ o.nextMaintenanceMileage ? (o.nextMaintenanceMileage | number) + ' km' : '—' }}
+          /
+          {{ o.nextMaintenanceDate ? (o.nextMaintenanceDate | date: dateFormat) : '—' }}
+          ({{ o.maintenanceRule ? ruleLabel[o.maintenanceRule] || o.maintenanceRule : '—' }})
+        </p>
       }
     </section>
 
-    <section class="card">
-      <h3>Evidencias</h3>
+    <section class="order-panel" aria-labelledby="order-notes-title">
+      <h2 id="order-notes-title">Observaciones</h2>
+      @if (canWrite() && isOpenWork()) {
+        <label class="fleet-field-label" for="order-notes">Registro del trabajo</label>
+        <textarea
+          id="order-notes"
+          rows="4"
+          [ngModel]="notes()"
+          (ngModelChange)="notes.set($event)"
+        ></textarea>
+        <button
+          mat-stroked-button
+          type="button"
+          class="fleet-press"
+          [disabled]="savingNotes()"
+          (click)="saveNotes()"
+        >
+          {{ savingNotes() ? 'Guardando…' : 'Guardar observaciones' }}
+        </button>
+      } @else {
+        <p>{{ o.observations || 'Sin observaciones.' }}</p>
+      }
+    </section>
+
+    <section class="order-panel" aria-labelledby="order-evidence-title">
+      <h2 id="order-evidence-title">Evidencias</h2>
+      <p class="muted">Los archivos quedan ligados a esta orden, no a un servicio concreto.</p>
+      @if (canWrite() && isOpenWork()) {
+        <label class="fleet-field-label" for="order-evidence-label">Etiqueta (opcional)</label>
+        <input
+          id="order-evidence-label"
+          type="text"
+          [ngModel]="evidenceLabel()"
+          (ngModelChange)="evidenceLabel.set($event)"
+        />
+        <div class="evidence-actions">
+          <button mat-flat-button type="button" class="fleet-press" (click)="pickFiles('camera')">
+            Tomar foto
+          </button>
+          <button
+            mat-stroked-button
+            type="button"
+            class="fleet-press"
+            (click)="pickFiles('gallery')"
+          >
+            Adjuntar archivos
+          </button>
+        </div>
+        <input
+          #cameraInput
+          class="file-hidden"
+          type="file"
+          accept="image/*"
+          capture="environment"
+          aria-label="Tomar fotografía"
+          (change)="onFilesSelected($event)"
+        />
+        <input
+          #galleryInput
+          class="file-hidden"
+          type="file"
+          accept="image/*,application/pdf"
+          multiple
+          aria-label="Seleccionar archivos"
+          (change)="onFilesSelected($event)"
+        />
+      }
+
+      @for (p of pending(); track p.id) {
+        <div class="evidence-item" [attr.aria-busy]="p.status === 'uploading'">
+          @if (p.previewUrl) {
+            <img [src]="p.previewUrl" alt="" />
+          }
+          <div>
+            <strong>{{ p.file.name }}</strong>
+            <p class="muted">{{ p.status === 'uploading' ? 'Subiendo…' : p.error }}</p>
+            @if (p.status === 'error') {
+              <button mat-stroked-button type="button" (click)="retryUpload(p)">Reintentar</button>
+            }
+          </div>
+        </div>
+      }
+
       @for (e of evidences(); track e.id) {
         <div class="evidence-item">
-          <a [href]="e.url" target="_blank" rel="noopener noreferrer">
-            {{ e.label || e.fileName }}
-            <span class="sr-only">(se abre en una ventana nueva)</span>
-          </a>
+          @if (isImage(e)) {
+            <a [href]="e.url" target="_blank" rel="noopener noreferrer">
+              <img [src]="e.url" [alt]="e.label || e.fileName" />
+              <span class="sr-only">(se abre en una ventana nueva)</span>
+            </a>
+          } @else {
+            <a [href]="e.url" target="_blank" rel="noopener noreferrer">
+              {{ e.label || e.fileName }}
+              <span class="sr-only">(se abre en una ventana nueva)</span>
+            </a>
+          }
           <div>
-            <small>{{ e.uploadedAt | date: 'short' }}</small>
+            <strong>{{ e.label || e.fileName }}</strong>
+            <p class="muted">
+              {{ e.uploadedByName || '—' }} · {{ e.uploadedAt | date: dateTimeFormat }}
+            </p>
           </div>
         </div>
       } @empty {
-        <p class="empty">Sin evidencias</p>
+        @if (!pending().length) {
+          <p class="muted">Sin evidencias</p>
+        }
       }
     </section>
+
+    <section class="order-panel" aria-labelledby="order-history-title">
+      <h2 id="order-history-title">Historial</h2>
+      <ol class="history">
+        @for (log of activity(); track log.id) {
+          <li>
+            <strong>{{ activityTitle(log) }}</strong>
+            <p class="muted">
+              {{ activityActor(log) }} · {{ log.createdAt | date: dateTimeFormat }}
+            </p>
+          </li>
+        } @empty {
+          <li class="muted">Todavía no hay eventos persistidos para esta orden.</li>
+        }
+      </ol>
+    </section>
   </div>
+
+  @if (primaryAction(); as action) {
+    <div class="order-dock">
+      <button
+        mat-flat-button
+        type="button"
+        class="fleet-press"
+        [disabled]="mutating()"
+        (click)="runStatus(action.to, action.complete, action.danger)"
+      >
+        {{ mutating() ? 'Procesando…' : action.label }}
+      </button>
+    </div>
+  }
 }

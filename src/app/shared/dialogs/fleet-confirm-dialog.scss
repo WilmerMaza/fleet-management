@@ -11,3 +11,13 @@ h2[mat-dialog-title] {
   color: $color-text-primary;
   margin-bottom: $spacing-xs;
 }
+
+mat-dialog-actions {
+  gap: $spacing-sm;
+}
+
+.fleet-confirm-primary.is-danger {
+  --mat-button-filled-container-color: #{$color-danger-strong};
+  --mat-button-filled-label-text-color: #{$color-text-on-primary};
+  --mat-button-filled-state-layer-color: #{$color-text-on-primary};
+}

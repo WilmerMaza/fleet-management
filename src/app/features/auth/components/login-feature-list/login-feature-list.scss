@@ -1,0 +1,48 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/spacing' as *;
+
+:host {
+  display: block;
+}
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $spacing-md;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+}
+
+.feature-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  color: $color-text-on-primary;
+}
+
+.feature-copy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  max-width: 15rem;
+
+  strong {
+    font-size: 0.95rem;
+    font-weight: $font-weight-semibold;
+    color: $color-text-on-primary;
+    line-height: 1.25;
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: rgba($color-text-on-primary, 0.72);
+    line-height: 1.35;
+  }
+}

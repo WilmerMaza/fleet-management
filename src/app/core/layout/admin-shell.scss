@@ -1,3 +1,42 @@
+/**
+ * Estilos del shell autenticado (sidebar + topbar + área de contenido).
+ *
+ * Sidebar y topbar son sticky en escritorio; por debajo de 900 px (MOBILE_MQ
+ * de admin-shell.ts, pendiente de D5-b) el sidebar pasa a drawer modal.
+ * Los anillos de foco usan :focus-visible: accent sobre el chrome oscuro y
+ * primary sobre fondos claros (APP_SHELL_SPEC.md, sección States).
+ *
+ * El sidebar sigue una sola retícula horizontal: cada región (marca, nav)
+ * aporta su propio padding lateral, de modo que las píldoras y el toggle
+ * empiezan en x = 16 y la tinta del símbolo, los títulos, los ítems y el
+ * texto del toggle comparten la columna x = 28. Los iconos de los ítems
+ * (20 px) ocupan esa columna y su etiqueta empieza en x = 60. La nav ocupa
+ * todo el ancho del aside para que su barra de scroll quede en el borde.
+ *
+ * Topbar y contenido comparten `.shell-container`: máximo 1440 px de ancho
+ * de contenido centrado (D10) y el mismo gutter por umbral (`--shell-gutter`),
+ * de modo que el bloque de usuario acaba en el borde derecho del contenido
+ * (SH-1/SH-2). El fondo y el borde del topbar siguen ocupando todo el ancho.
+ * El topbar se reparte en inicio (toggle del drawer, solo móvil) y fin
+ * (campana `mat-icon-button` y disparador del menú de usuario, sin borde ni
+ * píldora: solo fondo neutro en hover/abierto). Los breadcrumbs viven al
+ * inicio de `main`, antes del título de página. La nav se agrupa en secciones
+ * con sobrelínea.
+ *
+ * Cabecera con patrón Gmail: en escritorio el control de contraer/expandir es
+ * lo primero, centrado en el eje de los iconos (x = 36), y no cambia de sitio
+ * entre estados; el símbolo (32 px) empieza en la columna de etiquetas
+ * (x = 60). En el drawer móvil no hay control y el símbolo vuelve a x = 28.
+ *
+ * Rail contraído (`.shell.is-collapsed`, solo escritorio): 72 px, control
+ * arriba y símbolo debajo en el eje x = 36, ítems de 40 px solo icono (nombre
+ * por `aria-label`), sin elementos absolutos ni hover que expanda, y
+ * secciones separadas por un hairline. La columna anima en
+ * `grid-template-columns` salvo con reduced-motion.
+ *
+ * Relacionados: APP_SHELL_SPEC.md → "Auditoría complementaria 2026-10-12";
+ * DECISIONS.md n.º 26–32.
+ */
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 @use 'styles/spacing' as *;
@@ -5,16 +44,63 @@
 @use 'styles/motion' as *;
 @use 'styles/z-index' as *;
 
+// Dimensiones de layout propias del shell
+$sidebar-width: 260px;
+$sidebar-rail-width: 72px;
+$drawer-width: min(280px, 86vw);
+$drawer-hidden-offset: -105%;
+$topbar-height: $spacing-5xl;
+$control-min-height: $spacing-3xl;
+$focus-ring-width: 2px;
+$focus-ring-offset: 2px;
+$hairline: 1px;
+$skip-link-hidden-top: -100px;
+
+// Retícula del sidebar
+$sidebar-gutter: $spacing-md;
+$nav-item-padding-x: $spacing-sm;
+// 32 px: proporcionado junto al control de 40 px sin competir con él.
+$brand-mark-size: $spacing-2xl;
+// Propiedad del asset konti-symbol-on-dark.svg (viewBox 0 0 80 80, tinta desde
+// x = 14): margen transparente de 5,6 px a 32 px. Recalcular si cambia el
+// asset o $brand-mark-size.
+$brand-mark-ink-inset: 5.6px;
+$chrome-divider-color: color-mix(in srgb, $color-text-on-primary 10%, transparent);
+$scroll-shadow-size: $spacing-sm;
+$nav-scrollbar-thumb: color-mix(in srgb, $color-nav-muted 60%, transparent);
+$nav-scrollbar-width: $spacing-xs;
+$icon-size: $spacing-lg;
+
+// Contenedor compartido por topbar y contenido
+$content-max-width: 1440px;
+$shell-gutter: $spacing-2xl;
+$shell-gutter-medium: $spacing-xl;
+$shell-gutter-compact: $spacing-md;
+
+// Umbrales: drawer = MOBILE_MQ (no cambiar hasta D5-b); el gutter usa
+// 640 / 1024 con independencia del drawer.
+$bp-drawer-max: 900px;
+$bp-medium-max: 1023.98px;
+$bp-compact-max: 639.98px;
+
+@mixin focus-ring($color) {
+  outline: $focus-ring-width solid $color;
+  outline-offset: $focus-ring-offset;
+}
+
+/* ── Skip link ─────────────────────────────────────────────── */
+
 .skip-link {
   position: absolute;
   left: $spacing-md;
-  top: -100px;
+  top: $skip-link-hidden-top;
   z-index: $z-toast;
   padding: $spacing-sm $spacing-md;
   background: $color-primary;
   color: $color-text-on-primary;
   border-radius: $radius-md;
   text-decoration: none;
+  font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
 }
 
@@ -22,33 +108,106 @@
   top: $spacing-md;
 }
 
-.shell {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  min-height: 100vh;
-  background: $color-canvas;
+.skip-link:focus-visible {
+  @include focus-ring($color-text-on-primary);
 }
 
-.sidebar {
-  background: $color-nav;
-  color: $color-text-on-primary;
-  padding: 1.25rem 1rem 2rem;
+/* ── Layout ────────────────────────────────────────────────── */
+
+.shell {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  min-height: 100vh;
+  background: $color-canvas;
+  transition: grid-template-columns $motion-base $easing-standard;
+}
+
+.shell.is-collapsed {
+  grid-template-columns: $sidebar-rail-width 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    transition: none;
+  }
+}
+
+.main {
+  --shell-gutter: #{$shell-gutter};
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  min-width: 0;
+}
+
+// width: 100% porque los márgenes auto anulan el stretch del flex en columna.
+.shell-container {
+  width: 100%;
+  max-width: calc(#{$content-max-width} + 2 * var(--shell-gutter));
+  margin-inline: auto;
+  padding-inline: var(--shell-gutter);
+}
+
+.content {
+  padding-block: $spacing-xl $spacing-3xl;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+
+// Sin padding-top: el bloque de marca mide lo mismo que el topbar para que
+// su divisor y el borde del topbar compartan fila (n.º 31).
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: 0 0 $spacing-lg;
+  overflow-x: clip;
+  background: $color-nav;
+  color: $color-text-on-primary;
+  color-scheme: dark;
+}
+
+// Cabecera (patrón Gmail): fila de 64 px con el control primero, en flujo y
+// sin posicionamiento absoluto. El control (40 px) empieza en x = 16, así su
+// centro cae en el eje de los iconos (x = 36) y no se mueve al colapsar; el
+// símbolo empieza en la columna de etiquetas de la nav (x = 60).
+.sidebar-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-height: $topbar-height;
+  padding-inline: $sidebar-gutter $spacing-sm;
+  border-bottom: $hairline solid $chrome-divider-color;
 }
 
 .brand {
   display: flex;
-  gap: 0.75rem;
+  flex: 1 1 auto;
+  gap: $spacing-sm;
   align-items: center;
-  padding: 0.5rem 0.4rem 1rem;
-  border-bottom: 1px solid color-mix(in srgb, $color-text-on-primary 10%, transparent);
+  min-width: 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text strong,
+.brand-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .brand-mark {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: $brand-mark-size;
+  height: $brand-mark-size;
   flex-shrink: 0;
   display: block;
   object-fit: contain;
@@ -57,46 +216,91 @@
 .brand strong {
   display: block;
   font-family: $font-family-brand;
-  font-size: 1rem;
+  font-size: $font-size-md;
   font-weight: $font-weight-bold;
   letter-spacing: 0.06em;
 }
 
-.brand small,
-.user-box small,
-.muted {
+.brand small {
   display: block;
-  opacity: 0.7;
-  font-size: 0.78rem;
+  color: $color-nav-muted;
+  font-size: $font-size-xs;
 }
 
+// padding-block reserva la extensión del anillo de foco (2 + 2 px) para que el
+// primer y el último enfocable no se recorten contra el borde del overflow.
+// Bandas de desplazamiento sin JS: las capas $color-nav (local) viajan con el
+// contenido y tapan la banda (scroll) cuando ese borde está alcanzado. Al ser
+// fondo, quedan por debajo de ítems y anillos. La banda descuenta el hueco de
+// la barra: las capas locales no lo cubren y quedaban dos cuadrados grises.
 .sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: $spacing-md;
+  margin: 0;
+  padding: $spacing-2xs $sidebar-gutter;
+  scrollbar-gutter: stable;
+  background:
+    linear-gradient($color-nav, $color-nav) top / 100% $scroll-shadow-size no-repeat local,
+    linear-gradient($color-nav, $color-nav) bottom / 100% $scroll-shadow-size no-repeat local,
+    linear-gradient($chrome-divider-color, $chrome-divider-color) left top /
+      calc(100% - #{$nav-scrollbar-width}) $scroll-shadow-size no-repeat scroll,
+    linear-gradient($chrome-divider-color, $chrome-divider-color) left bottom /
+      calc(100% - #{$nav-scrollbar-width}) $scroll-shadow-size no-repeat scroll;
+
+  // Ancho de barra fijo (WebKit) para poder descontarlo; Firefox usa las
+  // propiedades estándar.
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: $nav-scrollbar-thumb transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: $nav-scrollbar-width;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: $radius-pill;
+    background: $nav-scrollbar-thumb;
+  }
 }
 
 .nav-section {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: $spacing-2xs;
 }
 
+// Encabezado de sección 12/600 en la columna de texto (x = 28), en
+// capitalización normal (D12, DECISIONS.md n.º 39).
 .nav-section-title {
-  margin: 0.4rem 0.5rem 0.2rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.55;
+  margin: 0 0 $spacing-2xs;
+  padding-inline: $nav-item-padding-x;
+  color: $color-nav-muted;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
 }
 
 .nav-section a {
-  color: $color-nav-muted;
-  text-decoration: none;
-  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: $control-min-height;
+  padding: $spacing-xs $nav-item-padding-x;
   border-radius: $radius-md;
-  font-size: 0.92rem;
-  transition: background $motion-fast, color $motion-fast;
+  color: $color-nav-muted;
+  font-family: $font-family-sans;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-tight;
+  text-decoration: none;
+  transition:
+    background-color $motion-fast $easing-standard,
+    color $motion-fast $easing-standard;
 }
 
 .nav-section a:hover {
@@ -107,19 +311,45 @@
 .nav-section a.active {
   background: $color-nav-active;
   color: $color-text-on-primary;
-  box-shadow: inset 3px 0 0 $color-accent;
+  font-weight: $font-weight-semibold;
 }
 
+.nav-icon {
+  flex-shrink: 0;
+  width: $icon-size;
+  height: $icon-size;
+  font-size: $icon-size;
+}
+
+.nav-section a.active .nav-icon {
+  color: $color-accent;
+}
+
+.nav-section a[aria-disabled='true'] {
+  color: color-mix(in srgb, $color-nav-muted 55%, transparent);
+  pointer-events: none;
+}
+
+.nav-section a:focus-visible,
+.nav-section-toggle:focus-visible {
+  @include focus-ring($color-accent);
+}
+
+// El borde de 1 px se descuenta del padding para que el icono caiga en x = 28.
 .nav-section-toggle {
-  margin: 0.25rem 0.5rem;
-  border: 1px dashed color-mix(in srgb, $color-text-on-primary 25%, transparent);
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: $control-min-height;
+  margin: 0;
+  border: $hairline dashed color-mix(in srgb, $color-text-on-primary 25%, transparent);
   border-radius: $radius-md;
   background: transparent;
   color: $color-nav-muted;
   font: inherit;
   font-size: $font-size-xs;
   text-align: left;
-  padding: 0.45rem 0.65rem;
+  padding: $spacing-xs calc(#{$nav-item-padding-x} - #{$hairline});
   cursor: pointer;
 }
 
@@ -128,52 +358,227 @@
   border-color: color-mix(in srgb, $color-accent 50%, transparent);
 }
 
-.main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+// Contraer/expandir (solo escritorio). Material aporta estados y ripple; el
+// color sale de los tokens del chrome oscuro.
+.sidebar-toggle {
+  flex-shrink: 0;
+  --mat-icon-button-state-layer-size: #{$control-min-height};
+  --mat-icon-button-icon-color: #{$color-nav-muted};
+  --mat-icon-button-state-layer-color: #{$color-text-on-primary};
+
+  &:hover {
+    --mat-icon-button-icon-color: #{$color-text-on-primary};
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-accent);
+  }
 }
+
+/* ── Rail contraído (escritorio) ───────────────────────────── */
+
+// Ítems de 40 px centrados en x = 36: (72 − 40) / 2 = 16 = $sidebar-gutter.
+// Los textos se retiran con display: none (los enlaces llevan aria-label y
+// los grupos conservan su aria-labelledby): ningún elemento absoluto queda
+// dentro del rail. Cabecera: el control conserva exactamente su posición del
+// estado expandido (x = 16, y = 12, centro en el eje x = 36) y el símbolo de
+// 32 px queda debajo, centrado en el mismo eje; el divisor los separa de la nav.
+.shell.is-collapsed {
+  .sidebar-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0 0 $spacing-sm $sidebar-gutter;
+  }
+
+  .sidebar-toggle {
+    margin-block: calc((#{$topbar-height} - #{$control-min-height}) / 2);
+  }
+
+  .brand {
+    flex: none;
+    justify-content: center;
+    width: $control-min-height;
+  }
+
+  .brand-text,
+  .nav-label,
+  .nav-section-title {
+    display: none;
+  }
+
+  // Desplazamiento vertical intacto; solo se oculta la barra para no
+  // descentrar la columna de iconos.
+  .sidebar-nav {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-section + .nav-section {
+    padding-top: $spacing-md;
+    border-top: $hairline solid $chrome-divider-color;
+  }
+
+  .nav-section a,
+  .nav-section-toggle {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+/* ── Topbar ────────────────────────────────────────────────── */
 
 .topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
-  background: color-mix(in srgb, $color-surface 92%, transparent);
-  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  height: $topbar-height;
+  background: $color-canvas;
+  border-bottom: $hairline solid $color-border;
 }
 
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  height: 100%;
+}
+
+// El inicio cede ancho (breadcrumbs truncan); el final nunca se comprime.
 .topbar-start {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   gap: $spacing-sm;
   min-width: 0;
 }
 
-.menu-toggle {
+.topbar-end {
+  display: flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+  max-width: 50%;
 }
 
-.user-box {
+// Botones de icono del topbar (menú móvil, campana): 40 px, neutros; la
+// campana pasa a primary cuando su ruta está activa. inline-flex centra el
+// icono también en el `<a>` (el line-height heredado lo bajaba 3 px).
+.topbar-icon-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --mat-icon-button-state-layer-size: #{$control-min-height};
+  --mat-icon-button-icon-color: #{$color-text-secondary};
+  --mat-icon-button-state-layer-color: #{$color-text-primary};
+
+  &.active {
+    --mat-icon-button-icon-color: #{$color-primary};
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-primary);
+  }
+}
+
+// Disparador del menú de usuario: sin borde ni píldora; el fondo neutro solo
+// aparece en hover o con el menú abierto (aria-expanded lo pone MatMenuTrigger).
+.user-trigger {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  text-align: right;
+  gap: $spacing-xs;
+  min-width: 0;
+  min-height: $control-min-height;
+  margin: 0;
+  padding: $spacing-2xs $spacing-xs $spacing-2xs $spacing-2xs;
+  border: none;
+  border-radius: $radius-md;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color $motion-fast $easing-standard;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: $color-surface-muted;
+  }
+
+  &:active {
+    background: $color-neutral-soft;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-primary);
+  }
 }
 
-.content {
-  padding: 1.5rem 1.75rem 2.25rem;
-  max-width: none;
+.user-chevron {
+  flex-shrink: 0;
+  width: $icon-size;
+  height: $icon-size;
+  color: $color-text-secondary;
+  font-size: $icon-size;
+  transition: transform $motion-fast $easing-standard;
 }
+
+.user-trigger[aria-expanded='true'] .user-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-chevron {
+    transition: none;
+  }
+}
+
+// Cabecera del menú de usuario (contenido proyectado en el panel de MatMenu).
+.user-menu-header {
+  max-width: 20rem;
+  padding: $spacing-sm $spacing-md;
+  cursor: default;
+}
+
+.content-breadcrumbs:not(:empty) {
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+@media (max-width: $bp-medium-max) {
+  .main {
+    --shell-gutter: #{$shell-gutter-medium};
+  }
+
+  .content {
+    padding-bottom: $spacing-2xl;
+  }
+}
+
+/* ── Drawer (modo móvil) ───────────────────────────────────── */
 
 .nav-backdrop {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: $bp-drawer-max) {
   .shell {
     grid-template-columns: 1fr;
+  }
+
+  // Drawer sin control de escritorio: la tinta del símbolo cae en la columna
+  // de texto (x = 28), como el resto de la retícula.
+  .sidebar-header {
+    padding-inline: calc(#{$sidebar-gutter + $nav-item-padding-x} - #{$brand-mark-ink-inset})
+      $sidebar-gutter;
+  }
+
+  // Sin sidebar persistente el skip link queda sobre el topbar claro.
+  .skip-link:focus-visible {
+    @include focus-ring($color-primary);
   }
 
   .nav-backdrop {
@@ -186,18 +591,38 @@
     cursor: pointer;
   }
 
+  // visibility se oculta al terminar la transición para no dejar foco atrás.
   .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: min(280px, 86vw);
+    width: $drawer-width;
     z-index: $z-drawer;
-    transform: translateX(-105%);
-    transition: transform $motion-base $easing-standard;
-    overflow-y: auto;
-    box-shadow: none;
+    visibility: hidden;
+    transform: translateX($drawer-hidden-offset);
+    transition:
+      transform $motion-slow $easing-standard,
+      visibility 0s linear $motion-slow;
   }
 
   .shell.nav-open .sidebar {
+    visibility: visible;
     transform: translateX(0);
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: $bp-drawer-max) and (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}
+
+@media (max-width: $bp-compact-max) {
+  .main {
+    --shell-gutter: #{$shell-gutter-compact};
+  }
+
+  .content {
+    padding-top: $spacing-md;
   }
 }

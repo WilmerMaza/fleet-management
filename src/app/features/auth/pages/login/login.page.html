@@ -1,0 +1,55 @@
+<!--
+  Login KONTI — composición de página.
+  Spec: design-system/screens/login/LOGIN_SPEC.md · Mockup: design-system/screens/login/mockup.png
+  Orden de capas: decorativas (z 0–2) → hero (z 3) → panel de acceso (z 4).
+-->
+<div class="login-page">
+  <!-- Capas decorativas: foto del hero, viñeta oscura y banda diagonal teal (Región B) -->
+  <div class="stage-media" aria-hidden="true"></div>
+  <div class="stage-overlay" aria-hidden="true"></div>
+  <div class="stage-shapes" aria-hidden="true">
+    <img class="stage-shapes-img" src="/brand/login-shapes.svg" alt="" />
+  </div>
+
+  <!-- Región A · Hero: lockup on-dark, titular y beneficios -->
+  <app-login-hero />
+
+  <!-- Región C · Panel de autenticación -->
+  <section class="panel">
+    <!-- Selector de idioma: fuera de la card, solo desktop -->
+    <app-login-language-selector
+      class="panel-lang"
+      [language]="language"
+      (opened)="showPending(pendingActions.language)"
+    />
+
+    <!-- Card flotante de acceso -->
+    <div class="login-card">
+      <!-- Lockup on-light: solo desktop -->
+      <app-login-brand-lockup class="card-brand" variant="on-light" decorative />
+
+      <!-- Formulario: encabezado, campos, recordarme y CTA -->
+      <app-login-form
+        [loading]="loading()"
+        [error]="error()"
+        [notice]="notice()"
+        (submitted)="submit($event)"
+        (forgotPassword)="showPending(pendingActions.forgotPassword)"
+      />
+
+      <!-- Proveedores externos: divider + Google / Microsoft -->
+      <app-login-social-providers
+        [providers]="socialProviders"
+        (selected)="showPending($event.label)"
+      />
+
+      <!-- Pie: contacto comercial -->
+      <p class="footer-text">
+        ¿No tienes una cuenta?
+        <button type="button" class="text-link" (click)="showPending(pendingActions.contact)">
+          Contáctanos
+        </button>
+      </p>
+    </div>
+  </section>
+</div>

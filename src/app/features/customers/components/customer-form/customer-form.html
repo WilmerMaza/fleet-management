@@ -1,0 +1,105 @@
+<form class="customer-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="form-intro">
+    <!-- Nota visual: los obligatorios ya se anuncian con aria-required (AU-F2) -->
+    <p class="form-note" aria-hidden="true">
+      Los campos marcados con <span class="required-mark">*</span> son obligatorios.
+    </p>
+
+    @if (serverError(); as message) {
+      <div #serverAlert class="form-alert" role="alert">
+        <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+          >error</mat-icon
+        >
+        <p>{{ message }}</p>
+      </div>
+    }
+  </div>
+
+  @for (section of sections; track section.id) {
+    <section class="form-section" [attr.aria-labelledby]="sectionTitleId(section.id)">
+      <header class="form-section-header">
+        <h2 class="form-section-title" [id]="sectionTitleId(section.id)">{{ section.title }}</h2>
+        <p class="form-section-description">{{ section.description }}</p>
+      </header>
+
+      <div class="form-section-body">
+        @if (section.id === 'identification') {
+          @if (editing()) {
+            <div class="type-readonly">
+              <span class="fleet-field-label">Tipo de cliente</span>
+              <span class="type-readonly-value">{{ typeLabel() }}</span>
+              <span class="field-hint">El tipo no se puede cambiar después del alta.</span>
+            </div>
+          } @else {
+            <fieldset class="type-field">
+              <legend class="fleet-field-label">
+                Tipo de cliente<span class="required-mark" aria-hidden="true"> *</span>
+              </legend>
+              <div class="type-options">
+                @for (option of typeOptions; track option.value) {
+                  <label class="type-option" [class.is-selected]="type() === option.value">
+                    <input type="radio" formControlName="type" [value]="option.value" />
+                    <span class="type-option-text">
+                      <span class="type-option-label">{{ option.label }}</span>
+                      <span class="type-option-hint">{{ option.hint }}</span>
+                    </span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+          }
+        }
+
+        <div class="form-fields">
+          @for (field of fieldsBySection()[section.id]; track field.name) {
+            <div class="form-field" [class.form-field-wide]="field.wide">
+              <label class="fleet-field-label" [for]="fieldId(field.name)"
+                >{{ field.label }}
+                @if (field.required) {
+                  <span class="required-mark" aria-hidden="true"> *</span>
+                }
+              </label>
+              <input
+                [id]="fieldId(field.name)"
+                [type]="field.inputType ?? 'text'"
+                [formControlName]="field.name"
+                [attr.autocomplete]="field.autocomplete ?? 'off'"
+                [attr.aria-required]="field.required ? 'true' : null"
+                [attr.aria-invalid]="showError(field.name) ? 'true' : null"
+                [attr.aria-describedby]="showError(field.name) ? errorId(field.name) : null"
+              />
+              @if (showError(field.name)) {
+                <p class="field-error" [id]="errorId(field.name)">{{ errorText(field.name) }}</p>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <div class="form-actions">
+    <button
+      mat-stroked-button
+      class="form-cancel"
+      type="button"
+      [disabled]="saving()"
+      (click)="cancel()"
+    >
+      Cancelar
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="saving()"
+      [attr.aria-busy]="saving() ? 'true' : null"
+    >
+      @if (saving()) {
+        <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+        Guardando…
+      } @else {
+        {{ submitLabel() }}
+      }
+    </button>
+  </div>
+</form>

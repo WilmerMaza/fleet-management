@@ -6,10 +6,33 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "eslint \"src/**/*.{ts,html}\" \"tools/code-map/**/*.{js,mjs}\" \"eslint.config.js\"",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "code-map:bootstrap": "node tools/code-map/src/cli.mjs bootstrap",
+    "code-map:update": "node tools/code-map/src/cli.mjs update",
+    "code-map:validate": "node tools/code-map/src/cli.mjs validate",
+    "code-map:report": "node tools/code-map/src/cli.mjs report",
+    "code-map:clean-cache": "node tools/code-map/src/cli.mjs clean-cache",
+    "test:code-map": "vitest run --config tools/code-map/vitest.config.mjs",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
+  "lint-staged": {
+    "*.{ts,html}": [
+      "eslint --fix --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{scss,css,json,md}": [
+      "prettier --write"
+    ],
+    "*.{mjs,cjs,js}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
     "@angular/animations": "^22.2.1",
     "@angular/cdk": "^22.2.1",
@@ -27,9 +50,16 @@
     "@angular/build": "^22.2.1",
     "@angular/cli": "^22.2.1",
     "@angular/compiler-cli": "^22.2.0",
+    "@eslint/js": "^9.39.5",
+    "angular-eslint": "^22.6.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
     "jsdom": "^30.0.0",
+    "lint-staged": "^17.6.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
+    "typescript-eslint": "^8.72.1",
     "vitest": "^5.0.0"
   }
 }

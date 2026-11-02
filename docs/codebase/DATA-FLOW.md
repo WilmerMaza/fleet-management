@@ -1,0 +1,94 @@
+# Data Flow
+
+Flujo típico KONTI (verificado):
+
+```text
+Route (app.routes.ts)
+  → loadComponent (feature page)
+  → inject(REPOSITORY_TOKEN) / services de feature
+  → MockRepository → MockDb
+  → UI shared (table/filters/states)
+```
+
+## Rutas inventariadas (35)
+
+- `/` · redirect→app/dashboard · guards: —
+- `/auth/login` · lazy:src/app/features/auth/pages/login/login.page.ts#LoginPage · guards: guestGuard
+- `/app` · lazy:src/app/core/layout/admin-shell.ts#AdminShell · guards: authGuard
+- `/app` · redirect→dashboard · guards: —
+- `/app/dashboard` · lazy:src/app/features/admin/dashboard/dashboard.page.ts#DashboardPage · guards: permissionGuard
+- `/app/plan` · lazy:src/app/features/plan/plan.page.ts#PlanPage · guards: permissionGuard
+- `/app/users` · lazy:src/app/features/admin/users/users.page.ts#UsersPage · guards: permissionGuard
+- `/app/customers` · lazy:src/app/features/customers/customers.page.ts#CustomersPage · guards: permissionGuard|customerListContextGuard
+- `/app/customers/new` · lazy:src/app/features/customers/customer-form.page.ts#CustomerFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/customers/:id` · lazy:src/app/features/customers/customer-detail.page.ts#CustomerDetailPage · guards: permissionGuard
+- `/app/customers/:id/edit` · lazy:src/app/features/customers/customer-form.page.ts#CustomerFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/vehicles` · lazy:src/app/features/vehicles/vehicles.page.ts#VehiclesPage · guards: permissionGuard
+- `/app/vehicles/new` · lazy:src/app/features/vehicles/vehicle-form.page.ts#VehicleFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/vehicles/:id` · lazy:src/app/features/vehicles/vehicle-life.page.ts#VehicleLifePage · guards: permissionGuard
+- `/app/vehicles/:id/edit` · lazy:src/app/features/vehicles/vehicle-form.page.ts#VehicleFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/fleets` · lazy:src/app/features/fleets/fleets.page.ts#FleetsPage · guards: permissionGuard|fleetListContextGuard
+- `/app/fleets/new` · lazy:src/app/features/fleets/fleet-form.page.ts#FleetFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/fleets/:id` · lazy:src/app/features/fleets/fleet-detail.page.ts#FleetDetailPage · guards: permissionGuard
+- `/app/fleets/:id/edit` · lazy:src/app/features/fleets/fleet-form.page.ts#FleetFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/service-catalog` · lazy:src/app/features/service-catalog/service-catalog.page.ts#ServiceCatalogPage · guards: permissionGuard
+- `/app/service-catalog/:id` · lazy:src/app/features/service-catalog/service-suggestions.page.ts#ServiceSuggestionsPage · guards: permissionGuard
+- `/app/orders` · lazy:src/app/features/service-orders/orders.page.ts#OrdersPage · guards: permissionGuard|orderListContextGuard
+- `/app/orders/new` · lazy:src/app/features/service-orders/order-wizard.page.ts#OrderWizardPage · guards: permissionGuard
+- `/app/orders/:id` · lazy:src/app/features/service-orders/order-detail.page.ts#OrderDetailPage · guards: permissionGuard
+- `/app/sales` · lazy:src/app/features/sales/sales.page.ts#SalesPage · guards: permissionGuard
+- `/app/sales/new` · lazy:src/app/features/sales/sale-form.page.ts#SaleFormPage · guards: permissionGuard
+- `/app/sales/:id` · lazy:src/app/features/sales/sale-detail.page.ts#SaleDetailPage · guards: permissionGuard
+- `/app/inventory` · lazy:src/app/features/inventory/inventory.page.ts#InventoryPage · guards: permissionGuard
+- `/app/maintenance` · lazy:src/app/features/maintenance/maintenance.page.ts#MaintenancePage · guards: permissionGuard
+- `/app/notifications` · — · guards: permissionGuard
+- `/app/documents` · — · guards: permissionGuard
+- `/app/reports` · — · guards: permissionGuard
+- `/app/portal-customer` · — · guards: permissionGuard
+- `/app/portal-fleet` · — · guards: permissionGuard
+- `/**` · redirect→app/dashboard · guards: —
+
+
+## Inyecciones en customers (evidencia AST)
+
+- `src/app/features/customers/guards/customer-list-context.guard.ts:23` inject(CustomerListStateService)
+- `src/app/features/customers/guards/customer-list-context.guard.ts:31` inject(Router)
+- `src/app/features/customers/services/customer-actions.service.ts:33` inject(FleetDialogService)
+- `src/app/features/customers/services/customer-actions.service.ts:34` inject(CUSTOMER_REPOSITORY)
+- `src/app/features/customers/services/customer-actions.service.ts:35` inject(AuthService)
+- `src/app/features/customers/services/customer-actions.service.ts:36` inject(FleetToastService)
+- `src/app/features/customers/customers.page.ts:122` inject(AuthService)
+- `src/app/features/customers/customers.page.ts:123` inject(CUSTOMER_REPOSITORY)
+- `src/app/features/customers/customers.page.ts:124` inject(PermissionService)
+- `src/app/features/customers/customers.page.ts:125` inject(CustomerActionsService)
+- `src/app/features/customers/customers.page.ts:126` inject(CustomerListStateService)
+- `src/app/features/customers/customers.page.ts:127` inject(Router)
+- `src/app/features/customers/customers.page.ts:128` inject(ActivatedRoute)
+- `src/app/features/customers/customers.page.ts:129` inject(Injector)
+- `src/app/features/customers/components/customer-form/customer-form.ts:70` inject(ElementRef)
+- `src/app/features/customers/components/customer-form/customer-form.ts:71` inject(Injector)
+- `src/app/features/customers/components/customer-form/customer-form.ts:87` inject(FormBuilder)
+- `src/app/features/customers/customer-form.page.ts:76` inject(Router)
+- `src/app/features/customers/customer-form.page.ts:77` inject(AuthService)
+- `src/app/features/customers/customer-form.page.ts:78` inject(CUSTOMER_REPOSITORY)
+- `src/app/features/customers/customer-form.page.ts:79` inject(CustomerActionsService)
+- `src/app/features/customers/customer-form.page.ts:80` inject(FleetDialogService)
+- `src/app/features/customers/customer-form.page.ts:81` inject(BreadcrumbService)
+- `src/app/features/customers/customer-form.page.ts:82` inject(Title)
+- `src/app/features/customers/customer-form.page.ts:83` inject(DestroyRef)
+- `src/app/features/customers/customer-form.page.ts:87` inject(ActivatedRoute)
+- `src/app/features/customers/customer-detail.page.ts:116` inject(ActivatedRoute)
+- `src/app/features/customers/customer-detail.page.ts:117` inject(AuthService)
+- `src/app/features/customers/customer-detail.page.ts:118` inject(CUSTOMER_REPOSITORY)
+- `src/app/features/customers/customer-detail.page.ts:119` inject(VEHICLE_REPOSITORY)
+- `src/app/features/customers/customer-detail.page.ts:120` inject(PermissionService)
+- `src/app/features/customers/customer-detail.page.ts:121` inject(CustomerActionsService)
+- `src/app/features/customers/customer-detail.page.ts:122` inject(BreadcrumbService)
+- `src/app/features/customers/customer-detail.page.ts:123` inject(Title)
+- `src/app/features/customers/customer-detail.page.ts:124` inject(DestroyRef)
+
+## HTTP / endpoints
+
+Relaciones `consumes_endpoint` encontradas: **0**.
+
+En este repo el acceso a datos de dominio pasa por repositorios mock; la ausencia de endpoints HTTP en features es **esperada**, no un fallo del índice.

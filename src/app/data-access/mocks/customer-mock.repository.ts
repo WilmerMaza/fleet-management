@@ -1,7 +1,17 @@
+/**
+ * Repositorio mock de clientes.
+ *
+ * `list.search` usa `customerMatchesSearch` (razón social, nombre comercial,
+ * nombres, contacto, documento, NIT, correo y teléfono). La firma del
+ * repositorio no cambia.
+ *
+ * Relacionados: customer-search.ts, docs/api-contracts/02-customers.md.
+ */
 import { Injectable } from '@angular/core';
 import { delay, Observable, of, throwError } from 'rxjs';
 import { CustomerRepository } from '../repositories/customer.repository';
-import { Customer, ListQuery, Paginated, customerDisplayName } from '../models';
+import { Customer, customerDisplayName, ListQuery, Paginated } from '../models';
+import { customerMatchesSearch } from './customer-search';
 import { mockDb } from './mock-db';
 
 @Injectable()
@@ -18,16 +28,11 @@ export class CustomerMockRepository extends CustomerRepository {
       items = items.filter((c) => c.type === query.type);
     }
     if (query.search) {
-      const q = query.search.toLowerCase();
-      items = items.filter((c) => {
-        const name = customerDisplayName(c).toLowerCase();
-        return (
-          name.includes(q) ||
-          (c.documentNumber ?? '').includes(q) ||
-          (c.nit ?? '').includes(q) ||
-          (c.email ?? '').toLowerCase().includes(q)
-        );
-      });
+      items = items.filter((c) => customerMatchesSearch(c, query.search!));
+    }
+    if (query.sortBy) {
+      const dir = query.sortDir === 'desc' ? -1 : 1;
+      items = [...items].sort((a, b) => compareCustomers(a, b, query.sortBy!) * dir);
     }
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
@@ -84,4 +89,24 @@ export class CustomerMockRepository extends CustomerRepository {
     };
     return of(mockDb.customers[idx]).pipe(delay(200));
   }
+}
+
+function compareCustomers(a: Customer, b: Customer, sortBy: string): number {
+  return sortValue(a, sortBy).localeCompare(sortValue(b, sortBy), 'es');
+}
+
+function sortValue(customer: Customer, sortBy: string): string {
+  if (sortBy === 'name') {
+    return customerDisplayName(customer);
+  }
+  if (sortBy === 'type') {
+    return customer.type;
+  }
+  if (sortBy === 'document') {
+    return customer.documentNumber || customer.nit || '';
+  }
+  if (sortBy === 'status') {
+    return customer.status;
+  }
+  return '';
 }
