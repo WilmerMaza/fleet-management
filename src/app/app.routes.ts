@@ -57,9 +57,66 @@ export const routes: Routes = [
       },
       {
         path: 'users',
+        title: 'Usuarios · KONTI',
         canActivate: [permissionGuard],
         data: { permissions: [FleetPermission.NavUsers], ...breadcrumbData(navCrumb('users')) },
         loadComponent: () => import('./features/admin/users/users.page').then((m) => m.UsersPage),
+      },
+      {
+        path: 'users/new',
+        title: 'Nuevo usuario · KONTI',
+        // Formulario de alta.
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.UsersAdmin],
+          ...breadcrumbData(navCrumb('users'), { label: 'Nuevo usuario' }),
+        },
+        loadComponent: () =>
+          import('./features/admin/users/user-form.page').then((m) => m.UserFormPage),
+      },
+      {
+        path: 'users/:id',
+        title: 'Editar usuario · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.UsersAdmin],
+          ...breadcrumbData(navCrumb('users'), { label: 'Editar usuario' }),
+        },
+        loadComponent: () =>
+          import('./features/admin/users/user-form.page').then((m) => m.UserFormPage),
+      },
+      {
+        path: 'roles',
+        title: 'Roles y permisos · KONTI',
+        canActivate: [permissionGuard],
+        data: { permissions: [FleetPermission.NavRoles], ...breadcrumbData(navCrumb('roles')) },
+        loadComponent: () => import('./features/admin/roles/roles.page').then((m) => m.RolesPage),
+      },
+      {
+        path: 'roles/new',
+        title: 'Nuevo rol · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.RolesWrite],
+          ...breadcrumbData(navCrumb('roles'), { label: 'Nuevo rol' }),
+        },
+        loadComponent: () =>
+          import('./features/admin/roles/role-form.page').then((m) => m.RoleFormPage),
+      },
+      {
+        path: 'roles/:id',
+        title: 'Editar rol · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.RolesWrite],
+          ...breadcrumbData(navCrumb('roles'), { label: 'Editar rol' }),
+        },
+        loadComponent: () =>
+          import('./features/admin/roles/role-form.page').then((m) => m.RoleFormPage),
       },
       {
         path: 'customers',

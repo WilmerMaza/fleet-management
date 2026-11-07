@@ -8,7 +8,7 @@
  * (Documentos, Notificaciones, Reportes y los dos portales) van al grupo
  * plegable "Próximamente" para no mostrar controles inoperantes en la lista
  * principal. "Plan del producto" no aparece en el menú, pero su ruta sigue
- * existiendo. "Configuración" agrupa solo módulos reales (Usuarios); no hay
+ * existiendo. "Configuración" agrupa módulos reales (Usuarios, Roles y permisos); no hay
  * página de configuración hasta su primera funcionalidad (SETTINGS_SPEC.md).
  *
  * El orden también decide la ruta de aterrizaje (`permissionGuard`,
@@ -117,6 +117,15 @@ export const NAVIGATION_CONFIG: readonly NavigationItem[] = [
     section: 'settings',
     icon: 'manage_accounts',
     permissions: [FleetPermission.NavUsers],
+  },
+  {
+    id: 'roles',
+    label: 'Roles y permisos',
+    route: APP_ROUTES.roles,
+    group: 'primary',
+    section: 'settings',
+    icon: 'policy',
+    permissions: [FleetPermission.NavRoles],
   },
   {
     id: 'documents',

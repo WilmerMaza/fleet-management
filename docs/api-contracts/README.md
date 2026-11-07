@@ -1,5 +1,7 @@
 # API contracts — índice
 
+Cómo construir el API (stack, capas, tenancy, orden de cortes): [`docs/backend/PLAN.md`](../backend/PLAN.md).
+
 Base URL: `/api/v1`
 
 Headers comunes:
@@ -14,8 +16,10 @@ Content-Type: application/json
 
 | Archivo                                                  | Dominio                                                               |
 | -------------------------------------------------------- | --------------------------------------------------------------------- |
-| [00-architecture.md](./00-architecture.md)               | Arquitectura, tenancy, errores, paginación                            |
+| [00-architecture.md](./00-architecture.md)               | Arquitectura, errores, paginación                                     |
+| [00-multitenancy.md](./00-multitenancy.md)               | **Tenant = Business.** Aislamiento, JWT, login, QA                    |
 | [01-auth.md](./01-auth.md)                               | Login, refresh, usuarios, roles                                       |
+| [18-roles.md](./18-roles.md)                             | Roles y matriz ver/editar/eliminar (mock)                             |
 | [02-customers.md](./02-customers.md)                     | Clientes PERSON/COMPANY                                               |
 | [03-vehicles.md](./03-vehicles.md)                       | Vehículos, kilometraje, hoja de vida                                  |
 | [04-fleets.md](./04-fleets.md)                           | Flotas y asignación                                                   |

@@ -10,7 +10,7 @@ Route (app.routes.ts)
   → UI shared (table/filters/states)
 ```
 
-## Rutas inventariadas (35)
+## Rutas inventariadas (40)
 
 - `/` · redirect→app/dashboard · guards: —
 - `/auth/login` · lazy:src/app/features/auth/pages/login/login.page.ts#LoginPage · guards: guestGuard
@@ -19,6 +19,11 @@ Route (app.routes.ts)
 - `/app/dashboard` · lazy:src/app/features/admin/dashboard/dashboard.page.ts#DashboardPage · guards: permissionGuard
 - `/app/plan` · lazy:src/app/features/plan/plan.page.ts#PlanPage · guards: permissionGuard
 - `/app/users` · lazy:src/app/features/admin/users/users.page.ts#UsersPage · guards: permissionGuard
+- `/app/users/new` · lazy:src/app/features/admin/users/user-form.page.ts#UserFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/users/:id` · lazy:src/app/features/admin/users/user-form.page.ts#UserFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/roles` · lazy:src/app/features/admin/roles/roles.page.ts#RolesPage · guards: permissionGuard
+- `/app/roles/new` · lazy:src/app/features/admin/roles/role-form.page.ts#RoleFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/roles/:id` · lazy:src/app/features/admin/roles/role-form.page.ts#RoleFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/customers` · lazy:src/app/features/customers/customers.page.ts#CustomersPage · guards: permissionGuard|customerListContextGuard
 - `/app/customers/new` · lazy:src/app/features/customers/customer-form.page.ts#CustomerFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/customers/:id` · lazy:src/app/features/customers/customer-detail.page.ts#CustomerDetailPage · guards: permissionGuard

@@ -213,6 +213,16 @@
               />
             </div>
             <mat-divider />
+            @if (otherBusinesses().length) {
+              <p class="user-menu-label">Cambiar de negocio</p>
+              @for (business of otherBusinesses(); track business.id) {
+                <button mat-menu-item type="button" (click)="switchBusiness(business.id)">
+                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">domain</mat-icon>
+                  <span>{{ business.name }}</span>
+                </button>
+              }
+              <mat-divider />
+            }
             <button mat-menu-item type="button" (click)="logout()">
               <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">logout</mat-icon>
               <span>Cerrar sesión</span>

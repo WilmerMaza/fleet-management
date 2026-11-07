@@ -1,5 +1,6 @@
 export * from './common.model';
 export * from './auth.model';
+export * from './auth.errors';
 export * from './audit.model';
 export * from './customer.model';
 export * from './vehicle.model';

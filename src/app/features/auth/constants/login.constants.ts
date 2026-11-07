@@ -31,6 +31,7 @@ export const LOGIN_PENDING_ACTIONS = {
 export const LOGIN_PAGE_MESSAGES = {
   authFallback: 'Error de autenticación',
   pendingSuffix: 'próximamente.',
+  selectBusiness: 'Tu usuario entra a más de un negocio.',
 } as const;
 
 export const LOGIN_NOTICE_DURATION_MS = 2800;

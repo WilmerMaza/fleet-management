@@ -4,7 +4,7 @@ Fuente funcional: plataforma de gestión y trazabilidad vehicular.
 
 ## Principios
 
-1. Multiempresa: toda entidad operativa tiene `businessId`.
+1. **Multitenancy:** KONTI sirve a varias empresas cliente. El tenant es `Business` (`businesses`). `Customer` es el cliente del taller, dentro de un tenant. Contrato: `docs/api-contracts/00-multitenancy.md`. Toda entidad operativa tiene `businessId`.
 2. Núcleo genérico de servicios (`service_types`, `service_orders`, `service_order_items`). No existe `oil_changes`.
 3. Evidencias polimórficas (`attachments.entityType` + `entityId`).
 4. Mantenimiento por reglas (km / tiempo / lo que ocurra primero).
@@ -13,22 +13,22 @@ Fuente funcional: plataforma de gestión y trazabilidad vehicular.
 
 ## Entidades MVP 1
 
-| Entidad             | Tabla sugerida             | Notas                                 |
-| ------------------- | -------------------------- | ------------------------------------- |
-| Business            | `businesses`               | Tenant                                |
-| User                | `users`                    | + `user_business_roles`               |
-| Role / Permission   | `roles`, `permissions`     | RBAC                                  |
-| Customer            | `customers`                | `PERSON` \| `COMPANY`                 |
-| Vehicle             | `vehicles`                 | + `vehicle_mileage_logs`              |
-| Fleet               | `fleets`, `fleet_vehicles` | N:M histórica                         |
-| ServiceType         | `service_types`            | código configurable                   |
-| ServiceOrder        | `service_orders`           | estados con máquina de transiciones   |
-| ServiceOrderItem    | `service_order_items`      | + product usages                      |
-| Product             | `products`                 | stock actual                          |
-| InventoryMovement   | `inventory_movements`      | ENTRY/EXIT/ADJUSTMENT/RETURN/TRANSFER |
-| Attachment          | `attachments`              | storage externo + metadata            |
-| MaintenanceSchedule | `maintenance_schedules`    | reglas + estado evaluado              |
-| AuditLog            | `audit_logs`               | append-only                           |
+| Entidad             | Tabla sugerida             | Notas                                            |
+| ------------------- | -------------------------- | ------------------------------------------------ |
+| Business            | `businesses`               | Tenant                                           |
+| User                | `users`                    | Identidad global; roles en `user_business_roles` |
+| Role / Permission   | `roles`, `permissions`     | RBAC                                             |
+| Customer            | `customers`                | `PERSON` \| `COMPANY`                            |
+| Vehicle             | `vehicles`                 | + `vehicle_mileage_logs`                         |
+| Fleet               | `fleets`, `fleet_vehicles` | N:M histórica                                    |
+| ServiceType         | `service_types`            | código configurable                              |
+| ServiceOrder        | `service_orders`           | estados con máquina de transiciones              |
+| ServiceOrderItem    | `service_order_items`      | + product usages                                 |
+| Product             | `products`                 | stock actual                                     |
+| InventoryMovement   | `inventory_movements`      | ENTRY/EXIT/ADJUSTMENT/RETURN/TRANSFER            |
+| Attachment          | `attachments`              | storage externo + metadata                       |
+| MaintenanceSchedule | `maintenance_schedules`    | reglas + estado evaluado                         |
+| AuditLog            | `audit_logs`               | append-only                                      |
 
 ## Relación conceptual
 

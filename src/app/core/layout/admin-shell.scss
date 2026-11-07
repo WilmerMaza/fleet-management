@@ -543,6 +543,12 @@ $bp-compact-max: 639.98px;
   cursor: default;
 }
 
+.user-menu-label {
+  margin: $spacing-xs $spacing-md 0;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+}
+
 .content-breadcrumbs:not(:empty) {
   display: block;
   margin-bottom: $spacing-sm;

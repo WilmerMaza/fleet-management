@@ -17,7 +17,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 import { AuthService } from '../../../../core/auth/auth.service';
-import { AuthSession } from '../../../../data-access/models';
+import { AuthSession, BusinessSelectionRequiredError } from '../../../../data-access/models';
 import { mockDb } from '../../../../data-access/mocks/mock-db';
 import { LOGIN_NOTICE_DURATION_MS, LOGIN_REDIRECT_ROUTE } from '../../constants/login.constants';
 import { LoginFormValue } from '../../models/login.models';
@@ -34,6 +34,7 @@ const SESSION: AuthSession = {
   refreshToken: 'test-refresh-token',
   user: mockDb.users[0],
   business: mockDb.business,
+  availableBusinesses: [{ id: mockDb.business.id, name: mockDb.business.name }],
 };
 
 describe('LoginPage', () => {
@@ -66,6 +67,24 @@ describe('LoginPage', () => {
     expect(navigate).toHaveBeenCalledWith(LOGIN_REDIRECT_ROUTE);
     expect(page.loading()).toBe(false);
     expect(page.error()).toBeNull();
+  });
+
+  it('pide negocio cuando la identidad tiene más de un tenant', async () => {
+    const page = await createPage(() =>
+      throwError(
+        () =>
+          new BusinessSelectionRequiredError([
+            { id: 'biz-001', name: 'Taller Demo Fleet' },
+            { id: 'biz-002', name: 'Lubricantes del Norte' },
+          ]),
+      ),
+    );
+
+    page.submit(CREDENTIALS);
+
+    expect(page.businesses()).toHaveLength(2);
+    expect(page.error()).toBeNull();
+    expect(page.notice()).toContain('más de un negocio');
   });
 
   it('muestra el mensaje del error cuando el login falla', async () => {

@@ -1,0 +1,145 @@
+/**
+ * Formulario de usuario: datos en grilla y roles como lista de filas.
+ *
+ * El recuadro con códigos en mayúsculas competía con los campos. Las filas
+ * muestran el nombre operativo y qué cubre el rol; el código queda fuera.
+ */
+@use 'styles/colors' as *;
+@use 'styles/motion' as *;
+@use 'styles/radius' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.user-form-error,
+.user-field-error {
+  margin: 0;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+}
+
+.user-hint {
+  margin: $spacing-2xs 0 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.user-roles {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  max-width: 100%;
+  scroll-margin-top: 4.5rem;
+
+  legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $spacing-xs $spacing-md;
+    float: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.user-roles-caption {
+  font-weight: $font-weight-regular;
+  color: $color-text-secondary;
+  text-align: right;
+}
+
+.user-roles .user-hint {
+  margin: $spacing-xs 0 $spacing-sm;
+}
+
+.user-roles-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  overflow: hidden;
+}
+
+.user-role {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  min-height: 2.75rem;
+  padding: $spacing-sm $spacing-md;
+  cursor: pointer;
+  transition: background-color $motion-base $easing-standard;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid $color-focus-ring;
+    outline-offset: -2px;
+  }
+
+  &.is-selected {
+    background: $color-surface-muted;
+  }
+
+  &.is-locked {
+    cursor: default;
+  }
+
+  input {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.15rem 0 0;
+    accent-color: $color-primary;
+  }
+}
+
+.user-roles-list li + li .user-role {
+  border-top: 1px solid $color-border;
+}
+
+.user-role-copy {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.user-role-name {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.user-role-desc,
+.user-role-lock {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.user-role-lock {
+  color: $color-neutral-text;
+}
+
+.user-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}

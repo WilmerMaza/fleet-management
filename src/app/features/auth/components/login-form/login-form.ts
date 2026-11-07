@@ -14,6 +14,8 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { LoginFormValue } from '../../models/login.models';
+
+export type LoginBusinessOption = { readonly id: string; readonly name: string };
 import { LOGIN_FORM_MESSAGES } from './login-form.constants';
 
 @Component({
@@ -30,6 +32,8 @@ export class LoginFormComponent {
   readonly error = input<string | null>(null);
   /** Aviso informativo (acciones aún no disponibles). */
   readonly notice = input<string | null>(null);
+  /** Negocios de una identidad con más de un tenant; vacío = no se muestra. */
+  readonly businesses = input<readonly LoginBusinessOption[]>([]);
 
   readonly submitted = output<LoginFormValue>();
   readonly forgotPassword = output<void>();
@@ -43,6 +47,7 @@ export class LoginFormComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
     rememberMe: [true],
+    businessId: [''],
   });
 
   protected togglePassword(): void {
@@ -60,7 +65,17 @@ export class LoginFormComponent {
       this.validationError.set(LOGIN_FORM_MESSAGES.invalidForm);
       return;
     }
+    if (this.businesses().length && !this.form.controls.businessId.value) {
+      this.validationError.set(LOGIN_FORM_MESSAGES.selectBusiness);
+      return;
+    }
     this.validationError.set(null);
-    this.submitted.emit(this.form.getRawValue());
+    const value = this.form.getRawValue();
+    this.submitted.emit({
+      email: value.email,
+      password: value.password,
+      rememberMe: value.rememberMe,
+      businessId: value.businessId || undefined,
+    });
   }
 }

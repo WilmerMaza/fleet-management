@@ -24,4 +24,5 @@ export interface LoginFormValue {
   readonly email: string;
   readonly password: string;
   readonly rememberMe: boolean;
+  readonly businessId?: string;
 }

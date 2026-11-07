@@ -10,7 +10,8 @@ Plataforma de gestión y trazabilidad vehicular (Angular 22).
 - **KONTI Design System** (identidad: Verde Petrol `#0F5B5B` + Acento `#19C3B1`)
 - Capa `data-access` con repositories + **mocks** (`environment.useMocks = true`)
 - Permisos + navegación canónica
-- Contratos backend en `docs/api-contracts/`
+- Contratos backend en `docs/api-contracts/` · plan de API: [`docs/backend/PLAN.md`](docs/backend/PLAN.md)
+- **API Nest** en [`WilmerMaza/back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management) (carpeta local `../back-fleet-management`)
 
 ## Documentación clave
 
@@ -54,10 +55,15 @@ Husky corre en cada commit: ESLint + Prettier (staged) y actualiza el code-map.
 
 Abrir `http://localhost:4200`
 
-### Credenciales demo
+### Credenciales demo (multi-tenant)
 
-- Email: `admin@fleet.local`
-- Password: `demo123`
+| Correo                 | Negocio               | Notas                                 |
+| ---------------------- | --------------------- | ------------------------------------- |
+| `admin@fleet.local`    | Taller Demo Fleet     | Admin de un solo tenant               |
+| `admin@norte.local`    | Lubricantes del Norte | Segundo tenant, datos propios         |
+| `operador@fleet.local` | Selector al entrar    | Misma persona en **los dos** negocios |
+
+Password de todos: `demo123`. El tenant no es el módulo Clientes: es la empresa que usa KONTI. Contrato: [`docs/api-contracts/00-multitenancy.md`](docs/api-contracts/00-multitenancy.md).
 
 ## Flujo MVP 1 demostrable
 

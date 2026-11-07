@@ -22,6 +22,7 @@ const ALL_NAV: FleetPermission[] = [
   FleetPermission.NavPortalCustomer,
   FleetPermission.NavPortalFleet,
   FleetPermission.NavUsers,
+  FleetPermission.NavRoles,
 ];
 
 const OPS_WRITE: FleetPermission[] = [
@@ -48,7 +49,16 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly FleetPermission[]> = {
     FleetPermission.SalesCancel,
     FleetPermission.SalesSensitive,
     FleetPermission.InventoryWrite,
+    FleetPermission.InventoryDelete,
+    FleetPermission.CustomersDelete,
+    FleetPermission.VehiclesDelete,
+    FleetPermission.FleetsDelete,
+    FleetPermission.ServiceCatalogDelete,
+    FleetPermission.OrdersDelete,
     FleetPermission.UsersAdmin,
+    FleetPermission.UsersDelete,
+    FleetPermission.RolesWrite,
+    FleetPermission.RolesDelete,
   ],
   OPERATOR: [
     FleetPermission.NavDashboard,

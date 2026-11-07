@@ -1,13 +1,20 @@
 /**
- * Usuarios del negocio — shared UI Fleet.
+ * Directorio de usuarios: listado, alta, edición e (in)activación.
  *
- * Solo lectura: no hay alta ni acciones de fila. El filtro es en cliente. El
- * resumen cuenta los usuarios ya filtrados tras una carga correcta.
+ * Los roles se muestran con el nombre del catálogo cuando existe. El filtro
+ * sigue en cliente. Escritura exige `UsersAdmin`.
  */
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../core/auth/auth.service';
-import { AUTH_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
-import { User } from '../../../data-access/models';
+import { APP_ROUTES, userEditPath } from '../../../core/navigation/routes';
+import { PermissionService } from '../../../core/permissions/permission.service';
+import { FleetPermission } from '../../../core/permissions/permissions';
+import { Role, User } from '../../../data-access/models';
+import { AUTH_REPOSITORY, ROLE_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
+import { FleetDialogService } from '../../../shared/dialogs/fleet-dialog.service';
 import { FleetEmptyStateComponent } from '../../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../../shared/error-state/fleet-error-state';
 import {
@@ -18,12 +25,16 @@ import {
 import { FleetFiltersComponent } from '../../../shared/filters/fleet-filters';
 import { FleetPageHeaderComponent } from '../../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../../shared/skeleton/fleet-skeleton';
-import { FleetTableColumn } from '../../../shared/table/fleet-table.models';
+import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../../shared/table/fleet-table';
+import { FleetToastService } from '../../../shared/toast/fleet-toast.service';
 
 @Component({
   selector: 'app-users-page',
   imports: [
+    RouterLink,
+    MatButtonModule,
+    MatIconModule,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
@@ -37,27 +48,50 @@ import { FleetTableComponent } from '../../../shared/table/fleet-table';
 export class UsersPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly repo = inject(AUTH_REPOSITORY);
+  private readonly rolesRepo = inject(ROLE_REPOSITORY);
+  private readonly permissions = inject(PermissionService);
+  private readonly router = inject(Router);
+  private readonly dialogs = inject(FleetDialogService);
+  private readonly toast = inject(FleetToastService);
+
+  readonly newUserPath = APP_ROUTES.usersNew;
+  readonly canWrite = () => this.permissions.can(FleetPermission.UsersAdmin);
 
   readonly users = signal<User[]>([]);
+  readonly roles = signal<Role[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
   readonly filterValues = signal<FleetFilterValues>({ search: '', status: '' });
 
+  readonly roleNames = computed(() => {
+    const map = new Map<string, string>();
+    for (const role of this.roles()) {
+      map.set(role.code, role.name);
+    }
+    return map;
+  });
+
   readonly filtersActive = computed(() => hasActiveFilters(this.filterValues()));
   readonly filteredUsers = computed(() => {
     const f = this.filterValues();
+    const names = this.roleNames();
     let list = this.users();
     const q = (f['search'] || '').toLowerCase();
     if (q) {
-      list = list.filter(
-        (u) =>
-          u.fullName.toLowerCase().includes(q) ||
-          u.email.toLowerCase().includes(q) ||
-          u.roleCodes.some((r) => r.toLowerCase().includes(q)),
-      );
+      list = list.filter((user) => {
+        const roleHaystack = user.roleCodes
+          .flatMap((code) => [code, names.get(code) ?? ''])
+          .join(' ')
+          .toLowerCase();
+        return (
+          user.fullName.toLowerCase().includes(q) ||
+          user.email.toLowerCase().includes(q) ||
+          roleHaystack.includes(q)
+        );
+      });
     }
     if (f['status']) {
-      list = list.filter((u) => u.status === f['status']);
+      list = list.filter((user) => user.status === f['status']);
     }
     return list;
   });
@@ -95,36 +129,79 @@ export class UsersPage implements OnInit {
     {
       key: 'fullName',
       header: 'Nombre',
-      value: (u) => u.fullName,
+      value: (user) => user.fullName,
       className: 'col-name',
+      link: (user) => (this.canWrite() ? userEditPath(user.id) : null),
     },
-    { key: 'email', header: 'Email', value: (u) => u.email },
+    { key: 'email', header: 'Email', value: (user) => user.email },
     {
       key: 'roles',
       header: 'Roles',
-      value: (u) => u.roleCodes.join(', '),
+      value: (user) => user.roleCodes.map((code) => this.roleNames().get(code) ?? code).join(', '),
     },
     {
       key: 'status',
       header: 'Estado',
       type: 'badge',
-      value: (u) => (u.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
-      cellClass: (u) => (u.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
+      value: (user) => (user.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
+      cellClass: (user) => (user.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
     },
   ];
 
+  readonly rowActions = computed<FleetTableAction<User>[]>(() => {
+    if (!this.canWrite()) {
+      return [];
+    }
+    const selfId = this.auth.user()?.id;
+    return [
+      { id: 'edit', label: 'Editar', icon: 'edit' },
+      {
+        id: 'deactivate',
+        label: 'Inactivar',
+        icon: 'block',
+        danger: true,
+        visible: (user) => user.status === 'ACTIVE' && user.id !== selfId,
+      },
+      {
+        id: 'activate',
+        label: 'Activar',
+        icon: 'check_circle',
+        visible: (user) => user.status === 'INACTIVE',
+      },
+    ];
+  });
+
   ngOnInit(): void {
     this.reload();
+  }
+
+  goNew(): void {
+    void this.router.navigateByUrl(this.newUserPath);
   }
 
   onFiltersChange(values: FleetFilterValues): void {
     this.filterValues.set(values);
   }
 
+  onRowAction(event: { action: FleetTableAction<User>; row: User }): void {
+    if (event.action.id === 'edit') {
+      void this.router.navigateByUrl(userEditPath(event.row.id));
+      return;
+    }
+    if (event.action.id === 'deactivate' || event.action.id === 'activate') {
+      this.confirmStatus(event.row);
+    }
+  }
+
   reload(): void {
     this.loading.set(true);
     this.loadError.set(null);
-    this.repo.listUsers(this.auth.businessId()).subscribe({
+    const businessId = this.auth.businessId();
+    this.rolesRepo.list(businessId).subscribe({
+      next: (roles) => this.roles.set(roles),
+      error: () => this.roles.set([]),
+    });
+    this.repo.listUsers(businessId).subscribe({
       next: (users) => {
         this.users.set(users);
         this.loading.set(false);
@@ -134,5 +211,38 @@ export class UsersPage implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  private confirmStatus(user: User): void {
+    const inactivate = user.status === 'ACTIVE';
+    this.dialogs
+      .confirm({
+        title: inactivate ? `¿Inactivar a ${user.fullName}?` : `¿Activar a ${user.fullName}?`,
+        message: inactivate
+          ? 'No podrá iniciar sesión hasta que lo actives de nuevo.'
+          : 'Volverá a poder iniciar sesión con su contraseña.',
+        confirmLabel: inactivate ? 'Inactivar' : 'Activar',
+        danger: inactivate,
+      })
+      .subscribe((ok) => {
+        if (ok !== true) {
+          return;
+        }
+        this.repo
+          .updateUser(this.auth.businessId(), user.id, {
+            status: inactivate ? 'INACTIVE' : 'ACTIVE',
+          })
+          .subscribe({
+            next: (updated) => {
+              this.toast.success(
+                inactivate
+                  ? `${updated.fullName} quedó inactivo.`
+                  : `${updated.fullName} quedó activo.`,
+              );
+              this.reload();
+            },
+            error: (err: Error) => this.toast.error(err.message || 'No se pudo cambiar el estado.'),
+          });
+      });
   }
 }

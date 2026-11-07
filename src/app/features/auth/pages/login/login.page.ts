@@ -30,6 +30,7 @@ import {
   LOGIN_REDIRECT_ROUTE,
   LOGIN_SOCIAL_PROVIDERS,
 } from '../../constants/login.constants';
+import { isBusinessSelectionRequired } from '../../../../data-access/models';
 import { LoginFormValue } from '../../models/login.models';
 
 @Component({
@@ -56,6 +57,8 @@ export class LoginPage {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
   readonly notice = signal<string | null>(null);
+  /** Tenants de la identidad cuando el API pide elegir negocio. */
+  readonly businesses = signal<readonly { id: string; name: string }[]>([]);
 
   private noticeTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -63,21 +66,27 @@ export class LoginPage {
     this.destroyRef.onDestroy(() => clearTimeout(this.noticeTimer));
   }
 
-  submit({ email, password }: LoginFormValue): void {
+  submit({ email, password, businessId }: LoginFormValue): void {
     this.loading.set(true);
     this.error.set(null);
     this.notice.set(null);
 
     this.auth
-      .login({ email, password })
+      .login({ email, password, businessId })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
           this.loading.set(false);
+          this.businesses.set([]);
           void this.router.navigateByUrl(LOGIN_REDIRECT_ROUTE);
         },
         error: (err: Error) => {
           this.loading.set(false);
+          if (isBusinessSelectionRequired(err)) {
+            this.businesses.set(err.businesses);
+            this.notice.set(LOGIN_PAGE_MESSAGES.selectBusiness);
+            return;
+          }
           this.error.set(err.message || LOGIN_PAGE_MESSAGES.authFallback);
         },
       });

@@ -27,7 +27,8 @@ import {
 import { MatIconRegistry } from '@angular/material/icon';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, TitleStrategy, withRouterConfig } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { apiAuthInterceptor } from './core/http/api-auth.interceptor';
 import { routes } from './app.routes';
 import { KontiTitleStrategy } from './core/navigation/konti-title.strategy';
 import { provideDataAccess } from './data-access/mocks/provide-data-access';
@@ -44,7 +45,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideRouter(routes, withRouterConfig({ canceledNavigationResolution: 'computed' })),
     { provide: TitleStrategy, useClass: KontiTitleStrategy },
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([apiAuthInterceptor])),
     { provide: LOCALE_ID, useValue: APP_LOCALE },
     provideAppInitializer(() => {
       inject(MatIconRegistry).setDefaultFontSetClass(...ICON_FONT_SET_CLASSES);

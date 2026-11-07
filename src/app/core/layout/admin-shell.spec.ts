@@ -85,6 +85,8 @@ describe('AdminShell (drawer móvil)', () => {
           useValue: {
             user: () => ({ fullName: 'Ana Admin', roleCodes }),
             business: () => ({ name: 'Taller Demo' }),
+            businessId: () => 'biz-001',
+            availableBusinesses: () => [{ id: 'biz-001', name: 'Taller Demo' }],
             logout: () => undefined,
           },
         },
@@ -251,6 +253,8 @@ describe('AdminShell (navegación e identidad)', () => {
               roleCodes,
             }),
             business: () => ({ name: 'Taller Demo' }),
+            businessId: () => 'biz-001',
+            availableBusinesses: () => [{ id: 'biz-001', name: 'Taller Demo' }],
             logout,
           },
         },
@@ -300,10 +304,12 @@ describe('AdminShell (navegación e identidad)', () => {
       'Vehículos',
       'Flotas',
       'Órdenes',
+      'Ventas',
       'Servicios',
       'Inventario',
       'Mantenimiento',
       'Usuarios',
+      'Roles y permisos',
     ]);
     const titles = host.querySelectorAll(
       '.sidebar-nav > .nav-section:not(.nav-section-secondary) .nav-section-title',
@@ -491,7 +497,7 @@ describe('AdminShell (navegación e identidad)', () => {
     const host = await createShell(['ADMIN']);
     const icons = host.querySelectorAll<HTMLElement>('.sidebar-nav a .nav-icon');
 
-    expect(icons.length).toBe(9);
+    expect(icons.length).toBe(11);
     icons.forEach((icon) => {
       expect(icon.classList).toContain('material-symbols-outlined');
       expect(icon.getAttribute('aria-hidden')).toBe('true');

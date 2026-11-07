@@ -20,19 +20,32 @@ export interface Permission {
 export interface Role {
   id: string;
   businessId: string;
-  code: RoleCode;
+  code: string;
   name: string;
+  description?: string;
+  isSystem: boolean;
   permissionCodes: string[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface User extends Auditable {
   id: string;
+  /** Negocio de la proyección (sesión o directorio). La membresía real es N:M. */
   businessId: string;
   email: string;
   fullName: string;
   phone?: string;
   status: EntityStatus;
-  roleCodes: RoleCode[];
+  roleCodes: string[];
+}
+
+/** Fila de `user_business_roles`: un usuario en un tenant. */
+export interface UserBusinessMembership {
+  userId: string;
+  businessId: string;
+  roleCodes: string[];
+  status: EntityStatus;
 }
 
 export interface AuthSession {
@@ -40,6 +53,8 @@ export interface AuthSession {
   refreshToken: string;
   user: User;
   business: Business;
+  /** Negocios activos de esta identidad; más de uno ⇒ selector / cambio. */
+  availableBusinesses: readonly Pick<Business, 'id' | 'name'>[];
 }
 
 export interface LoginRequest {

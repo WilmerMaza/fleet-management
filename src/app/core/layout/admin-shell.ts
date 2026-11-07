@@ -178,7 +178,9 @@ export class AdminShell implements OnInit, OnDestroy {
 
   readonly roleLabel = computed(() =>
     (this.auth.user()?.roleCodes ?? [])
-      .map((code) => (Object.hasOwn(ROLE_LABELS, code) ? ROLE_LABELS[code] : code))
+      .map((code) =>
+        Object.hasOwn(ROLE_LABELS, code) ? ROLE_LABELS[code as keyof typeof ROLE_LABELS] : code,
+      )
       .join(ROLE_LABEL_SEPARATOR),
   );
 
@@ -287,6 +289,17 @@ export class AdminShell implements OnInit, OnDestroy {
 
   logout(): void {
     this.auth.logout();
+  }
+
+  readonly otherBusinesses = computed(() => {
+    const current = this.auth.businessId();
+    return this.auth.availableBusinesses().filter((item) => item.id !== current);
+  });
+
+  switchBusiness(businessId: string): void {
+    this.auth.switchBusiness(businessId).subscribe({
+      next: () => void this.router.navigateByUrl(APP_ROUTES.dashboard),
+    });
   }
 
   /**

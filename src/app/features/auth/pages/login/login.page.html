@@ -28,11 +28,12 @@
       <!-- Lockup on-light: solo desktop -->
       <app-login-brand-lockup class="card-brand" variant="on-light" decorative />
 
-      <!-- Formulario: encabezado, campos, recordarme y CTA -->
+      <!-- Formulario: encabezado, campos, selector de negocio y CTA -->
       <app-login-form
         [loading]="loading()"
         [error]="error()"
         [notice]="notice()"
+        [businesses]="businesses()"
         (submitted)="submit($event)"
         (forgotPassword)="showPending(pendingActions.forgotPassword)"
       />

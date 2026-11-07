@@ -66,7 +66,12 @@ describe('LoginFormComponent', () => {
     await submitForm();
 
     expect(emitted).toEqual([
-      { email: 'admin@fleet.local', password: 'demo123', rememberMe: true },
+      {
+        email: 'admin@fleet.local',
+        password: 'demo123',
+        rememberMe: true,
+        businessId: undefined,
+      },
     ]);
   });
 

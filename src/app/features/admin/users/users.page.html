@@ -1,7 +1,14 @@
 <fleet-page-header
   title="Usuarios"
-  description="Directorio de usuarios del negocio (solo lectura en MVP 1)."
-/>
+  description="Crea y edita las cuentas del negocio y asígnales un rol."
+>
+  @if (canWrite()) {
+    <a mat-flat-button [routerLink]="newUserPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo usuario
+    </a>
+  }
+</fleet-page-header>
 
 <fleet-filters
   [controls]="filterControls"
@@ -20,15 +27,19 @@
     [description]="
       filtersActive()
         ? 'Ningún usuario coincide con los filtros. Ajusta la búsqueda o el estado.'
-        : 'Aún no hay usuarios cargados para este negocio.'
+        : 'Aún no hay usuarios. Crea el primero para dar acceso al negocio.'
     "
+    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo usuario' : null"
+    (action)="goNew()"
   />
 } @else {
   <fleet-table
     [columns]="columns"
     [data]="filteredUsers()"
+    [actions]="rowActions()"
     [showPaginator]="filteredUsers().length > 10"
     [total]="filteredUsers().length"
     [hidePageSize]="true"
+    (actionClick)="onRowAction($event)"
   />
 }

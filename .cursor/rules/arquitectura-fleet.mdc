@@ -13,7 +13,7 @@ features/shared (UI) → core (shell, guards, permissions) → data-access (cont
 
 ## Obligatorio
 
-- Multiempresa: entidades operativas con `businessId`.
+- **Multitenancy:** el tenant es `Business` (empresa que contrata KONTI). `Customer` es el cliente del taller. Entidades operativas con `businessId`. Contrato: `docs/api-contracts/00-multitenancy.md`.
 - Servicios genéricos (`service_*`). **Prohibido** crear tabla/feature `oil_changes`.
 - Evidencias polimórficas (`attachments.entityType` + `entityId`).
 - UI **no** llama HttpClient directo: usa `inject(XXX_REPOSITORY)`.

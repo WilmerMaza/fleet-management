@@ -6,7 +6,7 @@ Contexto operativo para agentes de IA que trabajan en este repositorio.
 
 Plataforma de **Gestión y Trazabilidad Vehicular** (Angular 22).  
 Tagline: **Más que mantenimiento. Es continuidad.**  
-El cambio de aceite es el primer caso de uso, no el modelo de datos. Multiempresa, servicios genéricos, evidencias polimórficas.
+El cambio de aceite es el primer caso de uso, no el modelo de datos. **Multi-tenant:** cada empresa cliente de KONTI es un `Business` aislado (`docs/api-contracts/00-multitenancy.md`). `Customer` es el cliente del taller. Servicios genéricos, evidencias polimórficas.
 
 ## Stack
 
@@ -83,16 +83,18 @@ Flujo: Login → órdenes → nueva orden (wizard) → completar.
 
 ## Referencias
 
-| Doc                                                           | Uso                                                    |
-| ------------------------------------------------------------- | ------------------------------------------------------ |
-| `design-system/MASTER.md`                                     | Fuente de verdad diseño                                |
-| `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`      | Manual de marca                                        |
-| `design-system/assets/`                                       | Referencias visuales de marca                          |
-| `docs/PLAN_EJECUCION_COMPLETO.md`                             | Fases de producto                                      |
-| `docs/domain-model.md`                                        | Entidades                                              |
-| `docs/arquitectura-comercial/README.md`                       | Auditoría comercial. La facturación sigue en propuesta |
-| `docs/arquitectura-comercial/09-sugerencias-implementadas.md` | Sugerencias de producto por servicio y vehículo (mock) |
-| `docs/arquitectura-comercial/10-ventas-directas.md`           | Venta directa, pago e inventario (mock)                |
-| `docs/api-contracts/17-sales.md`                              | Contrato del mock de ventas                            |
-| `docs/codebase/INDEX.md`                                      | Mapa de código / arquitectura                          |
-| `AGENTS.md`                                                   | Este archivo                                           |
+| Doc                                                                            | Uso                                                     |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `design-system/MASTER.md`                                                      | Fuente de verdad diseño                                 |
+| `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`                       | Manual de marca                                         |
+| `design-system/assets/`                                                        | Referencias visuales de marca                           |
+| `docs/PLAN_EJECUCION_COMPLETO.md`                                              | Fases de producto                                       |
+| `docs/domain-model.md`                                                         | Entidades                                               |
+| `docs/arquitectura-comercial/README.md`                                        | Auditoría comercial. La facturación sigue en propuesta  |
+| `docs/arquitectura-comercial/09-sugerencias-implementadas.md`                  | Sugerencias de producto por servicio y vehículo (mock)  |
+| `docs/arquitectura-comercial/10-ventas-directas.md`                            | Venta directa, pago e inventario (mock)                 |
+| `docs/backend/PLAN.md`                                                         | Tecnología, patrones y arquitectura del API             |
+| [`back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management) | API Nest (repo aparte; docs locales en `docs/INDEX.md`) |
+| `docs/api-contracts/17-sales.md`                                               | Contrato del mock de ventas                             |
+| `docs/codebase/INDEX.md`                                                       | Mapa de código / arquitectura                           |
+| `AGENTS.md`                                                                    | Este archivo                                            |

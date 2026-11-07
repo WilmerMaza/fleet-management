@@ -1,0 +1,8 @@
+/**
+ * Listado de roles: columnas de código y conteo en cifras tabulares.
+ */
+@use 'styles/typography' as *;
+
+.col-name {
+  font-weight: $font-weight-medium;
+}

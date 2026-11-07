@@ -1,5 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { AuthRepository } from '../repositories/auth.repository';
+import { RoleRepository } from '../repositories/role.repository';
 import { CustomerRepository } from '../repositories/customer.repository';
 import { VehicleRepository } from '../repositories/vehicle.repository';
 import { FleetRepository } from '../repositories/fleet.repository';
@@ -12,6 +13,7 @@ import { ServiceSuggestionRepository } from '../repositories/service-suggestion.
 import { SaleRepository } from '../repositories/sale.repository';
 
 export const AUTH_REPOSITORY = new InjectionToken<AuthRepository>('AUTH_REPOSITORY');
+export const ROLE_REPOSITORY = new InjectionToken<RoleRepository>('ROLE_REPOSITORY');
 export const CUSTOMER_REPOSITORY = new InjectionToken<CustomerRepository>('CUSTOMER_REPOSITORY');
 export const VEHICLE_REPOSITORY = new InjectionToken<VehicleRepository>('VEHICLE_REPOSITORY');
 export const FLEET_REPOSITORY = new InjectionToken<FleetRepository>('FLEET_REPOSITORY');

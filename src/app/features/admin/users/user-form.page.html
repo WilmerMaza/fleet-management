@@ -1,0 +1,133 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+} @else {
+  <fleet-page-header [title]="title()" [description]="description()" />
+
+  <form class="user-form" (ngSubmit)="save()" novalidate>
+    @if (serverError(); as error) {
+      <p class="user-form-error" role="alert">{{ error }}</p>
+    }
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="fleet-field-label" for="user-name">Nombre completo</label>
+        <input
+          id="user-name"
+          type="text"
+          autocomplete="name"
+          [formControl]="form.controls.fullName"
+        />
+        @if (form.controls.fullName.invalid && form.controls.fullName.touched) {
+          <p class="user-field-error" role="alert">Escribe el nombre.</p>
+        }
+      </div>
+      <div class="form-field">
+        <label class="fleet-field-label" for="user-email">Email</label>
+        <input
+          id="user-email"
+          type="email"
+          autocomplete="email"
+          [formControl]="form.controls.email"
+        />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <p class="user-field-error" role="alert">Escribe un correo válido.</p>
+        }
+      </div>
+      <div class="form-field">
+        <label class="fleet-field-label" for="user-phone">Teléfono (opcional)</label>
+        <input id="user-phone" type="tel" autocomplete="tel" [formControl]="form.controls.phone" />
+      </div>
+      @if (editing) {
+        <div class="form-field">
+          <label class="fleet-field-label" for="user-status">Estado</label>
+          <select id="user-status" [formControl]="form.controls.status">
+            <option value="ACTIVE">Activo</option>
+            <option value="INACTIVE">Inactivo</option>
+          </select>
+          @if (isSelf()) {
+            <p class="user-hint">No puedes inactivar tu propia cuenta.</p>
+          }
+        </div>
+      }
+      <div class="form-field span-full">
+        <label class="fleet-field-label" for="user-password">
+          {{ editing ? 'Nueva contraseña (opcional)' : 'Contraseña' }}
+        </label>
+        <input
+          id="user-password"
+          type="password"
+          autocomplete="new-password"
+          [formControl]="form.controls.password"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <p class="user-field-error" role="alert">Mínimo 8 caracteres.</p>
+        } @else {
+          <p class="user-hint">
+            {{
+              editing
+                ? 'Déjala vacía si no quieres cambiarla.'
+                : 'El usuario la usará para entrar. Mínimo 8 caracteres.'
+            }}
+          </p>
+        }
+      </div>
+    </div>
+
+    <fieldset class="user-roles" aria-describedby="user-roles-lead">
+      <legend>
+        <span>Roles</span>
+        <span class="user-roles-caption">{{ selectedRolesCaption() }}</span>
+      </legend>
+      <p id="user-roles-lead" class="user-hint">
+        Qué puede ver y hacer esta cuenta. Marca uno o más.
+      </p>
+      @if (!roles().length) {
+        <p class="user-hint">No hay roles cargados.</p>
+      } @else {
+        <ul class="user-roles-list">
+          @for (role of roles(); track role.id) {
+            <li>
+              <label
+                class="user-role"
+                [class.is-selected]="selectedRoles().includes(role.code)"
+                [class.is-locked]="roleLocked(role.code)"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="selectedRoles().includes(role.code)"
+                  [disabled]="roleLocked(role.code)"
+                  [attr.aria-describedby]="
+                    roleLocked(role.code) ? 'user-role-lock-' + role.code : null
+                  "
+                  (change)="toggleRole(role.code, $event)"
+                />
+                <span class="user-role-copy">
+                  <span class="user-role-name">{{ role.name }}</span>
+                  <span class="user-role-desc">{{
+                    role.description || 'Permisos definidos en Roles y permisos.'
+                  }}</span>
+                  @if (roleLocked(role.code)) {
+                    <span class="user-role-lock" [id]="'user-role-lock-' + role.code">
+                      Tu cuenta necesita este rol.
+                    </span>
+                  }
+                </span>
+              </label>
+            </li>
+          }
+        </ul>
+      }
+    </fieldset>
+
+    <div class="user-actions">
+      <button mat-stroked-button type="button" class="fleet-press" (click)="cancel()">
+        Cancelar
+      </button>
+      <button mat-flat-button type="submit" class="fleet-press" [disabled]="saving()">
+        {{ editing ? 'Guardar cambios' : 'Crear usuario' }}
+      </button>
+    </div>
+  </form>
+}

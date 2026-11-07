@@ -1,0 +1,45 @@
+<fleet-page-header
+  title="Roles y permisos"
+  description="Parametriza qué módulos puede ver, editar o eliminar cada rol."
+>
+  @if (canWrite()) {
+    <a mat-flat-button [routerLink]="newRolePath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo rol
+    </a>
+  }
+</fleet-page-header>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  [summary]="resultSummary()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+@if (loading()) {
+  <fleet-skeleton variant="table" [rows]="8" />
+} @else if (loadError()) {
+  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+} @else if (isEmpty()) {
+  <fleet-empty-state
+    [title]="filtersActive() ? 'Sin resultados' : 'Sin roles'"
+    [description]="
+      filtersActive()
+        ? 'Ningún rol coincide con los filtros.'
+        : 'Crea un rol para definir accesos por módulo.'
+    "
+    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo rol' : null"
+    (action)="goNew()"
+  />
+} @else {
+  <fleet-table
+    [columns]="columns"
+    [data]="filteredRoles()"
+    [actions]="rowActions()"
+    [showPaginator]="filteredRoles().length > 10"
+    [total]="filteredRoles().length"
+    [hidePageSize]="true"
+    (actionClick)="onRowAction($event)"
+  />
+}

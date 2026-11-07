@@ -8,8 +8,13 @@ API REST → Application services → Domain → Infrastructure (DB, Storage, Qu
 
 ## Multitenancy
 
+KONTI es multi-tenant. El tenant es `businesses` (empresa que contrata la plataforma), no `customers`.
+
+Contrato canónico: [00-multitenancy.md](./00-multitenancy.md).
+
 - Toda tabla operativa incluye `business_id` (UUID, NOT NULL, indexado).
-- El middleware resuelve negocio desde `X-Business-Id` o claim JWT.
+- Identidad en `users`; roles por negocio en `user_business_roles`.
+- El middleware resuelve negocio desde `X-Business-Id` o claim JWT (`activeBusinessId` ⊆ `businessIds`).
 - Queries siempre filtran por negocio del usuario autenticado.
 - Cross-tenant access = 403.
 

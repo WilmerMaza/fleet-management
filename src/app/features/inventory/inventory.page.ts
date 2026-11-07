@@ -293,7 +293,11 @@ export class InventoryPage implements OnInit {
         reason: v.reason,
         createdBy: this.auth.user()?.id,
       })
-      .subscribe(() => this.reload());
+      .subscribe({
+        next: () => this.reload(),
+        error: (err: Error) =>
+          this.loadError.set(err.message || 'No se pudo registrar la entrada.'),
+      });
   }
 
   productName(id: string): string {

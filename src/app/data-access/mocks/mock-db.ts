@@ -1,6 +1,9 @@
 /**
  * Estado en memoria del frontend cuando `useMocks` está activo.
  *
+ * Incluye **dos tenants**: Taller Demo Fleet (`biz-001`) y Lubricantes del
+ * Norte (`biz-002`). El operador demo tiene membresía en ambos.
+ *
  * Incluye usuarios de demo para resolver nombres de auditoría en la hoja de
  * vida y semilla de `audit_logs` de la orden 000124.
  *
@@ -19,6 +22,8 @@ import {
   MaintenanceSchedule,
   AppNotification,
   Product,
+  Role,
+  UserBusinessMembership,
   ServiceAuthorization,
   Sale,
   SalePayment,
@@ -31,6 +36,15 @@ import {
   VehicleDocument,
   VehicleMileageLog,
 } from '../models';
+import {
+  NORTE_BUSINESS_ID,
+  norteAdmin,
+  norteBusiness,
+  norteCustomers,
+  norteProducts,
+  norteServiceTypes,
+  norteVehicles,
+} from './tenant-seed';
 
 const now = () => new Date().toISOString();
 const BUSINESS_ID = 'biz-001';
@@ -211,14 +225,44 @@ function buildDemoOrders(): ServiceOrder[] {
 }
 
 export class MockDb {
-  business: Business = {
-    id: BUSINESS_ID,
-    name: 'Taller Demo Fleet',
-    nit: '900123456-1',
-    status: 'ACTIVE',
-    createdAt: now(),
-    updatedAt: now(),
-  };
+  businesses: Business[] = [
+    {
+      id: BUSINESS_ID,
+      name: 'Taller Demo Fleet',
+      nit: '900123456-1',
+      status: 'ACTIVE',
+      createdAt: now(),
+      updatedAt: now(),
+    },
+    norteBusiness,
+  ];
+
+  /** Primer tenant (compatibilidad de specs que leen `mockDb.business`). */
+  get business(): Business {
+    return this.businesses[0];
+  }
+
+  roles: Role[] = [];
+  /** Contraseñas de demo; no viajan en `User`. Semilla: `demo123`. */
+  userPasswords: Record<string, string> = {};
+
+  memberships: UserBusinessMembership[] = [
+    { userId: 'user-admin', businessId: BUSINESS_ID, roleCodes: ['ADMIN'], status: 'ACTIVE' },
+    { userId: 'user-operator', businessId: BUSINESS_ID, roleCodes: ['OPERATOR'], status: 'ACTIVE' },
+    { userId: 'user-tech', businessId: BUSINESS_ID, roleCodes: ['TECHNICIAN'], status: 'ACTIVE' },
+    {
+      userId: 'user-norte-admin',
+      businessId: NORTE_BUSINESS_ID,
+      roleCodes: ['ADMIN'],
+      status: 'ACTIVE',
+    },
+    {
+      userId: 'user-operator',
+      businessId: NORTE_BUSINESS_ID,
+      roleCodes: ['OPERATOR'],
+      status: 'ACTIVE',
+    },
+  ];
 
   users: User[] = [
     {
@@ -252,6 +296,7 @@ export class MockDb {
       createdAt: now(),
       updatedAt: now(),
     },
+    norteAdmin,
   ];
 
   customers: Customer[] = [
@@ -298,6 +343,7 @@ export class MockDb {
       createdAt: now(),
       updatedAt: now(),
     },
+    ...norteCustomers,
   ];
 
   fleets: Fleet[] = buildDemoFleets();
@@ -415,6 +461,7 @@ export class MockDb {
       createdAt: now(),
       updatedAt: now(),
     },
+    ...norteVehicles,
   ];
 
   mileageLogs: VehicleMileageLog[] = [
@@ -471,6 +518,7 @@ export class MockDb {
       createdAt: now(),
       updatedAt: now(),
     },
+    ...norteServiceTypes,
   ];
 
   products: Product[] = [
@@ -537,6 +585,7 @@ export class MockDb {
       createdAt: now(),
       updatedAt: now(),
     },
+    ...norteProducts,
   ];
 
   serviceSuggestions: ServiceProductSuggestion[] = [
@@ -859,6 +908,10 @@ export class MockDb {
       return undefined;
     }
     return this.users.find((user) => user.id === userId)?.fullName;
+  }
+
+  businessById(id: string): Business | undefined {
+    return this.businesses.find((item) => item.id === id);
   }
 
   writeAudit(entry: {

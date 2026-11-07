@@ -98,7 +98,7 @@ Plataforma  █████░░░░░░░░░░░░░░░░░�
 |  Fase | Módulo                            |  FE | Estado                                                                           |
 | ----: | --------------------------------- | --: | -------------------------------------------------------------------------------- |
 |     0 | Arquitectura base                 | 78% | Parcial — falta interceptor HTTP, errores API, feature flags                     |
-|     1 | Identidad y acceso                | 68% | Parcial — login KONTI + guards + listado users; sin forgot/multi-negocio/CRUD    |
+|     1 | Identidad y acceso                | 78% | Parcial — login + CRUD users/roles mock + selector de negocio; sin forgot/HTTP   |
 |     2 | Clientes                          | 88% | Casi listo — CRUD, detalle, validaciones, inactivar; falta bloqueo en órdenes    |
 |     3 | Vehículos                         | 76% | Parcial — CRUD + km; ficha técnica incompleta; sin historial propietarios        |
 |     4 | Flotas                            | 90% | Casi listo — crear/asignar/**desasignar**/summary; falta dashboard rico          |
@@ -335,8 +335,8 @@ Cada usuario entra al contexto correcto de su negocio.
 - [x] Login mock rediseñado KONTI (componentes + specs + `LOGIN_SPEC`)
 - [x] Guards (`auth`, `guest`, `permission`) + unsaved-changes en formularios
 - [x] Listado usuarios (lectura + filtros; sin CRUD)
+- [x] CRUD usuarios/roles en mock + selector de negocio si hay varias membresías
 - [ ] Forgot password UI (hoy mensaje “pendiente”)
-- [ ] Selección multi-negocio si el usuario pertenece a varios
 - [ ] CRUD usuarios/roles real contra API
 
 ### Backend — construir
@@ -1072,6 +1072,8 @@ Registrar al menos:
 ### Prioridad recomendada
 
 **A — Cerrar MVP 1 FE (opcional, paralelo):** catálogo edit/activar, ficha vehículo, selector técnico, marcar DONE.  
+**Plan de tecnología, patrones y arquitectura del API:** [`docs/backend/PLAN.md`](./backend/PLAN.md).
+
 **B — Arrancar backend (crítico):**
 
 1. Modelo entidad-relación definitivo (contratos ya en `docs/api-contracts/`)
@@ -1098,9 +1100,12 @@ Empezar pequeño (cambio de aceite) y crecer hasta plataforma integral **sin ree
 
 ## 12. Índice de contratos backend
 
+Stack y arquitectura del API: `docs/backend/PLAN.md`.
+
 | Fase  | Documento                                  |
 | ----- | ------------------------------------------ |
 | 0     | `docs/api-contracts/00-architecture.md`    |
+| 0     | `docs/api-contracts/00-multitenancy.md`    |
 | 1     | `docs/api-contracts/01-auth.md`            |
 | 2     | `docs/api-contracts/02-customers.md`       |
 | 3     | `docs/api-contracts/03-vehicles.md`        |

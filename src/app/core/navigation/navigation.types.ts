@@ -32,6 +32,7 @@ export type NavigationIcon =
   | 'point_of_sale'
   | 'group'
   | 'manage_accounts'
+  | 'policy'
   | 'description'
   | 'notifications'
   | 'bar_chart'

@@ -53,6 +53,23 @@
     }
   </div>
 
+  @if (businesses().length) {
+    <fieldset class="businesses">
+      <legend>Negocio</legend>
+      <p class="hint">{{ messages.selectBusiness }}</p>
+      <ul>
+        @for (business of businesses(); track business.id) {
+          <li>
+            <label>
+              <input type="radio" formControlName="businessId" [value]="business.id" />
+              <span>{{ business.name }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+    </fieldset>
+  }
+
   <!-- Fila meta: recordarme + recuperar contraseña -->
   <div class="form-row">
     <label class="checkbox">

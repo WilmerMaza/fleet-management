@@ -1,5 +1,7 @@
 # 09 — Inventory
 
+Spec definitiva de implementación (decimales, PATCH, ENTRY inicial, permisos): [`docs/backend/PRODUCTS_INVENTORY_SPEC.md`](../backend/PRODUCTS_INVENTORY_SPEC.md). Código: `backend/`.
+
 ## Endpoints
 
 - `GET /businesses/{businessId}/products?search=`

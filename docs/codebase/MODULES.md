@@ -1,8 +1,9 @@
 # Modules
 
-Features detectadas bajo `src/app/features/` (18):
+Features detectadas bajo `src/app/features/` (19):
 
 - `admin/dashboard` → `src/app/features/admin/dashboard/`
+- `admin/roles` → `src/app/features/admin/roles/`
 - `admin/users` → `src/app/features/admin/users/`
 - `auth` → `src/app/features/auth/`
 - `customers` → `src/app/features/customers/`
@@ -64,6 +65,7 @@ Archivos (muestra):
 - `design-system/screens/customers/CUSTOMERS_SPEC.md` (markdown)
 - `docs/api-contracts/02-customers.md` (markdown)
 - `docs/api-contracts/13-portal-customer.md` (markdown)
+- `src/app/data-access/http/customer-http.repository.ts` (repository)
 - `src/app/data-access/mocks/customer-mock.repository.spec.ts` (unit-test)
 - `src/app/data-access/mocks/customer-mock.repository.ts` (repository)
 - `src/app/data-access/mocks/customer-search.ts` (typescript)
@@ -83,7 +85,6 @@ Archivos (muestra):
 - `src/app/features/customers/customer-form.page.html` (template)
 - `src/app/features/customers/customer-form.page.scss` (style)
 - `src/app/features/customers/customer-form.page.spec.ts` (unit-test)
-- `src/app/features/customers/customer-form.page.ts` (page)
 
 Rutas relacionadas:
 

@@ -20,11 +20,17 @@ export const FleetPermission = {
   NavPortalCustomer: 'nav.portal_customer',
   NavPortalFleet: 'nav.portal_fleet',
   NavUsers: 'nav.users',
+  NavRoles: 'nav.roles',
   CustomersWrite: 'customers.write',
+  CustomersDelete: 'customers.delete',
   VehiclesWrite: 'vehicles.write',
+  VehiclesDelete: 'vehicles.delete',
   FleetsWrite: 'fleets.write',
+  FleetsDelete: 'fleets.delete',
   ServiceCatalogWrite: 'service_catalog.write',
+  ServiceCatalogDelete: 'service_catalog.delete',
   OrdersWrite: 'orders.write',
+  OrdersDelete: 'orders.delete',
   OrdersComplete: 'orders.complete',
   /** Registrar la decisión del cliente sobre un servicio agregado en ejecución. */
   OrdersAuthorize: 'orders.authorize',
@@ -38,7 +44,11 @@ export const FleetPermission = {
   SalesCancel: 'sales.cancel',
   SalesSensitive: 'sales.sensitive.read',
   InventoryWrite: 'inventory.write',
+  InventoryDelete: 'inventory.delete',
   UsersAdmin: 'users.admin',
+  UsersDelete: 'users.delete',
+  RolesWrite: 'roles.write',
+  RolesDelete: 'roles.delete',
 } as const;
 
 export type FleetPermission = (typeof FleetPermission)[keyof typeof FleetPermission];

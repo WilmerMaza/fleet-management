@@ -25,7 +25,7 @@ Business
  └── AuditLog
 ```
 
-Multiempresa: las entidades operativas llevan `businessId`. La sesión mock trabaja un negocio.
+Multiempresa: el tenant es `Business`. Las entidades operativas llevan `businessId`. El mock siembra dos negocios (Taller Demo Fleet y Lubricantes del Norte). `Customer` no es el tenant. Ver `docs/api-contracts/00-multitenancy.md`.
 
 ## 2. Producto e inventario (lo que hay)
 

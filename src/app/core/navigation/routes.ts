@@ -8,6 +8,9 @@ export const APP_PATHS = {
   dashboard: 'app/dashboard',
   plan: 'app/plan',
   users: 'app/users',
+  usersNew: 'app/users/new',
+  roles: 'app/roles',
+  rolesNew: 'app/roles/new',
   customers: 'app/customers',
   customersNew: 'app/customers/new',
   vehicles: 'app/vehicles',
@@ -33,6 +36,9 @@ export const APP_ROUTES = {
   dashboard: `/${APP_PATHS.dashboard}`,
   plan: `/${APP_PATHS.plan}`,
   users: `/${APP_PATHS.users}`,
+  usersNew: `/${APP_PATHS.usersNew}`,
+  roles: `/${APP_PATHS.roles}`,
+  rolesNew: `/${APP_PATHS.rolesNew}`,
   customers: `/${APP_PATHS.customers}`,
   customersNew: `/${APP_PATHS.customersNew}`,
   vehicles: `/${APP_PATHS.vehicles}`,
@@ -52,6 +58,14 @@ export const APP_ROUTES = {
   portalCustomer: `/${APP_PATHS.portalCustomer}`,
   portalFleet: `/${APP_PATHS.portalFleet}`,
 } as const;
+
+export function userEditPath(id: string): string {
+  return `/${APP_PATHS.users}/${id}`;
+}
+
+export function roleEditPath(id: string): string {
+  return `/${APP_PATHS.roles}/${id}`;
+}
 
 export function customerDetailPath(id: string): string {
   return `/${APP_PATHS.customers}/${id}`;

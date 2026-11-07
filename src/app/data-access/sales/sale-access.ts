@@ -39,10 +39,10 @@ const BY_ROLE: Record<RoleCode, readonly SalePermissionCode[]> = {
   CUSTOMER: [],
 };
 
-export function salePermissionsFor(roles: readonly RoleCode[]): ReadonlySet<string> {
+export function salePermissionsFor(roles: readonly string[]): ReadonlySet<string> {
   const granted = new Set<string>();
   for (const role of roles) {
-    for (const code of BY_ROLE[role] ?? []) {
+    for (const code of BY_ROLE[role as RoleCode] ?? []) {
       granted.add(code);
     }
   }
