@@ -1,7 +1,8 @@
 # Modules
 
-Features detectadas bajo `src/app/features/` (19):
+Features detectadas bajo `src/app/features/` (21):
 
+- `account` → `src/app/features/account/`
 - `admin/dashboard` → `src/app/features/admin/dashboard/`
 - `admin/roles` → `src/app/features/admin/roles/`
 - `admin/users` → `src/app/features/admin/users/`
@@ -13,6 +14,7 @@ Features detectadas bajo `src/app/features/` (19):
 - `maintenance` → `src/app/features/maintenance/`
 - `notifications` → `src/app/features/notifications/`
 - `plan` → `src/app/features/plan/`
+- `platform` → `src/app/features/platform/`
 - `portal-customer` → `src/app/features/portal-customer/`
 - `portal-fleet` → `src/app/features/portal-fleet/`
 - `reports` → `src/app/features/reports/`

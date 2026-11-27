@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-07T16:04:16.280Z",
+  "generatedAt": "2026-11-27T02:35:44.268Z",
   "routes": [
     {
       "path": "/",
@@ -41,6 +41,73 @@
       "confidence": "high"
     },
     {
+      "path": "/auth/register",
+      "pathSegment": "auth/register",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/auth/pages/register/register.page",
+        "resolved": "src/app/features/auth/pages/register/register.page.ts",
+        "symbol": "RegisterPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "guestGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Registrar empresa · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/onboarding/pending",
+      "pathSegment": "app/onboarding/pending",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/auth/pages/onboarding-pending/onboarding-pending.page",
+        "resolved": "src/app/features/auth/pages/onboarding-pending/onboarding-pending.page.ts",
+        "symbol": "OnboardingPendingPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "authGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Empresa en revisión · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/auth/invitation/:token",
+      "pathSegment": "auth/invitation/:token",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/auth/pages/invitation/invitation.page",
+        "resolved": "src/app/features/auth/pages/invitation/invitation.page.ts",
+        "symbol": "InvitationPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Invitación · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
       "path": "/app",
       "pathSegment": "app",
       "file": "src/app/app.routes.ts",
@@ -55,7 +122,8 @@
         "note": null
       },
       "canActivate": [
-        "authGuard"
+        "authGuard",
+        "operationalTenantGuard"
       ],
       "canDeactivate": [],
       "canMatch": [],
@@ -102,6 +170,98 @@
       "confidence": "high"
     },
     {
+      "path": "/app/admin/businesses",
+      "pathSegment": "admin/businesses",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/platform/businesses/platform-businesses.page",
+        "resolved": "src/app/features/platform/businesses/platform-businesses.page.ts",
+        "symbol": "PlatformBusinessesPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Empresas · Plataforma KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/admin/businesses/new",
+      "pathSegment": "admin/businesses/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/platform/businesses/platform-business-create.page",
+        "resolved": "src/app/features/platform/businesses/platform-business-create.page.ts",
+        "symbol": "PlatformBusinessCreatePage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Nueva empresa · Plataforma KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/admin/businesses/:id",
+      "pathSegment": "admin/businesses/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/platform/businesses/platform-business-detail.page",
+        "resolved": "src/app/features/platform/businesses/platform-business-detail.page.ts",
+        "symbol": "PlatformBusinessDetailPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Empresa · Plataforma KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/admin/strategy",
+      "pathSegment": "admin/strategy",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/platform/strategy/platform-strategy.page",
+        "resolved": "src/app/features/platform/strategy/platform-strategy.page.ts",
+        "symbol": "PlatformStrategyPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Estrategia · Plataforma KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
       "path": "/app/plan",
       "pathSegment": "plan",
       "file": "src/app/app.routes.ts",
@@ -121,6 +281,75 @@
       "canDeactivate": [],
       "canMatch": [],
       "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/cuenta/perfil",
+      "pathSegment": "cuenta/perfil",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/account/profile/profile.page",
+        "resolved": "src/app/features/account/profile/profile.page.ts",
+        "symbol": "AccountProfilePage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "authGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Mi perfil · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/cuenta/seguridad",
+      "pathSegment": "cuenta/seguridad",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/account/security/security.page",
+        "resolved": "src/app/features/account/security/security.page.ts",
+        "symbol": "AccountSecurityPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "authGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Seguridad y acceso · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/cuenta/notificaciones",
+      "pathSegment": "cuenta/notificaciones",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/account/notifications/account-notifications.page",
+        "resolved": "src/app/features/account/notifications/account-notifications.page.ts",
+        "symbol": "AccountNotificationsPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "authGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Notificaciones · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },
@@ -764,7 +993,249 @@
       ],
       "canDeactivate": [],
       "canMatch": [],
-      "title": null,
+      "title": "Inventario · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/settings",
+      "pathSegment": "inventory/settings",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/inventory-settings.page",
+        "resolved": "src/app/features/inventory/inventory-settings.page.ts",
+        "symbol": "InventorySettingsPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Configuración de inventario · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/settings/categories",
+      "pathSegment": "inventory/settings/categories",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/product-categories.page",
+        "resolved": "src/app/features/inventory/product-categories.page.ts",
+        "symbol": "ProductCategoriesPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Categorías · Inventario · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/settings/brands",
+      "pathSegment": "inventory/settings/brands",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/product-brands.page",
+        "resolved": "src/app/features/inventory/product-brands.page.ts",
+        "symbol": "ProductBrandsPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Marcas · Inventario · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/new",
+      "pathSegment": "inventory/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/product-form.page",
+        "resolved": "src/app/features/inventory/product-form.page.ts",
+        "symbol": "ProductFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Nuevo producto · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/entry",
+      "pathSegment": "inventory/entry",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/stock-operation.page",
+        "resolved": "src/app/features/inventory/stock-operation.page.ts",
+        "symbol": "StockOperationPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Registrar entrada · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/exit",
+      "pathSegment": "inventory/exit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/stock-operation.page",
+        "resolved": "src/app/features/inventory/stock-operation.page.ts",
+        "symbol": "StockOperationPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Registrar salida · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/adjust",
+      "pathSegment": "inventory/adjust",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/stock-operation.page",
+        "resolved": "src/app/features/inventory/stock-operation.page.ts",
+        "symbol": "StockOperationPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Ajustar existencias · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/purchase-receipt",
+      "pathSegment": "inventory/purchase-receipt",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/purchase-receipt.page",
+        "resolved": "src/app/features/inventory/purchase-receipt.page.ts",
+        "symbol": "PurchaseReceiptPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Recepción de compra · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/:id/edit",
+      "pathSegment": "inventory/:id/edit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/product-form.page",
+        "resolved": "src/app/features/inventory/product-form.page.ts",
+        "symbol": "ProductFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Editar producto · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/inventory/:id",
+      "pathSegment": "inventory/:id",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/inventory/product-detail.page",
+        "resolved": "src/app/features/inventory/product-detail.page.ts",
+        "symbol": "ProductDetailPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Producto · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },

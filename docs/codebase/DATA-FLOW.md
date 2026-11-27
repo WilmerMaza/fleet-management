@@ -10,14 +10,24 @@ Route (app.routes.ts)
   → UI shared (table/filters/states)
 ```
 
-## Rutas inventariadas (40)
+## Rutas inventariadas (60)
 
 - `/` · redirect→app/dashboard · guards: —
 - `/auth/login` · lazy:src/app/features/auth/pages/login/login.page.ts#LoginPage · guards: guestGuard
-- `/app` · lazy:src/app/core/layout/admin-shell.ts#AdminShell · guards: authGuard
+- `/auth/register` · lazy:src/app/features/auth/pages/register/register.page.ts#RegisterPage · guards: guestGuard
+- `/app/onboarding/pending` · lazy:src/app/features/auth/pages/onboarding-pending/onboarding-pending.page.ts#OnboardingPendingPage · guards: authGuard
+- `/auth/invitation/:token` · lazy:src/app/features/auth/pages/invitation/invitation.page.ts#InvitationPage · guards: —
+- `/app` · lazy:src/app/core/layout/admin-shell.ts#AdminShell · guards: authGuard|operationalTenantGuard
 - `/app` · redirect→dashboard · guards: —
 - `/app/dashboard` · lazy:src/app/features/admin/dashboard/dashboard.page.ts#DashboardPage · guards: permissionGuard
+- `/app/admin/businesses` · lazy:src/app/features/platform/businesses/platform-businesses.page.ts#PlatformBusinessesPage · guards: permissionGuard
+- `/app/admin/businesses/new` · lazy:src/app/features/platform/businesses/platform-business-create.page.ts#PlatformBusinessCreatePage · guards: permissionGuard
+- `/app/admin/businesses/:id` · lazy:src/app/features/platform/businesses/platform-business-detail.page.ts#PlatformBusinessDetailPage · guards: permissionGuard
+- `/app/admin/strategy` · lazy:src/app/features/platform/strategy/platform-strategy.page.ts#PlatformStrategyPage · guards: permissionGuard
 - `/app/plan` · lazy:src/app/features/plan/plan.page.ts#PlanPage · guards: permissionGuard
+- `/app/cuenta/perfil` · lazy:src/app/features/account/profile/profile.page.ts#AccountProfilePage · guards: authGuard
+- `/app/cuenta/seguridad` · lazy:src/app/features/account/security/security.page.ts#AccountSecurityPage · guards: authGuard
+- `/app/cuenta/notificaciones` · lazy:src/app/features/account/notifications/account-notifications.page.ts#AccountNotificationsPage · guards: authGuard
 - `/app/users` · lazy:src/app/features/admin/users/users.page.ts#UsersPage · guards: permissionGuard
 - `/app/users/new` · lazy:src/app/features/admin/users/user-form.page.ts#UserFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/users/:id` · lazy:src/app/features/admin/users/user-form.page.ts#UserFormPage · guards: permissionGuard|unsavedChangesGuard
@@ -45,6 +55,16 @@ Route (app.routes.ts)
 - `/app/sales/new` · lazy:src/app/features/sales/sale-form.page.ts#SaleFormPage · guards: permissionGuard
 - `/app/sales/:id` · lazy:src/app/features/sales/sale-detail.page.ts#SaleDetailPage · guards: permissionGuard
 - `/app/inventory` · lazy:src/app/features/inventory/inventory.page.ts#InventoryPage · guards: permissionGuard
+- `/app/inventory/settings` · lazy:src/app/features/inventory/inventory-settings.page.ts#InventorySettingsPage · guards: permissionGuard
+- `/app/inventory/settings/categories` · lazy:src/app/features/inventory/product-categories.page.ts#ProductCategoriesPage · guards: permissionGuard
+- `/app/inventory/settings/brands` · lazy:src/app/features/inventory/product-brands.page.ts#ProductBrandsPage · guards: permissionGuard
+- `/app/inventory/new` · lazy:src/app/features/inventory/product-form.page.ts#ProductFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/inventory/entry` · lazy:src/app/features/inventory/stock-operation.page.ts#StockOperationPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/inventory/exit` · lazy:src/app/features/inventory/stock-operation.page.ts#StockOperationPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/inventory/adjust` · lazy:src/app/features/inventory/stock-operation.page.ts#StockOperationPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/inventory/purchase-receipt` · lazy:src/app/features/inventory/purchase-receipt.page.ts#PurchaseReceiptPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/inventory/:id/edit` · lazy:src/app/features/inventory/product-form.page.ts#ProductFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/inventory/:id` · lazy:src/app/features/inventory/product-detail.page.ts#ProductDetailPage · guards: permissionGuard
 - `/app/maintenance` · lazy:src/app/features/maintenance/maintenance.page.ts#MaintenancePage · guards: permissionGuard
 - `/app/notifications` · — · guards: permissionGuard
 - `/app/documents` · — · guards: permissionGuard
@@ -82,15 +102,16 @@ Route (app.routes.ts)
 - `src/app/features/customers/customer-form.page.ts:82` inject(Title)
 - `src/app/features/customers/customer-form.page.ts:83` inject(DestroyRef)
 - `src/app/features/customers/customer-form.page.ts:87` inject(ActivatedRoute)
-- `src/app/features/customers/customer-detail.page.ts:116` inject(ActivatedRoute)
-- `src/app/features/customers/customer-detail.page.ts:117` inject(AuthService)
-- `src/app/features/customers/customer-detail.page.ts:118` inject(CUSTOMER_REPOSITORY)
-- `src/app/features/customers/customer-detail.page.ts:119` inject(VEHICLE_REPOSITORY)
-- `src/app/features/customers/customer-detail.page.ts:120` inject(PermissionService)
-- `src/app/features/customers/customer-detail.page.ts:121` inject(CustomerActionsService)
-- `src/app/features/customers/customer-detail.page.ts:122` inject(BreadcrumbService)
-- `src/app/features/customers/customer-detail.page.ts:123` inject(Title)
-- `src/app/features/customers/customer-detail.page.ts:124` inject(DestroyRef)
+- `src/app/features/customers/customer-detail.page.ts:123` inject(ActivatedRoute)
+- `src/app/features/customers/customer-detail.page.ts:124` inject(Router)
+- `src/app/features/customers/customer-detail.page.ts:125` inject(AuthService)
+- `src/app/features/customers/customer-detail.page.ts:126` inject(CUSTOMER_REPOSITORY)
+- `src/app/features/customers/customer-detail.page.ts:127` inject(VEHICLE_REPOSITORY)
+- `src/app/features/customers/customer-detail.page.ts:128` inject(PermissionService)
+- `src/app/features/customers/customer-detail.page.ts:129` inject(CustomerActionsService)
+- `src/app/features/customers/customer-detail.page.ts:130` inject(BreadcrumbService)
+- `src/app/features/customers/customer-detail.page.ts:131` inject(Title)
+- `src/app/features/customers/customer-detail.page.ts:132` inject(DestroyRef)
 
 ## HTTP / endpoints
 
