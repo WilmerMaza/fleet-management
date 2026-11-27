@@ -2,8 +2,9 @@
  * Shell admin autenticado: sidebar con la navegación filtrada por permisos,
  * topbar con la identidad del usuario y el outlet de las features.
  *
- * La navegación sale de `NAVIGATION_CONFIG` filtrado por `PermissionService`:
- * lista principal agrupada en secciones con encabezado (`NAVIGATION_SECTIONS`)
+ * La navegación sale de `NAVIGATION_CONFIG` (taller) o
+ * `PLATFORM_NAVIGATION_CONFIG` (SUPER_ADMIN sin tenant), filtrada por
+ * `PermissionService`: lista principal agrupada en secciones con encabezado
  * y grupo plegable "Próximamente", que se despliega solo cuando la ruta activa
  * pertenece a él.
  *
@@ -19,8 +20,8 @@
  * de notificaciones (solo con `NavNotifications`; enlaza al módulo existente,
  * sin contador porque no hay datos reales) · botón de usuario con
  * `MatMenuTrigger` (avatar, nombre, rol y chevron). El menú muestra la
- * identidad con correo y "Cerrar sesión" (logout real). No hay perfil ni
- * configuración porque no existen rutas funcionales para ellos.
+ * identidad con correo, accesos a cuenta (perfil, seguridad, notificaciones)
+ * y "Cerrar sesión" (logout real).
  *
  * Los breadcrumbs (`BreadcrumbService`, declarados en `data.breadcrumbs` de
  * cada ruta) se pintan una sola vez aquí, al inicio de `main` y antes del
@@ -71,6 +72,10 @@ import { AuthService } from '../auth/auth.service';
 import { ROLE_LABEL_SEPARATOR, ROLE_LABELS } from '../auth/role-labels.constants';
 import { BreadcrumbService } from '../navigation/breadcrumb.service';
 import { NAVIGATION_CONFIG, NAVIGATION_SECTIONS } from '../navigation/navigation.config';
+import {
+  PLATFORM_NAVIGATION_CONFIG,
+  PLATFORM_NAVIGATION_SECTIONS,
+} from '../navigation/platform-navigation.config';
 import { APP_ROUTES } from '../navigation/routes';
 import { PermissionService } from '../permissions/permission.service';
 import { FleetPermission } from '../permissions/permissions';
@@ -145,6 +150,9 @@ export class AdminShell implements OnInit, OnDestroy {
 
   readonly userEmail = computed(() => this.auth.user()?.email ?? '');
   readonly notificationsRoute = APP_ROUTES.notifications;
+  readonly accountProfileRoute = APP_ROUTES.accountProfile;
+  readonly accountSecurityRoute = APP_ROUTES.accountSecurity;
+  readonly accountNotificationsRoute = APP_ROUTES.accountNotifications;
   /** La campana solo aparece si el rol puede entrar al módulo de notificaciones. */
   readonly canSeeNotifications = computed(() =>
     this.permissions.hasAny([FleetPermission.NavNotifications]),
@@ -160,19 +168,27 @@ export class AdminShell implements OnInit, OnDestroy {
   private focusTrap?: FocusTrap;
   private readonly onMqChange = (e: MediaQueryListEvent) => this.applyMobile(e.matches);
 
-  readonly navItems = computed(() =>
-    NAVIGATION_CONFIG.filter((item) => this.permissions.hasAny([...item.permissions])),
+  private readonly isPlatformConsole = computed(
+    () => this.auth.user()?.platformRole === 'SUPER_ADMIN' && !this.auth.businessId(),
   );
+
+  readonly navItems = computed(() => {
+    const source = this.isPlatformConsole() ? PLATFORM_NAVIGATION_CONFIG : NAVIGATION_CONFIG;
+    return source.filter((item) => this.permissions.hasAny([...item.permissions]));
+  });
 
   readonly primaryItems = computed(() => this.navItems().filter((n) => n.group === 'primary'));
 
   /** Secciones con encabezado; se omiten las que no tienen ítems permitidos. */
-  readonly primarySections = computed(() =>
-    NAVIGATION_SECTIONS.map((section) => ({
-      ...section,
-      items: this.primaryItems().filter((item) => item.section === section.id),
-    })).filter((section) => section.items.length > 0),
-  );
+  readonly primarySections = computed(() => {
+    const sections = this.isPlatformConsole() ? PLATFORM_NAVIGATION_SECTIONS : NAVIGATION_SECTIONS;
+    return sections
+      .map((section) => ({
+        ...section,
+        items: this.primaryItems().filter((item) => item.section === section.id),
+      }))
+      .filter((section) => section.items.length > 0);
+  });
 
   readonly secondaryItems = computed(() => this.navItems().filter((n) => n.group === 'upcoming'));
 

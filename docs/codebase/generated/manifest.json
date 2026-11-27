@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "generatorVersion": "1.0.0",
-  "generatedAt": "2026-11-27T02:35:44.268Z",
-  "mode": "full",
+  "generatedAt": "2026-11-27T02:39:11.255Z",
+  "mode": "incremental",
   "git": {
     "branch": "main",
-    "commit": "d15045b3915cb8a900f6a8451c13d2f6c92bdd09",
+    "commit": "8843355de71ad0c0e9f8bb0170aa601deba944d2",
     "hasUncommittedChanges": true
   },
   "configFingerprint": "bc1bb973f1ff8c606cf4ba7539d408d0b761aacce68752b055581ab111bc677d",
@@ -718,7 +718,7 @@
     "src/app/app.spec.ts": "36a3a48f96f0ea232f3410a4e6c7671eff4afd5c8067822418262c738d8f28fd",
     "src/app/app.ts": "95085967680a0ba3d33b9bb0a207c3d0a28bbfffeef3009ad9752998ab5d4e31",
     "src/app/core/auth/auth-csrf.ts": "505f7e90d736df26d1910b97f6515ddd1275e2f86c46925c169e274ae2057bc4",
-    "src/app/core/auth/auth.service.ts": "e1a7e2d83eed45013817d2ece8eb15928245f74046b5d87a79dafdbf93c5bce4",
+    "src/app/core/auth/auth.service.ts": "a349c0fa7e97e8e78092f735e7877d08326d869fe4385d0aa3ff265daaf8b95e",
     "src/app/core/auth/google-identity.service.ts": "6593a96fe7179a51856627d6b617adcd1a3f9476601fc61998db21545805dff2",
     "src/app/core/auth/role-labels.constants.ts": "cb89ea111b314d1e62cd0fa4e478e561fe3c2327621cf830cc2bcd58b60066db",
     "src/app/core/guards/auth.guard.ts": "48df8d08d42071c60f8b79b003bd61334c4f1297686ec00f61353eab6917afc2",
@@ -732,7 +732,7 @@
     "src/app/core/layout/admin-shell.html": "6fe865142ff4d42990b2fb6f29ad9646aff2f8fa442c1e664b033e3a405e514d",
     "src/app/core/layout/admin-shell.scss": "e1f5718276cd39b222afea59b3696e48d2b0565ad56f80b62e23f22baefad634",
     "src/app/core/layout/admin-shell.spec.ts": "c6fb7bff7e4e2f8fed49098ed22c49fdbd7216284ee9479f284a4b9dad59df92",
-    "src/app/core/layout/admin-shell.ts": "9fe516b12ebb2d1efda49665cbecb537e79334b8be5fbb3321b57c3764d124b6",
+    "src/app/core/layout/admin-shell.ts": "1a19cf084654cdef3e04d8bebc115ea2e4359c248c7f70ae39dfc52866425916",
     "src/app/core/navigation/breadcrumb.service.spec.ts": "4509453810366e41fca891a89b6969e155c0a1814f92fb5b2c5644b5b7689633",
     "src/app/core/navigation/breadcrumb.service.ts": "5e23c992477633c5618fbb6d2037fc109943bf7385f32878cda3cb4c1b40b1a7",
     "src/app/core/navigation/breadcrumbs.ts": "b6f61569d7266ad44ac411d14c3fb2241a2b7fc969030feca54b55a7f93ed6ef",
@@ -1223,9 +1223,9 @@
   "coverage": {
     "inventoriedFiles": 1209,
     "analyzedTsFiles": 259,
-    "symbols": 2056,
-    "imports": 1550,
-    "relations": 1740,
+    "symbols": 2058,
+    "imports": 1551,
+    "relations": 1741,
     "routes": 60,
     "components": 86,
     "injectables": 39,
@@ -1239,7 +1239,15 @@
     "warnings": []
   },
   "diff": {
-    "fullRebuild": true
+    "added": 0,
+    "modified": 2,
+    "removed": 0,
+    "addedFiles": [],
+    "modifiedFiles": [
+      "src/app/core/auth/auth.service.ts",
+      "src/app/core/layout/admin-shell.ts"
+    ],
+    "removedFiles": []
   },
   "programError": null
 }

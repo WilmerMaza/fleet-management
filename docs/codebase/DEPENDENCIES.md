@@ -2,10 +2,10 @@
 
 ## Resumen
 
-- Imports analizados: 1550
+- Imports analizados: 1551
 - Externos (Angular/rxjs/…): 570
 - Sin resolver: 0
-- Aristas en grafo: 1216
+- Aristas en grafo: 1217
 - Ciclos de `imports` detectados: 0
 
 ## Ciclos

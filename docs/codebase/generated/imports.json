@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-27T02:35:44.268Z",
+  "generatedAt": "2026-11-27T02:39:11.255Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -5998,6 +5998,28 @@
           "name": "NAVIGATION_SECTIONS",
           "kind": "named",
           "original": "NAVIGATION_SECTIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.ts",
+      "moduleSpecifier": "../navigation/platform-navigation.config",
+      "resolved": "src/app/core/navigation/platform-navigation.config.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PLATFORM_NAVIGATION_CONFIG",
+          "kind": "named",
+          "original": "PLATFORM_NAVIGATION_CONFIG"
+        },
+        {
+          "name": "PLATFORM_NAVIGATION_SECTIONS",
+          "kind": "named",
+          "original": "PLATFORM_NAVIGATION_SECTIONS"
         }
       ],
       "typeOnly": false,

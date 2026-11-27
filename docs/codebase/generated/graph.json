@@ -7032,6 +7032,14 @@
       "evidence": "import '../navigation/navigation.config'"
     },
     {
+      "id": "imports:src/app/core/layout/admin-shell.ts->src/app/core/navigation/platform-navigation.config.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.ts",
+      "to": "src/app/core/navigation/platform-navigation.config.ts",
+      "confidence": "high",
+      "evidence": "import '../navigation/platform-navigation.config'"
+    },
+    {
       "id": "imports:src/app/core/layout/admin-shell.ts->src/app/core/navigation/routes.ts",
       "type": "imports",
       "from": "src/app/core/layout/admin-shell.ts",

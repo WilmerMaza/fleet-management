@@ -1,34 +1,162 @@
 /**
  * Sesión del usuario y negocio activo (un tenant por sesión).
  *
- * `availableBusinesses` alimenta el selector de login y el cambio de negocio
- * en el shell. El directorio de usuarios sigue filtrado por `businessId`.
+ * D4/D5: con HTTP el refresh vive en cookie HttpOnly; el access queda en
+ * memoria. F5 / reload de `ng serve` → `restoreSession()` vía cookie + CSRF
+ * en sessionStorage. Mocks siguen con refresh en memoria.
  */
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
+import {
+  Observable,
+  catchError,
+  finalize,
+  from,
+  map,
+  of,
+  shareReplay,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { AUTH_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
-import { AuthSession, LoginRequest, RoleCode, User } from '../../data-access/models';
+import {
+  AuthSession,
+  GoogleLoginRequest,
+  LoginRequest,
+  RoleCode,
+  User,
+} from '../../data-access/models';
+import { RegisterBusinessPayload } from '../../data-access/repositories/auth.repository';
+import { clearCsrfToken, persistCsrfToken } from './auth-csrf';
+import { GoogleIdentityService } from './google-identity.service';
 
-const STORAGE_KEY = 'fleet.auth.session';
+const LEGACY_STORAGE_KEY = 'fleet.auth.session';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly authRepo = inject(AUTH_REPOSITORY);
   private readonly router = inject(Router);
+  private readonly googleIdentity = inject(GoogleIdentityService);
 
-  private readonly sessionSignal = signal<AuthSession | null>(this.readSession());
+  private readonly sessionSignal = signal<AuthSession | null>(null);
+  private refreshInFlight: Observable<AuthSession> | null = null;
 
   readonly session = this.sessionSignal.asReadonly();
   readonly isAuthenticated = computed(() => !!this.sessionSignal());
   readonly user = computed(() => this.sessionSignal()?.user ?? null);
   readonly business = computed(() => this.sessionSignal()?.business ?? null);
-  readonly businessId = computed(() => this.sessionSignal()?.business.id ?? '');
+  readonly businessId = computed(() => this.sessionSignal()?.business?.id ?? '');
   readonly availableBusinesses = computed(() => this.sessionSignal()?.availableBusinesses ?? []);
   readonly canSwitchBusiness = computed(() => this.availableBusinesses().length > 1);
 
+  constructor() {
+    // Limpia sesiones antiguas con tokens en localStorage (migración D5).
+    try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  registerBusiness(payload: RegisterBusinessPayload): Observable<AuthSession> {
+    return this.authRepo.registerBusiness(payload).pipe(tap((session) => this.setSession(session)));
+  }
+
+  fetchOnboardingStatus() {
+    return this.authRepo.getOnboardingStatus();
+  }
+
+  readonly hasOnboarding = computed(
+    () => this.sessionSignal()?.onboarding?.registrationStatus === 'PENDING',
+  );
+
   login(request: LoginRequest): Observable<AuthSession> {
     return this.authRepo.login(request).pipe(tap((session) => this.setSession(session)));
+  }
+
+  /** GIS → ID token → backend `/auth/google`. */
+  loginWithGoogle(businessId?: string, invitationToken?: string): Observable<AuthSession> {
+    return from(this.googleIdentity.requestIdToken()).pipe(
+      switchMap((idToken) => this.loginWithGoogleIdToken(idToken, businessId, invitationToken)),
+    );
+  }
+
+  /** Misma ruta que `loginWithGoogle` cuando ya tenemos el ID token (p. ej. reintento). */
+  loginWithGoogleIdToken(
+    idToken: string,
+    businessId?: string,
+    invitationToken?: string,
+  ): Observable<AuthSession> {
+    const request: GoogleLoginRequest = { idToken, businessId, invitationToken };
+    return this.authRepo.loginWithGoogle(request).pipe(tap((session) => this.setSession(session)));
+  }
+
+  requestGoogleIdToken(): Observable<string> {
+    return from(this.googleIdentity.requestIdToken());
+  }
+
+  linkGoogle(): Observable<{ linked: true }> {
+    return from(this.googleIdentity.requestIdToken()).pipe(
+      switchMap((idToken) => this.authRepo.linkGoogle(idToken)),
+    );
+  }
+
+  /** Vincula un ID token ya obtenido (tras login password en flujo ACCOUNT_EXISTS). */
+  linkGoogleWithToken(idToken: string): Observable<{ linked: true }> {
+    return this.authRepo.linkGoogle(idToken);
+  }
+
+  validateInvitation(token: string) {
+    return this.authRepo.validateInvitation(token);
+  }
+
+  acceptInvitation(token: string) {
+    return this.authRepo
+      .acceptInvitation(token)
+      .pipe(tap((result) => this.setSession(result.session)));
+  }
+
+  /**
+   * Password + vincular Google en un solo flujo (D3 con prueba de posesión).
+   */
+  loginAndLinkGoogle(request: LoginRequest, idToken: string): Observable<AuthSession> {
+    return this.login(request).pipe(
+      switchMap((session) => this.linkGoogleWithToken(idToken).pipe(switchMap(() => of(session)))),
+    );
+  }
+
+  /**
+   * Bootstrap tras F5: renueva access con cookie HttpOnly.
+   * No redirige si falla (invitado en login).
+   */
+  restoreSession(): Observable<boolean> {
+    if (!environment.useHttpBackend) {
+      return of(false);
+    }
+    return this.authRepo.refresh().pipe(
+      tap((session) => this.setSession(session)),
+      map(() => true),
+      catchError(() => of(false)),
+    );
+  }
+
+  refreshSession(): Observable<AuthSession> {
+    const refreshToken = this.sessionSignal()?.refreshToken;
+    if (!environment.useHttpBackend && !refreshToken) {
+      return throwError(() => new Error('No hay refresh token en la sesión.'));
+    }
+    if (!this.refreshInFlight) {
+      this.refreshInFlight = this.authRepo.refresh(refreshToken).pipe(
+        tap((session) => this.setSession(session)),
+        finalize(() => {
+          this.refreshInFlight = null;
+        }),
+        shareReplay(1),
+      );
+    }
+    return this.refreshInFlight;
   }
 
   switchBusiness(businessId: string): Observable<AuthSession> {
@@ -41,13 +169,37 @@ export class AuthService {
       .pipe(tap((session) => this.setSession(session)));
   }
 
-  logout(): void {
-    localStorage.removeItem(STORAGE_KEY);
+  logout(returnUrl?: string): void {
+    const refreshToken = this.sessionSignal()?.refreshToken;
+    const finish = () => this.clearSession(returnUrl);
+
+    if (environment.useHttpBackend) {
+      this.authRepo.logout(refreshToken).subscribe({
+        next: () => finish(),
+        error: () => finish(),
+      });
+      return;
+    }
+    finish();
+  }
+
+  /** Limpia sesión local sin llamar al API (p. ej. tras refresh fallido). */
+  clearSession(returnUrl?: string): void {
     this.sessionSignal.set(null);
+    clearCsrfToken();
+    try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+    if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
+      void this.router.navigateByUrl(`/auth/login?returnUrl=${encodeURIComponent(returnUrl)}`);
+      return;
+    }
     void this.router.navigate(['/auth/login']);
   }
 
-  /** Si se edita el usuario de la sesión, actualiza el shell y el storage. */
+  /** Si se edita el usuario de la sesión, actualiza el shell. */
   replaceSessionUser(user: User): void {
     const session = this.sessionSignal();
     if (!session || session.user.id !== user.id) {
@@ -74,27 +226,7 @@ export class AuthService {
   }
 
   private setSession(session: AuthSession): void {
-    this.persist(session);
+    persistCsrfToken(session.csrfToken);
     this.sessionSignal.set(session);
-  }
-
-  private persist(session: AuthSession): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-  }
-
-  private readSession(): AuthSession | null {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return null;
-      }
-      const session = JSON.parse(raw) as AuthSession;
-      if (!session.availableBusinesses?.length && session.business) {
-        session.availableBusinesses = [{ id: session.business.id, name: session.business.name }];
-      }
-      return session;
-    } catch {
-      return null;
-    }
   }
 }

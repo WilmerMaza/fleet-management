@@ -17,9 +17,9 @@ Punto de entrada para agentes. **Léelo primero**; luego abre solo el documento 
 ## Estado del índice
 
 - Esquema: `1.0.0` · Generador: `1.0.0`
-- Generado: `2026-11-27T02:35:44.268Z`
-- Rama/commit: `main@d15045b3915c`
-- Archivos inventariados: **1209** · Símbolos: **2056** · Rutas: **60**
+- Generado: `2026-11-27T02:39:11.255Z`
+- Rama/commit: `main@8843355de71a`
+- Archivos inventariados: **1209** · Símbolos: **2058** · Rutas: **60**
 - Validación: OK · Ciclos de import: **0**
 
 ## Protocolo rápido

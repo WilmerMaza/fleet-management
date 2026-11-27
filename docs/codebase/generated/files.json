@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-27T02:35:44.268Z",
+  "generatedAt": "2026-11-27T02:39:11.255Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -7144,8 +7144,8 @@
       "layer": "core",
       "feature": null,
       "classification": "service",
-      "size": 7478,
-      "contentHash": "e1a7e2d83eed45013817d2ece8eb15928245f74046b5d87a79dafdbf93c5bce4",
+      "size": 7447,
+      "contentHash": "a349c0fa7e97e8e78092f735e7877d08326d869fe4385d0aa3ff265daaf8b95e",
       "analysisStatus": "analyzed",
       "symbolCount": 11,
       "hints": {
@@ -7438,10 +7438,10 @@
       "layer": "core",
       "feature": null,
       "classification": "typescript",
-      "size": 12339,
-      "contentHash": "9fe516b12ebb2d1efda49665cbecb537e79334b8be5fbb3321b57c3764d124b6",
+      "size": 12860,
+      "contentHash": "1a19cf084654cdef3e04d8bebc115ea2e4359c248c7f70ae39dfc52866425916",
       "analysisStatus": "analyzed",
-      "symbolCount": 13,
+      "symbolCount": 15,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
