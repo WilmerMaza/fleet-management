@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T16:16:15.265Z",
+  "generatedAt": "2026-12-05T16:27:18.539Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -13314,8 +13314,8 @@
       "layer": "environments",
       "feature": null,
       "classification": "typescript",
-      "size": 162,
-      "contentHash": "42f44329263860d48ee0b3b01e8d6e14cb94b9c58f703c9becf60060e3040c63",
+      "size": 402,
+      "contentHash": "edf50ac4f6571acaabe58249439cd182dc4b3928f1dfb1ea030b4a9a13403aaa",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {

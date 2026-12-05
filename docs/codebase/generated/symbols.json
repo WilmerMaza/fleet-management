@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T16:16:15.265Z",
+  "generatedAt": "2026-12-05T16:27:18.539Z",
   "symbols": [
     {
       "id": "src/environments/environment.ts#variable:environment@1",
@@ -22124,7 +22124,7 @@
       "kind": "variable",
       "file": "src/environments/environment.prod.ts",
       "lineStart": 1,
-      "lineEnd": 8,
+      "lineEnd": 12,
       "exported": true,
       "decorators": [],
       "feature": null,
