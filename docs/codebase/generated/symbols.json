@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T19:55:27.313Z",
+  "generatedAt": "2026-12-05T20:03:00.394Z",
   "symbols": [
     {
       "id": "src/environments/environment.ts#variable:environment@1",
@@ -21674,7 +21674,7 @@
       "kind": "class",
       "file": "src/app/data-access/http/service-catalog-http.repository.ts",
       "lineStart": 28,
-      "lineEnd": 96,
+      "lineEnd": 98,
       "exported": true,
       "decorators": [
         "Injectable"
@@ -21683,48 +21683,48 @@
       "module": "data-access"
     },
     {
-      "id": "src/app/data-access/http/service-catalog-http.repository.ts#variable:body@44",
+      "id": "src/app/data-access/http/service-catalog-http.repository.ts#variable:body@46",
       "name": "body",
       "kind": "variable",
       "file": "src/app/data-access/http/service-catalog-http.repository.ts",
-      "lineStart": 44,
-      "lineEnd": 48,
+      "lineStart": 46,
+      "lineEnd": 50,
       "exported": false,
       "decorators": [],
       "feature": null,
       "module": "data-access"
     },
     {
-      "id": "src/app/data-access/http/service-catalog-http.repository.ts#variable:body@70",
+      "id": "src/app/data-access/http/service-catalog-http.repository.ts#variable:body@72",
       "name": "body",
       "kind": "variable",
       "file": "src/app/data-access/http/service-catalog-http.repository.ts",
-      "lineStart": 70,
-      "lineEnd": 70,
+      "lineStart": 72,
+      "lineEnd": 72,
       "exported": false,
       "decorators": [],
       "feature": null,
       "module": "data-access"
     },
     {
-      "id": "src/app/data-access/http/service-catalog-http.repository.ts#function:toServiceType@98",
+      "id": "src/app/data-access/http/service-catalog-http.repository.ts#function:toServiceType@100",
       "name": "toServiceType",
       "kind": "function",
       "file": "src/app/data-access/http/service-catalog-http.repository.ts",
-      "lineStart": 98,
-      "lineEnd": 112,
+      "lineStart": 100,
+      "lineEnd": 114,
       "exported": false,
       "decorators": [],
       "feature": null,
       "module": "data-access"
     },
     {
-      "id": "src/app/data-access/http/service-catalog-http.repository.ts#function:decimal2@114",
+      "id": "src/app/data-access/http/service-catalog-http.repository.ts#function:decimal2@116",
       "name": "decimal2",
       "kind": "function",
       "file": "src/app/data-access/http/service-catalog-http.repository.ts",
-      "lineStart": 114,
-      "lineEnd": 116,
+      "lineStart": 116,
+      "lineEnd": 118,
       "exported": false,
       "decorators": [],
       "feature": null,

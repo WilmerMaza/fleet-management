@@ -1,8 +1,11 @@
 /**
  * Valores iniciales, comparación y payloads del formulario de tipo de servicio.
+ *
+ * Precio comercial = `price` (API `salePrice`); opcional; vacío → undefined/null.
  */
 import { ServiceType } from '../../../data-access/models';
 import {
+  normalizeOptionalMoney,
   normalizeOptionalText,
   normalizeUpperCode,
   normalizeUpperText,
@@ -14,6 +17,7 @@ export interface ServiceCatalogFormValue {
   name: string;
   category: string;
   description: string;
+  price: number | null;
   status: 'ACTIVE' | 'INACTIVE';
 }
 
@@ -27,6 +31,7 @@ export interface ServiceCatalogUpdatePayload {
   name: string;
   category?: string;
   description?: string;
+  price: number | null;
   status: ServiceType['status'];
 }
 
@@ -38,6 +43,7 @@ export function serviceCatalogFormInitialValue(
     name: seed.name ?? SERVICE_CATALOG_FORM_DEFAULTS.name,
     category: seed.category ?? SERVICE_CATALOG_FORM_DEFAULTS.category,
     description: seed.description ?? SERVICE_CATALOG_FORM_DEFAULTS.description,
+    price: seed.price ?? SERVICE_CATALOG_FORM_DEFAULTS.price,
     status: seed.status ?? SERVICE_CATALOG_FORM_DEFAULTS.status,
   };
 }
@@ -48,6 +54,7 @@ export function serviceCatalogFormValueFromType(item: ServiceType): ServiceCatal
     name: item.name,
     category: item.category ?? '',
     description: item.description ?? '',
+    price: item.price ?? null,
     status: item.status,
   });
 }
@@ -56,11 +63,13 @@ export function buildServiceCatalogFieldsPayload(
   value: ServiceCatalogFormValue,
 ): ServiceCatalogCreatePayload {
   const category = normalizeOptionalText(value.category);
+  const price = normalizeOptionalMoney(value.price);
   return {
     code: normalizeUpperCode(value.code),
     name: normalizeUpperText(value.name),
     category: category ? normalizeUpperText(category) : undefined,
     description: normalizeOptionalText(value.description),
+    ...(price !== undefined ? { price } : {}),
     status: value.status,
   };
 }
@@ -73,6 +82,7 @@ export function buildServiceCatalogUpdatePayload(
     name: normalizeUpperText(value.name),
     category: category ? normalizeUpperText(category) : undefined,
     description: normalizeOptionalText(value.description),
+    price: normalizeOptionalMoney(value.price) ?? null,
     status: value.status,
   };
 }
@@ -88,6 +98,7 @@ export function hasServiceCatalogFormChanges(
     a.name !== b.name ||
     (a.category ?? '') !== (b.category ?? '') ||
     (a.description ?? '') !== (b.description ?? '') ||
+    (a.price ?? null) !== (b.price ?? null) ||
     a.status !== b.status
   );
 }

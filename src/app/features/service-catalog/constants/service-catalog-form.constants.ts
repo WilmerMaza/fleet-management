@@ -9,6 +9,7 @@ export const SERVICE_CATALOG_FORM_DEFAULTS = {
   name: '',
   category: '',
   description: '',
+  price: null as number | null,
   status: 'ACTIVE' as const,
 };
 
@@ -20,7 +21,7 @@ export const SERVICE_CATALOG_PAGE_COPY = {
 export const SERVICE_CATALOG_FORM_COPY = {
   createTitle: 'Nuevo tipo de servicio',
   editTitle: 'Editar tipo de servicio',
-  createHint: 'Define el código y el nombre que usará tu taller.',
+  createHint: 'Define el código, el nombre y el precio de mano de obra.',
   editHint: 'Actualiza los datos del tipo. El código no se puede cambiar.',
   submit: 'Guardar tipo',
   saving: 'Guardando…',

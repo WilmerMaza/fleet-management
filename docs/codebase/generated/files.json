@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T19:55:27.313Z",
+  "generatedAt": "2026-12-05T20:03:00.394Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -2118,8 +2118,8 @@
       "layer": "repo",
       "feature": null,
       "classification": "markdown",
-      "size": 6900,
-      "contentHash": "f7b904c2b3d5ad38e33e545d22b19a3f57502584595a52e4f70426a2c7c1eb1c",
+      "size": 7899,
+      "contentHash": "5da337883a4fabd378d9c9333997efb238a101f210a6ec4cb260edb6e96ccc42",
       "analysisStatus": "skipped"
     },
     {
@@ -3178,8 +3178,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 16846,
-      "contentHash": "fade17ed018f63e3e55ed5ff4f4f536af0fe01bb9e007834209ff792202945a1",
+      "size": 17144,
+      "contentHash": "3403cee24b9e583ece79a238910c70f79785bcf4faf988239329260abb87183b",
       "analysisStatus": "skipped"
     },
     {
@@ -3278,8 +3278,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 24395,
-      "contentHash": "a1f2c30e11336f19d0f1200ab41f2a18411b18665a3f10a36be7491870bc98f3",
+      "size": 37428,
+      "contentHash": "7267d28f300e335588dd3b1f60e59d43e2b35db6813678b03529b4532fa6e801",
       "analysisStatus": "skipped"
     },
     {
@@ -3288,8 +3288,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 6527,
-      "contentHash": "2b22da49be15c0127293f89167bbcd10fb57d24ebcd7449810b62c3ec725c818",
+      "size": 8460,
+      "contentHash": "14994e8691f0f5085f885b664aadf6a7de5823b451b45540f83e0f456665391b",
       "analysisStatus": "skipped"
     },
     {
@@ -5900,8 +5900,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 3679,
-      "contentHash": "3bf8ec03766e47407164e634d26da6ef122456ea55bc4014ed8253d25d6e7bb7",
+      "size": 3699,
+      "contentHash": "2dd1f07937f2de008442fa18b78d22e2e56f6ff369d2b7b2f703fdecd5955884",
       "analysisStatus": "analyzed",
       "symbolCount": 6,
       "hints": {

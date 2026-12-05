@@ -41,6 +41,8 @@ import {
   FleetTableSortEvent,
 } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
+import { FleetMoneyDirective } from '../../shared/forms/fleet-money.directive';
+import { formatCatalogPrice } from '../../shared/format/catalog-price';
 import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 import {
   SERVICE_CATALOG_ACTIVATE_ACTION,
@@ -62,10 +64,13 @@ import {
 
 type FormMode = 'create' | 'edit';
 
-const SERVICE_CATALOG_SORT_FIELDS = ['code', 'name', 'category', 'status'] as const;
+const SERVICE_CATALOG_SORT_FIELDS = ['code', 'name', 'category', 'price', 'status'] as const;
 type ServiceCatalogSortBy = (typeof SERVICE_CATALOG_SORT_FIELDS)[number];
 
 function compareServiceTypes(a: ServiceType, b: ServiceType, field: ServiceCatalogSortBy): number {
+  if (field === 'price') {
+    return (a.price ?? -1) - (b.price ?? -1);
+  }
   const left =
     field === 'name'
       ? a.name
@@ -95,6 +100,7 @@ function compareServiceTypes(a: ServiceType, b: ServiceType, field: ServiceCatal
     MatProgressBarModule,
     MatProgressSpinnerModule,
     ReactiveFormsModule,
+    FleetMoneyDirective,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
@@ -259,6 +265,14 @@ export class ServiceCatalogPage implements OnInit {
       ord: true,
     },
     {
+      key: 'price',
+      header: 'Precio',
+      value: (s) => formatCatalogPrice(s.price),
+      className: 'col-money',
+      minWidth: '8rem',
+      ord: true,
+    },
+    {
       key: 'status',
       header: 'Estado',
       type: 'badge',
@@ -281,6 +295,7 @@ export class ServiceCatalogPage implements OnInit {
     name: [SERVICE_CATALOG_FORM_DEFAULTS.name, Validators.required],
     category: [SERVICE_CATALOG_FORM_DEFAULTS.category],
     description: [SERVICE_CATALOG_FORM_DEFAULTS.description],
+    price: this.fb.control<number | null>(SERVICE_CATALOG_FORM_DEFAULTS.price, Validators.min(0)),
     status: this.fb.nonNullable.control<'ACTIVE' | 'INACTIVE'>(
       SERVICE_CATALOG_FORM_DEFAULTS.status,
     ),
@@ -391,7 +406,12 @@ export class ServiceCatalogPage implements OnInit {
     this.saving.set(true);
     const request$: Observable<ServiceType> =
       mode === 'edit' && editingId
-        ? this.repo.update(businessId, editingId, buildServiceCatalogUpdatePayload(raw))
+        ? this.repo.update(
+            businessId,
+            editingId,
+            // UpdatePayload permite `price: null` (limpiar); Partial<ServiceType> tipa `number | undefined`.
+            buildServiceCatalogUpdatePayload(raw) as Partial<ServiceType>,
+          )
         : this.repo.create(businessId, createPayload);
 
     request$.pipe(finalize(() => this.saving.set(false))).subscribe({

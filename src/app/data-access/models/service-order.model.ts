@@ -15,6 +15,8 @@ export interface ServiceType extends Auditable {
   category?: string;
   description?: string;
   status: EntityStatus;
+  /** Precio de venta (front). API: `salePrice`. Opcional. */
+  price?: number;
   parameters?: Record<string, unknown>;
 }
 

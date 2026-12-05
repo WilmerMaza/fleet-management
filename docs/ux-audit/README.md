@@ -2,6 +2,8 @@
 
 Auditorías visuales y de usabilidad (**desktop 1440×900** salvo que se indique lo contrario). Diagnóstico primero; correcciones solo con autorización.
 
+Portal cliente / hoja de vida (técnico + UX, no rediseño): [`../audits/customer-portal/VEHICLE_LIFE_AUDIT.md`](../audits/customer-portal/VEHICLE_LIFE_AUDIT.md).
+
 ## Auditoría global (FASE 1 — 2026-12-05)
 
 | Documento                                                      | Rol                               | Estado                 |

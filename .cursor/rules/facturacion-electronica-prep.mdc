@@ -27,5 +27,5 @@ Complementa README comercial, `06-decisiones-tecnicas` y `10-ventas-directas`. *
 
 - Antes de cambiar modelo o contrato: comprobar si el dato ya existe; documentar el gap en el doc 11 o en el contrato.
 - Campos tributarios pendientes (FE-01…FE-07) **permanecen pendientes** hasta decisión validada.
-- `ServiceType` sin precio hasta desbloquear DT-04 servicio.
+- `ServiceType.salePrice` desbloqueado (DT-04): opcional; front `price` ↔ API `salePrice`; sin IVA inventado.
 - `Product.cost` del front no se persiste ni se usa para FE.

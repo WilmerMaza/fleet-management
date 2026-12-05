@@ -164,7 +164,7 @@ export class OrderWizardPage implements OnInit {
   readonly serviceSelectOptions = computed<FleetSearchSelectOption[]>(() =>
     this.availableServiceTypes().map((s) => ({
       value: s.id,
-      label: `${s.name} (${s.code})`,
+      label: `${s.name} (${s.code}) · ${this.price(s.price)}`,
     })),
   );
   readonly productSelectOptions = computed<FleetSearchSelectOption[]>(() =>
@@ -273,6 +273,11 @@ export class OrderWizardPage implements OnInit {
     if (vehicle) {
       this.form.patchValue({ mileage: vehicle.currentMileage }, { emitEvent: false });
     }
+  }
+
+  /** Precio de mano de obra del catálogo (no snapshot de orden aún). */
+  servicePrice(serviceTypeId: string): number | undefined {
+    return this.serviceTypes().find((s) => s.id === serviceTypeId)?.price;
   }
 
   addService(): void {

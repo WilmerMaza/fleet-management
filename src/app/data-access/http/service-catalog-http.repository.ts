@@ -1,5 +1,7 @@
 /**
  * Catálogo de tipos de servicio contra el API Nest (contrato 05).
+ *
+ * Front `price` ↔ API `salePrice` (mismo patrón que productos).
  */
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
@@ -9,16 +11,32 @@ import { toApiError } from '../../core/http/api-error';
 import { ServiceType } from '../models';
 import { ServiceCatalogRepository } from '../repositories/service-catalog.repository';
 
+interface ServiceTypeDto {
+  id: string;
+  businessId: string;
+  code: string;
+  name: string;
+  category?: string | null;
+  description?: string | null;
+  status: ServiceType['status'];
+  salePrice?: string | null;
+  parameters?: Record<string, unknown> | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 @Injectable()
 export class ServiceCatalogHttpRepository extends ServiceCatalogRepository {
   private readonly http = inject(HttpClient);
   private readonly base = environment.apiBaseUrl;
 
   list(businessId: string): Observable<ServiceType[]> {
-    return this.http.get<ServiceType[]>(`${this.base}/businesses/${businessId}/service-types`).pipe(
-      map((rows) => rows.map(normalizeServiceType)),
-      catchError((error) => throwError(() => toApiError(error))),
-    );
+    return this.http
+      .get<ServiceTypeDto[]>(`${this.base}/businesses/${businessId}/service-types`)
+      .pipe(
+        map((rows) => rows.map(toServiceType)),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
   }
 
   create(
@@ -36,13 +54,16 @@ export class ServiceCatalogHttpRepository extends ServiceCatalogRepository {
     if (payload.description) {
       body['description'] = payload.description;
     }
+    if (payload.price != null) {
+      body['salePrice'] = decimal2(payload.price);
+    }
     if (payload.parameters) {
       body['parameters'] = payload.parameters;
     }
     return this.http
-      .post<ServiceType>(`${this.base}/businesses/${businessId}/service-types`, body)
+      .post<ServiceTypeDto>(`${this.base}/businesses/${businessId}/service-types`, body)
       .pipe(
-        map(normalizeServiceType),
+        map(toServiceType),
         catchError((error) => throwError(() => toApiError(error))),
       );
   }
@@ -61,23 +82,37 @@ export class ServiceCatalogHttpRepository extends ServiceCatalogRepository {
     if (payload.status !== undefined) {
       body['status'] = payload.status;
     }
+    if ('price' in payload) {
+      body['salePrice'] = payload.price == null ? null : decimal2(payload.price);
+    }
     if ('parameters' in payload) {
       body['parameters'] = payload.parameters ?? null;
     }
     return this.http
-      .patch<ServiceType>(`${this.base}/businesses/${businessId}/service-types/${id}`, body)
+      .patch<ServiceTypeDto>(`${this.base}/businesses/${businessId}/service-types/${id}`, body)
       .pipe(
-        map(normalizeServiceType),
+        map(toServiceType),
         catchError((error) => throwError(() => toApiError(error))),
       );
   }
 }
 
-function normalizeServiceType(row: ServiceType): ServiceType {
+function toServiceType(row: ServiceTypeDto): ServiceType {
   return {
-    ...row,
+    id: row.id,
+    businessId: row.businessId,
+    code: row.code,
+    name: row.name,
     category: row.category ?? undefined,
     description: row.description ?? undefined,
+    status: row.status,
+    price: row.salePrice == null ? undefined : Number(row.salePrice),
     parameters: row.parameters ?? undefined,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
   };
+}
+
+function decimal2(value: number): string {
+  return Number(value).toFixed(2);
 }

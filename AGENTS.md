@@ -83,28 +83,32 @@ npm run build      # debe pasar
 npm run code-map:validate   # índice de arquitectura (si hubo cambios estructurales)
 ```
 
-Acceso DB real: `aleja13258@gmail.com` / `demo123*` (negocio postobom).  
+Acceso DB real: `aleja13258@gmail.com` / `demo123*` (negocio postobom).
 Requiere API Nest en `localhost:3000`. Flujo: Login → órdenes → nueva orden (wizard) → completar.
+
+**Portal cliente** (`/portal`): placa `ABC123` + documento `1234567890` (seed Juan Pérez).
 
 ## Referencias
 
-| Doc                                                                            | Uso                                                     |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| `design-system/MASTER.md`                                                      | Fuente de verdad diseño                                 |
-| `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`                       | Manual de marca                                         |
-| `design-system/assets/`                                                        | Referencias visuales de marca                           |
-| `docs/PLAN_EJECUCION_COMPLETO.md`                                              | Fases de producto (vertical vehicular)                  |
-| `docs/estrategia/README.md`                                                    | Visión estratégica y líneas de negocio                  |
-| `/app/admin/strategy`                                                          | Consola SUPER_ADMIN: consulta del plan estratégico      |
-| `docs/domain-model.md`                                                         | Entidades                                               |
-| `docs/arquitectura-comercial/README.md`                                        | Auditoría comercial. La facturación sigue en propuesta  |
-| `docs/arquitectura-comercial/09-sugerencias-implementadas.md`                  | Sugerencias de producto por servicio y vehículo (mock)  |
-| `docs/arquitectura-comercial/10-ventas-directas.md`                            | Venta directa, pago e inventario (mock)                 |
-| `docs/arquitectura-comercial/11-preparacion-facturacion-electronica.md`        | Restricciones y gaps para FE Colombia (sin DIAN)        |
-| `docs/arquitectura-comercial/12-lote-5a-modelo-comercial.md`                   | Lote 5A: diseño Sale / CommercialDocument (sin migrar)  |
-| `docs/backend/PLAN.md`                                                         | Tecnología, patrones y arquitectura del API             |
-| [`back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management) | API Nest (repo aparte; docs locales en `docs/INDEX.md`) |
-| `docs/api-contracts/17-sales.md`                                               | Contrato del mock de ventas                             |
-| `docs/api-contracts/19-commercial-documents.md`                                | Documento comercial interno (propuesto Lote 5A)         |
-| `docs/codebase/INDEX.md`                                                       | Mapa de código / arquitectura                           |
-| `AGENTS.md`                                                                    | Este archivo                                            |
+| Doc                                                                                                                        | Uso                                                          |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `design-system/MASTER.md`                                                                                                  | Fuente de verdad diseño                                      |
+| `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`                                                                   | Manual de marca                                              |
+| `design-system/assets/`                                                                                                    | Referencias visuales de marca                                |
+| `docs/PLAN_EJECUCION_COMPLETO.md`                                                                                          | Fases de producto (vertical vehicular)                       |
+| `docs/estrategia/README.md`                                                                                                | Visión estratégica y líneas de negocio                       |
+| `/app/admin/strategy`                                                                                                      | Consola SUPER_ADMIN: consulta del plan estratégico           |
+| `docs/domain-model.md`                                                                                                     | Entidades                                                    |
+| `docs/arquitectura-comercial/README.md`                                                                                    | Auditoría comercial. La facturación sigue en propuesta       |
+| `docs/arquitectura-comercial/09-sugerencias-implementadas.md`                                                              | Sugerencias de producto por servicio y vehículo (mock)       |
+| `docs/arquitectura-comercial/10-ventas-directas.md`                                                                        | Venta directa, pago e inventario (mock)                      |
+| `docs/arquitectura-comercial/11-preparacion-facturacion-electronica.md`                                                    | Restricciones y gaps para FE Colombia (sin DIAN)             |
+| `docs/arquitectura-comercial/12-lote-5a-modelo-comercial.md`                                                               | Lote 5A: diseño Sale / CommercialDocument (sin migrar)       |
+| `docs/backend/PLAN.md`                                                                                                     | Tecnología, patrones y arquitectura del API                  |
+| [`back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management)                                             | API Nest (repo aparte; docs locales en `docs/INDEX.md`)      |
+| `docs/api-contracts/17-sales.md`                                                                                           | Contrato del mock de ventas                                  |
+| `docs/api-contracts/19-commercial-documents.md`                                                                            | Documento comercial interno (propuesto Lote 5A)              |
+| `docs/codebase/INDEX.md`                                                                                                   | Mapa de código / arquitectura                                |
+| [`docs/audits/customer-portal/VEHICLE_LIFE_AUDIT.md`](docs/audits/customer-portal/VEHICLE_LIFE_AUDIT.md)                   | Auditoría hoja de vida / portal cliente (capacidades reales) |
+| [`docs/audits/customer-portal/VEHICLE_LIFE_IMPLEMENTATION.md`](docs/audits/customer-portal/VEHICLE_LIFE_IMPLEMENTATION.md) | Implementación portal / hoja de vida (pestañas + endpoints)  |
+| `AGENTS.md`                                                                                                                | Este archivo                                                 |

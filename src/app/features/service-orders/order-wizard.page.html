@@ -109,6 +109,8 @@
                       item.serviceTypeName
                     }}</span>
                     <span class="service-block-meta">
+                      Mano de obra {{ price(servicePrice(item.serviceTypeId)) }}
+                      ·
                       @if (item.productUsages.length) {
                         {{ item.productUsages.length }} producto(s)
                       } @else {

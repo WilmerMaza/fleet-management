@@ -16,6 +16,7 @@ describe('buildServiceCatalogFieldsPayload', () => {
       name: '  CAMBIO DE FILTRO Motor ',
       category: '   ',
       description: '',
+      price: null,
       status: 'ACTIVE',
     });
 
@@ -28,12 +29,13 @@ describe('buildServiceCatalogFieldsPayload', () => {
     });
   });
 
-  it('conserva códigos numéricos y sube categoría', () => {
+  it('conserva códigos numéricos, sube categoría e incluye precio', () => {
     const payload = buildServiceCatalogFieldsPayload({
       code: ' 01 ',
       name: 'soat',
       category: '  documentos ',
       description: '  Renovación anual  ',
+      price: 30000.456,
       status: 'ACTIVE',
     });
 
@@ -41,16 +43,18 @@ describe('buildServiceCatalogFieldsPayload', () => {
     expect(payload.name).toBe('SOAT');
     expect(payload.category).toBe('DOCUMENTOS');
     expect(payload.description).toBe('Renovación anual');
+    expect(payload.price).toBe(30000.46);
   });
 });
 
 describe('buildServiceCatalogUpdatePayload', () => {
-  it('no incluye code y normaliza el resto', () => {
+  it('no incluye code, normaliza el resto y limpia precio vacío', () => {
     const payload = buildServiceCatalogUpdatePayload({
       code: 'NO_DEBE_SALIR',
       name: '  Nombre  ',
       category: '',
       description: '  nota  ',
+      price: null,
       status: 'INACTIVE',
     });
 
@@ -58,6 +62,7 @@ describe('buildServiceCatalogUpdatePayload', () => {
       name: 'NOMBRE',
       category: undefined,
       description: 'nota',
+      price: null,
       status: 'INACTIVE',
     });
     expect(payload).not.toHaveProperty('code');
@@ -70,6 +75,7 @@ describe('hasServiceCatalogFormChanges', () => {
       code: 'ACEITE',
       name: 'Cambio',
       category: 'Mant',
+      price: 10000,
     });
     const dirtySpaces = {
       ...opened,
@@ -80,9 +86,9 @@ describe('hasServiceCatalogFormChanges', () => {
     expect(hasServiceCatalogFormChanges(dirtySpaces, opened)).toBe(false);
   });
 
-  it('detecta cambio real de nombre', () => {
-    const opened = serviceCatalogFormInitialValue({ code: 'A', name: 'Uno' });
-    const current = { ...opened, name: 'Dos' };
-    expect(hasServiceCatalogFormChanges(current, opened)).toBe(true);
+  it('detecta cambio real de nombre o precio', () => {
+    const opened = serviceCatalogFormInitialValue({ code: 'A', name: 'Uno', price: 1000 });
+    expect(hasServiceCatalogFormChanges({ ...opened, name: 'Dos' }, opened)).toBe(true);
+    expect(hasServiceCatalogFormChanges({ ...opened, price: 2000 }, opened)).toBe(true);
   });
 });
