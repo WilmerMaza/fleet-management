@@ -30,20 +30,20 @@
 
 ## Inventario por kind
 
-- **asset**: 219
+- **asset**: 225
+- **doc**: 126
 - **other**: 125
-- **doc**: 124
-- **style**: 92
+- **style**: 94
+- **template**: 82
 - **typescript**: 82
-- **template**: 80
-- **component**: 52
-- **test**: 52
-- **service**: 42
+- **component**: 54
+- **test**: 54
+- **service**: 46
 - **config**: 27
-- **model**: 24
-- **constants**: 22
-- **util**: 22
-- **guard**: 8
+- **model**: 25
+- **constants**: 23
+- **util**: 23
+- **guard**: 9
 - **interceptor**: 4
 - **bootstrap**: 3
 - **directive**: 3

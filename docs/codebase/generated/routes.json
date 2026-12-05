@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T16:27:18.539Z",
+  "generatedAt": "2026-12-05T19:55:27.313Z",
   "routes": [
     {
       "path": "/",
@@ -14,6 +14,67 @@
       "canDeactivate": [],
       "canMatch": [],
       "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/portal",
+      "pathSegment": "portal",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": false,
+      "loadComponent": null,
+      "canActivate": [],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": null,
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/portal",
+      "pathSegment": "",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/portal-customer/portal-login.page",
+        "resolved": "src/app/features/portal-customer/portal-login.page.ts",
+        "symbol": "PortalLoginPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "portalGuestGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Consulta tu vehículo · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/portal/home",
+      "pathSegment": "home",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/portal-customer/portal-home.page",
+        "resolved": "src/app/features/portal-customer/portal-home.page.ts",
+        "symbol": "PortalHomePage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "portalSessionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Mi vehículo · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },
@@ -1412,19 +1473,11 @@
       "path": "/app/portal-customer",
       "pathSegment": "portal-customer",
       "file": "src/app/app.routes.ts",
-      "redirectTo": null,
+      "redirectTo": "/portal",
       "component": null,
-      "lazy": true,
-      "loadComponent": {
-        "moduleSpecifier": null,
-        "resolved": null,
-        "symbol": "loadModulePlaceholder",
-        "loaderKind": "identifier",
-        "note": "loadComponent apunta a un identificador; resolver destino en el archivo de rutas."
-      },
-      "canActivate": [
-        "permissionGuard"
-      ],
+      "lazy": false,
+      "loadComponent": null,
+      "canActivate": [],
       "canDeactivate": [],
       "canMatch": [],
       "title": null,

@@ -2,10 +2,10 @@
 
 ## Resumen
 
-- Imports analizados: 1848
-- Externos (Angular/rxjs/…): 718
+- Imports analizados: 1913
+- Externos (Angular/rxjs/…): 748
 - Sin resolver: 0
-- Aristas en grafo: 1412
+- Aristas en grafo: 1457
 - Ciclos de `imports` detectados: 0
 
 ## Ciclos
@@ -20,16 +20,16 @@ _Ninguno._
 
 - `src/app/data-access/models/index.ts` ← 127
 - `src/app/core/auth/auth.service.ts` ← 70
+- `src/app/data-access/tokens/repositories.tokens.ts` ← 64
 - `src/app/core/navigation/routes.ts` ← 62
-- `src/app/data-access/tokens/repositories.tokens.ts` ← 61
 - `src/app/shared/page-header/fleet-page-header.ts` ← 44
-- `src/app/shared/skeleton/fleet-skeleton.ts` ← 40
+- `src/app/shared/skeleton/fleet-skeleton.ts` ← 41
 - `src/app/core/permissions/permission.service.ts` ← 39
 - `src/app/shared/error-state/fleet-error-state.ts` ← 36
 - `src/app/core/permissions/permissions.ts` ← 35
 - `src/app/shared/dialogs/fleet-dialog.service.ts` ← 30
 - `src/app/shared/toast/fleet-toast.service.ts` ← 28
 - `src/app/core/navigation/breadcrumb.service.ts` ← 25
+- `src/environments/environment.ts` ← 24
 - `src/app/shared/table/fleet-table.models.ts` ← 24
-- `src/environments/environment.ts` ← 22
 - `src/app/shared/filters/fleet-filters.models.ts` ← 22

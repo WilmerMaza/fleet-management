@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T16:27:18.539Z",
+  "generatedAt": "2026-12-05T19:55:27.313Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -1064,6 +1064,75 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/data-access/repositories/portal.repository.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/repositories/portal.repository.ts",
+      "moduleSpecifier": "../models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalCompletedService",
+          "kind": "named",
+          "original": "PortalCompletedService"
+        },
+        {
+          "name": "PortalDocumentsResponse",
+          "kind": "named",
+          "original": "PortalDocumentsResponse"
+        },
+        {
+          "name": "PortalMaintenanceRow",
+          "kind": "named",
+          "original": "PortalMaintenanceRow"
+        },
+        {
+          "name": "PortalMileageRow",
+          "kind": "named",
+          "original": "PortalMileageRow"
+        },
+        {
+          "name": "PortalServiceDetail",
+          "kind": "named",
+          "original": "PortalServiceDetail"
+        },
+        {
+          "name": "PortalSession",
+          "kind": "named",
+          "original": "PortalSession"
+        },
+        {
+          "name": "PortalSessionResponse",
+          "kind": "named",
+          "original": "PortalSessionResponse"
+        },
+        {
+          "name": "PortalVehicleView",
+          "kind": "named",
+          "original": "PortalVehicleView"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/data-access/tokens/repositories.tokens.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -1329,6 +1398,23 @@
           "name": "PlatformBusinessRepository",
           "kind": "named",
           "original": "PlatformBusinessRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/tokens/repositories.tokens.ts",
+      "moduleSpecifier": "../repositories/portal.repository",
+      "resolved": "src/app/data-access/repositories/portal.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalRepository",
+          "kind": "named",
+          "original": "PortalRepository"
         }
       ],
       "typeOnly": false,
@@ -2358,6 +2444,165 @@
           "name": "APP_ROUTES",
           "kind": "named",
           "original": "APP_ROUTES"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "tap",
+          "kind": "named",
+          "original": "tap"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "moduleSpecifier": "../../data-access/models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalMatchOption",
+          "kind": "named",
+          "original": "PortalMatchOption"
+        },
+        {
+          "name": "PortalSession",
+          "kind": "named",
+          "original": "PortalSession"
+        },
+        {
+          "name": "PortalSessionResponse",
+          "kind": "named",
+          "original": "PortalSessionResponse"
+        },
+        {
+          "name": "isPortalSession",
+          "kind": "named",
+          "original": "isPortalSession"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PORTAL_REPOSITORY",
+          "kind": "named",
+          "original": "PORTAL_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/guards/portal-session.guard.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/guards/portal-session.guard.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "CanActivateFn",
+          "kind": "named",
+          "original": "CanActivateFn"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/guards/portal-session.guard.ts",
+      "moduleSpecifier": "../portal/portal-session.service",
+      "resolved": "src/app/core/portal/portal-session.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalSessionService",
+          "kind": "named",
+          "original": "PortalSessionService"
         }
       ],
       "typeOnly": false,
@@ -3800,6 +4045,806 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/shared/forms/fleet-plate.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "AbstractControl",
+          "kind": "named",
+          "original": "AbstractControl"
+        },
+        {
+          "name": "ValidationErrors",
+          "kind": "named",
+          "original": "ValidationErrors"
+        },
+        {
+          "name": "ValidatorFn",
+          "kind": "named",
+          "original": "ValidatorFn"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-plate.directive.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "Directive",
+          "kind": "named",
+          "original": "Directive"
+        },
+        {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
+          "name": "HostListener",
+          "kind": "named",
+          "original": "HostListener"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-plate.directive.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-plate.directive.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "NgControl",
+          "kind": "named",
+          "original": "NgControl"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-plate.directive.ts",
+      "moduleSpecifier": "./fleet-plate",
+      "resolved": "src/app/shared/forms/fleet-plate.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "formatVehiclePlateDisplay",
+          "kind": "named",
+          "original": "formatVehiclePlateDisplay"
+        },
+        {
+          "name": "maskVehiclePlateInput",
+          "kind": "named",
+          "original": "maskVehiclePlateInput"
+        },
+        {
+          "name": "normalizeVehiclePlate",
+          "kind": "named",
+          "original": "normalizeVehiclePlate"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormBuilder",
+          "kind": "named",
+          "original": "FormBuilder"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        },
+        {
+          "name": "Validators",
+          "kind": "named",
+          "original": "Validators"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        },
+        {
+          "name": "RouterLink",
+          "kind": "named",
+          "original": "RouterLink"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "../../core/portal/portal-session.service",
+      "resolved": "src/app/core/portal/portal-session.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalSessionService",
+          "kind": "named",
+          "original": "PortalSessionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "../../data-access/models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "isPortalSession",
+          "kind": "named",
+          "original": "isPortalSession"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "../../shared/forms/fleet-plate.directive",
+      "resolved": "src/app/shared/forms/fleet-plate.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPlateDirective",
+          "kind": "named",
+          "original": "FleetPlateDirective"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "../../shared/forms/fleet-form-normalize",
+      "resolved": "src/app/shared/forms/fleet-form-normalize.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeUpperCode",
+          "kind": "named",
+          "original": "normalizeUpperCode"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "../../shared/forms/fleet-plate",
+      "resolved": "src/app/shared/forms/fleet-plate.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeVehiclePlate",
+          "kind": "named",
+          "original": "normalizeVehiclePlate"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/badge/fleet-badge.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/badge/fleet-badge.ts",
+      "moduleSpecifier": "../status/fleet-status-labels",
+      "resolved": "src/app/shared/status/fleet-status-labels.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetBadgeTone",
+          "kind": "named",
+          "original": "FleetBadgeTone"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "moduleSpecifier": "../../../data-access/models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalCompletedService",
+          "kind": "named",
+          "original": "PortalCompletedService"
+        },
+        {
+          "name": "PortalMaintenanceRow",
+          "kind": "named",
+          "original": "PortalMaintenanceRow"
+        },
+        {
+          "name": "PortalMileageSummary",
+          "kind": "named",
+          "original": "PortalMileageSummary"
+        },
+        {
+          "name": "PortalVehicleView",
+          "kind": "named",
+          "original": "PortalVehicleView"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "moduleSpecifier": "../constants/portal-life.constants",
+      "resolved": "src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PORTAL_MAINTENANCE_STATUS_LABEL",
+          "kind": "named",
+          "original": "PORTAL_MAINTENANCE_STATUS_LABEL"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "DatePipe",
+          "kind": "named",
+          "original": "DatePipe"
+        },
+        {
+          "name": "DecimalPipe",
+          "kind": "named",
+          "original": "DecimalPipe"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        },
+        {
+          "name": "RouterLink",
+          "kind": "named",
+          "original": "RouterLink"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "forkJoin",
+          "kind": "named",
+          "original": "forkJoin"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../core/portal/portal-session.service",
+      "resolved": "src/app/core/portal/portal-session.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalSessionService",
+          "kind": "named",
+          "original": "PortalSessionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../data-access/models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalCompletedService",
+          "kind": "named",
+          "original": "PortalCompletedService"
+        },
+        {
+          "name": "PortalDocumentsResponse",
+          "kind": "named",
+          "original": "PortalDocumentsResponse"
+        },
+        {
+          "name": "PortalMaintenanceRow",
+          "kind": "named",
+          "original": "PortalMaintenanceRow"
+        },
+        {
+          "name": "PortalMileageRow",
+          "kind": "named",
+          "original": "PortalMileageRow"
+        },
+        {
+          "name": "PortalServiceDetail",
+          "kind": "named",
+          "original": "PortalServiceDetail"
+        },
+        {
+          "name": "PortalVehicleView",
+          "kind": "named",
+          "original": "PortalVehicleView"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PORTAL_REPOSITORY",
+          "kind": "named",
+          "original": "PORTAL_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../shared/badge/fleet-badge",
+      "resolved": "src/app/shared/badge/fleet-badge.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetBadgeComponent",
+          "kind": "named",
+          "original": "FleetBadgeComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../shared/skeleton/fleet-skeleton",
+      "resolved": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetSkeletonComponent",
+          "kind": "named",
+          "original": "FleetSkeletonComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "./constants/portal-life.constants",
+      "resolved": "src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PORTAL_LIFE_EMPTY",
+          "kind": "named",
+          "original": "PORTAL_LIFE_EMPTY"
+        },
+        {
+          "name": "PORTAL_LIFE_TABS",
+          "kind": "named",
+          "original": "PORTAL_LIFE_TABS"
+        },
+        {
+          "name": "PortalLifeTab",
+          "kind": "named",
+          "original": "PortalLifeTab"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "./utils/portal-life-summary",
+      "resolved": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "doneMaintenanceRows",
+          "kind": "named",
+          "original": "doneMaintenanceRows"
+        },
+        {
+          "name": "formatPortalDate",
+          "kind": "named",
+          "original": "formatPortalDate"
+        },
+        {
+          "name": "lastCompletedService",
+          "kind": "named",
+          "original": "lastCompletedService"
+        },
+        {
+          "name": "maintenanceStatusLabel",
+          "kind": "named",
+          "original": "maintenanceStatusLabel"
+        },
+        {
+          "name": "nextMaintenanceHint",
+          "kind": "named",
+          "original": "nextMaintenanceHint"
+        },
+        {
+          "name": "openMaintenanceRows",
+          "kind": "named",
+          "original": "openMaintenanceRows"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/auth/components/login-business-dialog/login-business-dialog.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -4452,6 +5497,11 @@
           "name": "Router",
           "kind": "named",
           "original": "Router"
+        },
+        {
+          "name": "RouterLink",
+          "kind": "named",
+          "original": "RouterLink"
         }
       ],
       "typeOnly": false,
@@ -4918,48 +5968,6 @@
           "name": "MatButtonModule",
           "kind": "named",
           "original": "MatButtonModule"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/skeleton/fleet-skeleton.ts",
-      "moduleSpecifier": "@angular/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core",
-      "imported": [
-        {
-          "name": "Component",
-          "kind": "named",
-          "original": "Component"
-        },
-        {
-          "name": "DestroyRef",
-          "kind": "named",
-          "original": "DestroyRef"
-        },
-        {
-          "name": "computed",
-          "kind": "named",
-          "original": "computed"
-        },
-        {
-          "name": "inject",
-          "kind": "named",
-          "original": "inject"
-        },
-        {
-          "name": "input",
-          "kind": "named",
-          "original": "input"
-        },
-        {
-          "name": "signal",
-          "kind": "named",
-          "original": "signal"
         }
       ],
       "typeOnly": false,
@@ -7978,45 +8986,6 @@
           "name": "PLATFORM_BUSINESS_FORM_EMPTY",
           "kind": "named",
           "original": "PLATFORM_BUSINESS_FORM_EMPTY"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/badge/fleet-badge.ts",
-      "moduleSpecifier": "@angular/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core",
-      "imported": [
-        {
-          "name": "Component",
-          "kind": "named",
-          "original": "Component"
-        },
-        {
-          "name": "input",
-          "kind": "named",
-          "original": "input"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/badge/fleet-badge.ts",
-      "moduleSpecifier": "../status/fleet-status-labels",
-      "resolved": "src/app/shared/status/fleet-status-labels.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetBadgeTone",
-          "kind": "named",
-          "original": "FleetBadgeTone"
         }
       ],
       "typeOnly": false,
@@ -14252,33 +15221,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/shared/forms/fleet-plate.ts",
-      "moduleSpecifier": "@angular/forms",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/forms",
-      "imported": [
-        {
-          "name": "AbstractControl",
-          "kind": "named",
-          "original": "AbstractControl"
-        },
-        {
-          "name": "ValidationErrors",
-          "kind": "named",
-          "original": "ValidationErrors"
-        },
-        {
-          "name": "ValidatorFn",
-          "kind": "named",
-          "original": "ValidatorFn"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/features/vehicles/utils/vehicle-form-payload.ts",
       "moduleSpecifier": "../../../data-access/models",
       "resolved": "src/app/data-access/models/index.ts",
@@ -15162,109 +16104,6 @@
           "name": "parseIntegerInput",
           "kind": "named",
           "original": "parseIntegerInput"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-plate.directive.ts",
-      "moduleSpecifier": "@angular/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core",
-      "imported": [
-        {
-          "name": "DestroyRef",
-          "kind": "named",
-          "original": "DestroyRef"
-        },
-        {
-          "name": "Directive",
-          "kind": "named",
-          "original": "Directive"
-        },
-        {
-          "name": "ElementRef",
-          "kind": "named",
-          "original": "ElementRef"
-        },
-        {
-          "name": "HostListener",
-          "kind": "named",
-          "original": "HostListener"
-        },
-        {
-          "name": "inject",
-          "kind": "named",
-          "original": "inject"
-        },
-        {
-          "name": "OnInit",
-          "kind": "named",
-          "original": "OnInit"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-plate.directive.ts",
-      "moduleSpecifier": "@angular/core/rxjs-interop",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/rxjs-interop",
-      "imported": [
-        {
-          "name": "takeUntilDestroyed",
-          "kind": "named",
-          "original": "takeUntilDestroyed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-plate.directive.ts",
-      "moduleSpecifier": "@angular/forms",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/forms",
-      "imported": [
-        {
-          "name": "NgControl",
-          "kind": "named",
-          "original": "NgControl"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-plate.directive.ts",
-      "moduleSpecifier": "./fleet-plate",
-      "resolved": "src/app/shared/forms/fleet-plate.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "formatVehiclePlateDisplay",
-          "kind": "named",
-          "original": "formatVehiclePlateDisplay"
-        },
-        {
-          "name": "maskVehiclePlateInput",
-          "kind": "named",
-          "original": "maskVehiclePlateInput"
-        },
-        {
-          "name": "normalizeVehiclePlate",
-          "kind": "named",
-          "original": "normalizeVehiclePlate"
         }
       ],
       "typeOnly": false,
@@ -19562,6 +20401,104 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/shared/forms/fleet-money.directive.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "Directive",
+          "kind": "named",
+          "original": "Directive"
+        },
+        {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
+          "name": "HostListener",
+          "kind": "named",
+          "original": "HostListener"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-money.directive.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-money.directive.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "NgControl",
+          "kind": "named",
+          "original": "NgControl"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-money.directive.ts",
+      "moduleSpecifier": "./fleet-money",
+      "resolved": "src/app/shared/forms/fleet-money.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "formatMoneyInputDisplay",
+          "kind": "named",
+          "original": "formatMoneyInputDisplay"
+        },
+        {
+          "name": "parseMoneyInput",
+          "kind": "named",
+          "original": "parseMoneyInput"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/service-catalog/constants/service-catalog-form.constants.ts",
       "moduleSpecifier": "../../../shared/table/fleet-table.models",
       "resolved": "src/app/shared/table/fleet-table.models.ts",
@@ -19619,6 +20556,11 @@
       "status": "resolved",
       "external": null,
       "imported": [
+        {
+          "name": "normalizeOptionalMoney",
+          "kind": "named",
+          "original": "normalizeOptionalMoney"
+        },
         {
           "name": "normalizeOptionalText",
           "kind": "named",
@@ -20157,6 +21099,40 @@
           "name": "FleetTableComponent",
           "kind": "named",
           "original": "FleetTableComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-catalog/service-catalog.page.ts",
+      "moduleSpecifier": "../../shared/forms/fleet-money.directive",
+      "resolved": "src/app/shared/forms/fleet-money.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetMoneyDirective",
+          "kind": "named",
+          "original": "FleetMoneyDirective"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-catalog/service-catalog.page.ts",
+      "moduleSpecifier": "../../shared/format/catalog-price",
+      "resolved": "src/app/shared/format/catalog-price.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "formatCatalogPrice",
+          "kind": "named",
+          "original": "formatCatalogPrice"
         }
       ],
       "typeOnly": false,
@@ -27498,104 +28474,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/shared/forms/fleet-money.directive.ts",
-      "moduleSpecifier": "@angular/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core",
-      "imported": [
-        {
-          "name": "DestroyRef",
-          "kind": "named",
-          "original": "DestroyRef"
-        },
-        {
-          "name": "Directive",
-          "kind": "named",
-          "original": "Directive"
-        },
-        {
-          "name": "ElementRef",
-          "kind": "named",
-          "original": "ElementRef"
-        },
-        {
-          "name": "HostListener",
-          "kind": "named",
-          "original": "HostListener"
-        },
-        {
-          "name": "inject",
-          "kind": "named",
-          "original": "inject"
-        },
-        {
-          "name": "OnInit",
-          "kind": "named",
-          "original": "OnInit"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-money.directive.ts",
-      "moduleSpecifier": "@angular/core/rxjs-interop",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/rxjs-interop",
-      "imported": [
-        {
-          "name": "takeUntilDestroyed",
-          "kind": "named",
-          "original": "takeUntilDestroyed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-money.directive.ts",
-      "moduleSpecifier": "@angular/forms",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/forms",
-      "imported": [
-        {
-          "name": "NgControl",
-          "kind": "named",
-          "original": "NgControl"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/forms/fleet-money.directive.ts",
-      "moduleSpecifier": "./fleet-money",
-      "resolved": "src/app/shared/forms/fleet-money.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "formatMoneyInputDisplay",
-          "kind": "named",
-          "original": "formatMoneyInputDisplay"
-        },
-        {
-          "name": "parseMoneyInput",
-          "kind": "named",
-          "original": "parseMoneyInput"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/features/inventory/constants/product-form.constants.ts",
       "moduleSpecifier": "../../../shared/dialogs/fleet-confirm-dialog",
       "resolved": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
@@ -30767,6 +31645,28 @@
     },
     {
       "from": "src/app/app.routes.ts",
+      "moduleSpecifier": "./core/guards/portal-session.guard",
+      "resolved": "src/app/core/guards/portal-session.guard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "portalGuestGuard",
+          "kind": "named",
+          "original": "portalGuestGuard"
+        },
+        {
+          "name": "portalSessionGuard",
+          "kind": "named",
+          "original": "portalSessionGuard"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.routes.ts",
       "moduleSpecifier": "./core/guards/unsaved-changes.guard",
       "resolved": "src/app/core/guards/unsaved-changes.guard.ts",
       "status": "resolved",
@@ -32855,6 +33755,298 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "@angular/common/http",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common/http",
+      "imported": [
+        {
+          "name": "HttpClient",
+          "kind": "named",
+          "original": "HttpClient"
+        },
+        {
+          "name": "HttpHeaders",
+          "kind": "named",
+          "original": "HttpHeaders"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "catchError",
+          "kind": "named",
+          "original": "catchError"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "../../../environments/environment",
+      "resolved": "src/environments/environment.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "environment",
+          "kind": "named",
+          "original": "environment"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "../../core/http/api-error",
+      "resolved": "src/app/core/http/api-error.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "toApiError",
+          "kind": "named",
+          "original": "toApiError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "../models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalCompletedService",
+          "kind": "named",
+          "original": "PortalCompletedService"
+        },
+        {
+          "name": "PortalDocumentsResponse",
+          "kind": "named",
+          "original": "PortalDocumentsResponse"
+        },
+        {
+          "name": "PortalMaintenanceRow",
+          "kind": "named",
+          "original": "PortalMaintenanceRow"
+        },
+        {
+          "name": "PortalMileageRow",
+          "kind": "named",
+          "original": "PortalMileageRow"
+        },
+        {
+          "name": "PortalServiceDetail",
+          "kind": "named",
+          "original": "PortalServiceDetail"
+        },
+        {
+          "name": "PortalSession",
+          "kind": "named",
+          "original": "PortalSession"
+        },
+        {
+          "name": "PortalSessionResponse",
+          "kind": "named",
+          "original": "PortalSessionResponse"
+        },
+        {
+          "name": "PortalVehicleView",
+          "kind": "named",
+          "original": "PortalVehicleView"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "moduleSpecifier": "../repositories/portal.repository",
+      "resolved": "src/app/data-access/repositories/portal.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalRepository",
+          "kind": "named",
+          "original": "PortalRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "moduleSpecifier": "../models/portal.model",
+      "resolved": "src/app/data-access/models/portal.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalCompletedService",
+          "kind": "named",
+          "original": "PortalCompletedService"
+        },
+        {
+          "name": "PortalDocumentsResponse",
+          "kind": "named",
+          "original": "PortalDocumentsResponse"
+        },
+        {
+          "name": "PortalMaintenanceRow",
+          "kind": "named",
+          "original": "PortalMaintenanceRow"
+        },
+        {
+          "name": "PortalMileageRow",
+          "kind": "named",
+          "original": "PortalMileageRow"
+        },
+        {
+          "name": "PortalServiceDetail",
+          "kind": "named",
+          "original": "PortalServiceDetail"
+        },
+        {
+          "name": "PortalSession",
+          "kind": "named",
+          "original": "PortalSession"
+        },
+        {
+          "name": "PortalSessionResponse",
+          "kind": "named",
+          "original": "PortalSessionResponse"
+        },
+        {
+          "name": "PortalVehicleView",
+          "kind": "named",
+          "original": "PortalVehicleView"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "moduleSpecifier": "../repositories/portal.repository",
+      "resolved": "src/app/data-access/repositories/portal.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalRepository",
+          "kind": "named",
+          "original": "PortalRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/data-access/http/unavailable-repositories.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -33302,6 +34494,11 @@
           "original": "PLATFORM_BUSINESS_REPOSITORY"
         },
         {
+          "name": "PORTAL_REPOSITORY",
+          "kind": "named",
+          "original": "PORTAL_REPOSITORY"
+        },
+        {
           "name": "PRODUCT_CATALOG_REPOSITORY",
           "kind": "named",
           "original": "PRODUCT_CATALOG_REPOSITORY"
@@ -33535,6 +34732,40 @@
     },
     {
       "from": "src/app/data-access/provide-data-access.ts",
+      "moduleSpecifier": "./http/portal-http.repository",
+      "resolved": "src/app/data-access/http/portal-http.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalHttpRepository",
+          "kind": "named",
+          "original": "PortalHttpRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/provide-data-access.ts",
+      "moduleSpecifier": "./mocks/portal-mock.repository",
+      "resolved": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalMockRepository",
+          "kind": "named",
+          "original": "PortalMockRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/provide-data-access.ts",
       "moduleSpecifier": "./http/unavailable-repositories",
       "resolved": "src/app/data-access/http/unavailable-repositories.ts",
       "status": "resolved",
@@ -33571,6 +34802,23 @@
           "name": "VehicleHttpRepository",
           "kind": "named",
           "original": "VehicleHttpRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/provide-data-access.ts",
+      "moduleSpecifier": "../../environments/environment",
+      "resolved": "src/environments/environment.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "environment",
+          "kind": "named",
+          "original": "environment"
         }
       ],
       "typeOnly": false,
@@ -34221,15 +35469,15 @@
     },
     {
       "from": "src/app/features/portal-customer/portal-customer-stub.page.ts",
-      "moduleSpecifier": "../../shared/components/phase-stub.component",
-      "resolved": "src/app/shared/components/phase-stub.component.ts",
-      "status": "resolved",
-      "external": null,
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
       "imported": [
         {
-          "name": "PhaseStubComponent",
+          "name": "RouterLink",
           "kind": "named",
-          "original": "PhaseStubComponent"
+          "original": "RouterLink"
         }
       ],
       "typeOnly": false,
@@ -39366,6 +40614,268 @@
           "name": "FleetSearchSelectOption",
           "kind": "named",
           "original": "FleetSearchSelectOption"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
+      "moduleSpecifier": "vitest",
+      "resolved": null,
+      "status": "external",
+      "external": "vitest",
+      "imported": [
+        {
+          "name": "describe",
+          "kind": "named",
+          "original": "describe"
+        },
+        {
+          "name": "expect",
+          "kind": "named",
+          "original": "expect"
+        },
+        {
+          "name": "it",
+          "kind": "named",
+          "original": "it"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
+      "moduleSpecifier": "./portal-life-summary",
+      "resolved": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "lastCompletedService",
+          "kind": "named",
+          "original": "lastCompletedService"
+        },
+        {
+          "name": "nextMaintenanceHint",
+          "kind": "named",
+          "original": "nextMaintenanceHint"
+        },
+        {
+          "name": "openMaintenanceRows",
+          "kind": "named",
+          "original": "openMaintenanceRows"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "vitest",
+      "resolved": null,
+      "status": "external",
+      "external": "vitest",
+      "imported": [
+        {
+          "name": "beforeEach",
+          "kind": "named",
+          "original": "beforeEach"
+        },
+        {
+          "name": "describe",
+          "kind": "named",
+          "original": "describe"
+        },
+        {
+          "name": "expect",
+          "kind": "named",
+          "original": "expect"
+        },
+        {
+          "name": "it",
+          "kind": "named",
+          "original": "it"
+        },
+        {
+          "name": "vi",
+          "kind": "named",
+          "original": "vi"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "../../core/portal/portal-session.service",
+      "resolved": "src/app/core/portal/portal-session.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalSessionService",
+          "kind": "named",
+          "original": "PortalSessionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PORTAL_REPOSITORY",
+          "kind": "named",
+          "original": "PORTAL_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "moduleSpecifier": "./portal-login.page",
+      "resolved": "src/app/features/portal-customer/portal-login.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PortalLoginPage",
+          "kind": "named",
+          "original": "PortalLoginPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
+      "moduleSpecifier": "vitest",
+      "resolved": null,
+      "status": "external",
+      "external": "vitest",
+      "imported": [
+        {
+          "name": "describe",
+          "kind": "named",
+          "original": "describe"
+        },
+        {
+          "name": "expect",
+          "kind": "named",
+          "original": "expect"
+        },
+        {
+          "name": "it",
+          "kind": "named",
+          "original": "it"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
+      "moduleSpecifier": "./service-catalog-form-payload",
+      "resolved": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "buildServiceCatalogFieldsPayload",
+          "kind": "named",
+          "original": "buildServiceCatalogFieldsPayload"
+        },
+        {
+          "name": "buildServiceCatalogUpdatePayload",
+          "kind": "named",
+          "original": "buildServiceCatalogUpdatePayload"
+        },
+        {
+          "name": "hasServiceCatalogFormChanges",
+          "kind": "named",
+          "original": "hasServiceCatalogFormChanges"
+        },
+        {
+          "name": "serviceCatalogFormInitialValue",
+          "kind": "named",
+          "original": "serviceCatalogFormInitialValue"
         }
       ],
       "typeOnly": false,

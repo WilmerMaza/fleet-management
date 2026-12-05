@@ -17,3 +17,4 @@ export * from './maintenance.model';
 export * from './notification.model';
 export * from './document.model';
 export * from './platform-business.model';
+export * from './portal.model';

@@ -13,6 +13,7 @@ import {
   INVENTORY_REPOSITORY,
   MAINTENANCE_REPOSITORY,
   PLATFORM_BUSINESS_REPOSITORY,
+  PORTAL_REPOSITORY,
   PRODUCT_CATALOG_REPOSITORY,
   SUPPLIER_REPOSITORY,
   ROLE_REPOSITORY,
@@ -33,12 +34,15 @@ import { RoleHttpRepository } from './http/role-http.repository';
 import { ServiceCatalogHttpRepository } from './http/service-catalog-http.repository';
 import { ServiceOrderHttpRepository } from './http/service-order-http.repository';
 import { MaintenanceHttpRepository } from './http/maintenance-http.repository';
+import { PortalHttpRepository } from './http/portal-http.repository';
+import { PortalMockRepository } from './mocks/portal-mock.repository';
 import {
   AttachmentUnavailableRepository,
   SaleUnavailableRepository,
   ServiceSuggestionUnavailableRepository,
 } from './http/unavailable-repositories';
 import { VehicleHttpRepository } from './http/vehicle-http.repository';
+import { environment } from '../../environments/environment';
 
 export function provideDataAccess(): Provider[] {
   return [
@@ -55,6 +59,11 @@ export function provideDataAccess(): Provider[] {
     { provide: SUPPLIER_REPOSITORY, useClass: SupplierHttpRepository },
     { provide: ATTACHMENT_REPOSITORY, useClass: AttachmentUnavailableRepository },
     { provide: MAINTENANCE_REPOSITORY, useClass: MaintenanceHttpRepository },
+    // Capturas locales: si useMocks, portal mock. Runtime normal = HTTP.
+    {
+      provide: PORTAL_REPOSITORY,
+      useClass: environment.useMocks ? PortalMockRepository : PortalHttpRepository,
+    },
     { provide: SERVICE_SUGGESTION_REPOSITORY, useClass: ServiceSuggestionUnavailableRepository },
     { provide: SALE_REPOSITORY, useClass: SaleUnavailableRepository },
   ];

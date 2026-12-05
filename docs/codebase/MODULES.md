@@ -68,6 +68,14 @@ Archivos (muestra):
 - `design-system/screens/customers/CUSTOMERS_SPEC.md` (markdown)
 - `docs/api-contracts/02-customers.md` (markdown)
 - `docs/api-contracts/13-portal-customer.md` (markdown)
+- `docs/audits/customer-portal/evidence/desktop-documentos-1440.png` (asset)
+- `docs/audits/customer-portal/evidence/desktop-kilometraje-1440.png` (asset)
+- `docs/audits/customer-portal/evidence/desktop-mantenimientos-1440.png` (asset)
+- `docs/audits/customer-portal/evidence/desktop-resumen-1440.png` (asset)
+- `docs/audits/customer-portal/evidence/desktop-servicio-detalle-1440.png` (asset)
+- `docs/audits/customer-portal/evidence/mobile-resumen-390.png` (asset)
+- `docs/audits/customer-portal/VEHICLE_LIFE_AUDIT.md` (markdown)
+- `docs/audits/customer-portal/VEHICLE_LIFE_IMPLEMENTATION.md` (markdown)
 - `src/app/data-access/http/customer-http.repository.ts` (repository)
 - `src/app/data-access/models/customer.model.ts` (model)
 - `src/app/data-access/repositories/customer.repository.ts` (repository)
@@ -80,14 +88,6 @@ Archivos (muestra):
 - `src/app/features/customers/constants/customers-list.constants.ts` (constants)
 - `src/app/features/customers/customer-detail.page.html` (template)
 - `src/app/features/customers/customer-detail.page.scss` (style)
-- `src/app/features/customers/customer-detail.page.spec.ts` (unit-test)
-- `src/app/features/customers/customer-detail.page.ts` (page)
-- `src/app/features/customers/customer-form.page.html` (template)
-- `src/app/features/customers/customer-form.page.scss` (style)
-- `src/app/features/customers/customer-form.page.spec.ts` (unit-test)
-- `src/app/features/customers/customer-form.page.ts` (page)
-- `src/app/features/customers/customers.page.html` (template)
-- `src/app/features/customers/customers.page.scss` (style)
 
 Rutas relacionadas:
 
@@ -95,4 +95,4 @@ Rutas relacionadas:
 - `/app/customers/new` lazy=true → src/app/features/customers/customer-form.page.ts guards=[permissionGuard, unsavedChangesGuard]
 - `/app/customers/:id` lazy=true → src/app/features/customers/customer-detail.page.ts guards=[permissionGuard]
 - `/app/customers/:id/edit` lazy=true → src/app/features/customers/customer-form.page.ts guards=[permissionGuard, unsavedChangesGuard]
-- `/app/portal-customer` lazy=true → — guards=[permissionGuard]
+- `/app/portal-customer` lazy=false → /portal guards=[]

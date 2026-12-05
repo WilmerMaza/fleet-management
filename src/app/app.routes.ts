@@ -17,6 +17,7 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/guards/auth.guard';
 import { operationalTenantGuard } from './core/guards/operational-tenant.guard';
+import { portalGuestGuard, portalSessionGuard } from './core/guards/portal-session.guard';
 import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 import { breadcrumbData, navCrumb } from './core/navigation/breadcrumbs';
 import { loadModulePlaceholder } from './core/navigation/placeholder-loader';
@@ -35,6 +36,30 @@ import { orderListContextGuard } from './features/service-orders/guards/order-li
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'app/dashboard' },
+  /**
+   * Portal cliente (placa + documento). Independiente de la cabina:
+   * sin `authGuard` / `guestGuard` de administrador.
+   */
+  {
+    path: 'portal',
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Consulta tu vehículo · KONTI',
+        canActivate: [portalGuestGuard],
+        loadComponent: () =>
+          import('./features/portal-customer/portal-login.page').then((m) => m.PortalLoginPage),
+      },
+      {
+        path: 'home',
+        title: 'Mi vehículo · KONTI',
+        canActivate: [portalSessionGuard],
+        loadComponent: () =>
+          import('./features/portal-customer/portal-home.page').then((m) => m.PortalHomePage),
+      },
+    ],
+  },
   {
     path: 'auth/login',
     canActivate: [guestGuard],
@@ -681,16 +706,8 @@ export const routes: Routes = [
       },
       {
         path: 'portal-customer',
-        canActivate: [permissionGuard],
-        data: {
-          permissions: [FleetPermission.NavPortalCustomer],
-          ...breadcrumbData(navCrumb('portal-customer')),
-          title: 'Portal particular',
-          description: 'Vista del cliente sobre sus vehículos e historial.',
-          status: 'MVP2/3 — placeholder de arquitectura',
-          contractDoc: 'docs/api-contracts/13-portal-customer.md',
-        },
-        loadComponent: loadModulePlaceholder,
+        redirectTo: '/portal',
+        pathMatch: 'full',
       },
       {
         path: 'portal-fleet',

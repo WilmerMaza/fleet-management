@@ -12,7 +12,7 @@
  */
 import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { APP_ROUTES } from '../../../../core/navigation/routes';
 import { isAccountExistsError, isBusinessSelectionRequired } from '../../../../data-access/models';
@@ -46,6 +46,7 @@ type LoginStep = 'credentials' | 'business';
     LoginFormComponent,
     LoginBusinessDialogComponent,
     LoginSocialProvidersComponent,
+    RouterLink,
   ],
   templateUrl: './login.page.html',
   styleUrl: './login.page.scss',

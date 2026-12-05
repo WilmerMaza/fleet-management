@@ -1,10 +1,10 @@
 export const environment = {
   production: false,
-  /** Flag legado; la capa mock ya no existe. Todo va por HTTP. */
+  /** Runtime canónico: HTTP. Sin mocks — apunta a API Vercel. */
   useMocks: false,
   useHttpBackend: true,
-  /** API Nest local → PostgreSQL real (`DATABASE_URL` del backend). */
-  apiBaseUrl: 'http://localhost:3000/api/v1',
+  /** API Nest en Vercel (mismo rewrite que prod). */
+  apiBaseUrl: 'https://back-fleet-management.vercel.app/api/v1',
   appName: 'KONTI',
   /**
    * Client ID de Google Identity Services (audience del ID token).

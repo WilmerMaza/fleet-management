@@ -201,7 +201,21 @@ export class AuthService {
     } catch {
       /* ignore */
     }
+    // El portal cliente es independiente de la cabina: un 401 de taller
+    // no debe mandar al dueño del vehículo al login de administrador.
+    const current = this.router.url.split('?')[0] ?? '';
+    if (current === '/portal' || current.startsWith('/portal/')) {
+      if (current !== '/portal') {
+        void this.router.navigateByUrl('/portal');
+      }
+      return;
+    }
     if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
+      // Tampoco reescribir un returnUrl del portal hacia auth/login.
+      if (returnUrl === '/portal' || returnUrl.startsWith('/portal/')) {
+        void this.router.navigateByUrl('/portal');
+        return;
+      }
       void this.router.navigateByUrl(`/auth/login?returnUrl=${encodeURIComponent(returnUrl)}`);
       return;
     }

@@ -47,6 +47,8 @@ export const APP_PATHS = {
   accountNotifications: 'app/cuenta/notificaciones',
   documents: 'app/documents',
   reports: 'app/reports',
+  portal: 'portal',
+  portalHome: 'portal/home',
   portalCustomer: 'app/portal-customer',
   portalFleet: 'app/portal-fleet',
 } as const;

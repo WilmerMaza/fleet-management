@@ -1,0 +1,464 @@
+<div class="portal-life">
+  <header class="portal-life__top">
+    <div class="portal-life__brand-block">
+      <p class="portal-life__brand">KONTI</p>
+      <p class="portal-life__eyebrow">Hoja de vida del vehículo</p>
+    </div>
+    <button type="button" mat-stroked-button (click)="logout()">Salir</button>
+  </header>
+
+  @if (loading()) {
+    <fleet-skeleton variant="detail" [rows]="10" />
+  } @else if (error()) {
+    <div class="portal-life__state portal-life__state--error" role="alert">
+      <p>{{ error() }}</p>
+      <a routerLink="/portal">Volver a consultar</a>
+    </div>
+  } @else if (vehicle(); as v) {
+    <section class="portal-life__header" aria-labelledby="portal-plate">
+      <div class="portal-life__mark" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">directions_car</mat-icon>
+      </div>
+      <div class="portal-life__header-main">
+        <p class="portal-life__company">{{ v.businessName }}</p>
+        <h1 id="portal-plate" class="portal-life__plate">{{ v.plate }}</h1>
+        <p class="portal-life__vehicle-line">
+          {{ v.brand }} {{ v.line }}
+          @if (v.year) {
+            <span>· {{ v.year }}</span>
+          }
+        </p>
+        <p class="portal-life__owner">
+          <span class="portal-life__owner-label">Propietario</span>
+          {{ v.customerDisplayName }}
+        </p>
+      </div>
+    </section>
+
+    <nav class="portal-life__tabs" aria-label="Secciones de la hoja de vida">
+      <div class="portal-life__tabs-track" role="tablist">
+        @for (tab of tabs; track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            class="portal-life__tab"
+            [class.is-active]="activeTab() === tab.id"
+            [attr.aria-selected]="activeTab() === tab.id"
+            [id]="'tab-' + tab.id"
+            [attr.aria-controls]="'panel-' + tab.id"
+            (click)="setTab(tab.id)"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+    </nav>
+
+    <div class="portal-life__panels">
+      @if (activeTab() === 'resumen') {
+        <div
+          class="portal-life__panel"
+          role="tabpanel"
+          id="panel-resumen"
+          aria-labelledby="tab-resumen"
+        >
+          <ul class="portal-life__kpis" aria-label="Indicadores del vehículo">
+            <li>
+              <span class="portal-life__kpi-label">Servicios completados</span>
+              <span class="portal-life__kpi-value tabular-nums">{{ services().length }}</span>
+            </li>
+            <li>
+              <span class="portal-life__kpi-label">Último servicio</span>
+              @if (lastService(); as ls) {
+                <span class="portal-life__kpi-value">{{ ls.primaryServiceName }}</span>
+                <span class="portal-life__kpi-hint">{{
+                  ls.closedAt | date: 'd MMM yyyy' : undefined : 'es-CO'
+                }}</span>
+              } @else {
+                <span class="portal-life__kpi-value portal-life__kpi-value--muted"
+                  >Sin registros</span
+                >
+              }
+            </li>
+            <li>
+              <span class="portal-life__kpi-label">Último kilometraje registrado</span>
+              @if (v.lastMileage; as lm) {
+                <span class="portal-life__kpi-value tabular-nums"
+                  >{{ lm.mileage | number: '1.0-0' }} km</span
+                >
+                @if (lm.recordedAt) {
+                  <span class="portal-life__kpi-hint"
+                    >Registrado el {{ formatPortalDate(lm.recordedAt) }}</span
+                  >
+                }
+                @if (lm.relatedServiceName || lm.sourceLabel) {
+                  <span class="portal-life__kpi-hint"
+                    >Origen: {{ lm.relatedServiceName || lm.sourceLabel }}</span
+                  >
+                }
+              } @else {
+                <span class="portal-life__kpi-value portal-life__kpi-value--muted"
+                  >Sin registros de kilometraje</span
+                >
+              }
+            </li>
+            <li>
+              <span class="portal-life__kpi-label">Próximo mantenimiento</span>
+              <span class="portal-life__kpi-value">{{ nextDueHint() ?? 'Sin programar' }}</span>
+              @if (openMaintenance().length) {
+                <span class="portal-life__kpi-hint"
+                  >{{ openMaintenance().length }} en seguimiento</span
+                >
+              }
+            </li>
+          </ul>
+
+          <section class="portal-life__section" aria-labelledby="recent-title">
+            <header class="portal-life__section-head">
+              <h2 id="recent-title">Actividad reciente</h2>
+              <button type="button" class="portal-life__link-btn" (click)="setTab('servicios')">
+                Ver historial
+              </button>
+            </header>
+            @if (recentServices().length === 0) {
+              <p class="portal-life__empty">{{ emptyCopy.recentActivity }}</p>
+            } @else {
+              <ul class="portal-life__list">
+                @for (s of recentServices(); track s.id) {
+                  <li>
+                    <button
+                      type="button"
+                      class="portal-life__row"
+                      (click)="openServiceDetail(s.id)"
+                    >
+                      <div class="portal-life__row-main">
+                        <strong>{{ s.primaryServiceName }}</strong>
+                        <span class="portal-life__row-meta"
+                          >{{ s.closedAt | date: 'd MMM yyyy' : undefined : 'es-CO' }} ·
+                          {{ s.mileage | number: '1.0-0' }} km · {{ s.businessName }}</span
+                        >
+                      </div>
+                      <fleet-badge label="Completado" tone="ok" />
+                      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                        >chevron_right</mat-icon
+                      >
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+
+          @if (openMaintenance().length) {
+            <section class="portal-life__section" aria-labelledby="next-maint-title">
+              <header class="portal-life__section-head">
+                <h2 id="next-maint-title">Próximo mantenimiento</h2>
+                <button
+                  type="button"
+                  class="portal-life__link-btn"
+                  (click)="setTab('mantenimientos')"
+                >
+                  Ver todos
+                </button>
+              </header>
+              <ul class="portal-life__list">
+                @for (m of openMaintenance().slice(0, 3); track m.id) {
+                  <li class="portal-life__static-row">
+                    <div class="portal-life__row-main">
+                      <strong>{{ m.serviceTypeName }}</strong>
+                      <span class="portal-life__row-meta">
+                        @if (m.nextDueMileage !== null && m.nextDueMileage !== undefined) {
+                          Objetivo {{ m.nextDueMileage | number: '1.0-0' }} km
+                        }
+                        @if (m.nextDueDate) {
+                          · {{ m.nextDueDate | date: 'd MMM yyyy' : undefined : 'es-CO' }}
+                        }
+                      </span>
+                    </div>
+                    <fleet-badge
+                      [label]="maintenanceStatusLabel(m.status)"
+                      [tone]="maintenanceTone(m.status)"
+                    />
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
+          <section class="portal-life__section" aria-labelledby="docs-summary-title">
+            <header class="portal-life__section-head">
+              <h2 id="docs-summary-title">Documentos</h2>
+              <button type="button" class="portal-life__link-btn" (click)="setTab('documentos')">
+                Abrir
+              </button>
+            </header>
+            <p class="portal-life__empty">
+              @if (!documents().available) {
+                {{ emptyCopy.documentsUnavailable }}
+              } @else {
+                {{ emptyCopy.documentsEmpty }}
+              }
+            </p>
+          </section>
+        </div>
+      }
+
+      @if (activeTab() === 'servicios') {
+        <div
+          class="portal-life__panel"
+          role="tabpanel"
+          id="panel-servicios"
+          aria-labelledby="tab-servicios"
+        >
+          @if (serviceDetail() || detailLoading() || detailError()) {
+            <div class="portal-life__detail">
+              <button type="button" class="portal-life__back" (click)="closeDetail()">
+                <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+                Volver al historial
+              </button>
+
+              @if (detailLoading()) {
+                <fleet-skeleton variant="detail" [rows]="6" />
+              } @else if (detailError()) {
+                <p class="portal-life__empty" role="alert">{{ detailError() }}</p>
+              } @else if (serviceDetail(); as d) {
+                <header class="portal-life__detail-head">
+                  <h2>{{ d.primaryServiceName }}</h2>
+                  <fleet-badge label="Completado" tone="ok" />
+                </header>
+                <dl class="portal-life__facts">
+                  <div>
+                    <dt>Orden</dt>
+                    <dd class="tabular-nums">{{ d.orderNumber }}</dd>
+                  </div>
+                  <div>
+                    <dt>Fecha</dt>
+                    <dd>{{ d.closedAt | date: 'd MMM yyyy · HH:mm' : undefined : 'es-CO' }}</dd>
+                  </div>
+                  <div>
+                    <dt>Vehículo</dt>
+                    <dd class="tabular-nums">{{ d.plate }}</dd>
+                  </div>
+                  <div>
+                    <dt>Kilometraje registrado</dt>
+                    <dd class="tabular-nums">{{ d.mileage | number: '1.0-0' }} km</dd>
+                  </div>
+                  <div>
+                    <dt>Empresa responsable</dt>
+                    <dd>{{ d.businessName }}</dd>
+                  </div>
+                </dl>
+
+                <h3 class="portal-life__subhead">Servicios ejecutados</h3>
+                <ul class="portal-life__bullets">
+                  @for (item of d.items; track item.serviceTypeCode + item.serviceTypeName) {
+                    <li>{{ item.serviceTypeName }}</li>
+                  }
+                </ul>
+
+                <h3 class="portal-life__subhead">Productos utilizados</h3>
+                @if (d.products.length === 0) {
+                  <p class="portal-life__empty">No hay productos registrados en este servicio.</p>
+                } @else {
+                  <ul class="portal-life__products">
+                    @for (p of d.products; track p.productName + (p.sku ?? '') + $index) {
+                      <li>
+                        <strong>{{ p.productName }}</strong>
+                        <span class="portal-life__row-meta">
+                          {{ p.quantity | number: '1.0-3' }} {{ p.unit }}
+                          @if (p.sku) {
+                            · Ref. {{ p.sku }}
+                          }
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                }
+
+                <h3 class="portal-life__subhead">Observaciones</h3>
+                @if (d.observations) {
+                  <p class="portal-life__notes">{{ d.observations }}</p>
+                } @else {
+                  <p class="portal-life__empty">Sin observaciones registradas para el cliente.</p>
+                }
+
+                <h3 class="portal-life__subhead">Evidencias del servicio</h3>
+                @if (!d.evidencesAvailable) {
+                  <p class="portal-life__empty">{{ emptyCopy.evidencesUnavailable }}</p>
+                }
+              }
+            </div>
+          } @else {
+            <header class="portal-life__section-head">
+              <h2>Historial de servicios</h2>
+            </header>
+            @if (services().length === 0) {
+              <p class="portal-life__empty">{{ emptyCopy.services }}</p>
+            } @else {
+              <ul class="portal-life__list">
+                @for (s of services(); track s.id) {
+                  <li>
+                    <button
+                      type="button"
+                      class="portal-life__row"
+                      (click)="openServiceDetail(s.id)"
+                    >
+                      <div class="portal-life__row-main">
+                        <strong>{{ s.primaryServiceName }}</strong>
+                        <span class="portal-life__row-meta"
+                          >{{ s.closedAt | date: 'd MMM yyyy' : undefined : 'es-CO' }} ·
+                          {{ s.mileage | number: '1.0-0' }} km · {{ v.plate }} ·
+                          {{ s.businessName }}</span
+                        >
+                      </div>
+                      <fleet-badge label="Completado" tone="ok" />
+                      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                        >chevron_right</mat-icon
+                      >
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        </div>
+      }
+
+      @if (activeTab() === 'documentos') {
+        <div
+          class="portal-life__panel"
+          role="tabpanel"
+          id="panel-documentos"
+          aria-labelledby="tab-documentos"
+        >
+          <header class="portal-life__section-head">
+            <h2>Documentos del vehículo</h2>
+          </header>
+          <p class="portal-life__empty">
+            @if (!documents().available) {
+              {{ emptyCopy.documentsUnavailable }}
+            } @else {
+              {{ emptyCopy.documentsEmpty }}
+            }
+          </p>
+        </div>
+      }
+
+      @if (activeTab() === 'kilometraje') {
+        <div
+          class="portal-life__panel"
+          role="tabpanel"
+          id="panel-kilometraje"
+          aria-labelledby="tab-kilometraje"
+        >
+          <header class="portal-life__section-head">
+            <h2>Historial de kilometrajes</h2>
+          </header>
+          @if (mileage().length === 0) {
+            <p class="portal-life__empty">{{ emptyCopy.mileage }}</p>
+          } @else {
+            <ul class="portal-life__list">
+              @for (row of mileage(); track row.id) {
+                <li class="portal-life__static-row">
+                  <div class="portal-life__row-main">
+                    <strong class="tabular-nums">{{ row.mileage | number: '1.0-0' }} km</strong>
+                    <span class="portal-life__row-meta">
+                      {{ row.recordedAt | date: 'd MMM yyyy · HH:mm' : undefined : 'es-CO' }} ·
+                      Origen: {{ row.relatedServiceName || row.sourceLabel }} · Empresa responsable:
+                      {{ row.businessName }}
+                      @if (row.relatedOrderNumber) {
+                        · {{ row.relatedOrderNumber }}
+                      }
+                    </span>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+
+      @if (activeTab() === 'mantenimientos') {
+        <div
+          class="portal-life__panel"
+          role="tabpanel"
+          id="panel-mantenimientos"
+          aria-labelledby="tab-mantenimientos"
+        >
+          <section class="portal-life__section" aria-labelledby="maint-next">
+            <header class="portal-life__section-head">
+              <h2 id="maint-next">Próximos</h2>
+            </header>
+            <p class="portal-life__section-lead">
+              Mantenimientos programados. No son servicios realizados.
+            </p>
+            @if (openMaintenance().length === 0) {
+              <p class="portal-life__empty">{{ emptyCopy.maintenanceUpcoming }}</p>
+            } @else {
+              <ul class="portal-life__list">
+                @for (m of openMaintenance(); track m.id) {
+                  <li class="portal-life__static-row">
+                    <div class="portal-life__row-main">
+                      <strong>{{ m.serviceTypeName }}</strong>
+                      <span class="portal-life__row-meta">
+                        @if (m.nextDueMileage !== null && m.nextDueMileage !== undefined) {
+                          Objetivo {{ m.nextDueMileage | number: '1.0-0' }} km
+                        }
+                        @if (m.nextDueDate) {
+                          · {{ m.nextDueDate | date: 'd MMM yyyy' : undefined : 'es-CO' }}
+                        }
+                        @if (m.everyKm) {
+                          · cada {{ m.everyKm | number: '1.0-0' }} km
+                        }
+                      </span>
+                    </div>
+                    <fleet-badge
+                      [label]="maintenanceStatusLabel(m.status)"
+                      [tone]="maintenanceTone(m.status)"
+                    />
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+
+          <section class="portal-life__section" aria-labelledby="maint-done">
+            <header class="portal-life__section-head">
+              <h2 id="maint-done">Realizados</h2>
+            </header>
+            <p class="portal-life__section-lead">
+              Servicios completados vinculados al historial del vehículo.
+            </p>
+            @if (services().length === 0 && doneSchedules().length === 0) {
+              <p class="portal-life__empty">{{ emptyCopy.maintenanceDone }}</p>
+            } @else {
+              <ul class="portal-life__list">
+                @for (s of services(); track s.id) {
+                  <li>
+                    <button
+                      type="button"
+                      class="portal-life__row"
+                      (click)="openServiceDetail(s.id)"
+                    >
+                      <div class="portal-life__row-main">
+                        <strong>{{ s.primaryServiceName }}</strong>
+                        <span class="portal-life__row-meta"
+                          >{{ s.closedAt | date: 'd MMM yyyy' : undefined : 'es-CO' }} ·
+                          {{ s.mileage | number: '1.0-0' }} km · {{ s.businessName }}</span
+                        >
+                      </div>
+                      <fleet-badge label="Completado" tone="ok" />
+                      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                        >chevron_right</mat-icon
+                      >
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        </div>
+      }
+    </div>
+  }
+</div>

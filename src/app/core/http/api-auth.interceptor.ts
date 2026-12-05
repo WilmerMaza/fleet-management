@@ -8,6 +8,11 @@ import { inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth/auth.service';
 
+/** Rutas `/api/v1/portal…` — no mezclar con JWT de cabina. */
+function isPortalApiUrl(url: string): boolean {
+  return /\/portal(\/|\?|$)/.test(url);
+}
+
 export const apiAuthInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith(environment.apiBaseUrl)) {
     return next(req);
@@ -17,8 +22,11 @@ export const apiAuthInterceptor: HttpInterceptorFn = (req, next) => {
     req.url.includes('/auth/register') ||
     req.url.includes('/auth/google') ||
     req.url.includes('/auth/refresh') ||
-    req.url.includes('/auth/logout')
+    req.url.includes('/auth/logout') ||
+    req.url.includes('/auth/restore') ||
+    isPortalApiUrl(req.url)
   ) {
+    // Portal usa su propio Bearer (o ninguna auth en /session).
     return next(req);
   }
   const auth = inject(AuthService);

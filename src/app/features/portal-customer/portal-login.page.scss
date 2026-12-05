@@ -1,0 +1,122 @@
+@use 'styles/colors' as *;
+
+.portal-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(25, 195, 177, 0.12), transparent), $color-canvas;
+}
+
+.portal-header {
+  text-align: center;
+}
+
+.portal-brand {
+  margin: 0;
+  font-family: Manrope, Inter, sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+  color: $color-primary;
+}
+
+.portal-tagline {
+  margin: 0.35rem 0 0;
+  color: $color-text-secondary;
+  font-size: 0.95rem;
+}
+
+.portal-card {
+  width: min(100%, 420px);
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.portal-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  color: $color-text-primary;
+}
+
+.portal-lead {
+  margin: 0 0 1.25rem;
+  color: $color-text-secondary;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.portal-submit {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.portal-error {
+  margin: 0.5rem 0 0;
+  color: $color-danger;
+  font-size: 0.875rem;
+}
+
+.portal-footer {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: $color-text-secondary;
+
+  a {
+    color: $color-primary;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.portal-match-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.portal-match-btn {
+  width: 100%;
+  height: auto !important;
+  padding: 0.85rem 1rem !important;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.portal-match-name {
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.portal-match-meta {
+  font-size: 0.85rem;
+  color: $color-text-secondary;
+}

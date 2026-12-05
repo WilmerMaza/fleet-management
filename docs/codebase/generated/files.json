@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T16:27:18.539Z",
+  "generatedAt": "2026-12-05T19:55:27.313Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -118,8 +118,8 @@
       "layer": "agents",
       "feature": null,
       "classification": "misc",
-      "size": 1647,
-      "contentHash": "0afd2f8de9a1c9eb1b2d32d5dfa9fd7fd8302df03f68511d989f5f617bb34f48",
+      "size": 1698,
+      "contentHash": "3b68ba076e29fd6d11b1ee12e4acd6e9c9f060e49b313aaabc69ec876aefd9ad",
       "analysisStatus": "skipped"
     },
     {
@@ -2118,8 +2118,8 @@
       "layer": "repo",
       "feature": null,
       "classification": "markdown",
-      "size": 6445,
-      "contentHash": "dcd5903227996aebe63816187a73a0c885c7072dafcf1c0c06c597e7d64bdc3e",
+      "size": 6900,
+      "contentHash": "f7b904c2b3d5ad38e33e545d22b19a3f57502584595a52e4f70426a2c7c1eb1c",
       "analysisStatus": "skipped"
     },
     {
@@ -2888,8 +2888,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 656,
-      "contentHash": "d96a5fdd40dec258a033ec0b8d642863fe506d414c10dba50bef30a586ffc6d2",
+      "size": 1032,
+      "contentHash": "511b6834e8172acd80fa7d0fdcc228b86d70f90de7cd18611aa5f443aa2f9ae5",
       "analysisStatus": "skipped"
     },
     {
@@ -2968,8 +2968,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 490,
-      "contentHash": "7f317be0e10f9321fd9f1b95ab551d6bb4321bd151dd20505c0ec891f4efd305",
+      "size": 2271,
+      "contentHash": "12a72f2ed2ddd430ed7da456dda52c41ca61b56f730c392c2c2baaf32d31d39b",
       "analysisStatus": "skipped"
     },
     {
@@ -3068,8 +3068,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 4320,
-      "contentHash": "b541a4f0b6b6b063a4d710a550f4c7bb3d37d3bd303d9ecbeead17af7cf32458",
+      "size": 4498,
+      "contentHash": "07246da1655cabd88ac26157216e7433838d67c49433df74d33504453396642c",
       "analysisStatus": "skipped"
     },
     {
@@ -3128,8 +3128,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 8840,
-      "contentHash": "574cb72784343166c5dd30ff646f54ac0b4d50727ef441d74e99f06b79591650",
+      "size": 8891,
+      "contentHash": "8ecb1d7135bf2498e474afe7ac6a03c40270755105ef9c5fdf8ef3d98a662508",
       "analysisStatus": "skipped"
     },
     {
@@ -3178,8 +3178,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 16771,
-      "contentHash": "1178984ab136b82162fff04c315f80697400bb9aa03cadfa2a8c0513e3efb0fe",
+      "size": 16846,
+      "contentHash": "fade17ed018f63e3e55ed5ff4f4f536af0fe01bb9e007834209ff792202945a1",
       "analysisStatus": "skipped"
     },
     {
@@ -3210,6 +3210,86 @@
       "classification": "markdown",
       "size": 4739,
       "contentHash": "f796a880d9f3334862a5b7d342f05cbd168de9f1b00e72a4c854d80d693351fc",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/evidence/desktop-documentos-1440.png",
+      "kind": "asset",
+      "layer": "docs",
+      "feature": null,
+      "classification": "asset",
+      "size": 54894,
+      "contentHash": "bb30706f792bda679ae56abb44a7f29a8045e40517f9b1aec994a5c367ae6a59",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/evidence/desktop-kilometraje-1440.png",
+      "kind": "asset",
+      "layer": "docs",
+      "feature": null,
+      "classification": "asset",
+      "size": 54894,
+      "contentHash": "8238999959dd64f2b2a193587562e9ad80378c9acc77c1d8ed20bd4871696e3e",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/evidence/desktop-mantenimientos-1440.png",
+      "kind": "asset",
+      "layer": "docs",
+      "feature": null,
+      "classification": "asset",
+      "size": 54894,
+      "contentHash": "84a022d2a338432e997abc9c0d46e8e3dba63a65e15ac324f379a146059b8243",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/evidence/desktop-resumen-1440.png",
+      "kind": "asset",
+      "layer": "docs",
+      "feature": null,
+      "classification": "asset",
+      "size": 68731,
+      "contentHash": "283018c246637ba81d3a953d7a31026abe399747952a8e741a500bdb7af6002a",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/evidence/desktop-servicio-detalle-1440.png",
+      "kind": "asset",
+      "layer": "docs",
+      "feature": null,
+      "classification": "asset",
+      "size": 74153,
+      "contentHash": "0119538df6c4daec9b241a85997115c7da40af77e8a7b6c3da7398f4641ee447",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/evidence/mobile-resumen-390.png",
+      "kind": "asset",
+      "layer": "docs",
+      "feature": null,
+      "classification": "asset",
+      "size": 149277,
+      "contentHash": "5c24d9ef4261a9e6a4a8a6175b3537ccf76cf8c5a6ea6285aae0feb021a6df1a",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/VEHICLE_LIFE_AUDIT.md",
+      "kind": "doc",
+      "layer": "docs",
+      "feature": null,
+      "classification": "markdown",
+      "size": 24395,
+      "contentHash": "a1f2c30e11336f19d0f1200ab41f2a18411b18665a3f10a36be7491870bc98f3",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "docs/audits/customer-portal/VEHICLE_LIFE_IMPLEMENTATION.md",
+      "kind": "doc",
+      "layer": "docs",
+      "feature": null,
+      "classification": "markdown",
+      "size": 6527,
+      "contentHash": "2b22da49be15c0127293f89167bbcd10fb57d24ebcd7449810b62c3ec725c818",
       "analysisStatus": "skipped"
     },
     {
@@ -4298,8 +4378,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 2940,
-      "contentHash": "3cbaa34eb78c2ebe618181238a961c4002b9b90f43d961b4be9ca6d0f13467fe",
+      "size": 3104,
+      "contentHash": "9b72100f69c7a30b5b4fc5a6f7da36cc3c47cc2239f879a306e15015ede2bf43",
       "analysisStatus": "skipped"
     },
     {
@@ -4752,8 +4832,8 @@
       "layer": "src",
       "feature": null,
       "classification": "routes",
-      "size": 27122,
-      "contentHash": "7708940d84474e3003e1dc22c2cc9211f5d5e9fa293e35cbc2870334a4da4553",
+      "size": 27508,
+      "contentHash": "6eb34acff1c75e540bd83c3afff17f57f82fb43aff6462dd746b68be4f32fcef",
       "analysisStatus": "analyzed",
       "symbolCount": 2,
       "hints": {
@@ -4858,10 +4938,10 @@
       "layer": "core",
       "feature": null,
       "classification": "service",
-      "size": 7799,
-      "contentHash": "0589b43ed4b4dc88ff3f20b64d96f2d6df1070e9afe8ac9288fee1b7c757debc",
+      "size": 8401,
+      "contentHash": "716502b1245ec4270a48c31751ab523af6a209c9bdb1cd9313ade1950593f9ce",
       "analysisStatus": "analyzed",
-      "symbolCount": 11,
+      "symbolCount": 12,
       "hints": {
         "isComponent": false,
         "isInjectable": true,
@@ -4973,6 +5053,30 @@
       }
     },
     {
+      "path": "src/app/core/guards/portal-session.guard.ts",
+      "kind": "guard",
+      "layer": "core",
+      "feature": null,
+      "classification": "guard",
+      "size": 935,
+      "contentHash": "29575cf2daae49b3cfaecc384c956e19d6987664e5c6e676dd9837bfb159259e",
+      "analysisStatus": "analyzed",
+      "symbolCount": 6,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
       "path": "src/app/core/guards/unsaved-changes.guard.ts",
       "kind": "guard",
       "layer": "core",
@@ -5026,8 +5130,8 @@
       "layer": "core",
       "feature": null,
       "classification": "interceptor",
-      "size": 2849,
-      "contentHash": "e5a47799ac67e65b5497192d2627707da2a5d5670afc859bfcce01aa8896c643",
+      "size": 2886,
+      "contentHash": "cfe310bc7b648c0cdb805aeb3aedadd4ca8c4f258f2aaeb64b6fe2223a0ecb2a",
       "analysisStatus": "analyzed",
       "symbolCount": 10,
       "hints": {
@@ -5050,10 +5154,10 @@
       "layer": "core",
       "feature": null,
       "classification": "interceptor",
-      "size": 1115,
-      "contentHash": "aa87f627cb2aae25b63f4717b1d25c0863d2bc93756b0bce002dae20e10300ab",
+      "size": 1410,
+      "contentHash": "5e8ea475e8725c65f56a80cbc4bcf833a964e39e594144f7ee8bc4dfc7f0cc45",
       "analysisStatus": "analyzed",
-      "symbolCount": 5,
+      "symbolCount": 6,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -5426,8 +5530,8 @@
       "layer": "core",
       "feature": null,
       "classification": "routes",
-      "size": 6733,
-      "contentHash": "0202856bfef599c3ba54e979529aafc19400b51c9e424acef38f1bbaf17e3f0e",
+      "size": 6782,
+      "contentHash": "c44f5e5dd41ad66d3ac649c9298df96a1ccabf5a5cff56f574a8e4095e9e59c0",
       "analysisStatus": "analyzed",
       "symbolCount": 21,
       "hints": {
@@ -5546,6 +5650,30 @@
         "usesInject": false,
         "usesReactiveForms": false,
         "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/core/portal/portal-session.service.ts",
+      "kind": "service",
+      "layer": "core",
+      "feature": null,
+      "classification": "service",
+      "size": 3202,
+      "contentHash": "a5684970e18f2a8f4474b1054ad607d8da3a5499fd65372808c8562de3ddba8a",
+      "analysisStatus": "analyzed",
+      "symbolCount": 5,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": true,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": true,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
         "hasLoadComponent": false,
         "hasHttpClient": false
       }
@@ -5695,6 +5823,30 @@
       }
     },
     {
+      "path": "src/app/data-access/http/portal-http.repository.ts",
+      "kind": "service",
+      "layer": "data-access",
+      "feature": null,
+      "classification": "repository",
+      "size": 3642,
+      "contentHash": "5c9251eb13af3694f476e7c24542aa55fa58bb57b072562bd751a526f3b70e9c",
+      "analysisStatus": "analyzed",
+      "symbolCount": 1,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": true,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": true
+      }
+    },
+    {
       "path": "src/app/data-access/http/product-catalog-http.repository.ts",
       "kind": "service",
       "layer": "data-access",
@@ -5748,10 +5900,10 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 2797,
-      "contentHash": "355a5d19d8e55f6fdcf6d854896be5879b670069441cd7bdb31986b671764ff3",
+      "size": 3679,
+      "contentHash": "3bf8ec03766e47407164e634d26da6ef122456ea55bc4014ed8253d25d6e7bb7",
       "analysisStatus": "analyzed",
-      "symbolCount": 4,
+      "symbolCount": 6,
       "hints": {
         "isComponent": false,
         "isInjectable": true,
@@ -5860,6 +6012,30 @@
         "usesRxjs": true,
         "hasLoadComponent": false,
         "hasHttpClient": true
+      }
+    },
+    {
+      "path": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "kind": "service",
+      "layer": "data-access",
+      "feature": null,
+      "classification": "repository",
+      "size": 5047,
+      "contentHash": "21a911cb23ecbc104592f0ca998842111c07ad25749bccdb5ea01ece2bd3d5e0",
+      "analysisStatus": "analyzed",
+      "symbolCount": 9,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": true,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
       }
     },
     {
@@ -6084,8 +6260,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "model",
-      "size": 666,
-      "contentHash": "95e9ed32cf46c4becbd2499803a4f9b85fb33ca9a4de63a0bd33ec29f7583bee",
+      "size": 698,
+      "contentHash": "075c3235ccddb08a7c5db593c2d35daa0173e0586e396b884e3f51c3c2e0b1d1",
       "analysisStatus": "analyzed",
       "symbolCount": 0,
       "hints": {
@@ -6199,6 +6375,30 @@
       }
     },
     {
+      "path": "src/app/data-access/models/portal.model.ts",
+      "kind": "model",
+      "layer": "data-access",
+      "feature": null,
+      "classification": "model",
+      "size": 2526,
+      "contentHash": "ab177e87964518a5c26e632534fc636d3ff3fdf23d7c10c2db4f18c89e5e2333",
+      "analysisStatus": "analyzed",
+      "symbolCount": 14,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
       "path": "src/app/data-access/models/product-catalog.model.ts",
       "kind": "model",
       "layer": "data-access",
@@ -6252,8 +6452,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "model",
-      "size": 5151,
-      "contentHash": "dec0514e2ce550e0b8268424c796a82d3be28c37fba93e6e2915ac2fb20c1068",
+      "size": 5231,
+      "contentHash": "c5ae8d76b6ffdb281e1451f333186658693e398b088d742af1a6c08b7952127f",
       "analysisStatus": "analyzed",
       "symbolCount": 15,
       "hints": {
@@ -6348,8 +6548,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "typescript",
-      "size": 3018,
-      "contentHash": "6147940c29531ae287538e722e3f7497481d563a9a5ca272e27fe2dd71816348",
+      "size": 3447,
+      "contentHash": "8724afb7f3ddaad96b408c50693b8d1a4b924c8ba7b4a731244618fc6e6e825c",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
@@ -6518,6 +6718,30 @@
       "classification": "repository",
       "size": 1089,
       "contentHash": "286d3fdcf0e9d348036646db9876d5320d98c7b70ef5f5829297b728cf324868",
+      "analysisStatus": "analyzed",
+      "symbolCount": 1,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/data-access/repositories/portal.repository.ts",
+      "kind": "service",
+      "layer": "data-access",
+      "feature": null,
+      "classification": "repository",
+      "size": 1134,
+      "contentHash": "bc14f0a8b2328e8c9172fb963e06a33eb1de7a1918291f9159f357301aaecab3",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
@@ -6838,10 +7062,10 @@
       "layer": "data-access",
       "feature": null,
       "classification": "di-token",
-      "size": 2794,
-      "contentHash": "867775dad94c5ec6899d6fdf5d7f4983f47ba4161574920ebf0073be24168e92",
+      "size": 2956,
+      "contentHash": "b831b64a025e0cf0d5e57d3263ebda7358cfb0bc5417007917df2511d1dcd112",
       "analysisStatus": "analyzed",
-      "symbolCount": 15,
+      "symbolCount": 16,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -7908,8 +8132,8 @@
       "layer": "features",
       "feature": "auth",
       "classification": "template",
-      "size": 3248,
-      "contentHash": "d6ecfb5d156a68e04c451fad4c1e4c85e33b83c65422a185e352b08b73b204c8",
+      "size": 3404,
+      "contentHash": "f57031d6dd9ea7f5bca5352efbbdf7a23b1c522bc1db7dbc7381fad506252030",
       "analysisStatus": "skipped"
     },
     {
@@ -7952,8 +8176,8 @@
       "layer": "features",
       "feature": "auth",
       "classification": "page",
-      "size": 10007,
-      "contentHash": "789c21b53b7e3bc1438d08404d17e93ed7fd71a82d854b770323848ccf93b3f6",
+      "size": 10035,
+      "contentHash": "46a08c84f2ddb84fd6532349eec665a67637fffa983bf152fce42912dfd8c6d9",
       "analysisStatus": "analyzed",
       "symbolCount": 18,
       "hints": {
@@ -10323,17 +10547,201 @@
       }
     },
     {
+      "path": "src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "kind": "constants",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "constants",
+      "size": 1507,
+      "contentHash": "58dc4f0ff31436cc983d8c48c9a169eafb32cb410fa966545509992434fec163",
+      "analysisStatus": "analyzed",
+      "symbolCount": 4,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
       "path": "src/app/features/portal-customer/portal-customer-stub.page.ts",
       "kind": "component",
       "layer": "features",
       "feature": "portal-customer",
       "classification": "page",
-      "size": 657,
-      "contentHash": "986738223a306b71f2fc9f42f0139fe2e1d8aff931d6d3ee48611a0eaaca08ce",
+      "size": 557,
+      "contentHash": "c1fae3f2c8d5867322e9130469c5e2d990c71c9b40049aa410370d82d9a7a4dd",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
         "isComponent": true,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-home.page.html",
+      "kind": "template",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "template",
+      "size": 18892,
+      "contentHash": "5d93de4a89a098115f05aafecaa32457b2efe7d7ae585f6c724ba7a6b0ff1bfc",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-home.page.scss",
+      "kind": "style",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "style",
+      "size": 8599,
+      "contentHash": "cc4723b6d5e249de267816b56e78d3cf830de7ebe9982061e41d8555d3d7b2b7",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-home.page.ts",
+      "kind": "component",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "page",
+      "size": 5335,
+      "contentHash": "0a5e27c32bbf5a01f95357d70fb175daeb5012c8d050426c7d252111a35b67f3",
+      "analysisStatus": "analyzed",
+      "symbolCount": 3,
+      "hints": {
+        "isComponent": true,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": true,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-login.page.html",
+      "kind": "template",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "template",
+      "size": 2590,
+      "contentHash": "e13aebd9c31810a587ef9e92609011b4a26895975e7c79e2c837635ddb0937fa",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-login.page.scss",
+      "kind": "style",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "style",
+      "size": 2110,
+      "contentHash": "bc432b06e2179dc203c268cbdad1c090e14d81bbd6e74e34360495d80ae6d3e8",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "kind": "test",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "unit-test",
+      "size": 2488,
+      "contentHash": "350b36f3f262b63e3fad4a8cf5a4dd18d34690f902447bedcee4d658ebb7c7b5",
+      "analysisStatus": "analyzed",
+      "symbolCount": 8,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-login.page.ts",
+      "kind": "component",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "page",
+      "size": 3101,
+      "contentHash": "f9989c143cc915c273f21a7dba619780a186b7a852ddb87efdf96751bf2d9a2e",
+      "analysisStatus": "analyzed",
+      "symbolCount": 3,
+      "hints": {
+        "isComponent": true,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": true,
+        "usesInject": true,
+        "usesReactiveForms": true,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
+      "kind": "test",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "unit-test",
+      "size": 1693,
+      "contentHash": "48e237cff516e9de44adc396c3ae975f50768d229f3fc50b8c61c16dfcaf4a5e",
+      "analysisStatus": "analyzed",
+      "symbolCount": 2,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "kind": "util",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "util",
+      "size": 2232,
+      "contentHash": "f36f3227f8d89bdb5871fd80e0674e9fa02347f7df5c3803ceb3e97b816a8268",
+      "analysisStatus": "analyzed",
+      "symbolCount": 12,
+      "hints": {
+        "isComponent": false,
         "isInjectable": false,
         "isDirective": false,
         "isPipe": false,
@@ -10556,8 +10964,8 @@
       "layer": "features",
       "feature": "service-catalog",
       "classification": "constants",
-      "size": 1868,
-      "contentHash": "72a2df725618c8c2f466882df295e2243beb9b0be995645321633d79a1d98775",
+      "size": 1906,
+      "contentHash": "bca30aab9992cc50e4c87f2d761669d2887cc5ab4ee3af4871cdecf91a2de9a7",
       "analysisStatus": "analyzed",
       "symbolCount": 7,
       "hints": {
@@ -10580,8 +10988,8 @@
       "layer": "features",
       "feature": "service-catalog",
       "classification": "template",
-      "size": 5873,
-      "contentHash": "61814a552a9062d786b0d218d535674290ba1bd53ec7d62b9f8d15fc0d4aa5a0",
+      "size": 6387,
+      "contentHash": "a4b7429e2b4e6f6dbb399319d86fa2760b430ee9e77b9fac45f3760b0ac81cf1",
       "analysisStatus": "skipped"
     },
     {
@@ -10624,8 +11032,8 @@
       "layer": "features",
       "feature": "service-catalog",
       "classification": "page",
-      "size": 15881,
-      "contentHash": "9ba5e4e43095121769b6c86194dcdeac85d362b2b1e67e255f7bc978e1571b70",
+      "size": 16603,
+      "contentHash": "d67af83553e964570950dca5ffd9b62282903c87debb99870ac1e5bd6d4c48a7",
       "analysisStatus": "analyzed",
       "symbolCount": 26,
       "hints": {
@@ -10692,9 +11100,23 @@
       "layer": "features",
       "feature": "service-catalog",
       "classification": "unit-test",
-      "size": 2518,
-      "contentHash": "ac98841f73585809d2396618009410ca7e82a4e1cd1d0b4db7566be4a4f85b81",
-      "analysisStatus": "not_in_program"
+      "size": 2781,
+      "contentHash": "52424d744118026f6c3108a530f644b12c7da48f9ec080e575d936147765c8b9",
+      "analysisStatus": "analyzed",
+      "symbolCount": 6,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
     },
     {
       "path": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
@@ -10702,10 +11124,10 @@
       "layer": "features",
       "feature": "service-catalog",
       "classification": "util",
-      "size": 2883,
-      "contentHash": "462e1bed225129f0884e34d595d05de2c214418288b96056e4b2b3023c451fa3",
+      "size": 3342,
+      "contentHash": "b73a3fe67375156306c12cde0c15f47f29965a5ac68934a1704f339a51744d49",
       "analysisStatus": "analyzed",
-      "symbolCount": 12,
+      "symbolCount": 13,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -11032,8 +11454,8 @@
       "layer": "features",
       "feature": "service-orders",
       "classification": "template",
-      "size": 14708,
-      "contentHash": "f73531b9361cc3603f5d7f730735307006dbbef553315e36a159b03efeee803d",
+      "size": 14814,
+      "contentHash": "a040f5efe2f56d6fbb92eeaa2cc2e4ca92e39ad5fcb994dde6209f124142c11f",
       "analysisStatus": "skipped"
     },
     {
@@ -11076,8 +11498,8 @@
       "layer": "features",
       "feature": "service-orders",
       "classification": "page",
-      "size": 20299,
-      "contentHash": "c7ffb4cf2b86fd05b2fa5f08c4e8fc6fdc7397f81c4103dc186ff88540e239d4",
+      "size": 20540,
+      "contentHash": "23e7c7bbf14a010a6c19842f6d7c6c13b2969924d874fdb1b99ba410d7eeda88",
       "analysisStatus": "analyzed",
       "symbolCount": 43,
       "hints": {
@@ -13338,8 +13760,8 @@
       "layer": "environments",
       "feature": null,
       "classification": "typescript",
-      "size": 543,
-      "contentHash": "2cbfd5d4c8c9cb69225810e236e748609ac42e38d9e4cbdbe033e0f9492ccd0f",
+      "size": 544,
+      "contentHash": "b4179dd8a4712aa3f7d8df14b7e7f9f45e1c8ea89344d0c6b04c0b3bd8b19f0a",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {

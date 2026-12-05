@@ -1302,6 +1302,38 @@
       "kind": "node"
     },
     {
+      "id": "docs/audits/customer-portal/VEHICLE_LIFE_AUDIT.md",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/VEHICLE_LIFE_IMPLEMENTATION.md",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/evidence/desktop-documentos-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/evidence/desktop-kilometraje-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/evidence/desktop-mantenimientos-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/evidence/desktop-resumen-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/evidence/desktop-servicio-detalle-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/customer-portal/evidence/mobile-resumen-390.png",
+      "kind": "node"
+    },
+    {
       "id": "docs/authentication/PENDING.md",
       "kind": "node"
     },
@@ -1934,6 +1966,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/core/guards/portal-session.guard.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/core/guards/unsaved-changes.guard.ts",
       "kind": "typescript"
     },
@@ -2042,6 +2078,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/core/portal/portal-session.service.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/data-access/http/auth-http.repository.ts",
       "kind": "typescript"
     },
@@ -2063,6 +2103,10 @@
     },
     {
       "id": "src/app/data-access/http/platform-business-http.repository.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/data-access/http/portal-http.repository.ts",
       "kind": "typescript"
     },
     {
@@ -2091,6 +2135,10 @@
     },
     {
       "id": "src/app/data-access/http/vehicle-http.repository.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/data-access/mocks/portal-mock.repository.ts",
       "kind": "typescript"
     },
     {
@@ -2150,6 +2198,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/data-access/models/portal.model.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/data-access/models/product-catalog.model.ts",
       "kind": "typescript"
     },
@@ -2203,6 +2255,10 @@
     },
     {
       "id": "src/app/data-access/repositories/platform-business.repository.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/data-access/repositories/portal.repository.ts",
       "kind": "typescript"
     },
     {
@@ -3066,7 +3122,47 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/features/portal-customer/portal-customer-stub.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-home.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-home.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-home.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-login.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-login.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-login.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/portal-customer/utils/portal-life-summary.ts",
       "kind": "typescript"
     },
     {
@@ -3944,6 +4040,22 @@
   ],
   "edges": [
     {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/portal-customer/portal-login.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/portal-customer/portal-login.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/portal-customer/portal-login.page')"
+    },
+    {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/portal-customer/portal-home.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/portal-customer/portal-home.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/portal-customer/portal-home.page')"
+    },
+    {
       "id": "routes_to:src/app/app.routes.ts->src/app/features/auth/pages/login/login.page.ts",
       "type": "routes_to",
       "from": "src/app/app.routes.ts",
@@ -4560,6 +4672,14 @@
       "evidence": "export … from './platform-business.model'"
     },
     {
+      "id": "reexports:src/app/data-access/models/index.ts->src/app/data-access/models/portal.model.ts",
+      "type": "reexports",
+      "from": "src/app/data-access/models/index.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "export … from './portal.model'"
+    },
+    {
       "id": "imports:src/app/data-access/repositories/auth.repository.ts->src/app/data-access/models/account.model.ts",
       "type": "imports",
       "from": "src/app/data-access/repositories/auth.repository.ts",
@@ -4688,6 +4808,14 @@
       "evidence": "import '../models/platform-business.model'"
     },
     {
+      "id": "imports:src/app/data-access/repositories/portal.repository.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/repositories/portal.repository.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/portal.model'"
+    },
+    {
       "id": "imports:src/app/data-access/tokens/repositories.tokens.ts->src/app/data-access/repositories/auth.repository.ts",
       "type": "imports",
       "from": "src/app/data-access/tokens/repositories.tokens.ts",
@@ -4806,6 +4934,14 @@
       "to": "src/app/data-access/repositories/platform-business.repository.ts",
       "confidence": "high",
       "evidence": "import '../repositories/platform-business.repository'"
+    },
+    {
+      "id": "imports:src/app/data-access/tokens/repositories.tokens.ts->src/app/data-access/repositories/portal.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/tokens/repositories.tokens.ts",
+      "to": "src/app/data-access/repositories/portal.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/portal.repository'"
     },
     {
       "id": "imports:src/app/core/auth/google-identity.service.ts->src/environments/environment.ts",
@@ -5094,6 +5230,30 @@
       "to": "src/app/core/navigation/routes.ts",
       "confidence": "high",
       "evidence": "import '../navigation/routes'"
+    },
+    {
+      "id": "imports:src/app/core/portal/portal-session.service.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models/portal.model'"
+    },
+    {
+      "id": "imports:src/app/core/portal/portal-session.service.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/core/guards/portal-session.guard.ts->src/app/core/portal/portal-session.service.ts",
+      "type": "imports",
+      "from": "src/app/core/guards/portal-session.guard.ts",
+      "to": "src/app/core/portal/portal-session.service.ts",
+      "confidence": "high",
+      "evidence": "import '../portal/portal-session.service'"
     },
     {
       "id": "imports:src/app/core/navigation/breadcrumbs.ts->src/app/core/navigation/navigation.config.ts",
@@ -5520,6 +5680,182 @@
       "evidence": "import '../utils/order-list-query'"
     },
     {
+      "id": "imports:src/app/shared/forms/fleet-plate.directive.ts->src/app/shared/forms/fleet-plate.ts",
+      "type": "imports",
+      "from": "src/app/shared/forms/fleet-plate.directive.ts",
+      "to": "src/app/shared/forms/fleet-plate.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-plate'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/core/portal/portal-session.service.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/core/portal/portal-session.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/portal/portal-session.service'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models/portal.model'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/shared/forms/fleet-plate.directive.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/shared/forms/fleet-plate.directive.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/forms/fleet-plate.directive'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/forms/fleet-form-normalize'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/shared/forms/fleet-plate.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/shared/forms/fleet-plate.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/forms/fleet-plate'"
+    },
+    {
+      "id": "uses_template:src/app/features/portal-customer/portal-login.page.ts->src/app/features/portal-customer/portal-login.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/features/portal-customer/portal-login.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './portal-login.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/portal-customer/portal-login.page.ts->src/app/features/portal-customer/portal-login.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/features/portal-customer/portal-login.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './portal-login.page.scss'"
+    },
+    {
+      "id": "imports:src/app/shared/badge/fleet-badge.ts->src/app/shared/status/fleet-status-labels.ts",
+      "type": "imports",
+      "from": "src/app/shared/badge/fleet-badge.ts",
+      "to": "src/app/shared/status/fleet-status-labels.ts",
+      "confidence": "high",
+      "evidence": "import '../status/fleet-status-labels'"
+    },
+    {
+      "id": "uses_template:src/app/shared/skeleton/fleet-skeleton.ts->src/app/shared/skeleton/fleet-skeleton.html",
+      "type": "uses_template",
+      "from": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "to": "src/app/shared/skeleton/fleet-skeleton.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './fleet-skeleton.html'"
+    },
+    {
+      "id": "uses_style:src/app/shared/skeleton/fleet-skeleton.ts->src/app/shared/skeleton/fleet-skeleton.scss",
+      "type": "uses_style",
+      "from": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "to": "src/app/shared/skeleton/fleet-skeleton.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './fleet-skeleton.scss'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/utils/portal-life-summary.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models/portal.model'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/utils/portal-life-summary.ts->src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "to": "src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "confidence": "high",
+      "evidence": "import '../constants/portal-life.constants'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/core/portal/portal-session.service.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/core/portal/portal-session.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/portal/portal-session.service'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models/portal.model'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/shared/badge/fleet-badge.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/shared/badge/fleet-badge.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/badge/fleet-badge'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/shared/skeleton/fleet-skeleton.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/skeleton/fleet-skeleton'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/features/portal-customer/constants/portal-life.constants.ts",
+      "confidence": "high",
+      "evidence": "import './constants/portal-life.constants'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "confidence": "high",
+      "evidence": "import './utils/portal-life-summary'"
+    },
+    {
+      "id": "uses_template:src/app/features/portal-customer/portal-home.page.ts->src/app/features/portal-customer/portal-home.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/features/portal-customer/portal-home.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './portal-home.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/portal-customer/portal-home.page.ts->src/app/features/portal-customer/portal-home.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/features/portal-customer/portal-home.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './portal-home.page.scss'"
+    },
+    {
       "id": "uses_template:src/app/features/auth/components/login-business-dialog/login-business-dialog.ts->src/app/features/auth/components/login-business-dialog/login-business-dialog.html",
       "type": "uses_template",
       "from": "src/app/features/auth/components/login-business-dialog/login-business-dialog.ts",
@@ -5910,22 +6246,6 @@
       "to": "src/app/shared/error-state/fleet-error-state.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './fleet-error-state.scss'"
-    },
-    {
-      "id": "uses_template:src/app/shared/skeleton/fleet-skeleton.ts->src/app/shared/skeleton/fleet-skeleton.html",
-      "type": "uses_template",
-      "from": "src/app/shared/skeleton/fleet-skeleton.ts",
-      "to": "src/app/shared/skeleton/fleet-skeleton.html",
-      "confidence": "high",
-      "evidence": "templateUrl: './fleet-skeleton.html'"
-    },
-    {
-      "id": "uses_style:src/app/shared/skeleton/fleet-skeleton.ts->src/app/shared/skeleton/fleet-skeleton.scss",
-      "type": "uses_style",
-      "from": "src/app/shared/skeleton/fleet-skeleton.ts",
-      "to": "src/app/shared/skeleton/fleet-skeleton.scss",
-      "confidence": "high",
-      "evidence": "styleUrl(s): './fleet-skeleton.scss'"
     },
     {
       "id": "imports:src/app/features/auth/pages/onboarding-pending/onboarding-pending.page.ts->src/app/core/auth/auth.service.ts",
@@ -6638,14 +6958,6 @@
       "to": "src/app/features/platform/businesses/platform-business-create.page.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './platform-business-create.page.scss'"
-    },
-    {
-      "id": "imports:src/app/shared/badge/fleet-badge.ts->src/app/shared/status/fleet-status-labels.ts",
-      "type": "imports",
-      "from": "src/app/shared/badge/fleet-badge.ts",
-      "to": "src/app/shared/status/fleet-status-labels.ts",
-      "confidence": "high",
-      "evidence": "import '../status/fleet-status-labels'"
     },
     {
       "id": "imports:src/app/features/platform/businesses/platform-business-detail.page.ts->src/app/core/navigation/breadcrumb.service.ts",
@@ -8592,14 +8904,6 @@
       "evidence": "import './fleet-integer'"
     },
     {
-      "id": "imports:src/app/shared/forms/fleet-plate.directive.ts->src/app/shared/forms/fleet-plate.ts",
-      "type": "imports",
-      "from": "src/app/shared/forms/fleet-plate.directive.ts",
-      "to": "src/app/shared/forms/fleet-plate.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-plate'"
-    },
-    {
       "id": "uses_template:src/app/shared/forms/fleet-search-select.ts->src/app/shared/forms/fleet-search-select.html",
       "type": "uses_template",
       "from": "src/app/shared/forms/fleet-search-select.ts",
@@ -9664,6 +9968,14 @@
       "evidence": "styleUrl(s): './fleet-detail.page.scss'"
     },
     {
+      "id": "imports:src/app/shared/forms/fleet-money.directive.ts->src/app/shared/forms/fleet-money.ts",
+      "type": "imports",
+      "from": "src/app/shared/forms/fleet-money.directive.ts",
+      "to": "src/app/shared/forms/fleet-money.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-money'"
+    },
+    {
       "id": "imports:src/app/features/service-catalog/constants/service-catalog-form.constants.ts->src/app/shared/table/fleet-table.models.ts",
       "type": "imports",
       "from": "src/app/features/service-catalog/constants/service-catalog-form.constants.ts",
@@ -9822,6 +10134,22 @@
       "to": "src/app/shared/table/fleet-table.ts",
       "confidence": "high",
       "evidence": "import '../../shared/table/fleet-table'"
+    },
+    {
+      "id": "imports:src/app/features/service-catalog/service-catalog.page.ts->src/app/shared/forms/fleet-money.directive.ts",
+      "type": "imports",
+      "from": "src/app/features/service-catalog/service-catalog.page.ts",
+      "to": "src/app/shared/forms/fleet-money.directive.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/forms/fleet-money.directive'"
+    },
+    {
+      "id": "imports:src/app/features/service-catalog/service-catalog.page.ts->src/app/shared/format/catalog-price.ts",
+      "type": "imports",
+      "from": "src/app/features/service-catalog/service-catalog.page.ts",
+      "to": "src/app/shared/format/catalog-price.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/format/catalog-price'"
     },
     {
       "id": "imports:src/app/features/service-catalog/service-catalog.page.ts->src/app/shared/toast/fleet-toast.service.ts",
@@ -11904,14 +12232,6 @@
       "evidence": "styleUrl(s): './product-brands.page.scss'"
     },
     {
-      "id": "imports:src/app/shared/forms/fleet-money.directive.ts->src/app/shared/forms/fleet-money.ts",
-      "type": "imports",
-      "from": "src/app/shared/forms/fleet-money.directive.ts",
-      "to": "src/app/shared/forms/fleet-money.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-money'"
-    },
-    {
       "id": "imports:src/app/features/inventory/constants/product-form.constants.ts->src/app/shared/dialogs/fleet-confirm-dialog.ts",
       "type": "imports",
       "from": "src/app/features/inventory/constants/product-form.constants.ts",
@@ -12760,6 +13080,14 @@
       "evidence": "import './core/guards/operational-tenant.guard'"
     },
     {
+      "id": "imports:src/app/app.routes.ts->src/app/core/guards/portal-session.guard.ts",
+      "type": "imports",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/core/guards/portal-session.guard.ts",
+      "confidence": "high",
+      "evidence": "import './core/guards/portal-session.guard'"
+    },
+    {
       "id": "imports:src/app/app.routes.ts->src/app/core/guards/unsaved-changes.guard.ts",
       "type": "imports",
       "from": "src/app/app.routes.ts",
@@ -13192,6 +13520,54 @@
       "evidence": "import '../repositories/maintenance.repository'"
     },
     {
+      "id": "imports:src/app/data-access/http/portal-http.repository.ts->src/environments/environment.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "to": "src/environments/environment.ts",
+      "confidence": "high",
+      "evidence": "import '../../../environments/environment'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/portal-http.repository.ts->src/app/core/http/api-error.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "to": "src/app/core/http/api-error.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/http/api-error'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/portal-http.repository.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/portal.model'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/portal-http.repository.ts->src/app/data-access/repositories/portal.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/portal-http.repository.ts",
+      "to": "src/app/data-access/repositories/portal.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/portal.repository'"
+    },
+    {
+      "id": "imports:src/app/data-access/mocks/portal-mock.repository.ts->src/app/data-access/models/portal.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "to": "src/app/data-access/models/portal.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/portal.model'"
+    },
+    {
+      "id": "imports:src/app/data-access/mocks/portal-mock.repository.ts->src/app/data-access/repositories/portal.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "to": "src/app/data-access/repositories/portal.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/portal.repository'"
+    },
+    {
       "id": "imports:src/app/data-access/http/unavailable-repositories.ts->src/app/data-access/models/index.ts",
       "type": "imports",
       "from": "src/app/data-access/http/unavailable-repositories.ts",
@@ -13360,6 +13736,22 @@
       "evidence": "import './http/maintenance-http.repository'"
     },
     {
+      "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/http/portal-http.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/provide-data-access.ts",
+      "to": "src/app/data-access/http/portal-http.repository.ts",
+      "confidence": "high",
+      "evidence": "import './http/portal-http.repository'"
+    },
+    {
+      "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/mocks/portal-mock.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/provide-data-access.ts",
+      "to": "src/app/data-access/mocks/portal-mock.repository.ts",
+      "confidence": "high",
+      "evidence": "import './mocks/portal-mock.repository'"
+    },
+    {
       "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/http/unavailable-repositories.ts",
       "type": "imports",
       "from": "src/app/data-access/provide-data-access.ts",
@@ -13374,6 +13766,14 @@
       "to": "src/app/data-access/http/vehicle-http.repository.ts",
       "confidence": "high",
       "evidence": "import './http/vehicle-http.repository'"
+    },
+    {
+      "id": "imports:src/app/data-access/provide-data-access.ts->src/environments/environment.ts",
+      "type": "imports",
+      "from": "src/app/data-access/provide-data-access.ts",
+      "to": "src/environments/environment.ts",
+      "confidence": "high",
+      "evidence": "import '../../environments/environment'"
     },
     {
       "id": "imports:src/app/app.config.ts->src/app/core/http/api-auth.interceptor.ts",
@@ -13531,14 +13931,6 @@
       "id": "imports:src/app/features/notifications/notifications-stub.page.ts->src/app/shared/components/phase-stub.component.ts",
       "type": "imports",
       "from": "src/app/features/notifications/notifications-stub.page.ts",
-      "to": "src/app/shared/components/phase-stub.component.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/components/phase-stub.component'"
-    },
-    {
-      "id": "imports:src/app/features/portal-customer/portal-customer-stub.page.ts->src/app/shared/components/phase-stub.component.ts",
-      "type": "imports",
-      "from": "src/app/features/portal-customer/portal-customer-stub.page.ts",
       "to": "src/app/shared/components/phase-stub.component.ts",
       "confidence": "high",
       "evidence": "import '../../shared/components/phase-stub.component'"
@@ -15212,6 +15604,70 @@
       "type": "tests",
       "from": "src/app/shared/forms/fleet-search-select.spec.ts",
       "to": "src/app/shared/forms/fleet-search-select.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/utils/portal-life-summary.spec.ts->src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
+      "to": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "confidence": "high",
+      "evidence": "import './portal-life-summary'"
+    },
+    {
+      "id": "tests:src/app/features/portal-customer/utils/portal-life-summary.spec.ts->src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "type": "tests",
+      "from": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
+      "to": "src/app/features/portal-customer/utils/portal-life-summary.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/core/portal/portal-session.service.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "to": "src/app/core/portal/portal-session.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/portal/portal-session.service'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/features/portal-customer/portal-login.page.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "to": "src/app/features/portal-customer/portal-login.page.ts",
+      "confidence": "high",
+      "evidence": "import './portal-login.page'"
+    },
+    {
+      "id": "tests:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/features/portal-customer/portal-login.page.ts",
+      "type": "tests",
+      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
+      "to": "src/app/features/portal-customer/portal-login.page.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts->src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
+      "type": "imports",
+      "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
+      "to": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
+      "confidence": "high",
+      "evidence": "import './service-catalog-form-payload'"
+    },
+    {
+      "id": "tests:src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts->src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
+      "type": "tests",
+      "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
+      "to": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
       "confidence": "high",
       "evidence": "co-located .spec.ts naming"
     },

@@ -1,0 +1,83 @@
+<div class="portal-page">
+  <header class="portal-header">
+    <p class="portal-brand">KONTI</p>
+    <p class="portal-tagline">Consulta la trazabilidad de tu vehículo</p>
+  </header>
+
+  <main class="portal-card">
+    @if (matches(); as options) {
+      <h1 class="portal-title">Elige el taller</h1>
+      <p class="portal-lead">
+        Encontramos tu placa en más de un taller. Selecciona dónde quieres consultar.
+      </p>
+      <ul class="portal-match-list">
+        @for (m of options; track m.vehicleId) {
+          <li>
+            <button
+              type="button"
+              mat-stroked-button
+              class="portal-match-btn"
+              [disabled]="loading()"
+              (click)="selectMatch(m.businessId, m.vehicleId)"
+            >
+              <span class="portal-match-name">{{ m.businessName }}</span>
+              <span class="portal-match-meta">{{ m.plate }} · {{ m.brand }} {{ m.line }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <h1 class="portal-title">Consulta tu vehículo</h1>
+      <p class="portal-lead">Ingresa la placa y el documento del propietario (cédula o NIT).</p>
+
+      <form class="portal-form" [formGroup]="form" (ngSubmit)="submit()">
+        <label class="fleet-field-label" for="portal-plate">Placa</label>
+        <mat-form-field class="fleet-field" appearance="outline">
+          <input
+            id="portal-plate"
+            matInput
+            formControlName="plate"
+            fleetPlate
+            autocomplete="off"
+            placeholder="ABC123"
+          />
+        </mat-form-field>
+
+        <label class="fleet-field-label" for="portal-doc">Documento / NIT</label>
+        <mat-form-field class="fleet-field" appearance="outline">
+          <input
+            id="portal-doc"
+            matInput
+            formControlName="documentNumber"
+            autocomplete="off"
+            placeholder="Cédula o NIT"
+          />
+        </mat-form-field>
+
+        @if (error()) {
+          <p class="portal-error" role="alert">{{ error() }}</p>
+        }
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          class="portal-submit"
+          [disabled]="loading()"
+        >
+          @if (loading()) {
+            <mat-spinner diameter="18" />
+            <span>Consultando…</span>
+          } @else {
+            Consultar
+          }
+        </button>
+      </form>
+    }
+
+    <p class="portal-footer">
+      ¿Eres taller?
+      <a routerLink="/auth/login">Inicia sesión en KONTI</a>
+    </p>
+  </main>
+</div>

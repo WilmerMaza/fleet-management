@@ -14,6 +14,7 @@ import { MaintenanceRepository } from '../repositories/maintenance.repository';
 import { ServiceSuggestionRepository } from '../repositories/service-suggestion.repository';
 import { SaleRepository } from '../repositories/sale.repository';
 import { PlatformBusinessRepository } from '../repositories/platform-business.repository';
+import { PortalRepository } from '../repositories/portal.repository';
 
 export const AUTH_REPOSITORY = new InjectionToken<AuthRepository>('AUTH_REPOSITORY');
 export const ROLE_REPOSITORY = new InjectionToken<RoleRepository>('ROLE_REPOSITORY');
@@ -44,3 +45,4 @@ export const SALE_REPOSITORY = new InjectionToken<SaleRepository>('SALE_REPOSITO
 export const PLATFORM_BUSINESS_REPOSITORY = new InjectionToken<PlatformBusinessRepository>(
   'PLATFORM_BUSINESS_REPOSITORY',
 );
+export const PORTAL_REPOSITORY = new InjectionToken<PortalRepository>('PORTAL_REPOSITORY');

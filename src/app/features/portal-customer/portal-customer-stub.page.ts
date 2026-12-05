@@ -1,21 +1,21 @@
+/**
+ * Stub histórico de Fase 13.
+ *
+ * El portal real vive en `/portal` (login placa+documento). Esta clase se
+ * conserva solo como referencia; la ruta `/app/portal-customer` redirige.
+ */
 import { Component } from '@angular/core';
-import { PhaseStubComponent } from '../../shared/components/phase-stub.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-portal-customer-stub',
-  imports: [PhaseStubComponent],
+  imports: [RouterLink],
   template: `
-    <app-phase-stub
-      title="Portal cliente particular"
-      description="Fase 13 · MVP 2 — experiencia separada del panel de operación."
-      contractDoc="docs/api-contracts/13-portal-customer.md"
-      [checklist]="items"
-    />
+    <p>
+      El portal del cliente está en
+      <a routerLink="/portal">/portal</a>
+      (consulta por placa y documento).
+    </p>
   `,
 })
-export class PortalCustomerStubPage {
-  readonly items = [
-    'Mis vehículos / historial / mantenimientos / documentos',
-    'Scope de lectura por ownership del customer',
-  ];
-}
+export class PortalCustomerStubPage {}
