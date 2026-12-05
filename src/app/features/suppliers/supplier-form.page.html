@@ -1,0 +1,132 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+  <p class="back-link">
+    <a mat-stroked-button [routerLink]="listPath">Volver a proveedores</a>
+  </p>
+} @else {
+  <fleet-page-header [title]="title()" [description]="description()" />
+
+  <div class="card supplier-card">
+    <form class="supplier-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (serverError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+
+      <section class="form-section" aria-labelledby="supplier-section-title">
+        <header class="form-section-header">
+          <h2 id="supplier-section-title" class="form-section-title">Datos del proveedor</h2>
+          <p class="form-section-description">
+            Nombre y datos de contacto. El NIT es opcional y único por negocio.
+          </p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="supplier-name">
+                Nombre
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="supplier-name"
+                  formControlName="name"
+                  autocomplete="organization"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="supplier-nit">NIT</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input matInput id="supplier-nit" formControlName="nit" autocomplete="off" />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="supplier-contact">Nombre de contacto</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="supplier-contact"
+                  formControlName="contactName"
+                  autocomplete="name"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="supplier-phone">Teléfono</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input matInput id="supplier-phone" formControlName="phone" autocomplete="tel" />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="supplier-email">Correo</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="supplier-email"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="supplier-address">Dirección</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="supplier-address"
+                  formControlName="address"
+                  autocomplete="street-address"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="supplier-notes">Notas</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <textarea matInput id="supplier-notes" formControlName="notes" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [attr.aria-disabled]="saving() ? 'true' : null"
+          (click)="cancel()"
+        >
+          Cancelar
+        </button>
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="submit"
+          [class.is-saving]="saving()"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            {{ submitLabel() }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+}

@@ -92,9 +92,33 @@ describe('FleetConfirmDialogComponent', () => {
     expect(confirm.textContent!.trim()).toBe('Inactivar');
   });
 
-  it('danger añade .is-danger al botón de confirmar', async () => {
+  it('danger legado añade .is-danger al botón de confirmar', async () => {
     await open({ ...DATA, danger: true });
     expect(actionButtons()[1].classList.contains('is-danger')).toBe(true);
+  });
+
+  it('tone warning añade .is-warning y icono semántico', async () => {
+    await open({ ...DATA, tone: 'warning' });
+    const confirm = actionButtons()[1];
+    expect(confirm.classList.contains('is-warning')).toBe(true);
+    expect(confirm.classList.contains('is-danger')).toBe(false);
+    expect(document.querySelector('.fleet-confirm')?.getAttribute('data-tone')).toBe('warning');
+    expect(document.querySelector('.fleet-confirm-icon mat-icon')?.textContent?.trim()).toBe(
+      'warning',
+    );
+  });
+
+  it('tone danger añade .is-danger y icono error', async () => {
+    await open({ ...DATA, tone: 'danger' });
+    expect(actionButtons()[1].classList.contains('is-danger')).toBe(true);
+    expect(document.querySelector('.fleet-confirm-icon mat-icon')?.textContent?.trim()).toBe(
+      'error',
+    );
+  });
+
+  it('tone primary no muestra icono de tono', async () => {
+    await open({ ...DATA, tone: 'primary' });
+    expect(document.querySelector('.fleet-confirm-icon')).toBeNull();
   });
 
   it('Cancelar cierra con false', async () => {

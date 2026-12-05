@@ -1,0 +1,92 @@
+<fleet-page-header
+  title="Seguridad y acceso"
+  description="Administra tu contraseña y la vinculación con Google. Las operaciones sensibles exigen autenticación reciente."
+/>
+
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="reload()" />
+} @else {
+  <section class="security-section">
+    <h2>Contraseña</h2>
+    @if (googleLinked() && !hasPassword()) {
+      <p class="hint">
+        Tu cuenta solo usa Google. Establece una contraseña local antes de poder desvincular Google.
+      </p>
+    }
+    <form class="account-form" [formGroup]="passwordForm" (ngSubmit)="savePassword()">
+      @if (hasPassword()) {
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña actual</mat-label>
+          <input
+            matInput
+            type="password"
+            formControlName="currentPassword"
+            autocomplete="current-password"
+          />
+        </mat-form-field>
+      }
+      <mat-form-field appearance="outline">
+        <mat-label>{{ hasPassword() ? 'Nueva contraseña' : 'Contraseña' }}</mat-label>
+        <input matInput type="password" formControlName="password" autocomplete="new-password" />
+        <mat-hint>Mínimo 8 caracteres.</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Confirmar contraseña</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+        />
+      </mat-form-field>
+      @if (passwordForm.hasError('passwordMismatch') && passwordForm.touched) {
+        <p class="field-error" role="alert">Las contraseñas no coinciden.</p>
+      }
+      <div class="motion-actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="savingPassword()">
+          {{ hasPassword() ? 'Cambiar contraseña' : 'Establecer contraseña' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="security-section">
+    <h2>Google</h2>
+    @if (googleLinked()) {
+      <p class="status-ok">
+        Google vinculado
+        @if (googleLinkedAt(); as at) {
+          desde {{ at | date: 'mediumDate' }}
+        }
+        .
+      </p>
+      @if (hasPassword()) {
+        <form class="account-form" [formGroup]="unlinkForm" (ngSubmit)="unlinkGoogle()">
+          <mat-form-field appearance="outline">
+            <mat-label>Contraseña actual para desvincular</mat-label>
+            <input
+              matInput
+              type="password"
+              formControlName="currentPassword"
+              autocomplete="current-password"
+            />
+          </mat-form-field>
+          <div class="motion-actions">
+            <button mat-stroked-button type="submit" [disabled]="unlinkingGoogle()">
+              Desvincular Google
+            </button>
+          </div>
+        </form>
+      }
+    } @else {
+      <p class="hint">
+        Vincula Google para entrar con el mismo correo verificado de tu cuenta KONTI.
+      </p>
+      <button mat-flat-button type="button" (click)="linkGoogle()" [disabled]="linkingGoogle()">
+        Vincular Google
+      </button>
+    }
+  </section>
+}

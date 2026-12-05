@@ -21,9 +21,11 @@ import {
   ATTACHMENT_REPOSITORY,
   CUSTOMER_REPOSITORY,
   MAINTENANCE_REPOSITORY,
+  SERVICE_CATALOG_REPOSITORY,
   SERVICE_ORDER_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
+import { serviceTypeDisplayName } from './constants/vehicle-life.constants';
 import { VehicleActionsService } from './services/vehicle-actions.service';
 import { VehicleLifePage } from './vehicle-life.page';
 
@@ -166,6 +168,24 @@ describe('VehicleLifePage', () => {
         { provide: MAINTENANCE_REPOSITORY, useValue: { list: () => of([SCHEDULE]) } },
         { provide: SERVICE_ORDER_REPOSITORY, useValue: { list: () => of(orders) } },
         {
+          provide: SERVICE_CATALOG_REPOSITORY,
+          useValue: {
+            list: () =>
+              of([
+                {
+                  id: 'st-oil',
+                  businessId: BUSINESS_ID,
+                  code: 'CAMBIO_ACEITE',
+                  name: 'Cambio de aceite',
+                  category: 'MANTENIMIENTO',
+                  status: 'ACTIVE',
+                  createdAt: '2026-01-01T00:00:00Z',
+                  updatedAt: '2026-01-01T00:00:00Z',
+                },
+              ]),
+          },
+        },
+        {
           provide: ATTACHMENT_REPOSITORY,
           useValue: {
             list: (_biz: string, type: string) => of(type === 'SERVICE_ORDER' ? [ORDER_FILE] : []),
@@ -186,12 +206,29 @@ describe('VehicleLifePage', () => {
     expect(host.querySelector('h1')?.textContent).toContain('ABC123');
     expect(host.textContent).toContain('Tablero al cierre');
     expect(host.textContent).toContain('Sin evidencias adjuntas');
-    expect(host.textContent).toContain('CAMBIO_ACEITE');
+    expect(host.textContent).toContain('Cambio de aceite');
+    expect(host.textContent).not.toContain('CAMBIO_ACEITE');
     expect(host.textContent).toContain('Juan Pérez');
     expect(host.textContent).toContain('Registró');
     expect(host.textContent).toContain('Operó');
     expect(host.textContent).toContain('Adjuntó Carlos Pérez');
     expect(TestBed.inject(Title).getTitle()).toBe('ABC123 · KONTI');
+  });
+
+  it('abre identificación y mantenimientos; deja documentos colapsado', async () => {
+    await setup();
+    const page = fixture.componentInstance;
+    expect(page.identityPanelOpen()).toBe(true);
+    expect(page.maintenancePanelOpen()).toBe(true);
+    expect(page.documentsPanelOpen()).toBe(false);
+    expect(host.querySelector('mat-accordion.life-accordion')).toBeTruthy();
+    expect(host.querySelector('#life-maintenance')).toBeTruthy();
+  });
+
+  it('resuelve etiquetas de mantenimiento desde el catálogo', () => {
+    const catalog = new Map([['CAMBIO_ACEITE', 'Cambio de aceite']]);
+    expect(serviceTypeDisplayName('CAMBIO_ACEITE', catalog)).toBe('Cambio de aceite');
+    expect(serviceTypeDisplayName('REVISION_FRENOS', new Map())).toBe('Revision frenos');
   });
 
   it('filtra el historial por tipo', async () => {

@@ -1,0 +1,201 @@
+@use 'styles/spacing' as *;
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+
+.create-panel {
+  margin-bottom: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border: 1px solid $color-border-strong;
+  border-left: 3px solid $color-primary;
+  border-radius: $radius-md;
+  background: $color-surface;
+  box-shadow: $elevation-1;
+}
+
+.create-panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $color-border;
+}
+
+.create-panel-heading {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: flex-start;
+}
+
+.create-panel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.create-panel-title {
+  @include fleet-section-title;
+  margin: 0;
+}
+
+.create-panel-hint {
+  margin: $spacing-2xs 0 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.create-form {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.create-fields {
+  display: grid;
+  gap: $spacing-sm;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.form-field--wide {
+  grid-column: 1 / -1;
+}
+
+.form-alert {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+  background: color-mix(in srgb, $color-danger 12%, $color-surface);
+  color: $color-danger;
+}
+
+.form-actions {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: flex-end;
+}
+
+.form-actions .mat-mdc-unelevated-button.is-saving {
+  cursor: progress;
+  min-width: 9rem;
+}
+
+.saving-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+.cat-tree,
+.cat-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cat-node--root {
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  margin-bottom: $spacing-sm;
+}
+
+.cat-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 3.5rem;
+  padding: $spacing-xs $spacing-sm $spacing-xs $spacing-md;
+}
+
+.cat-toggle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: $color-text-secondary;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.cat-indent {
+  width: 2rem;
+  flex: 0 0 auto;
+}
+
+.cat-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-xs $spacing-sm;
+  flex: 1;
+  min-width: 12rem;
+}
+
+.cat-level {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $color-primary;
+  background: $color-primary-soft;
+  padding: 0.1rem 0.4rem;
+  border-radius: $radius-sm;
+}
+
+.cat-level--sub {
+  color: $color-text-secondary;
+  background: $color-surface-muted;
+}
+
+.cat-name {
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.cat-code {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.cat-meta {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.cat-status {
+  font-size: $font-size-sm;
+  color: $color-success;
+
+  &.is-inactive {
+    color: $color-text-secondary;
+  }
+}
+
+.cat-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto;
+
+  .mat-mdc-icon-button {
+    --mat-icon-button-state-layer-size: 2.5rem;
+    --mat-icon-button-icon-color: #{$color-text-secondary};
+  }
+}
+
+.cat-children {
+  border-top: 1px solid $color-border;
+  background: color-mix(in srgb, $color-surface-muted 60%, $color-surface);
+}
+
+.cat-node--child .cat-row {
+  padding-left: $spacing-sm;
+}
+
+.list-results {
+  margin-top: $spacing-md;
+}

@@ -28,10 +28,15 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, TitleStrategy, withRouterConfig } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { apiAuthInterceptor } from './core/http/api-auth.interceptor';
+import { apiAuthRefreshInterceptor } from './core/http/api-auth-refresh.interceptor';
+import { apiCredentialsInterceptor } from './core/http/api-credentials.interceptor';
+import { apiCsrfInterceptor } from './core/http/api-csrf.interceptor';
+import { AuthService } from './core/auth/auth.service';
 import { routes } from './app.routes';
 import { KontiTitleStrategy } from './core/navigation/konti-title.strategy';
-import { provideDataAccess } from './data-access/mocks/provide-data-access';
+import { provideDataAccess } from './data-access/provide-data-access';
 
 const APP_LOCALE = 'es-CO';
 /** `mat-ligature-font` conserva el soporte de `fontIcon` de MatIcon. */
@@ -45,11 +50,19 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideRouter(routes, withRouterConfig({ canceledNavigationResolution: 'computed' })),
     { provide: TitleStrategy, useClass: KontiTitleStrategy },
-    provideHttpClient(withInterceptors([apiAuthInterceptor])),
+    provideHttpClient(
+      withInterceptors([
+        apiCredentialsInterceptor,
+        apiCsrfInterceptor,
+        apiAuthInterceptor,
+        apiAuthRefreshInterceptor,
+      ]),
+    ),
     { provide: LOCALE_ID, useValue: APP_LOCALE },
     provideAppInitializer(() => {
       inject(MatIconRegistry).setDefaultFontSetClass(...ICON_FONT_SET_CLASSES);
     }),
+    provideAppInitializer(() => firstValueFrom(inject(AuthService).restoreSession())),
     ...provideDataAccess(),
   ],
 };

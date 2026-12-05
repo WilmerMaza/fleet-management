@@ -19,7 +19,7 @@ Response 200:
 ```json
 {
   "accessToken": "...",
-  "refreshToken": "...",
+  "csrfToken": "...",
   "user": {
     "id": "...",
     "email": "...",
@@ -32,9 +32,23 @@ Response 200:
 }
 ```
 
+Cookies (D4):
+
+- `konti_refresh` — HttpOnly, `Path=/api/v1/auth`, `SameSite=Lax`, `Secure` en producción.
+- `XSRF-TOKEN` — legible por JS (mismo Path/SameSite); el SPA lo reenvía en `X-XSRF-TOKEN`.
+
+El `refreshToken` **no** viaja en el JSON. El access sigue en body + `Authorization: Bearer`.
+
 ### POST `/auth/refresh`
 
-Body: `{ "refreshToken": "..." }` → nueva sesión.
+- Preferido (SPA): cookie `konti_refresh` + header `X-XSRF-TOKEN` (debe coincidir con cookie `XSRF-TOKEN`). Body vacío.
+- Fallback (tests/curl): `{ "refreshToken": "..." }` sin CSRF.
+
+Respuesta: misma forma pública que login (access + `csrfToken`, sin refresh en JSON) y rota ambas cookies.
+
+### POST `/auth/logout`
+
+Cookie o body como refresh; CSRF obligatorio si usa cookie. Revoca la familia y limpia cookies (204).
 
 ### POST `/auth/forgot-password`
 
@@ -42,31 +56,37 @@ Body: `{ "email": "..." }` → 202 Accepted (no revela existencia).
 
 ### GET `/businesses/{businessId}/users`
 
-Lista usuarios del negocio. Roles: ADMIN.
+Lista miembros del negocio. Permiso: `users.read`.
 
 ### GET `/businesses/{businessId}/users/{userId}`
 
-Detalle del usuario (sin contraseña). Roles: `users.admin`.
-
-### POST `/businesses/{businessId}/users`
-
-Crear usuario y asignar `roleCodes`.
-
-```json
-{
-  "email": "ana@fleet.local",
-  "fullName": "Ana Pérez",
-  "phone": "3001112233",
-  "roleCodes": ["OPERATOR"],
-  "password": "***"
-}
-```
-
-La respuesta no incluye la contraseña. Mock: mínimo 8 caracteres; correo único por negocio.
+Detalle del miembro (sin contraseña). Permiso: `users.admin`.
 
 ### PATCH `/businesses/{businessId}/users/{userId}`
 
-Actualizar estado, roles, datos y, si viene, contraseña. No se puede dejar el negocio sin un `ADMIN` activo.
+Actualizar roles / estado de membresía. No se puede dejar el negocio sin un `ADMIN` activo.
+
+### GET `/businesses/{businessId}/users/invitations`
+
+Invitaciones del negocio (`PENDING` | `ACCEPTED` | `EXPIRED` | `REVOKED`). Permiso: `users.read`.
+
+### POST `/businesses/{businessId}/users/invitations`
+
+Invitar miembro por correo (sin crear usuario hasta aceptar).
+
+```json
+{ "email": "ana@taller.com", "roleCode": "OPERATOR" }
+```
+
+Respuesta: `{ invitationId, email, roleCode, expiresAt, emailSent, emailDeliveryId }` (sin token).
+
+### POST `/businesses/{businessId}/users/invitations/{invitationId}/resend`
+
+Reenvía el correo de una invitación `PENDING`. Rota el token solo si el envío OK.
+
+### POST `/businesses/{businessId}/users/invitations/{invitationId}/revoke`
+
+Cancela una invitación `PENDING` para poder invitar de nuevo el mismo correo.
 
 ## Roles iniciales
 

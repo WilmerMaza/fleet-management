@@ -1,0 +1,41 @@
+---
+description: Estándar de diálogos KONTI — shell, tokens, tonos y anti-regresión de footer
+globs:
+  - src/app/shared/dialogs/**
+  - src/styles/_dialogs.scss
+  - src/styles.scss
+  - src/app/features/**/order-complete-dialog/**
+  - design-system/components/DIALOGS.md
+alwaysApply: false
+---
+
+# Diálogos Fleet (KONTI)
+
+Contrato: `design-system/components/DIALOGS.md`. Tokens: `src/styles/_dialogs.scss`.
+
+## Obligatorio
+
+1. Abrir confirmación / resultado solo vía `FleetDialogService` (`confirm` | `result`).
+2. Panel class: `fleet-confirm-dialog-panel` | `fleet-result-dialog-panel` | `fleet-complete-dialog-panel`.
+3. Anatomía: surface → header (título + descripción) → content opcional → footer (acciones).
+4. Patrones: Success/Info → `result` (centrado, sin hairline). Warning/Danger → `confirm` (icono + hairline + CTA tone). Primary confirm sin icono.
+5. CTA semántico confirm: `tone: 'primary' | 'warning' | 'danger'`. Result: `success | info | danger`. `danger?: boolean` en confirm es legado.
+6. Padding del footer: **solo** tokens `$dialog-pad-y-footer` / `$dialog-pad-x` restaurados en `styles.scss` con selector `:has(...) .fleet-*-actions`. No pelear el reset MDC solo desde SCSS encapsulado.
+
+## Prohibido
+
+- Botones pegados al borde del surface (padding footer computed = 0).
+- `position: absolute` / `fixed` para el footer.
+- Altura fija del diálogo que provoque desbordamiento.
+- Estilos de diálogo ad-hoc por feature cuando exista el shell compartido.
+- Abrir `MatDialog` sin panel class KONTI para confirm/result.
+
+## Responsive
+
+- Ancho: `min($dialog-width-sm|md, 100vw - 2rem)`.
+- `< 640`: acciones confirm/complete en columna full-width (`column-reverse`).
+
+## Feedback
+
+- Post-mutación en formulario: `dialogs.result` (no solo toast + navigate).
+- Destructiva / descarte: `tone: 'danger'`. Inactivar/suspender: `tone: 'warning'`.

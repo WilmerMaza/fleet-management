@@ -22,7 +22,9 @@
  * Vehículos: tubería con `switchMap` (descarta páginas obsoletas) y barra de
  * recarga con `aria-busy` (AU-V4); anchos mínimos para que la tabla haga
  * scroll en móvil en lugar de truncar la placa (AU-V1); la placa es la única
- * vía a la hoja de vida, sin columna de acciones duplicada (AU-V2).
+ * vía a la hoja de vida, sin columna de acciones duplicada (AU-V2). Con
+ * `VehiclesWrite`, CTA "Agregar vehículo" en cabecera y vacío →
+ * `/app/vehicles/new?customerId=` (cliente precargado).
  *
  * El nombre del cliente sustituye a "Cliente" en los breadcrumbs y en
  * `document.title` (`{nombre} · KONTI`). Si la carga falla, el rastro dice
@@ -37,7 +39,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -45,7 +47,12 @@ import { Observable, of, Subject } from 'rxjs';
 import { catchError, finalize, map, switchMap, tap } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
-import { customerEditPath, vehicleLifePath } from '../../core/navigation/routes';
+import {
+  APP_ROUTES,
+  customerEditPath,
+  vehicleLifePath,
+  vehicleNewPath,
+} from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import { Customer, customerDisplayName, Paginated, Vehicle } from '../../data-access/models';
@@ -114,6 +121,7 @@ const CUSTOMER_VEHICLES_LOAD_ERROR = 'No se pudieron cargar los vehículos del c
 })
 export class CustomerDetailPage {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   private readonly customers = inject(CUSTOMER_REPOSITORY);
   private readonly vehiclesRepo = inject(VEHICLE_REPOSITORY);
@@ -126,6 +134,7 @@ export class CustomerDetailPage {
   private customerId = '';
 
   readonly dateTimeFormat = FLEET_DATE_TIME_FORMAT;
+  readonly vehiclesNewPath = APP_ROUTES.vehiclesNew;
 
   readonly customer = signal<Customer | null>(null);
   readonly loading = signal(true);
@@ -137,6 +146,7 @@ export class CustomerDetailPage {
   readonly vehiclesError = signal<string | null>(null);
 
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.CustomersWrite));
+  readonly canWriteVehicles = computed(() => this.permissions.can(FleetPermission.VehiclesWrite));
   readonly canViewVehicles = computed(() => this.permissions.can(FleetPermission.NavVehicles));
 
   readonly title = computed(() => {
@@ -299,6 +309,14 @@ export class CustomerDetailPage {
 
   retryVehicles(): void {
     this.vehicleRequests.next(this.vehicles()?.page ?? 1);
+  }
+
+  /** CTA del vacío: misma ruta que el botón de cabecera (`?customerId=`). */
+  goNewVehicle(): void {
+    const id = this.customer()?.id;
+    if (id) {
+      void this.router.navigateByUrl(vehicleNewPath(id));
+    }
   }
 
   private onCustomerLoaded(customer: Customer | null): void {

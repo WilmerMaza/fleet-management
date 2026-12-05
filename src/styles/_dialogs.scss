@@ -1,0 +1,85 @@
+/**
+ * Tokens y mixins del shell de diálogos KONTI.
+ *
+ * Contrato: `design-system/components/DIALOGS.md`.
+ * El CSS global del panel (shape, reset MDC, padding de footer) vive en
+ * `styles.scss` para no duplicarse en estilos encapsulados de componentes.
+ * Aquí solo variables y mixins reutilizables por confirm / result / complete.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+@use 'styles/typography' as *;
+@use 'styles/breakpoints' as bp;
+
+/// Confirm / result
+$dialog-width-sm: 24rem;
+/// Formulario corto (order-complete)
+$dialog-width-md: 32rem;
+$dialog-width-max: calc(100vw - 2rem);
+
+$dialog-radius: $radius-lg;
+$dialog-elevation: $elevation-2;
+$dialog-border: 1px solid $color-border;
+
+$dialog-pad-x: $spacing-xl; // 24
+$dialog-pad-y-header-top: $spacing-xl; // 24
+/// Espacio copy → hairline (confirm). 16 evita pie “pesado” en mensajes cortos.
+$dialog-pad-y-header-bottom: $spacing-md; // 16
+/// Vertical del footer — nunca 0 (el reset MDC no debe ganar)
+$dialog-pad-y-footer: $spacing-lg; // 20
+
+/// Título ↔ descripción (ritmo legible; antes 8 dejaba el bloque aplastado)
+$dialog-gap-header: $spacing-sm; // 12
+$dialog-gap-actions: $spacing-sm; // 12
+
+/// Icono semántico en confirm warning/danger
+$dialog-confirm-icon-size: 2.5rem;
+
+$dialog-title-size: $font-size-lg;
+$dialog-body-size: $font-size-sm;
+$dialog-content-max-h: min(60vh, 28rem);
+
+/// Mobile: acciones en columna full-width
+$dialog-mobile-max: bp.$bp-tablet; // < 640
+
+@mixin dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $dialog-gap-actions;
+  margin: 0;
+  padding: $dialog-pad-y-footer $dialog-pad-x;
+  min-height: 0;
+  border-top: 1px solid $color-border;
+  background: $color-surface;
+}
+
+@mixin dialog-actions-end {
+  @include dialog-actions;
+  justify-content: flex-end;
+}
+
+@mixin dialog-actions-center {
+  @include dialog-actions;
+  justify-content: center;
+}
+
+/// Result (Success / Info / Danger feedback): sin hairline — no es decisión sí/no.
+@mixin dialog-actions-result {
+  @include dialog-actions-center;
+  border-top: none;
+}
+
+@mixin dialog-actions-mobile-stack {
+  @include bp.down($dialog-mobile-max) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    .mat-mdc-button-base,
+    button {
+      width: 100%;
+    }
+  }
+}

@@ -6,7 +6,7 @@
  *
  * Relacionados: FLEETS_SPEC.md, docs/api-contracts/04-fleets.md.
  */
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -26,11 +26,24 @@ import { AuthService } from '../../core/auth/auth.service';
 import { APP_ROUTES, fleetDetailPath, fleetEditPath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
-import { FLEET_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
-import { Fleet, FleetListSortBy, ListSortDir, Paginated } from '../../data-access/models';
+import {
+  CUSTOMER_REPOSITORY,
+  FLEET_REPOSITORY,
+} from '../../data-access/tokens/repositories.tokens';
+import {
+  customerDisplayName,
+  Fleet,
+  FleetListSortBy,
+  ListSortDir,
+  Paginated,
+} from '../../data-access/models';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
-import { FleetFilterValues } from '../../shared/filters/fleet-filters.models';
+import {
+  FleetFilterControl,
+  FleetFilterOption,
+  FleetFilterValues,
+} from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
@@ -42,6 +55,7 @@ import {
 import { FleetTableComponent } from '../../shared/table/fleet-table';
 import {
   FLEET_FILTER_CONTROLS,
+  FLEET_FILTER_KEYS,
   FLEET_LIST_DEFAULT_PAGE_SIZE,
   FLEET_LIST_LOAD_ERROR,
   FLEET_LIST_PAGE_SIZES,
@@ -87,17 +101,18 @@ import {
 export class FleetsPage {
   private readonly auth = inject(AuthService);
   private readonly fleetsRepo = inject(FLEET_REPOSITORY);
+  private readonly customersRepo = inject(CUSTOMER_REPOSITORY);
   private readonly permissions = inject(PermissionService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly listState = inject(FleetListStateService);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly listRequests = new Subject<FleetListRequest>();
   private lastQuery: FleetListQuery = { page: 1, pageSize: FLEET_LIST_DEFAULT_PAGE_SIZE };
 
   readonly description = FLEET_PAGE_DESCRIPTION;
   readonly skeletonRows = FLEET_LIST_SKELETON_ROWS;
   readonly pageSizeOptions = FLEET_LIST_PAGE_SIZES;
-  readonly filterControls = FLEET_FILTER_CONTROLS;
   readonly columns = FLEET_TABLE_COLUMNS;
   readonly newFleetPath = APP_ROUTES.fleetsNew;
 
@@ -106,6 +121,7 @@ export class FleetsPage {
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
   readonly filterValues = signal<FleetFilterValues>(fleetListFilterValues({}));
+  readonly customerOptions = signal<FleetFilterOption[]>([]);
   readonly activeQuery = signal<FleetListQuery>({
     page: 1,
     pageSize: FLEET_LIST_DEFAULT_PAGE_SIZE,
@@ -114,6 +130,13 @@ export class FleetsPage {
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.FleetsWrite));
   readonly actions = computed(() => (this.canWrite() ? FLEET_WRITE_ACTIONS : FLEET_READ_ACTIONS));
   readonly filtersActive = computed(() => hasFleetListFilters(this.appliedQuery()));
+  readonly filterControls = computed((): FleetFilterControl[] =>
+    FLEET_FILTER_CONTROLS.map((ctrl) =>
+      ctrl.key === FLEET_FILTER_KEYS.customerId
+        ? { ...ctrl, options: this.customerOptions() }
+        : ctrl,
+    ),
+  );
   readonly items = computed(() => this.result()?.items ?? []);
   readonly isEmpty = computed(() => this.result()?.items.length === 0);
   readonly reloading = computed(() => this.loading() && this.result() !== null);
@@ -132,6 +155,20 @@ export class FleetsPage {
   });
 
   constructor() {
+    this.customersRepo
+      .list(this.auth.businessId(), { page: 1, pageSize: 100, status: 'ACTIVE' })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (page) =>
+          this.customerOptions.set(
+            page.items
+              .filter((c) => c.type === 'COMPANY')
+              .map((c) => ({ value: c.id, label: customerDisplayName(c) }))
+              .sort((a, b) => a.label.localeCompare(b.label, 'es')),
+          ),
+        error: () => this.customerOptions.set([]),
+      });
+
     const initialQuery = fleetListQueryFromParams(this.route.snapshot.queryParamMap);
     this.filterValues.set(fleetListFilterValues(initialQuery));
     const initial: FleetListRequest = { query: initialQuery, debounce: false, force: false };

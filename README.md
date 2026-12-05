@@ -8,7 +8,7 @@ Plataforma de gestión y trazabilidad vehicular (Angular 22).
 - Angular 22 (standalone + lazy routes)
 - **Angular Material + CDK** (infraestructura UI)
 - **KONTI Design System** (identidad: Verde Petrol `#0F5B5B` + Acento `#19C3B1`)
-- Capa `data-access` con repositories + **mocks** (`environment.useMocks = true`)
+- Capa `data-access` con repositories → **HTTP** (`environment.useHttpBackend = true`) hacia Nest/PostgreSQL
 - Permisos + navegación canónica
 - Contratos backend en `docs/api-contracts/` · plan de API: [`docs/backend/PLAN.md`](docs/backend/PLAN.md)
 - **API Nest** en [`WilmerMaza/back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management) (carpeta local `../back-fleet-management`)
@@ -55,29 +55,38 @@ Husky corre en cada commit: ESLint + Prettier (staged) y actualiza el code-map.
 
 Abrir `http://localhost:4200`
 
-### Credenciales demo (multi-tenant)
+### Backend local (obligatorio)
 
-| Correo                 | Negocio               | Notas                                 |
-| ---------------------- | --------------------- | ------------------------------------- |
-| `admin@fleet.local`    | Taller Demo Fleet     | Admin de un solo tenant               |
-| `admin@norte.local`    | Lubricantes del Norte | Segundo tenant, datos propios         |
-| `operador@fleet.local` | Selector al entrar    | Misma persona en **los dos** negocios |
+El front ya no usa mocks en memoria. Arranca el API Nest contra PostgreSQL:
 
-Password de todos: `demo123`. El tenant no es el módulo Clientes: es la empresa que usa KONTI. Contrato: [`docs/api-contracts/00-multitenancy.md`](docs/api-contracts/00-multitenancy.md).
+```bash
+cd ../back-fleet-management
+npm run start:dev   # http://localhost:3000/api/v1
+```
 
-## Flujo MVP 1 demostrable
+`environment.apiBaseUrl` apunta a `http://localhost:3000/api/v1`.
+
+### Acceso de trabajo (DB real)
+
+| Correo                 | Negocio  | Rol   |
+| ---------------------- | -------- | ----- |
+| `aleja13258@gmail.com` | postobom | ADMIN |
+
+Password: `demo123*`. El tenant es la empresa (`Business`), no el módulo Clientes. Contrato: [`docs/api-contracts/00-multitenancy.md`](docs/api-contracts/00-multitenancy.md).
+
+## Flujo MVP 1
 
 1. Login
 2. Clientes / Vehículos
-3. **Órdenes → Nueva orden** (wizard cambio de aceite)
-4. Completar → inventario, evidencias, mantenimiento, hoja de vida
+3. **Órdenes → Nueva orden** (wizard)
+4. Completar → inventario / evidencias / mantenimiento (según endpoints disponibles)
 
 ## Estructura
 
 ```text
 src/app/
   core/           auth, guards, layout, permissions, navigation
-  data-access/    models, repositories, mocks
+  data-access/    models, repositories, http
   features/       módulos de dominio
   shared/         table, filters, skeleton, states, dialogs, forms
 src/styles/       design tokens SCSS (KONTI)
@@ -85,10 +94,3 @@ design-system/    MASTER, DESIGN, manual KONTI, assets/, screens/
 docs/
 .cursor/rules/    reglas IA
 ```
-
-## Conectar backend real
-
-1. Implementar API según `docs/api-contracts/`
-2. Crear `*HttpRepository` por dominio
-3. Cambiar providers en `provide-data-access.ts`
-4. `environment.useMocks = false` y `apiBaseUrl`

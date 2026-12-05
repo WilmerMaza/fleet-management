@@ -5,11 +5,14 @@
  * y el cliente viven en esta pantalla porque el filtro compartido no tiene
  * fechas.
  */
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../core/auth/auth.service';
 import { APP_ROUTES, saleDetailPath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
@@ -22,6 +25,10 @@ import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-s
 import { FleetFilterValues } from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
 import { formatMoney } from '../../shared/format/catalog-price';
+import {
+  FleetSearchSelectComponent,
+  FleetSearchSelectOption,
+} from '../../shared/forms/fleet-search-select';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import {
@@ -31,6 +38,7 @@ import {
 } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
 import { millisToDecimal } from '../../data-access/sales/sale-money';
+import { saleActorFromUser } from './utils/sale-actor';
 
 @Component({
   selector: 'app-sales-page',
@@ -38,10 +46,14 @@ import { millisToDecimal } from '../../data-access/sales/sale-money';
     FormsModule,
     RouterLink,
     MatButtonModule,
+    MatFormFieldModule,
     MatIconModule,
+    MatInputModule,
+    MatProgressBarModule,
     FleetBadgeComponent,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
+    FleetSearchSelectComponent,
     FleetTableComponent,
     FleetSkeletonComponent,
     FleetEmptyStateComponent,
@@ -60,9 +72,12 @@ export class SalesPage implements OnInit {
   readonly newPath = APP_ROUTES.salesNew;
   readonly canCreate = this.permissions.can(FleetPermission.SalesCreate);
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly items = signal<Sale[]>([]);
   readonly total = signal(0);
+  /** Recarga con datos previos: barra, no skeleton (evita flash al filtrar). */
+  readonly reloading = computed(() => this.loading() && this.loaded());
   readonly customers = signal<Customer[]>([]);
   readonly pageIndex = signal(0);
   readonly pageSize = signal(25);
@@ -144,6 +159,13 @@ export class SalesPage implements OnInit {
   ];
 
   readonly customerName = customerDisplayName;
+  readonly customerFilterOptions = computed<FleetSearchSelectOption[]>(() => [
+    { value: '', label: 'Todos' },
+    ...this.customers().map((customer) => ({
+      value: customer.id,
+      label: customerDisplayName(customer),
+    })),
+  ]);
 
   ngOnInit(): void {
     this.customersRepo.list(this.auth.businessId(), { pageSize: 100 }).subscribe({
@@ -229,12 +251,13 @@ export class SalesPage implements OnInit {
           sortBy: this.sortBy() as 'openedAt' | 'saleNumber' | 'totalMinor' | 'status',
           sortDir: this.sortDir(),
         },
-        { actorUserId: this.auth.requireUser().id },
+        saleActorFromUser(this.auth.requireUser()),
       )
       .subscribe({
         next: (page) => {
           this.items.set(page.items);
           this.total.set(page.total);
+          this.loaded.set(true);
           this.loading.set(false);
         },
         error: (error: Error) => {

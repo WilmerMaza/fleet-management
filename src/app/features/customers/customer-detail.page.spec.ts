@@ -162,6 +162,17 @@ describe('CustomerDetailPage', () => {
     expect(host.querySelector('fleet-table')).toBeNull();
   });
 
+  it('con VehiclesWrite muestra CTA Agregar vehículo hacia el alta con customerId', async () => {
+    await createPage();
+
+    const cta = [...host.querySelectorAll<HTMLAnchorElement>('a')].find((a) =>
+      a.textContent?.includes('Agregar vehículo'),
+    );
+    expect(cta).toBeDefined();
+    expect(cta!.getAttribute('href')).toContain('/app/vehicles/new');
+    expect(cta!.getAttribute('href')).toContain('customerId=cust-1');
+  });
+
   it('con vehículos pinta la placa', async () => {
     await createPage({
       vehicles: { items: [VEHICLE], total: 1, page: 1, pageSize: 20 },

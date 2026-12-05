@@ -9,13 +9,17 @@
 import { formatDate } from '@angular/common';
 import { Component, computed, inject, LOCALE_ID, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { catchError, of } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { vehicleLifePath } from '../../core/navigation/routes';
 import {
   MAINTENANCE_REPOSITORY,
+  SERVICE_CATALOG_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
 import { MaintenanceSchedule, Vehicle } from '../../data-access/models';
+import { serviceTypeDisplayName } from '../../shared/catalog/service-type-display-name';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import {
@@ -38,6 +42,7 @@ import {
 @Component({
   selector: 'app-maintenance-page',
   imports: [
+    MatProgressBarModule,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
@@ -52,14 +57,18 @@ export class MaintenancePage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly maintenance = inject(MAINTENANCE_REPOSITORY);
   private readonly vehicles = inject(VEHICLE_REPOSITORY);
+  private readonly catalog = inject(SERVICE_CATALOG_REPOSITORY);
   private readonly router = inject(Router);
   private readonly locale = inject(LOCALE_ID);
 
   readonly items = signal<MaintenanceSchedule[]>([]);
   readonly vehicleMap = signal<Record<string, Vehicle>>({});
+  readonly serviceTypeNames = signal<ReadonlyMap<string, string>>(new Map());
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly filterValues = signal<FleetFilterValues>({ search: '', status: '' });
+  readonly reloading = computed(() => this.loading() && this.loaded());
 
   readonly filtersActive = computed(() => hasActiveFilters(this.filterValues()));
   readonly filteredItems = computed(() => {
@@ -67,11 +76,12 @@ export class MaintenancePage implements OnInit {
     let list = this.items();
     const q = (f['search'] || '').toLowerCase();
     if (q) {
-      list = list.filter(
-        (m) =>
-          this.plate(m.vehicleId).toLowerCase().includes(q) ||
-          m.serviceTypeCode.toLowerCase().includes(q),
-      );
+      list = list.filter((m) => {
+        const plate = this.plate(m.vehicleId).toLowerCase();
+        const code = m.serviceTypeCode.toLowerCase();
+        const label = this.serviceLabel(m.serviceTypeCode).toLowerCase();
+        return plate.includes(q) || code.includes(q) || label.includes(q);
+      });
     }
     if (f['status']) {
       list = list.filter((m) => m.status === f['status']);
@@ -121,7 +131,7 @@ export class MaintenancePage implements OnInit {
     {
       key: 'service',
       header: 'Servicio',
-      value: (m) => m.serviceTypeCode,
+      value: (m) => this.serviceLabel(m.serviceTypeCode),
     },
     {
       key: 'rule',
@@ -162,6 +172,12 @@ export class MaintenancePage implements OnInit {
       }
       this.vehicleMap.set(map);
     });
+    this.catalog
+      .list(businessId)
+      .pipe(catchError(() => of([])))
+      .subscribe((types) => {
+        this.serviceTypeNames.set(new Map(types.map((t) => [t.code, t.name])));
+      });
     this.reload();
   }
 
@@ -175,6 +191,7 @@ export class MaintenancePage implements OnInit {
     this.maintenance.evaluate(this.auth.businessId()).subscribe({
       next: (items) => {
         this.items.set(items);
+        this.loaded.set(true);
         this.loading.set(false);
       },
       error: (err: Error) => {
@@ -186,6 +203,11 @@ export class MaintenancePage implements OnInit {
 
   plate(vehicleId: string): string {
     return this.vehicleMap()[vehicleId]?.plate || vehicleId;
+  }
+
+  /** Nombre de catálogo (fallback humanizado) — MA-C1. */
+  serviceLabel(code: string): string {
+    return serviceTypeDisplayName(code, this.serviceTypeNames());
   }
 
   onAction(event: {

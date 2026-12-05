@@ -5,6 +5,28 @@
 @use 'styles/motion' as *;
 @use 'styles/breakpoints' as bp;
 
+.checkbox.schedule-check {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  input {
+    width: auto;
+    accent-color: $color-accent;
+  }
+}
+
+.schedule-hint {
+  margin: $spacing-2xs 0 0;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
+}
+
 .wizard-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -66,64 +88,294 @@
   color: $color-primary;
 }
 
-.wizard-tip {
-  margin-bottom: $spacing-md;
-}
-
-.wizard-tip .empty {
-  margin: $spacing-2xs 0 0;
-}
-
 .span-full {
   grid-column: 1 / -1;
 }
 
-.confirm-summary {
-  margin: $spacing-md 0 0;
-  padding-left: 1.25rem;
+.confirm-panel {
+  display: grid;
+  gap: $spacing-lg;
+  margin-top: $spacing-sm;
+}
+
+.confirm-context {
+  display: grid;
+  gap: $spacing-md $spacing-lg;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.confirm-item,
+.confirm-notes {
+  display: grid;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.confirm-label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.confirm-value {
+  margin: 0;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.confirm-section-title {
+  @include fleet-section-title;
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  margin: 0 0 $spacing-sm;
+  color: $color-text-primary;
+}
+
+.confirm-count {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}
+
+.confirm-services {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.confirm-service {
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+}
+
+.confirm-service-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.confirm-service-index {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: $radius-pill;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+}
+
+.confirm-service-title {
+  margin: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.confirm-products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   gap: $spacing-2xs;
 }
 
-.confirm-summary ul {
-  margin: $spacing-2xs 0 0;
-}
-
-.service-picks {
-  list-style: none;
-  margin: 0 0 $spacing-md;
-  padding: 0;
-  display: grid;
-  gap: $spacing-xs;
-}
-
-.service-picks li {
+.confirm-products li {
   display: flex;
-  gap: $spacing-sm;
-  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $spacing-2xs $spacing-md;
+  padding: $spacing-2xs 0;
+  border-top: 1px solid $color-border;
+  font-size: $font-size-sm;
 }
 
-.service-pick {
-  flex: 1;
-  min-height: 2.5rem;
-  padding: 0 $spacing-sm;
+.confirm-product-name {
+  color: $color-text-primary;
+  min-width: 0;
+}
+
+.confirm-product-meta {
+  color: $color-text-secondary;
+  white-space: nowrap;
+}
+
+.confirm-empty {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.confirm-footer {
+  display: grid;
+  gap: $spacing-md $spacing-lg;
+  margin: 0;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  dt {
+    margin: 0 0 $spacing-2xs;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}
+
+.confirm-footer-note {
+  font-weight: $font-weight-regular;
+  color: $color-text-secondary;
+}
+
+.step-lead {
+  margin: 0 0 $spacing-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.add-service {
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid $color-border;
+}
+
+.add-service-grid {
+  align-items: end;
+}
+
+.add-service-actions,
+.product-add-actions {
+  display: flex;
+  align-items: end;
+  padding-bottom: 0.15rem;
+}
+
+.service-list {
+  display: grid;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.service-block {
+  padding: $spacing-md;
   border: 1px solid $color-border;
   border-radius: $radius-md;
-  background: $color-surface;
-  text-align: left;
-  cursor: pointer;
+  background: $color-surface-muted;
 }
 
-.service-pick.is-active {
+.service-block.is-active {
   border-color: $color-primary;
   box-shadow: inset 0 0 0 1px $color-primary;
+  background: $color-surface;
 }
 
-.linkish {
+.service-block-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.service-block-select {
+  display: flex;
+  flex: 1;
+  min-width: 12rem;
+  align-items: center;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: $color-primary;
+  text-align: left;
   cursor: pointer;
+  color: inherit;
+}
+
+.service-block-index {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: $radius-pill;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+}
+
+.service-block.is-active .service-block-index {
+  background: $color-primary;
+  border-color: $color-primary;
+  color: $color-text-on-primary;
+}
+
+.service-block-copy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.service-block-title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.service-block-meta {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.service-block-body {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.service-hint {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.product-add-grid {
+  padding-top: $spacing-xs;
+  border-top: 1px solid $color-border;
+}
+
+.service-focus-cta {
+  justify-self: start;
+}
+
+.estimate-note {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+/* Pie del wizard: secundaria + primaria al final (playbook §1 / formularios KONTI). */
+form.card > .form-actions {
+  justify-content: flex-end;
 }
 
 @include bp.down(bp.$bp-desktop) {

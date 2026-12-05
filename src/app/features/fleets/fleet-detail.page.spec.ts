@@ -170,39 +170,50 @@ describe('FleetDetailPage', () => {
   });
 
   it('asignación exitosa refresca conteos y limpia el selector', async () => {
-    await createPage();
-    const select = host.querySelector<HTMLSelectElement>('#fleet-assign-vehicle')!;
-    expect(select.textContent).toContain('RST654');
-    expect(select.textContent).not.toContain('XYZ456');
-    select.value = 'veh-9';
-    select.dispatchEvent(new Event('change'));
+    await createPage({
+      eligible: {
+        items: [
+          vehicle('veh-1', 'XYZ456'),
+          vehicle('veh-8', 'OTR111', { fleetId: 'fleet-other' }),
+          vehicle('veh-9', 'RST654', { fleetId: null }),
+        ],
+        total: 3,
+        page: 1,
+        pageSize: 100,
+      },
+    });
+    const page = fixture.componentInstance;
+    expect(host.querySelector('fleet-search-select')).not.toBeNull();
+    expect(page.assignSelectOptions().some((o) => o.label.includes('RST654'))).toBe(true);
+    expect(page.assignSelectOptions().some((o) => o.label.includes('XYZ456'))).toBe(false);
+    expect(page.assignSelectOptions().some((o) => o.label.includes('OTR111'))).toBe(false);
+    expect(page.assignSelectOptions().some((o) => o.label.includes('otra flota'))).toBe(false);
+    page.assignForm.controls.vehicleId.setValue('veh-9');
     fixture.detectChanges();
     buttonByText('Asignar')!.click();
     fixture.detectChanges();
     await fixture.whenStable();
     expect(assign).toHaveBeenCalledWith('fleet-1', 'veh-9');
     expect(getSummary).toHaveBeenCalledTimes(2);
-    expect(select.value).toBe('');
+    expect(page.assignForm.controls.vehicleId.value).toBe('');
   });
 
   it('asignación fallida conserva la selección', async () => {
     await createPage({ failAssign: true });
-    const select = host.querySelector<HTMLSelectElement>('#fleet-assign-vehicle')!;
-    select.value = 'veh-9';
-    select.dispatchEvent(new Event('change'));
+    const page = fixture.componentInstance;
+    page.assignForm.controls.vehicleId.setValue('veh-9');
     fixture.detectChanges();
     buttonByText('Asignar')!.click();
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(select.value).toBe('veh-9');
+    expect(page.assignForm.controls.vehicleId.value).toBe('veh-9');
   });
 
   it('no envía dos asignaciones a la vez', async () => {
     await createPage();
+    const page = fixture.componentInstance;
     assign.mockReturnValue(new Observable(() => undefined));
-    const select = host.querySelector<HTMLSelectElement>('#fleet-assign-vehicle')!;
-    select.value = 'veh-9';
-    select.dispatchEvent(new Event('change'));
+    page.assignForm.controls.vehicleId.setValue('veh-9');
     fixture.detectChanges();
     buttonByText('Asignar')!.click();
     fixture.detectChanges();
@@ -220,7 +231,7 @@ describe('FleetDetailPage', () => {
 
   it('sin escritura no hay asignar ni quitar', async () => {
     await createPage({ canWrite: false });
-    expect(host.querySelector('#fleet-assign-vehicle')).toBeNull();
+    expect(host.querySelector('fleet-search-select')).toBeNull();
     expect(buttonByText('Quitar de la flota')).toBeUndefined();
     expect(buttonByText('Editar')).toBeUndefined();
   });

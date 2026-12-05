@@ -1,0 +1,130 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+} @else if (business(); as b) {
+  <fleet-page-header [title]="b.name" description="Detalle de empresa en la plataforma KONTI.">
+    <fleet-badge fleetHeaderMeta [label]="statusLabel()" [tone]="statusTone()" />
+    <a mat-stroked-button [routerLink]="listPath">Volver</a>
+    @if (canWrite()) {
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="statusPending()"
+        [attr.aria-busy]="statusPending() ? 'true' : null"
+        (click)="toggleStatus()"
+      >
+        {{ statusActionLabel() }}
+      </button>
+    }
+  </fleet-page-header>
+
+  <section class="card detail-card" aria-label="Datos de la empresa">
+    <dl class="detail-list">
+      <div class="detail-item">
+        <dt>Razón social</dt>
+        <dd>{{ b.legalName || '—' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>NIT</dt>
+        <dd>{{ b.taxId || '—' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Correo</dt>
+        <dd>{{ b.email || '—' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Teléfono</dt>
+        <dd>{{ b.phone || '—' }}</dd>
+      </div>
+      <div class="detail-item detail-item-wide">
+        <dt>Dirección</dt>
+        <dd>{{ b.address || '—' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Miembros</dt>
+        <dd>{{ b.memberCount }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Invitaciones pendientes</dt>
+        <dd>{{ b.pendingInvitationCount }}</dd>
+      </div>
+    </dl>
+    <footer class="detail-record">
+      <span>
+        Creada
+        <time [attr.datetime]="b.createdAt">{{ b.createdAt | date: 'medium' }}</time>
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>
+        Actualizada
+        <time [attr.datetime]="b.updatedAt">{{ b.updatedAt | date: 'medium' }}</time>
+      </span>
+    </footer>
+  </section>
+
+  <section class="section" aria-labelledby="members-title">
+    <h2 id="members-title">Usuarios</h2>
+    @if (members().length === 0) {
+      <fleet-empty-state
+        title="Sin miembros"
+        description="Nadie ha aceptado una invitación todavía."
+      />
+    } @else {
+      <fleet-table
+        [columns]="memberColumns"
+        [data]="members()"
+        [total]="members().length"
+        [pageSize]="members().length || 10"
+        [pageIndex]="0"
+        [showPaginator]="false"
+        [hidePageSize]="true"
+        [rowLabel]="memberRowLabel"
+      />
+    }
+  </section>
+
+  <section class="section" aria-labelledby="invites-title">
+    <div class="section-head">
+      <h2 id="invites-title">Invitaciones</h2>
+    </div>
+
+    @if (canWrite()) {
+      <form class="card invite-form" [formGroup]="inviteForm" (ngSubmit)="sendInvite()">
+        <div class="field">
+          <label for="invite-email">Correo</label>
+          <input id="invite-email" type="email" formControlName="email" />
+        </div>
+        <div class="field">
+          <label for="invite-role">Rol</label>
+          <select id="invite-role" formControlName="roleCode">
+            @for (role of roleOptions; track role) {
+              <option [value]="role">{{ role }}</option>
+            }
+          </select>
+        </div>
+        <button mat-flat-button type="submit" [disabled]="invitePending()">
+          {{ invitePending() ? 'Enviando…' : 'Enviar invitación' }}
+        </button>
+      </form>
+    }
+
+    @if (invitations().length === 0) {
+      <fleet-empty-state
+        title="Sin invitaciones"
+        description="Envía una invitación por correo para dar acceso a un usuario."
+      />
+    } @else {
+      <fleet-table
+        [columns]="invitationColumns"
+        [data]="invitations()"
+        [total]="invitations().length"
+        [pageSize]="invitations().length || 10"
+        [pageIndex]="0"
+        [showPaginator]="false"
+        [hidePageSize]="true"
+        [rowLabel]="invitationRowLabel"
+      />
+    }
+  </section>
+}

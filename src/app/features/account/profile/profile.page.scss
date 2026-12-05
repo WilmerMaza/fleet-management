@@ -1,0 +1,14 @@
+@use 'styles/spacing' as *;
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  max-width: 32rem;
+}
+
+.motion-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: $spacing-xs;
+}

@@ -40,7 +40,10 @@ export const VEHICLE_LIFE_EMPTY = {
   events: 'Aún no hay eventos. Completa una orden de servicio para abrir el historial.',
   eventsFiltered: 'Ningún evento coincide con este tipo.',
   evidences: 'Sin evidencias adjuntas',
-  maintenance: 'Sin mantenimientos programados.',
+  maintenance: 'Sin mantenimientos en programa.',
   documents:
     'SOAT, tecnomecánica y seguros se consultan en Documentos. Esta ficha no los lista: el contrato aún es MVP2.',
 } as const;
+
+/** Reexport canónico: `shared/catalog/service-type-display-name`. */
+export { serviceTypeDisplayName } from '../../../shared/catalog/service-type-display-name';

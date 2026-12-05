@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { provideDataAccess } from './data-access/mocks/provide-data-access';
+import { provideDataAccess } from './data-access/provide-data-access';
 
 describe('App', () => {
   beforeEach(async () => {

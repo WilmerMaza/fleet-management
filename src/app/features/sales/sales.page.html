@@ -20,62 +20,84 @@
 <div class="extra-filters">
   <div class="field">
     <label class="fleet-field-label" for="sale-from">Desde</label>
-    <input id="sale-from" type="date" [(ngModel)]="dateFrom" (change)="applyExtra()" />
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="sale-from"
+        type="date"
+        [(ngModel)]="dateFrom"
+        (ngModelChange)="applyExtra()"
+      />
+    </mat-form-field>
   </div>
   <div class="field">
     <label class="fleet-field-label" for="sale-to">Hasta</label>
-    <input id="sale-to" type="date" [(ngModel)]="dateTo" (change)="applyExtra()" />
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="sale-to"
+        type="date"
+        [(ngModel)]="dateTo"
+        (ngModelChange)="applyExtra()"
+      />
+    </mat-form-field>
   </div>
   <div class="field">
-    <label class="fleet-field-label" for="sale-customer">Cliente</label>
-    <select id="sale-customer" [(ngModel)]="customerId" (change)="applyExtra()">
-      <option value="">Todos</option>
-      @for (customer of customers(); track customer.id) {
-        <option [value]="customer.id">{{ customerName(customer) }}</option>
-      }
-    </select>
+    <fleet-search-select
+      [(ngModel)]="customerId"
+      label="Cliente"
+      searchPlaceholder="Buscar cliente…"
+      [options]="customerFilterOptions()"
+      (ngModelChange)="applyExtra()"
+    />
   </div>
 </div>
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="6" />
-} @else if (loadError(); as message) {
-  <fleet-error-state [message]="message" (retry)="reload()" />
-} @else if (items().length === 0) {
-  <fleet-empty-state
-    title="Sin ventas"
-    description="Una venta directa no abre una orden ni pide un vehículo."
-    [actionLabel]="canCreate ? 'Nueva venta' : null"
-    (action)="openNew()"
-  />
-} @else {
-  <ul class="sales-mobile">
-    @for (row of items(); track row.id) {
-      <li>
-        <a class="sale-card" [routerLink]="detailPath(row.id)">
-          <span class="sale-card-top">
-            <span>{{ row.saleNumber }}</span>
-            <fleet-badge [label]="label(row.status)" tone="info" />
-          </span>
-          <span>{{ row.customer.displayName }}</span>
-          <span>{{ money(row) }} · {{ pay(row.paymentStatus) }}</span>
-        </a>
-      </li>
-    }
-  </ul>
-  <div class="sales-desktop">
-    <fleet-table
-      [columns]="columns"
-      [data]="items()"
-      [total]="total()"
-      [pageIndex]="pageIndex()"
-      [pageSize]="pageSize()"
-      [sortBy]="sortBy()"
-      [sortDir]="sortDir()"
-      [clickableRows]="true"
-      (rowClick)="open($event)"
-      (pageChange)="onPageChange($event)"
-      (sortChange)="onSortChange($event)"
+<div class="sales-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando ventas" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="6" />
+  } @else if (items().length === 0) {
+    <fleet-empty-state
+      title="Sin ventas"
+      description="Una venta directa no abre una orden ni pide un vehículo."
+      [actionLabel]="canCreate ? 'Nueva venta' : null"
+      (action)="openNew()"
     />
-  </div>
-}
+  } @else {
+    <ul class="sales-mobile">
+      @for (row of items(); track row.id) {
+        <li>
+          <a class="sale-card" [routerLink]="detailPath(row.id)">
+            <span class="sale-card-top">
+              <span>{{ row.saleNumber }}</span>
+              <fleet-badge [label]="label(row.status)" tone="info" />
+            </span>
+            <span>{{ row.customer.displayName }}</span>
+            <span>{{ money(row) }} · {{ pay(row.paymentStatus) }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="sales-desktop">
+      <fleet-table
+        [columns]="columns"
+        [data]="items()"
+        [total]="total()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [sortBy]="sortBy()"
+        [sortDir]="sortDir()"
+        [clickableRows]="true"
+        (rowClick)="open($event)"
+        (pageChange)="onPageChange($event)"
+        (sortChange)="onSortChange($event)"
+      />
+    </div>
+  }
+</div>

@@ -12,6 +12,7 @@ import { FleetPermission } from '../../core/permissions/permissions';
 import { Attachment, AuditLog, ServiceOrder, Vehicle } from '../../data-access/models';
 import {
   ATTACHMENT_REPOSITORY,
+  CUSTOMER_REPOSITORY,
   INVENTORY_REPOSITORY,
   SERVICE_CATALOG_REPOSITORY,
   SERVICE_ORDER_REPOSITORY,
@@ -76,6 +77,7 @@ describe('OrderDetailPage', () => {
   let changeStatus: ReturnType<typeof vi.fn>;
   let complete: ReturnType<typeof vi.fn>;
   let update: ReturnType<typeof vi.fn>;
+  let confirm: ReturnType<typeof vi.fn>;
 
   async function setup(
     order: ServiceOrder = openOrder,
@@ -86,6 +88,7 @@ describe('OrderDetailPage', () => {
     update = vi.fn((_b: string, _id: string, payload: Partial<ServiceOrder>) =>
       of({ ...order, ...payload }),
     );
+    confirm = vi.fn(() => of(true));
     const params = convertToParamMap({ id: order.id });
     await TestBed.configureTestingModule({
       imports: [OrderDetailPage],
@@ -115,6 +118,22 @@ describe('OrderDetailPage', () => {
           },
         },
         {
+          provide: CUSTOMER_REPOSITORY,
+          useValue: {
+            getById: () =>
+              of({
+                id: 'c-1',
+                businessId: BUSINESS_ID,
+                type: 'PERSON' as const,
+                status: 'ACTIVE' as const,
+                firstName: 'Juan',
+                lastName: 'Pérez',
+                createdAt: openOrder.createdAt,
+                updatedAt: openOrder.updatedAt,
+              }),
+          },
+        },
+        {
           provide: VEHICLE_REPOSITORY,
           useValue: { getById: () => of(vehicle) },
         },
@@ -139,6 +158,7 @@ describe('OrderDetailPage', () => {
           provide: AuthService,
           useValue: {
             businessId: () => BUSINESS_ID,
+            user: () => ({ id: 'u-1', fullName: 'Admin Demo' }),
             requireUser: () => ({ id: 'u-1', fullName: 'Admin Demo' }),
           },
         },
@@ -147,11 +167,19 @@ describe('OrderDetailPage', () => {
           useValue: { can: (p: FleetPermission) => can[p] ?? true },
         },
         { provide: BreadcrumbService, useValue: { setCurrentLabel: vi.fn() } },
-        { provide: FleetDialogService, useValue: { confirm: () => of(true) } },
+        {
+          provide: FleetDialogService,
+          useValue: { confirm, result: () => of(true) },
+        },
         { provide: FleetToastService, useValue: { success: vi.fn(), error: vi.fn() } },
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: params } },
+          useValue: {
+            snapshot: {
+              paramMap: params,
+              queryParamMap: convertToParamMap({}),
+            },
+          },
         },
       ],
     }).compileComponents();
@@ -166,51 +194,145 @@ describe('OrderDetailPage', () => {
     return clone.textContent?.trim();
   };
 
-  it('muestra varios servicios y el historial persistido', async () => {
+  it('entra en resumen: servicios visibles, sin captura de evidencias', async () => {
     await setup();
     expect(host.textContent).toContain('Orden #000200');
     expect(host.textContent).toContain('Cambio de aceite');
     expect(host.textContent).toContain('Revisión de frenos');
     expect(host.textContent).toContain('Chirrido');
+    expect(host.textContent).toContain('Editar orden');
+    expect(host.textContent).toContain('Iniciar ejecución');
+    expect(host.querySelector('#order-evidence-label')).toBeNull();
+    expect(host.textContent).not.toContain('Tomar evidencia');
+    const lifeLink = host.querySelector('a[aria-label="Hoja de vida"]');
+    expect(lifeLink).not.toBeNull();
+    // Historial está en otra pestaña.
+    const tabs = [...host.querySelectorAll<HTMLButtonElement>('button[role="tab"]')];
+    const historyTab = tabs.find((b) => buttonText(b).startsWith('Historial'))!;
+    historyTab.click();
+    fixture.detectChanges();
     expect(host.textContent).toContain('Orden creada');
     expect(host.textContent).toContain('Operador Demo');
+    // En resumen no hay «Cancelar» de edición (solo «Cancelar orden» en menú).
+    const bareCancel = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Cancelar',
+    );
+    expect(bareCancel).toBeUndefined();
   });
 
-  it('iniciar trabajo llama changeStatus y no complete', async () => {
+  it('editar orden habilita captura sin cambiar estado', async () => {
     await setup();
-    const start = [...host.querySelectorAll('button')].find(
-      (b) => buttonText(b) === 'Iniciar trabajo',
+    const enter = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Editar orden',
+    )!;
+    enter.click();
+    fixture.detectChanges();
+    const evidenceTab = [...host.querySelectorAll<HTMLButtonElement>('button[role="tab"]')].find(
+      (b) => buttonText(b).startsWith('Evidencias'),
+    )!;
+    evidenceTab.click();
+    fixture.detectChanges();
+    expect(host.querySelector('#order-evidence-label')).not.toBeNull();
+    expect(host.textContent).toContain('Tomar evidencia');
+    expect(host.textContent).toContain('Guardar');
+    expect(host.textContent).toContain('Cancelar');
+    expect(host.textContent).not.toContain('Hoja de vida');
+    expect(changeStatus).not.toHaveBeenCalled();
+  });
+
+  it('Cancelar con cambios pide descartar', async () => {
+    await setup();
+    const enter = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Editar orden',
+    )!;
+    enter.click();
+    fixture.detectChanges();
+
+    const page = fixture.componentInstance;
+    page.onNotesDraft('nota sin guardar');
+    fixture.detectChanges();
+
+    const cancel = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Cancelar',
+    )!;
+    cancel.click();
+    fixture.detectChanges();
+
+    expect(confirm).toHaveBeenCalled();
+    const payload = confirm.mock.calls[0][0] as { title?: string };
+    expect(payload.title).toBe('¿Descartar cambios?');
+  });
+
+  it('Cancelar sin cambios sale sin diálogo', async () => {
+    await setup();
+    const enter = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Editar orden',
+    )!;
+    enter.click();
+    fixture.detectChanges();
+
+    const cancel = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Cancelar',
+    )!;
+    cancel.click();
+    fixture.detectChanges();
+
+    expect(confirm).not.toHaveBeenCalled();
+    expect(host.textContent).toContain('Editar orden');
+  });
+
+  it('iniciar ejecución llama changeStatus y pasa a modo trabajo', async () => {
+    await setup();
+    const start = [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => buttonText(b) === 'Iniciar ejecución',
     )!;
     start.click();
     fixture.detectChanges();
     expect(changeStatus).toHaveBeenCalledWith(BUSINESS_ID, 'ord-open', 'IN_PROGRESS');
     expect(complete).not.toHaveBeenCalled();
+    const evidenceTab = [...host.querySelectorAll<HTMLButtonElement>('button[role="tab"]')].find(
+      (b) => buttonText(b).startsWith('Evidencias'),
+    )!;
+    evidenceTab.click();
+    fixture.detectChanges();
+    expect(host.textContent).toContain('Tomar evidencia');
   });
 
-  it('completar pide km, actualiza y llama complete', async () => {
+  it('completar desde el menú pide km y llama complete', async () => {
     await setup();
     expect(host.textContent).toContain('Kilometraje');
     expect(host.textContent).toMatch(/12[.,]000 km/);
-    expect(host.textContent).toMatch(/Vehículo: 15[.,]000 km/);
-    const done = [...host.querySelectorAll('button')].find((b) => buttonText(b) === 'Completar')!;
+    expect(host.textContent).toMatch(/Vehículo 15[.,]000 km/);
+    const more = host.querySelector(
+      'button[aria-label="Más acciones de la orden"]',
+    ) as HTMLButtonElement;
+    more.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const done = [...document.querySelectorAll('button[mat-menu-item]')].find(
+      (b) => buttonText(b as HTMLElement) === 'Completar',
+    ) as HTMLButtonElement;
+    expect(done).toBeTruthy();
     done.click();
     fixture.detectChanges();
     expect(update).toHaveBeenCalledWith(BUSINESS_ID, 'ord-open', { mileage: 16000 });
     expect(complete).toHaveBeenCalledWith(BUSINESS_ID, 'ord-open');
   });
 
-  it('sin OrdersWrite no ofrece transiciones', async () => {
+  it('sin OrdersWrite no ofrece editar ni ciclo de vida', async () => {
     await setup(openOrder, {
       [FleetPermission.OrdersWrite]: false,
       [FleetPermission.OrdersComplete]: false,
     });
-    expect(host.textContent).not.toContain('Iniciar trabajo');
+    expect(host.textContent).not.toContain('Iniciar ejecución');
     expect(host.textContent).not.toContain('Completar');
+    expect(host.textContent).not.toContain('Editar orden');
   });
 
   it('una orden completada no ofrece captura de evidencias', async () => {
     await setup({ ...openOrder, status: 'COMPLETED' });
     expect(host.querySelector('#order-evidence-label')).toBeNull();
-    expect(host.textContent).not.toContain('Tomar foto');
+    expect(host.textContent).not.toContain('Tomar evidencia');
+    expect(host.textContent).not.toContain('Editar orden');
   });
 });

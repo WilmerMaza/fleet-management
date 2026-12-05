@@ -20,40 +20,39 @@
 @if (loadingCatalog()) {
   <fleet-skeleton variant="detail" [rows]="4" />
 } @else {
-  <div class="card wizard-tip">
-    <strong>Paso {{ step() }} de 4 · {{ steps[step() - 1] }}</strong>
-    <p class="empty">
-      Tip: Juan Pérez → ABC123 · ABC Flotas → XYZ456. Puedes añadir más de un servicio.
-    </p>
-  </div>
-
   <form class="card" [formGroup]="form">
     @if (step() === 1) {
       <h2>1. Cliente y vehículo</h2>
       <div class="form-grid">
         <div class="form-field">
-          <label class="fleet-field-label" for="order-customer">Cliente</label>
-          <select id="order-customer" formControlName="customerId" (change)="onCustomerChange()">
-            <option value="">Seleccione…</option>
-            @for (c of customers(); track c.id) {
-              <option [value]="c.id">{{ customerName(c) }}</option>
-            }
-          </select>
+          <fleet-search-select
+            formControlName="customerId"
+            label="Cliente"
+            searchPlaceholder="Buscar cliente…"
+            [required]="true"
+            [options]="customerSelectOptions()"
+          />
         </div>
         <div class="form-field">
-          <label class="fleet-field-label" for="order-vehicle">Vehículo</label>
-          <select id="order-vehicle" formControlName="vehicleId" (change)="onVehicleChange()">
-            <option value="">
-              {{ selectedCustomerId() ? 'Seleccione…' : 'Primero elige un cliente' }}
-            </option>
-            @for (v of filteredVehicles(); track v.id) {
-              <option [value]="v.id">{{ v.plate }} — {{ v.brand }} {{ v.line }}</option>
-            }
-          </select>
+          <fleet-search-select
+            formControlName="vehicleId"
+            label="Vehículo"
+            searchPlaceholder="Buscar placa…"
+            [required]="true"
+            [options]="vehicleSelectOptions()"
+          />
         </div>
         <div class="form-field">
           <label class="fleet-field-label" for="order-mileage">Kilometraje actual</label>
-          <input id="order-mileage" type="number" formControlName="mileage" />
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="order-mileage"
+              type="number"
+              formControlName="mileage"
+              inputmode="numeric"
+            />
+          </mat-form-field>
         </div>
       </div>
       @if (selectedCustomerId() && filteredVehicles().length === 0) {
@@ -64,78 +63,129 @@
     }
 
     @if (step() === 2) {
-      <h2>2. Servicio y productos</h2>
-      <div class="form-grid">
-        <div class="form-field">
-          <label class="fleet-field-label" for="order-service">Tipo de servicio</label>
-          <select id="order-service" formControlName="serviceTypeId">
-            <option value="">Seleccione…</option>
-            @for (s of availableServiceTypes(); track s.id) {
-              <option [value]="s.id">{{ s.name }} ({{ s.code }})</option>
-            }
-          </select>
-        </div>
-        <div class="form-actions">
-          <button mat-stroked-button type="button" (click)="addService()">Agregar servicio</button>
-        </div>
-      </div>
-      <ul class="service-picks">
-        @for (item of selectedItems(); track item.id) {
-          <li>
-            <button
-              type="button"
-              class="service-pick"
-              [class.is-active]="activeItemId() === item.id"
-              (click)="activeItemId.set(item.id)"
-            >
-              {{ item.serviceTypeName }}
-              @if (item.productUsages.length) {
-                · {{ item.productUsages.length }} producto(s)
-              }
+      <h2>2. Servicios y productos</h2>
+      <p class="step-lead">
+        Agrega uno o más servicios. Los productos se configuran dentro de cada servicio.
+      </p>
+
+      <section class="add-service" aria-label="Añadir servicio">
+        <div class="form-grid add-service-grid">
+          <div class="form-field">
+            <fleet-search-select
+              formControlName="serviceTypeId"
+              label="Tipo de servicio"
+              searchPlaceholder="Buscar servicio…"
+              [options]="serviceSelectOptions()"
+            />
+          </div>
+          <div class="form-actions add-service-actions">
+            <button mat-stroked-button type="button" (click)="addService()">
+              Agregar servicio
             </button>
-            <button type="button" class="linkish" (click)="removeService(item.id)">Quitar</button>
-          </li>
-        } @empty {
-          <li class="empty">Añade al menos un servicio del catálogo.</li>
-        }
-      </ul>
-      <div class="form-grid">
-        <div class="form-field">
-          <label class="fleet-field-label" for="order-product">Producto (opcional)</label>
-          <select id="order-product" formControlName="productId">
-            <option value="">Seleccione…</option>
-            @for (p of products(); track p.id) {
-              @if (p.status === 'ACTIVE') {
-                <option [value]="p.id">
-                  {{ p.name }} · {{ price(p.price) }} · stock {{ p.stock | number }} {{ p.unit }}
-                </option>
-              }
-            }
-          </select>
+          </div>
         </div>
-        <div class="form-field">
-          <label class="fleet-field-label" for="order-qty">Cantidad</label>
-          <input id="order-qty" type="number" formControlName="productQty" />
+      </section>
+
+      @if (selectedItems().length === 0) {
+        <p class="empty" role="status">Añade al menos un servicio del catálogo.</p>
+      } @else {
+        <div class="service-list">
+          @for (item of selectedItems(); track item.id; let i = $index) {
+            <article
+              class="service-block"
+              [class.is-active]="activeItemId() === item.id"
+              [attr.aria-labelledby]="'wizard-service-' + item.id"
+            >
+              <header class="service-block-header">
+                <button
+                  type="button"
+                  class="service-block-select"
+                  [attr.aria-pressed]="activeItemId() === item.id"
+                  (click)="selectService(item.id)"
+                >
+                  <span class="service-block-index" aria-hidden="true">{{ i + 1 }}</span>
+                  <span class="service-block-copy">
+                    <span class="service-block-title" [id]="'wizard-service-' + item.id">{{
+                      item.serviceTypeName
+                    }}</span>
+                    <span class="service-block-meta">
+                      @if (item.productUsages.length) {
+                        {{ item.productUsages.length }} producto(s)
+                      } @else {
+                        Sin productos
+                      }
+                    </span>
+                  </span>
+                </button>
+                <button mat-stroked-button type="button" (click)="removeService(item.id)">
+                  Quitar
+                </button>
+              </header>
+
+              <div class="service-block-body">
+                <app-order-product-lines
+                  [lines]="item.productUsages"
+                  [products]="products()"
+                  [editable]="true"
+                  (plannedChange)="onPlanned(item.id, $event.productId, $event.quantity)"
+                  (remove)="onRemoveUsage(item.id, $event)"
+                  (replace)="onReplaceUsage(item.id, $event.productId, $event.nextProductId)"
+                />
+
+                @if (activeItemId() === item.id) {
+                  @if (hint(); as message) {
+                    <p class="service-hint" role="status">{{ message }}</p>
+                  }
+                  <div class="form-grid product-add-grid">
+                    <div class="form-field">
+                      <fleet-search-select
+                        formControlName="productId"
+                        label="Producto (opcional)"
+                        searchPlaceholder="Buscar producto…"
+                        [options]="productSelectOptions()"
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label class="fleet-field-label" [attr.for]="'order-qty-' + item.id"
+                        >Cantidad</label
+                      >
+                      <mat-form-field
+                        appearance="outline"
+                        class="fleet-field"
+                        subscriptSizing="dynamic"
+                      >
+                        <input
+                          matInput
+                          [id]="'order-qty-' + item.id"
+                          type="number"
+                          formControlName="productQty"
+                          inputmode="decimal"
+                        />
+                      </mat-form-field>
+                    </div>
+                    <div class="form-actions product-add-actions">
+                      <button mat-stroked-button type="button" (click)="addProduct()">
+                        Agregar a este servicio
+                      </button>
+                    </div>
+                  </div>
+                } @else {
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    class="service-focus-cta"
+                    (click)="selectService(item.id)"
+                  >
+                    Agregar productos
+                  </button>
+                }
+              </div>
+            </article>
+          }
         </div>
-        <div class="form-actions">
-          <button mat-stroked-button type="button" (click)="addProduct()">Agregar producto</button>
-        </div>
-      </div>
-      @if (hint()) {
-        <p class="empty">{{ hint() }}</p>
       }
-      @if (activeItem(); as current) {
-        <h3>{{ current.serviceTypeName }}</h3>
-        <app-order-product-lines
-          [lines]="current.productUsages"
-          [products]="products()"
-          [editable]="true"
-          (plannedChange)="onPlanned($event.productId, $event.quantity)"
-          (remove)="onRemoveUsage($event)"
-          (replace)="onReplaceUsage($event.productId, $event.nextProductId)"
-        />
-      }
-      <p class="empty">
+
+      <p class="estimate-note">
         Estimado de repuestos: {{ price(estimate().total) }}
         @if (estimate().unpriced) {
           · {{ estimate().unpriced }} línea(s) sin precio de catálogo
@@ -149,64 +199,166 @@
       <div class="form-grid">
         <div class="form-field span-full">
           <label class="fleet-field-label" for="order-observations">Observaciones</label>
-          <textarea id="order-observations" rows="3" formControlName="observations"></textarea>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <textarea
+              matInput
+              id="order-observations"
+              rows="3"
+              formControlName="observations"
+            ></textarea>
+          </mat-form-field>
         </div>
-        <div class="form-field">
-          <label class="fleet-field-label" for="order-next-km">Próx. km</label>
-          <input id="order-next-km" type="number" formControlName="nextMaintenanceMileage" />
+        <div class="form-field span-full">
+          <label class="checkbox schedule-check" for="order-schedule-maintenance">
+            <input
+              type="checkbox"
+              id="order-schedule-maintenance"
+              [checked]="form.controls.scheduleMaintenance.value"
+              (change)="onScheduleMaintenanceToggle($any($event.target).checked)"
+            />
+            <span>Programar próximo mantenimiento</span>
+          </label>
+          <p class="schedule-hint">Se crea la programación al completar la orden, no al crearla.</p>
         </div>
-        <div class="form-field">
-          <label class="fleet-field-label" for="order-next-date">Próx. fecha</label>
-          <input id="order-next-date" type="date" formControlName="nextMaintenanceDate" />
-        </div>
-        <div class="form-field">
-          <label class="fleet-field-label" for="order-rule">Regla</label>
-          <select id="order-rule" formControlName="maintenanceRule">
-            <option value="WHICHEVER_FIRST">Lo que ocurra primero</option>
-            <option value="MILEAGE">Solo kilometraje</option>
-            <option value="TIME">Solo tiempo</option>
-          </select>
-        </div>
+        @if (form.controls.scheduleMaintenance.value) {
+          <div class="form-field">
+            <label class="fleet-field-label" for="order-next-km">Próx. km</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="order-next-km"
+                type="number"
+                formControlName="nextMaintenanceMileage"
+                inputmode="numeric"
+              />
+            </mat-form-field>
+          </div>
+          <div class="form-field">
+            <label class="fleet-field-label" for="order-next-date">Próx. fecha</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="order-next-date"
+                [matDatepicker]="nextDatePicker"
+                formControlName="nextMaintenanceDate"
+                placeholder="dd/mm/aaaa"
+                autocomplete="off"
+              />
+              <mat-datepicker-toggle matIconSuffix [for]="nextDatePicker">
+                <mat-icon
+                  matDatepickerToggleIcon
+                  fontSet="material-symbols-outlined"
+                  aria-hidden="true"
+                  >calendar_month</mat-icon
+                >
+              </mat-datepicker-toggle>
+              <mat-datepicker #nextDatePicker />
+            </mat-form-field>
+          </div>
+          <div class="form-field">
+            <label class="fleet-field-label" for="order-rule">Regla</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <mat-select
+                id="order-rule"
+                formControlName="maintenanceRule"
+                panelClass="fleet-select-panel"
+              >
+                <mat-option value="WHICHEVER_FIRST">Lo que ocurra primero</mat-option>
+                <mat-option value="MILEAGE">Solo kilometraje</mat-option>
+                <mat-option value="TIME">Solo tiempo</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        }
       </div>
     }
 
     @if (step() === 4) {
       <h2>4. Confirmar y crear</h2>
-      <p>
-        Se abrirá la orden en estado Abierta. El inventario y el kilometraje se aplican al completar
-        desde la ficha, no ahora.
+      <p class="step-lead">
+        Revisa los datos. La orden se abrirá en estado Abierta; el inventario y el kilometraje se
+        aplican al completar desde la ficha, no ahora.
       </p>
+
       @if (confirmationSummary(); as s) {
-        <ul class="confirm-summary">
-          <li><strong>Cliente:</strong> {{ s.customerLabel }}</li>
-          <li><strong>Vehículo:</strong> {{ s.vehicleLabel }}</li>
-          <li>
-            <strong>Servicios:</strong>
-            {{ s.services.join(', ') || '—' }}
-          </li>
-          <li><strong>Kilometraje:</strong> {{ s.mileage | number }} km</li>
-          @for (item of s.items; track item.id) {
-            <li>
-              <strong>{{ item.serviceTypeName }}:</strong>
-              @if (item.productUsages.length) {
-                <ul>
-                  @for (p of item.productUsages; track p.productId) {
-                    <li>
-                      {{ p.productName }} — {{ p.quantity }} {{ p.unit }} · {{ price(p.unitPrice) }}
-                    </li>
-                  }
-                </ul>
-              } @else {
-                sin productos
-              }
-            </li>
+        <section class="confirm-panel" aria-label="Resumen de la orden">
+          <div class="confirm-context">
+            <div class="confirm-item">
+              <span class="confirm-label">Cliente</span>
+              <span class="confirm-value">{{ s.customerLabel }}</span>
+            </div>
+            <div class="confirm-item">
+              <span class="confirm-label">Vehículo</span>
+              <span class="confirm-value">{{ s.vehicleLabel }}</span>
+            </div>
+            <div class="confirm-item">
+              <span class="confirm-label">Kilometraje</span>
+              <span class="confirm-value tabular-nums">{{ s.mileage | number }} km</span>
+            </div>
+          </div>
+
+          <div class="confirm-services" aria-labelledby="confirm-services-title">
+            <h3 id="confirm-services-title" class="confirm-section-title">
+              Servicios
+              <span class="confirm-count">{{ s.items.length }}</span>
+            </h3>
+            @for (item of s.items; track item.id; let i = $index) {
+              <article class="confirm-service">
+                <header class="confirm-service-header">
+                  <span class="confirm-service-index" aria-hidden="true">{{ i + 1 }}</span>
+                  <h4 class="confirm-service-title">{{ item.serviceTypeName }}</h4>
+                </header>
+                @if (item.productUsages.length) {
+                  <ul class="confirm-products">
+                    @for (p of item.productUsages; track p.productId) {
+                      <li>
+                        <span class="confirm-product-name">{{ p.productName }}</span>
+                        <span class="confirm-product-meta tabular-nums">
+                          {{ p.quantity }} {{ p.unit }} · {{ price(p.unitPrice) }}
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="confirm-empty">Sin productos planificados</p>
+                }
+              </article>
+            }
+          </div>
+
+          @if (s.observations) {
+            <div class="confirm-notes">
+              <span class="confirm-label">Observaciones</span>
+              <p class="confirm-value">{{ s.observations }}</p>
+            </div>
           }
-          <li><strong>Estimado de repuestos:</strong> {{ price(estimate().total) }}</li>
-          <li>
-            <strong>Próximo mantenimiento:</strong>
-            {{ s.nextKm | number }} km · {{ s.nextDate || 'sin fecha' }} ({{ s.ruleLabel }})
-          </li>
-        </ul>
+
+          <dl class="confirm-footer">
+            <div>
+              <dt>Estimado de repuestos</dt>
+              <dd class="tabular-nums">
+                {{ price(s.estimateTotal) }}
+                @if (s.estimateUnpriced) {
+                  <span class="confirm-footer-note"
+                    >· {{ s.estimateUnpriced }} sin precio de catálogo</span
+                  >
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Próximo mantenimiento</dt>
+              <dd>
+                @if (s.scheduleMaintenance) {
+                  <span class="tabular-nums">{{ s.nextKm | number }} km</span>
+                  · {{ s.nextDate || 'sin fecha' }}
+                  <span class="confirm-footer-note">({{ s.ruleLabel }})</span>
+                } @else {
+                  Sin programar
+                }
+              </dd>
+            </div>
+          </dl>
+        </section>
       }
     }
 

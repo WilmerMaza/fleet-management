@@ -1,0 +1,30 @@
+<main class="pending-page">
+  <header>
+    <p class="brand">KONTI</p>
+    <h1>Empresa en revisión</h1>
+  </header>
+
+  @if (loading()) {
+    <fleet-skeleton variant="detail" />
+  } @else if (error(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (status(); as row) {
+    <section class="pending-card">
+      <p>
+        <strong>{{ row.businessName }}</strong> está pendiente de aprobación por el equipo KONTI.
+      </p>
+      <p class="meta">
+        Solicitud enviada:
+        <time [attr.datetime]="row.submittedAt">{{ row.submittedAt | date: 'medium' }}</time>
+      </p>
+      <p class="hint">No podrás usar módulos operativos hasta que se apruebe la empresa.</p>
+      @if (row.rejectionReason) {
+        <p class="rejected" role="alert">Motivo de rechazo: {{ row.rejectionReason }}</p>
+      }
+      <div class="actions">
+        <button mat-flat-button type="button" (click)="refresh()">Comprobar estado</button>
+        <button mat-stroked-button type="button" (click)="logout()">Cerrar sesión</button>
+      </div>
+    </section>
+  }
+</main>

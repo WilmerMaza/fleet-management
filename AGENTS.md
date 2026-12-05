@@ -4,9 +4,11 @@ Contexto operativo para agentes de IA que trabajan en este repositorio.
 
 ## Qué es KONTI
 
-Plataforma de **Gestión y Trazabilidad Vehicular** (Angular 22).  
+Plataforma SaaS multiempresa; el repo frontend materializa el vertical de **Gestión y Trazabilidad Vehicular** (Angular 22) dentro de **KONTI Gestión**.  
 Tagline: **Más que mantenimiento. Es continuidad.**  
 El cambio de aceite es el primer caso de uso, no el modelo de datos. **Multi-tenant:** cada empresa cliente de KONTI es un `Business` aislado (`docs/api-contracts/00-multitenancy.md`). `Customer` es el cliente del taller. Servicios genéricos, evidencias polimórficas.
+
+Visión de líneas de negocio (Gestión, Comercio, Conecta, Inteligencia): [`docs/estrategia/`](docs/estrategia/README.md). Contemplado ≠ implementar.
 
 ## Stack
 
@@ -24,6 +26,7 @@ src/app/core|data-access|features|shared
 design-system/MASTER.md
 design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
 docs/PLAN_EJECUCION_COMPLETO.md
+docs/estrategia/                ← visión y líneas de negocio (estratégico)
 docs/DESIGN_PLAYBOOK.md
 docs/codebase/INDEX.md          ← mapa de código para agentes
 .cursor/rules/
@@ -39,6 +42,7 @@ docs/codebase/INDEX.md          ← mapa de código para agentes
 5. Shared UI antes de HTML ad-hoc.
 6. Idioma: español.
 7. Marca ≠ semántica de éxito.
+8. Formularios: normalizar en payload (`formularios-fleet.mdc`); no persistir `getRawValue()` crudo.
 
 ## Mapa de código (obligatorio en tareas no triviales)
 
@@ -61,8 +65,9 @@ docs/codebase/INDEX.md          ← mapa de código para agentes
 3. Modelo → Repository → token → Mock.
 4. Feature lazy + `data.permissions` + entrada en `NAVIGATION_CONFIG`.
 5. Usar `fleet-table` / filters / empty / skeleton / error.
-6. Placeholder si aún no hay CRUD.
-7. `npm run code-map:update`.
+6. Formularios: seguir [`.cursor/rules/formularios-fleet.mdc`](.cursor/rules/formularios-fleet.mdc) — Material + `build*FieldsPayload` con `shared/forms/fleet-form-normalize`.
+7. Placeholder si aún no hay CRUD.
+8. `npm run code-map:update`.
 
 ## Design System
 
@@ -78,8 +83,8 @@ npm run build      # debe pasar
 npm run code-map:validate   # índice de arquitectura (si hubo cambios estructurales)
 ```
 
-Demo: `admin@fleet.local` / `demo123`  
-Flujo: Login → órdenes → nueva orden (wizard) → completar.
+Acceso DB real: `aleja13258@gmail.com` / `demo123*` (negocio postobom).  
+Requiere API Nest en `localhost:3000`. Flujo: Login → órdenes → nueva orden (wizard) → completar.
 
 ## Referencias
 
@@ -88,13 +93,18 @@ Flujo: Login → órdenes → nueva orden (wizard) → completar.
 | `design-system/MASTER.md`                                                      | Fuente de verdad diseño                                 |
 | `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`                       | Manual de marca                                         |
 | `design-system/assets/`                                                        | Referencias visuales de marca                           |
-| `docs/PLAN_EJECUCION_COMPLETO.md`                                              | Fases de producto                                       |
+| `docs/PLAN_EJECUCION_COMPLETO.md`                                              | Fases de producto (vertical vehicular)                  |
+| `docs/estrategia/README.md`                                                    | Visión estratégica y líneas de negocio                  |
+| `/app/admin/strategy`                                                          | Consola SUPER_ADMIN: consulta del plan estratégico      |
 | `docs/domain-model.md`                                                         | Entidades                                               |
 | `docs/arquitectura-comercial/README.md`                                        | Auditoría comercial. La facturación sigue en propuesta  |
 | `docs/arquitectura-comercial/09-sugerencias-implementadas.md`                  | Sugerencias de producto por servicio y vehículo (mock)  |
 | `docs/arquitectura-comercial/10-ventas-directas.md`                            | Venta directa, pago e inventario (mock)                 |
+| `docs/arquitectura-comercial/11-preparacion-facturacion-electronica.md`        | Restricciones y gaps para FE Colombia (sin DIAN)        |
+| `docs/arquitectura-comercial/12-lote-5a-modelo-comercial.md`                   | Lote 5A: diseño Sale / CommercialDocument (sin migrar)  |
 | `docs/backend/PLAN.md`                                                         | Tecnología, patrones y arquitectura del API             |
 | [`back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management) | API Nest (repo aparte; docs locales en `docs/INDEX.md`) |
 | `docs/api-contracts/17-sales.md`                                               | Contrato del mock de ventas                             |
+| `docs/api-contracts/19-commercial-documents.md`                                | Documento comercial interno (propuesto Lote 5A)         |
 | `docs/codebase/INDEX.md`                                                       | Mapa de código / arquitectura                           |
 | `AGENTS.md`                                                                    | Este archivo                                            |

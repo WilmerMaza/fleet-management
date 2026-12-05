@@ -60,15 +60,15 @@ describe('LoginFormComponent', () => {
   });
 
   it('emite correo, contraseña y rememberMe en true con credenciales válidas', async () => {
-    typeInto('#login-email', 'admin@fleet.local');
-    typeInto('#login-password', 'demo123');
+    typeInto('#login-email', 'aleja13258@gmail.com');
+    typeInto('#login-password', 'demo123*');
 
     await submitForm();
 
     expect(emitted).toEqual([
       {
-        email: 'admin@fleet.local',
-        password: 'demo123',
+        email: 'aleja13258@gmail.com',
+        password: 'demo123*',
         rememberMe: true,
         businessId: undefined,
       },

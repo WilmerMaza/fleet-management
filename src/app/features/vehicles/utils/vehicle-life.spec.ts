@@ -1,18 +1,23 @@
 /**
- * Asociación de evidencias al historial y próximo mantenimiento.
+ * Asociación de evidencias al historial, próximo mantenimiento e identificación.
  */
 import {
   Attachment,
+  Customer,
   MaintenanceSchedule,
+  Vehicle,
   VehicleLifeHistoryItem,
   VehicleMileageLog,
 } from '../../../data-access/models';
 import {
   attachmentsForHistoryItem,
+  buildVehicleIdentityFields,
   evidenceCount,
+  fuelTypeLabel,
   nextOpenSchedule,
   previousMileageFor,
   toLifeEventViews,
+  vehicleColorSwatch,
 } from './vehicle-life';
 
 const file = (id: string, entityType: Attachment['entityType'], entityId: string): Attachment => ({
@@ -106,5 +111,45 @@ describe('vehicle-life utils', () => {
       },
     ];
     expect(nextOpenSchedule(schedules)?.id).toBe('soon');
+  });
+
+  it('humaniza combustible y arma la ficha de identificación', () => {
+    expect(fuelTypeLabel('GASOLINA')).toBe('Gasolina');
+    expect(vehicleColorSwatch('Blanco')).toBe('#f5f5f4');
+    expect(vehicleColorSwatch('Fucsia')).toBeUndefined();
+
+    const vehicle = {
+      id: 'v1',
+      businessId: 'biz',
+      customerId: 'c1',
+      fleetId: null,
+      plate: 'ABC123',
+      brand: 'Mazda',
+      line: '3',
+      year: 2011,
+      color: 'Blanco',
+      fuelType: 'GASOLINA',
+      currentMileage: 10,
+      status: 'ACTIVE',
+      createdAt: '',
+      updatedAt: '',
+    } as Vehicle;
+    const customer = {
+      id: 'c1',
+      businessId: 'biz',
+      type: 'PERSON',
+      status: 'ACTIVE',
+      firstName: 'Wilmer',
+      lastName: 'Maza',
+      createdAt: '',
+      updatedAt: '',
+    } as Customer;
+
+    const fields = buildVehicleIdentityFields(vehicle, customer, { customerHref: true });
+    expect(fields.map((f) => f.id)).toEqual(['customer', 'year', 'color', 'fuel']);
+    expect(fields[0].href).toContain('/customers/c1');
+    expect(fields[0].primary).toBe(true);
+    expect(fields.find((f) => f.id === 'fuel')?.value).toBe('Gasolina');
+    expect(fields.find((f) => f.id === 'color')?.swatch).toBe('#f5f5f4');
   });
 });

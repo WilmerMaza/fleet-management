@@ -1,13 +1,20 @@
 /**
  * Asistente de alta de una orden de servicio (`/app/orders/new`).
  *
- * Cuatro pasos: cliente y vehículo, uno o más servicios del catálogo,
- * observaciones y confirmación. Crea la orden en OPEN; la ejecución,
+ * Cuatro pasos: cliente y vehículo, servicios (bloque por ítem con productos
+ * anidados), observaciones y confirmación. Crea la orden en OPEN; la ejecución,
  * evidencias y cierre viven en la ficha. Sin `unsavedChangesGuard`.
  */
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
@@ -31,6 +38,11 @@ import {
   plannedQuantityOf,
 } from '../../data-access/models';
 import { formatCatalogPrice } from '../../shared/format/catalog-price';
+import { formatFleetDateDisplay, toIsoDateLocal } from '../../shared/format/fleet-date-format';
+import {
+  FleetSearchSelectComponent,
+  FleetSearchSelectOption,
+} from '../../shared/forms/fleet-search-select';
 import { OrderProductLinesComponent } from './components/order-product-lines/order-product-lines';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
@@ -40,17 +52,25 @@ import { FleetToastService } from '../../shared/toast/fleet-toast.service';
   selector: 'app-order-wizard-page',
   imports: [
     MatButtonModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatSelectModule,
     ReactiveFormsModule,
     DecimalPipe,
     FleetPageHeaderComponent,
+    FleetSearchSelectComponent,
     FleetSkeletonComponent,
     OrderProductLinesComponent,
   ],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './order-wizard.page.html',
   styleUrl: './order-wizard.page.scss',
 })
 export class OrderWizardPage implements OnInit {
   private readonly auth = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly toast = inject(FleetToastService);
@@ -84,16 +104,16 @@ export class OrderWizardPage implements OnInit {
     productId: [''],
     productQty: [1],
     observations: [''],
+    /** Opt-in: la programación nace al completar la orden, no al crear. */
+    scheduleMaintenance: [true],
     nextMaintenanceMileage: [0],
-    nextMaintenanceDate: [''],
+    nextMaintenanceDate: this.fb.control<Date | null>(null),
     maintenanceRule: ['WHICHEVER_FIRST' as 'MILEAGE' | 'TIME' | 'WHICHEVER_FIRST'],
   });
 
   readonly selectedItems = signal<ServiceOrderItem[]>([]);
+  /** Servicio cuyo formulario de productos está abierto. */
   readonly activeItemId = signal('');
-  readonly activeItem = computed(
-    () => this.selectedItems().find((item) => item.id === this.activeItemId()) ?? null,
-  );
   readonly estimate = computed(() => {
     let total = 0;
     let unpriced = 0;
@@ -132,12 +152,37 @@ export class OrderWizardPage implements OnInit {
     return this.serviceTypes().filter((type) => type.status === 'ACTIVE' && !taken.has(type.id));
   });
 
+  readonly customerSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    this.customers().map((c) => ({ value: c.id, label: this.customerName(c) })),
+  );
+  readonly vehicleSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    this.filteredVehicles().map((v) => ({
+      value: v.id,
+      label: `${v.plate} — ${v.brand} ${v.line}`,
+    })),
+  );
+  readonly serviceSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    this.availableServiceTypes().map((s) => ({
+      value: s.id,
+      label: `${s.name} (${s.code})`,
+    })),
+  );
+  readonly productSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    this.products()
+      .filter((p) => p.status === 'ACTIVE')
+      .map((p) => ({
+        value: p.id,
+        label: `${p.name} · ${this.price(p.price)} · stock ${p.stock} ${p.unit}`,
+      })),
+  );
+
   readonly confirmationSummary = computed(() => {
     void this.step();
     const customer = this.selectedCustomer();
     const vehicle = this.selectedVehicle();
     const items = this.selectedItems();
     const v = this.form.getRawValue();
+    const schedule = v.scheduleMaintenance;
     const rule = v.maintenanceRule as 'MILEAGE' | 'TIME' | 'WHICHEVER_FIRST';
     const ruleLabel =
       rule === 'MILEAGE'
@@ -148,17 +193,20 @@ export class OrderWizardPage implements OnInit {
     return {
       customerLabel: customer ? this.customerName(customer) : '—',
       vehicleLabel: vehicle ? `${vehicle.plate} — ${vehicle.brand} ${vehicle.line}` : '—',
-      services: items.map((item) => item.serviceTypeName),
       mileage: v.mileage,
       items,
-      nextKm: v.nextMaintenanceMileage,
-      nextDate: v.nextMaintenanceDate,
-      ruleLabel,
+      observations: (v.observations || '').trim(),
+      scheduleMaintenance: schedule,
+      nextKm: schedule ? v.nextMaintenanceMileage : null,
+      nextDate: schedule ? formatFleetDateDisplay(v.nextMaintenanceDate) : null,
+      ruleLabel: schedule ? ruleLabel : null,
+      estimateTotal: this.estimate().total,
+      estimateUnpriced: this.estimate().unpriced,
     };
   });
 
   readonly loadingCatalog = signal(true);
-  readonly steps = ['Cliente y vehículo', 'Servicio', 'Mantenimiento', 'Confirmar'] as const;
+  readonly steps = ['Cliente y vehículo', 'Servicios', 'Mantenimiento', 'Confirmar'] as const;
 
   ngOnInit(): void {
     const businessId = this.auth.businessId();
@@ -198,12 +246,18 @@ export class OrderWizardPage implements OnInit {
       error: () => done(),
     });
     this.form.controls.vehicleId.disable({ emitEvent: false });
+    this.form.controls.customerId.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.onCustomerChange());
+    this.form.controls.vehicleId.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.onVehicleChange());
   }
 
   onCustomerChange(): void {
     const customerId = this.form.controls.customerId.value;
     this.selectedCustomerId.set(customerId);
-    this.form.patchValue({ vehicleId: '', mileage: 0 });
+    this.form.patchValue({ vehicleId: '', mileage: 0 }, { emitEvent: false });
     this.selectedVehicleId.set('');
     if (customerId) {
       this.form.controls.vehicleId.enable({ emitEvent: false });
@@ -217,8 +271,7 @@ export class OrderWizardPage implements OnInit {
     this.selectedVehicleId.set(vehicleId);
     const vehicle = this.vehicles().find((v) => v.id === vehicleId);
     if (vehicle) {
-      this.form.patchValue({ mileage: vehicle.currentMileage });
-      this.applyMaintenanceDefaults();
+      this.form.patchValue({ mileage: vehicle.currentMileage }, { emitEvent: false });
     }
   }
 
@@ -297,10 +350,17 @@ export class OrderWizardPage implements OnInit {
     };
   }
 
+  selectService(id: string): void {
+    this.activeItemId.set(id);
+    this.hint.set(null);
+    this.error.set(null);
+  }
+
   removeService(id: string): void {
     this.selectedItems.update((items) => items.filter((item) => item.id !== id));
     if (this.activeItemId() === id) {
       this.activeItemId.set(this.selectedItems()[0]?.id ?? '');
+      this.hint.set(null);
     }
   }
 
@@ -310,7 +370,7 @@ export class OrderWizardPage implements OnInit {
     const product = this.products().find((p) => p.id === productId);
     const itemId = this.activeItemId();
     if (!itemId) {
-      this.error.set('Agrega un servicio antes de asignar productos');
+      this.error.set('Selecciona un servicio para asignarle productos');
       return;
     }
     if (!product || product.status !== 'ACTIVE' || qty <= 0) {
@@ -353,8 +413,8 @@ export class OrderWizardPage implements OnInit {
     );
   }
 
-  onPlanned(productId: string, quantity: number): void {
-    this.patchActive((item) => ({
+  onPlanned(itemId: string, productId: string, quantity: number): void {
+    this.patchItem(itemId, (item) => ({
       ...item,
       productUsages: item.productUsages.map((usage) =>
         usage.productId === productId ? { ...usage, quantity, plannedQuantity: quantity } : usage,
@@ -362,21 +422,21 @@ export class OrderWizardPage implements OnInit {
     }));
   }
 
-  onRemoveUsage(productId: string): void {
-    this.patchActive((item) => ({
+  onRemoveUsage(itemId: string, productId: string): void {
+    this.patchItem(itemId, (item) => ({
       ...item,
       productUsages: item.productUsages.filter((usage) => usage.productId !== productId),
     }));
   }
 
-  onReplaceUsage(productId: string, nextProductId: string): void {
+  onReplaceUsage(itemId: string, productId: string, nextProductId: string): void {
     const product = this.products().find((item) => item.id === nextProductId);
     if (!product || product.status !== 'ACTIVE') {
       this.error.set('Elige un producto activo.');
       return;
     }
     this.error.set(null);
-    this.patchActive((item) => ({
+    this.patchItem(itemId, (item) => ({
       ...item,
       productUsages: item.productUsages.map((usage) =>
         usage.productId === productId
@@ -396,8 +456,7 @@ export class OrderWizardPage implements OnInit {
     }));
   }
 
-  private patchActive(mapItem: (item: ServiceOrderItem) => ServiceOrderItem): void {
-    const itemId = this.activeItemId();
+  private patchItem(itemId: string, mapItem: (item: ServiceOrderItem) => ServiceOrderItem): void {
     this.selectedItems.update((items) =>
       items.map((item) => (item.id === itemId ? mapItem(item) : item)),
     );
@@ -419,7 +478,31 @@ export class OrderWizardPage implements OnInit {
       this.error.set('Selecciona al menos un tipo de servicio');
       return;
     }
+    if (this.step() === 2 && this.form.controls.scheduleMaintenance.value) {
+      this.applyMaintenanceDefaults();
+    }
     this.step.update((s) => Math.min(s + 1, 4));
+  }
+
+  onScheduleMaintenanceToggle(checked: boolean): void {
+    this.form.controls.scheduleMaintenance.setValue(checked);
+    if (checked) {
+      this.applyMaintenanceDefaults();
+      this.form.controls.nextMaintenanceMileage.enable({ emitEvent: false });
+      this.form.controls.nextMaintenanceDate.enable({ emitEvent: false });
+      this.form.controls.maintenanceRule.enable({ emitEvent: false });
+      return;
+    }
+    this.form.patchValue(
+      {
+        nextMaintenanceMileage: 0,
+        nextMaintenanceDate: null,
+      },
+      { emitEvent: false },
+    );
+    this.form.controls.nextMaintenanceMileage.disable({ emitEvent: false });
+    this.form.controls.nextMaintenanceDate.disable({ emitEvent: false });
+    this.form.controls.maintenanceRule.disable({ emitEvent: false });
   }
 
   back(): void {
@@ -462,13 +545,17 @@ export class OrderWizardPage implements OnInit {
         status: 'OPEN',
         openedAt: new Date().toISOString(),
         mileage,
-        technicianUserId: this.auth.hasRole('TECHNICIAN') ? user.id : 'user-tech',
+        // Sin técnico en el alta: cualquiera crea; el técnico se asigna al tomar la orden del listado.
         operatorUserId: user.id,
         createdBy: user.id,
         observations: v.observations || undefined,
-        nextMaintenanceMileage: Number(v.nextMaintenanceMileage) || null,
-        nextMaintenanceDate: v.nextMaintenanceDate || null,
-        maintenanceRule: v.maintenanceRule,
+        nextMaintenanceMileage: v.scheduleMaintenance
+          ? Number(v.nextMaintenanceMileage) || undefined
+          : undefined,
+        nextMaintenanceDate: v.scheduleMaintenance
+          ? toIsoDateLocal(v.nextMaintenanceDate) || undefined
+          : undefined,
+        maintenanceRule: v.scheduleMaintenance ? v.maintenanceRule : undefined,
         items,
       })
       .subscribe({
@@ -497,7 +584,7 @@ export class OrderWizardPage implements OnInit {
     d.setMonth(d.getMonth() + everyMonths);
     this.form.patchValue({
       nextMaintenanceMileage: vehicle.currentMileage + everyKm,
-      nextMaintenanceDate: d.toISOString().slice(0, 10),
+      nextMaintenanceDate: d,
     });
   }
 }

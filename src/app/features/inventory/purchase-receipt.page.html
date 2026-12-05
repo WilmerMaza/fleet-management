@@ -1,0 +1,177 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+  <p class="back-link">
+    <a mat-stroked-button [routerLink]="inventoryPath">Volver al inventario</a>
+  </p>
+} @else {
+  <fleet-page-header [title]="copy.title" [description]="copy.description">
+    <fleet-page-help
+      fleetHeaderMeta
+      [heading]="copy.help.heading"
+      [paragraphs]="copy.help.paragraphs"
+      [bullets]="copy.help.bullets"
+    />
+  </fleet-page-header>
+
+  <div class="card receipt-card">
+    <form class="receipt-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (serverError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+
+      <section class="form-section" aria-labelledby="receipt-general-title">
+        <header class="form-section-header">
+          <h2 id="receipt-general-title" class="form-section-title">
+            {{ copy.generalSectionTitle }}
+          </h2>
+          <p class="form-section-description">{{ copy.generalSectionDescription }}</p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field form-field--wide">
+              <fleet-search-select
+                formControlName="supplierId"
+                label="Proveedor"
+                placeholder="Buscar proveedor…"
+                searchPlaceholder="Nombre o NIT…"
+                [required]="true"
+                [options]="supplierOptions()"
+              />
+              @if (supplierOptions().length === 0) {
+                <p class="field-hint">
+                  No hay proveedores activos.
+                  <a [routerLink]="suppliersPath">Registrar proveedor</a>
+                </p>
+              }
+            </div>
+            <div class="form-field">
+              <label class="fleet-field-label" for="documentRef">N.º / referencia documento</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input matInput id="documentRef" formControlName="documentRef" />
+              </mat-form-field>
+            </div>
+            <div class="form-field">
+              <label class="fleet-field-label" for="receivedAt">
+                Fecha de recepción
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input matInput id="receivedAt" type="date" formControlName="receivedAt" />
+              </mat-form-field>
+            </div>
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="notes">Observaciones</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <textarea matInput id="notes" formControlName="notes" rows="2"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="receipt-lines-title">
+        <header class="form-section-header">
+          <h2 id="receipt-lines-title" class="form-section-title">{{ copy.linesSectionTitle }}</h2>
+          <p class="form-section-description">{{ copy.linesSectionDescription }}</p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="lines-header">
+            <button mat-stroked-button type="button" (click)="addLine()">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+              Agregar línea
+            </button>
+          </div>
+
+          <div formArrayName="lines" class="lines-list">
+            @for (line of lines.controls; track $index; let i = $index) {
+              <div class="line-row" [formGroupName]="i">
+                <div class="form-field form-field--product">
+                  <fleet-search-select
+                    formControlName="productId"
+                    label="Producto"
+                    placeholder="Buscar…"
+                    [required]="true"
+                    [options]="productOptions()"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="fleet-field-label" [for]="'qty-' + i">
+                    Cantidad
+                    <span class="required-mark" aria-hidden="true"> *</span>
+                  </label>
+                  <mat-form-field
+                    appearance="outline"
+                    class="fleet-field"
+                    subscriptSizing="dynamic"
+                  >
+                    <input
+                      matInput
+                      [id]="'qty-' + i"
+                      type="number"
+                      formControlName="quantity"
+                      min="0.001"
+                      step="0.001"
+                      inputmode="decimal"
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="form-field form-field--unit">
+                  <label class="fleet-field-label" [for]="'unit-' + i">Unidad</label>
+                  <mat-form-field
+                    appearance="outline"
+                    class="fleet-field"
+                    subscriptSizing="dynamic"
+                  >
+                    <input matInput [id]="'unit-' + i" formControlName="unit" readonly />
+                  </mat-form-field>
+                </div>
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="line-remove"
+                  [disabled]="lines.length <= 1"
+                  [attr.aria-label]="'Quitar línea ' + (i + 1)"
+                  (click)="removeLine(i)"
+                >
+                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">delete</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [attr.aria-disabled]="saving() ? 'true' : null"
+          (click)="cancel()"
+        >
+          Cancelar
+        </button>
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="submit"
+          [class.is-saving]="saving()"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            {{ copy.submit }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+}

@@ -1,0 +1,53 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+
+.pending-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  background: $color-canvas;
+
+  .brand {
+    margin: 0;
+    text-align: center;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    margin: $spacing-xs 0 0;
+    text-align: center;
+    font-size: $font-size-xl;
+  }
+}
+
+.pending-card {
+  width: min(32rem, 100%);
+  padding: $spacing-lg;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+
+  .meta,
+  .hint {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  .rejected {
+    color: $color-danger-text;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+  }
+}

@@ -5,7 +5,9 @@
  * polimórficas a cada evento con `relatedEntityType`/`relatedEntityId`. Muestra
  * actores solo si el ítem trae nombres (`actorName`, `operatorName`,
  * `uploadedByName`). Con `VehiclesWrite` ofrece Inactivar/Activar y edición.
- * Documentos vigentes no se listan: no hay repositorio (MVP2).
+ * El aside compacta identificación / mantenimientos / documentos en un
+ * acordeón multi-expand. Documentos vigentes no se listan: no hay repositorio
+ * (MVP2).
  *
  * Relacionados: utils/vehicle-life.ts, VEHICLES_SPEC.md,
  * docs/api-contracts/07-audit.md, 08-attachments.md.
@@ -16,26 +18,28 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { forkJoin, of } from 'rxjs';
 import { catchError, finalize, map, switchMap } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
-import { APP_ROUTES, vehicleEditPath } from '../../core/navigation/routes';
+import { vehicleEditPath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import {
   ATTACHMENT_REPOSITORY,
   CUSTOMER_REPOSITORY,
   MAINTENANCE_REPOSITORY,
+  SERVICE_CATALOG_REPOSITORY,
   SERVICE_ORDER_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
 import {
   Attachment,
   Customer,
-  customerDisplayName,
   MaintenanceSchedule,
+  ServiceType,
   Vehicle,
   VehicleLifeHistory,
   VehicleMileageLog,
@@ -61,9 +65,11 @@ import {
   VEHICLE_LIFE_TYPE_ICON,
   VEHICLE_LIFE_TYPE_LABEL,
   VehicleLifeEventType,
+  serviceTypeDisplayName,
 } from './constants/vehicle-life.constants';
 import { VehicleActionsService } from './services/vehicle-actions.service';
 import {
+  buildVehicleIdentityFields,
   evidenceCount,
   isImageAttachment,
   nextOpenSchedule,
@@ -80,6 +86,7 @@ import {
     DatePipe,
     RouterLink,
     MatButtonModule,
+    MatExpansionModule,
     MatIconModule,
     FleetPageHeaderComponent,
     FleetSkeletonComponent,
@@ -97,6 +104,7 @@ export class VehicleLifePage implements OnInit {
   private readonly maintenance = inject(MAINTENANCE_REPOSITORY);
   private readonly attachments = inject(ATTACHMENT_REPOSITORY);
   private readonly orders = inject(SERVICE_ORDER_REPOSITORY);
+  private readonly catalog = inject(SERVICE_CATALOG_REPOSITORY);
   private readonly breadcrumbs = inject(BreadcrumbService);
   private readonly documentTitle = inject(Title);
   private readonly permissions = inject(PermissionService);
@@ -111,13 +119,19 @@ export class VehicleLifePage implements OnInit {
   readonly customer = signal<Customer | null>(null);
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
+  readonly serviceTypeNames = signal<ReadonlyMap<string, string>>(new Map());
   readonly statusPending = signal(false);
   readonly typeFilter = signal<VehicleLifeEventType | ''>('');
   readonly expandedEvidence = signal<ReadonlySet<string>>(new Set());
+  /** Identificación abierta por defecto (ficha más consultada). */
+  readonly identityPanelOpen = signal(true);
+  /** Abierto solo si hay próximo mantenimiento programado. */
+  readonly maintenancePanelOpen = signal(false);
+  /** Cerrado por defecto: stub MVP2. */
+  readonly documentsPanelOpen = signal(false);
 
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.VehiclesWrite));
-  readonly canNavDocuments = computed(() => this.permissions.can(FleetPermission.NavDocuments));
-  readonly canNavMaintenance = computed(() => this.permissions.can(FleetPermission.NavMaintenance));
+  readonly canNavCustomers = computed(() => this.permissions.can(FleetPermission.NavCustomers));
   readonly canNavOrders = computed(() => this.permissions.can(FleetPermission.NavOrders));
 
   readonly vehicle = computed(() => this.history()?.vehicle ?? null);
@@ -157,11 +171,13 @@ export class VehicleLifePage implements OnInit {
     return filter ? list.filter((event) => event.item.type === filter) : list;
   });
   readonly nextSchedule = computed(() => nextOpenSchedule(this.schedules()));
-  readonly identityFields = computed(() => this.buildIdentity(this.vehicle(), this.customer()));
+  readonly identityFields = computed(() =>
+    buildVehicleIdentityFields(this.vehicle(), this.customer(), {
+      customerHref: this.canNavCustomers(),
+    }),
+  );
   readonly kpis = computed(() => this.buildKpis());
 
-  readonly documentsPath = APP_ROUTES.documents;
-  readonly maintenancePath = APP_ROUTES.maintenance;
   readonly emptyCopy = VEHICLE_LIFE_EMPTY;
   readonly typeLabel = VEHICLE_LIFE_TYPE_LABEL;
   readonly typeIcon = VEHICLE_LIFE_TYPE_ICON;
@@ -202,8 +218,9 @@ export class VehicleLifePage implements OnInit {
             customer: this.customersRepo
               .getById(businessId, history.vehicle.customerId)
               .pipe(catchError(() => of(null))),
+            catalog: this.catalog.list(businessId).pipe(catchError(() => of([] as ServiceType[]))),
           }).pipe(
-            switchMap(({ schedules, vehicleAttachments, orders, logs, customer }) => {
+            switchMap(({ schedules, vehicleAttachments, orders, logs, customer, catalog }) => {
               if (!orders.items.length) {
                 return of({
                   history,
@@ -211,6 +228,7 @@ export class VehicleLifePage implements OnInit {
                   attachments: vehicleAttachments,
                   logs,
                   customer,
+                  catalog,
                 });
               }
               return forkJoin(
@@ -226,6 +244,7 @@ export class VehicleLifePage implements OnInit {
                   attachments: [...vehicleAttachments, ...lists.flat()],
                   logs,
                   customer,
+                  catalog,
                 })),
               );
             }),
@@ -250,11 +269,25 @@ export class VehicleLifePage implements OnInit {
         this.breadcrumbs.setCurrentLabel(result.history.vehicle.plate);
         this.documentTitle.setTitle(`${result.history.vehicle.plate} · KONTI`);
         this.schedules.set(result.schedules);
+        this.maintenancePanelOpen.set(!!nextOpenSchedule(result.schedules));
         this.attachmentsList.set(result.attachments);
         this.mileageLogs.set(result.logs);
         this.customer.set(result.customer);
+        this.serviceTypeNames.set(
+          new Map(result.catalog.map((type) => [type.code, type.name] as const)),
+        );
         this.loading.set(false);
       });
+  }
+
+  /** Abre el panel de mantenimientos antes del scroll del KPI. */
+  revealMaintenancePanel(): void {
+    this.maintenancePanelOpen.set(true);
+  }
+
+  /** Etiqueta de taller para `serviceTypeCode` (catálogo; fallback humanizado). */
+  serviceTypeLabel(code: string): string {
+    return serviceTypeDisplayName(code, this.serviceTypeNames());
   }
 
   setTypeFilter(type: VehicleLifeEventType | ''): void {
@@ -346,42 +379,10 @@ export class VehicleLifePage implements OnInit {
         id: 'next-maint',
         label: 'Próximo mantenimiento',
         value: due,
-        hint: next.serviceTypeCode,
+        hint: this.serviceTypeLabel(next.serviceTypeCode),
         target: 'maintenance',
       });
     }
     return kpis;
-  }
-
-  private buildIdentity(
-    vehicle: Vehicle | null,
-    customer: Customer | null,
-  ): { label: string; value: string }[] {
-    if (!vehicle) {
-      return [];
-    }
-    const fields: { label: string; value: string }[] = [];
-    if (customer) {
-      fields.push({ label: 'Cliente', value: customerDisplayName(customer) });
-    }
-    if (vehicle.vin) {
-      fields.push({ label: 'VIN', value: vehicle.vin });
-    }
-    if (vehicle.year) {
-      fields.push({ label: 'Año', value: String(vehicle.year) });
-    }
-    if (vehicle.color) {
-      fields.push({ label: 'Color', value: vehicle.color });
-    }
-    if (vehicle.fuelType) {
-      fields.push({ label: 'Combustible', value: vehicle.fuelType });
-    }
-    if (vehicle.vehicleType) {
-      fields.push({ label: 'Tipo', value: vehicle.vehicleType });
-    }
-    if (vehicle.engineCapacity) {
-      fields.push({ label: 'Cilindrada', value: vehicle.engineCapacity });
-    }
-    return fields;
   }
 }

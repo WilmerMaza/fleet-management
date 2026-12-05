@@ -1,0 +1,51 @@
+<section class="business-step" aria-labelledby="login-business-title">
+  <header class="dialog-header">
+    <h2 id="login-business-title">¿A qué negocio entras?</h2>
+    <p class="lead" id="login-business-desc">Elige uno para continuar con tu sesión.</p>
+  </header>
+
+  @if (businesses().length === 0) {
+    <p class="empty" role="status">
+      Esta cuenta no tiene un negocio activo. Contacta al administrador o usa otra cuenta.
+    </p>
+  } @else {
+    <ul
+      class="business-list"
+      role="listbox"
+      aria-labelledby="login-business-title"
+      aria-describedby="login-business-desc"
+    >
+      @for (business of businesses(); track business.id; let i = $index) {
+        <li role="none" [style.--stagger]="i">
+          <button
+            type="button"
+            class="business-option"
+            role="option"
+            [attr.aria-selected]="selectedId() === business.id"
+            [class.is-selected]="selectedId() === business.id"
+            [disabled]="loading()"
+            (click)="select(business.id)"
+          >
+            <span class="avatar" aria-hidden="true">{{ initialOf(business.name) }}</span>
+            <span class="name">{{ business.name }}</span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <footer class="dialog-actions">
+    <button
+      type="button"
+      class="btn enter"
+      [disabled]="!selectedId() || loading() || businesses().length === 0"
+      (click)="confirm()"
+    >
+      {{ loading() ? 'Entrando…' : 'Entrar' }}
+    </button>
+    <button type="button" class="text-link" [disabled]="loading()" (click)="useOtherAccount()">
+      Usar otra cuenta
+    </button>
+  </footer>
+</section>

@@ -2,7 +2,6 @@
 @use 'styles/spacing' as *;
 @use 'styles/radius' as *;
 @use 'styles/typography' as *;
-@use 'styles/motion' as *;
 
 .lines {
   list-style: none;
@@ -14,7 +13,7 @@
 
 .line-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.8fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(11rem, 0.85fr);
   gap: $spacing-md;
   padding: $spacing-md;
   border-radius: $radius-md;
@@ -30,18 +29,48 @@
 
 .line-actions {
   display: grid;
-  gap: $spacing-xs;
+  gap: $spacing-sm;
   align-content: start;
 }
 
-.line-actions input,
-.line-actions select,
-.text-action {
-  min-height: 2.75rem;
+.line-field {
+  display: grid;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.line-field .fleet-field {
+  width: 100%;
+  margin: 0;
+  /* Grosor fijo: evita el salto 1px→2px del outline MDC. */
+  --mat-form-field-outlined-outline-width: 1px;
+  --mat-form-field-outlined-focus-outline-width: 1px;
+  /* Foco legible sin borde verde grueso (marca ≠ anillo agresivo). */
+  --mat-form-field-outlined-focus-outline-color: #{$color-control-border-hover};
+  --mat-form-field-outlined-hover-outline-color: #{$color-control-border-hover};
+  --mat-select-focused-arrow-color: #{$color-text-secondary};
+}
+
+.line-field .fleet-field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: 0 0 0 3px $color-primary-overlay;
+}
+
+/* Steppers nativos empujan el layout al hover. */
+.line-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.line-field input[type='number']::-webkit-outer-spin-button,
+.line-field input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .text-action {
   justify-self: start;
+  min-height: 2.5rem;
   padding: 0 $spacing-sm;
   border: 0;
   background: transparent;
@@ -50,9 +79,7 @@
   cursor: pointer;
 }
 
-.text-action:focus-visible,
-.line-actions input:focus-visible,
-.line-actions select:focus-visible {
+.text-action:focus-visible {
   outline: 2px solid $color-focus-ring;
   outline-offset: 2px;
 }
@@ -63,32 +90,8 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .line-card {
-    animation: line-in $motion-base $easing-standard;
-  }
-}
-
-@keyframes line-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (max-width: 767px) {
   .line-card {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .line-card {
-    animation: none;
   }
 }

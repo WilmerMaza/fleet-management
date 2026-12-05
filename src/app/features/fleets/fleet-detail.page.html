@@ -61,23 +61,14 @@
     @if (canWrite()) {
       <form class="assign-bar" [formGroup]="assignForm" (ngSubmit)="assign()">
         <div class="form-field assign-field">
-          <label class="fleet-field-label" for="fleet-assign-vehicle">Asignar vehículo</label>
-          <select
-            id="fleet-assign-vehicle"
+          <fleet-search-select
             formControlName="vehicleId"
-            aria-required="true"
+            label="Asignar vehículo"
+            searchPlaceholder="Buscar placa o modelo…"
+            [required]="true"
+            [options]="assignSelectOptions()"
             [attr.aria-describedby]="eligibleEmpty() ? 'fleet-assign-empty' : null"
-          >
-            <option value="">Seleccione…</option>
-            @for (v of eligible() ?? []; track v.id) {
-              <option [value]="v.id">
-                {{ v.plate }} · {{ v.brand }} {{ v.line }}
-                @if (v.fleetId) {
-                  (otra flota)
-                }
-              </option>
-            }
-          </select>
+          />
         </div>
         <button
           mat-flat-button

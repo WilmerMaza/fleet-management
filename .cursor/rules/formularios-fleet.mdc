@@ -1,0 +1,65 @@
+---
+description: Estándar de formularios KONTI — Material, payloads y normalización
+alwaysApply: true
+---
+
+# Formularios Fleet (KONTI)
+
+Obligatorio en **todo formulario nuevo o tocado** (alta/edición). Referencia viva: `features/vehicles` + `features/customers`. Playbook: `docs/DESIGN_PLAYBOOK.md` §5.
+
+## UI (Angular Material + tokens)
+
+- Etiqueta arriba: `.fleet-field-label` (sin floating label).
+- Texto / número: `mat-form-field.fleet-field` + `matInput`.
+- Select: `mat-form-field.fleet-field` + `mat-select` + `panelClass="fleet-select-panel"`.
+- Select con búsqueda: `fleet-search-select` (`mat-autocomplete` typeahead; mismo input).
+- Placa: `matInput` + directiva `fleetPlate`.
+- Precio COP (enteros): `matInput` + directiva `fleetMoney` (`inputmode="numeric"`).
+- Enteros con miles (p. ej. km): `matInput` + directiva `fleetInteger` (`inputmode="numeric"`).
+- Acciones: `mat-flat-button` / `mat-stroked-button` (identidad KONTI en `styles.scss`).
+- **Prohibido** inventar inputs/selects nativos ad-hoc en formularios de producto (salvo radios/checkboxes justificados).
+
+## Payload y normalización (antes de API/mock)
+
+1. Cada feature tiene `utils/*-form-payload.ts` con:
+   - `*FormInitialValue`
+   - `build*FieldsPayload` ← **único lugar** que limpia datos para persistir
+   - `has*FormChanges` (comparar valores ya normalizados o equivalentes)
+2. Importar helpers de `shared/forms/fleet-form-normalize.ts` (y `fleet-plate` si aplica).
+3. **No** mandar a repositorio/HTTP el `getRawValue()` crudo del form.
+4. Reglas canónicas:
+   - Texto: `collapseWhitespace` / `normalizeRequiredText` / `normalizeOptionalText` (vacío → `undefined`)
+   - Email: `normalizeEmail` (minúsculas)
+   - Teléfono: `normalizePhone` (dígitos, `+` opcional)
+   - Códigos (doc, NIT, SKU): `normalizeUpperCode`
+   - Catálogos: `matchCatalogValue` / `matchCatalogOption`
+   - Enteros ≥ 0: `normalizeNonNegativeInt`
+   - Placa: `normalizeVehiclePlate` → `ABC123` sin guion
+
+## Estructura al crear un formulario
+
+```text
+features/<dominio>/
+  constants/<dominio>-form.constants.ts   # secciones, campos, defaults, toasts
+  utils/<dominio>-form-payload.ts         # initial + build*FieldsPayload + hasChanges
+  components/<dominio>-form/              # presentacional, Material
+  <dominio>-form.page.ts                  # orquesta save / navigate / unsaved guard
+```
+
+## Feedback al guardar
+
+- Botón: estado `Guardando…` + spinner mientras la mutación corre (sin animación extra).
+- Éxito en formulario: `FleetDialogService.result` (icono + título + un CTA). **No** toast + navegación abrupta.
+- `ActionsService.save(..., { notify: false })` cuando la página muestra el diálogo.
+- Toast: solo acciones de listado / cambio de estado (sin salir del contexto).
+- Error: mensaje en línea en el formulario; no modal de éxito.
+
+## Checklist
+
+- [ ] Controles Material + `.fleet-field`
+- [ ] `build*FieldsPayload` usa `fleet-form-normalize` (no trim suelto inconsistente)
+- [ ] Vacíos opcionales → `undefined` (no `""` a la DB)
+- [ ] Catálogos / placa / email / teléfono canónicos
+- [ ] `has*FormChanges` no dispara save por solo espacios
+- [ ] Página `/new` | `/:id/edit` + `unsavedChangesGuard` si hay CRUD
+- [ ] Tras guardar: `dialogs.result` → navegar (no solo toast)

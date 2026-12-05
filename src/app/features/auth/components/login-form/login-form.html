@@ -53,23 +53,6 @@
     }
   </div>
 
-  @if (businesses().length) {
-    <fieldset class="businesses">
-      <legend>Negocio</legend>
-      <p class="hint">{{ messages.selectBusiness }}</p>
-      <ul>
-        @for (business of businesses(); track business.id) {
-          <li>
-            <label>
-              <input type="radio" formControlName="businessId" [value]="business.id" />
-              <span>{{ business.name }}</span>
-            </label>
-          </li>
-        }
-      </ul>
-    </fieldset>
-  }
-
   <!-- Fila meta: recordarme + recuperar contraseña -->
   <div class="form-row">
     <label class="checkbox">
@@ -89,11 +72,8 @@
     <p class="notice" role="status">{{ notice() }}</p>
   }
 
-  <!-- CTA primario: pill acento con flecha -->
-  <button class="btn accent submit" type="submit" [disabled]="loading()">
-    <span>{{ loading() ? messages.submitting : 'Iniciar sesión' }}</span>
-    @if (!loading()) {
-      <mat-icon aria-hidden="true">arrow_forward</mat-icon>
-    }
+  <!-- CTA primario: petrol canónico (.btn), sin icono. -->
+  <button class="btn submit" type="submit" [disabled]="loading()" [attr.aria-busy]="loading()">
+    {{ loading() ? messages.submitting : 'Iniciar sesión' }}
   </button>
 </form>

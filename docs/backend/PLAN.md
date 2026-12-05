@@ -2,11 +2,11 @@
 
 Documento para **planear e iniciar** el API. El frontend Angular ya existe con mocks; el backend está en **0% de implementación**. Este archivo no sustituye los contratos: los organiza y fija cómo construirlos.
 
-|          |                                                                                                                                     |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Estado   | API Nest en el repo [`back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management). Órdenes/ventas HTTP pendientes. |
-| Frontend | Angular 22 · `environment.apiBaseUrl` = `http://localhost:3000/api/v1` · `useMocks: true`                                           |
-| Producto | Gestión y trazabilidad vehicular. Multi-tenant. El cambio de aceite es el primer caso de uso, no el modelo.                         |
+|          |                                                                                                                                                               |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estado   | API Nest en el repo [`back-fleet-management`](https://github.com/WilmerMaza/back-fleet-management). Órdenes/ventas HTTP pendientes.                           |
+| Frontend | Angular 22 · `environment.apiBaseUrl` = `http://localhost:3000/api/v1` · `useMocks: true`                                                                     |
+| Producto | KONTI Gestión (vertical vehicular). Multi-tenant. Visión de líneas: [`docs/estrategia/`](../estrategia/README.md). Aceite = primer caso de uso, no el modelo. |
 
 ## 1. Qué es KONTI en el servidor
 

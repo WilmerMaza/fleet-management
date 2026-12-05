@@ -1,0 +1,106 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+  <p class="back-link">
+    <a mat-stroked-button [routerLink]="inventoryPath">Volver al inventario</a>
+  </p>
+} @else if (product(); as p) {
+  <fleet-page-header [title]="p.name" [description]="'SKU ' + p.sku">
+    <fleet-badge
+      fleetHeaderMeta
+      [label]="stockLabel(stockLevel(p))"
+      [tone]="stockTone(stockLevel(p))"
+    />
+    @if (canWrite) {
+      <a
+        mat-stroked-button
+        class="fleet-press"
+        [routerLink]="entryPath"
+        [queryParams]="stockQueryParams()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">login</mat-icon>
+        Entrada
+      </a>
+      <a
+        mat-stroked-button
+        class="fleet-press"
+        [routerLink]="exitPath"
+        [queryParams]="stockQueryParams()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">logout</mat-icon>
+        Salida
+      </a>
+    }
+    @if (canAdjust) {
+      <a
+        mat-stroked-button
+        class="fleet-press"
+        [routerLink]="adjustPath"
+        [queryParams]="stockQueryParams()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">tune</mat-icon>
+        Ajuste
+      </a>
+    }
+    @if (canWrite && editPath(); as path) {
+      <a mat-flat-button class="fleet-press" [routerLink]="path">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">edit</mat-icon>
+        Editar
+      </a>
+    }
+  </fleet-page-header>
+
+  <section class="ops-strip" aria-labelledby="product-ops-title">
+    <h2 id="product-ops-title" class="visually-hidden">Resumen de existencias</h2>
+    <dl class="ops-stats">
+      <div>
+        <dt>Existencia</dt>
+        <dd class="tabular-nums">{{ p.stock.toLocaleString('es-CO') }}</dd>
+      </div>
+      <div>
+        <dt>Stock mínimo</dt>
+        <dd class="tabular-nums">{{ p.minStock.toLocaleString('es-CO') }}</dd>
+      </div>
+      <div>
+        <dt>Unidad</dt>
+        <dd>{{ p.unit }}</dd>
+      </div>
+      <div>
+        <dt>Precio de venta</dt>
+        <dd class="tabular-nums">{{ formatPrice(p.price) }}</dd>
+      </div>
+    </dl>
+    <p class="ops-hint">
+      El stock se actualiza con movimientos de inventario. Esta ficha no modifica existencias.
+    </p>
+  </section>
+
+  <section class="card detail-card" aria-label="Datos del producto">
+    <div class="detail-group" role="group" aria-labelledby="product-identity-title">
+      <h2 id="product-identity-title" class="detail-group-title">Identificación</h2>
+      <dl class="detail-list">
+        <div class="detail-item">
+          <dt>SKU</dt>
+          <dd class="mono">{{ p.sku }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Categoría</dt>
+          <dd>{{ rootCategoryLabel(p) }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Subcategoría</dt>
+          <dd>{{ subcategoryLabel(p) }}</dd>
+        </div>
+        <div class="detail-item">
+          <dt>Marca</dt>
+          <dd>{{ p.brand?.name || '—' }}</dd>
+        </div>
+        <div class="detail-item detail-item-wide">
+          <dt>Descripción</dt>
+          <dd>{{ p.description || '—' }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+}

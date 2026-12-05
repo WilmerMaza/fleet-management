@@ -1,0 +1,10 @@
+@use 'styles/spacing' as *;
+
+:host {
+  display: block;
+}
+
+.list-results {
+  display: grid;
+  gap: $spacing-md;
+}

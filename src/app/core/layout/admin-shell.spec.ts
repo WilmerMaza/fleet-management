@@ -22,6 +22,7 @@ import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { MatTooltip } from '@angular/material/tooltip';
 import { provideRouter, Router } from '@angular/router';
 import { RoleCode } from '../../data-access/models';
+import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 import { AuthService } from '../auth/auth.service';
 import { PermissionService } from '../permissions/permission.service';
 import { ROLE_PERMISSIONS } from '../permissions/role-permissions.map';
@@ -88,9 +89,14 @@ describe('AdminShell (drawer móvil)', () => {
             businessId: () => 'biz-001',
             availableBusinesses: () => [{ id: 'biz-001', name: 'Taller Demo' }],
             logout: () => undefined,
+            linkGoogle: () => ({ subscribe: () => undefined }),
           },
         },
         { provide: PermissionService, useValue: { hasAny: () => true } },
+        {
+          provide: FleetToastService,
+          useValue: { success: vi.fn(), error: vi.fn(), toasts: () => [], dismiss: vi.fn() },
+        },
       ],
     }).compileComponents();
 
@@ -256,9 +262,14 @@ describe('AdminShell (navegación e identidad)', () => {
             businessId: () => 'biz-001',
             availableBusinesses: () => [{ id: 'biz-001', name: 'Taller Demo' }],
             logout,
+            linkGoogle: () => ({ subscribe: () => undefined }),
           },
         },
         { provide: PermissionService, useValue: permissionsFor(roleCodes) },
+        {
+          provide: FleetToastService,
+          useValue: { success: vi.fn(), error: vi.fn(), toasts: () => [], dismiss: vi.fn() },
+        },
       ],
     }).compileComponents();
 
@@ -284,9 +295,10 @@ describe('AdminShell (navegación e identidad)', () => {
 
   const labelsOf = (links: NodeListOf<HTMLAnchorElement>) =>
     [...links].map((link) => link.querySelector('span')?.textContent?.trim());
+  /** Enlaces de módulos globales del sidenav (sin ítems de "Próximamente"). */
   const primaryLinks = (host: HTMLElement) =>
     host.querySelectorAll<HTMLAnchorElement>(
-      '.sidebar-nav > .nav-section:not(.nav-section-secondary) a',
+      '.sidebar-nav > .nav-section:not(.nav-section-secondary) > a',
     );
   const secondaryLinks = (host: HTMLElement) =>
     host.querySelectorAll<HTMLAnchorElement>('.nav-section-secondary a');
@@ -306,8 +318,8 @@ describe('AdminShell (navegación e identidad)', () => {
       'Órdenes',
       'Ventas',
       'Servicios',
-      'Inventario',
       'Mantenimiento',
+      'Inventario',
       'Usuarios',
       'Roles y permisos',
     ]);
@@ -318,10 +330,48 @@ describe('AdminShell (navegación e identidad)', () => {
       'General',
       'Operación',
       'Inventario',
-      'Mantenimiento',
-      'Configuración',
+      'Administración',
     ]);
     expect(host.textContent).not.toContain('Plan del producto');
+  });
+
+  it('Inventario es un único enlace global sin Productos/Movimientos/Configuración/Categorías/Marcas', async () => {
+    const host = await createShell(['ADMIN']);
+    const inventoryLinks = [...primaryLinks(host)].filter(
+      (a) => a.querySelector('.nav-label')?.textContent?.trim() === 'Inventario',
+    );
+    expect(inventoryLinks).toHaveLength(1);
+    const sidebarText = host.querySelector('.sidebar-nav')?.textContent ?? '';
+    expect(sidebarText).not.toContain('Productos');
+    expect(sidebarText).not.toContain('Movimientos');
+    expect(sidebarText).not.toContain('Configuración');
+    expect(sidebarText).not.toContain('Categorías');
+    expect(sidebarText).not.toContain('Marcas');
+    expect(host.querySelector('.nav-module-toggle')).toBeNull();
+  });
+
+  it('Inventario queda activo en rutas hijas del módulo', async () => {
+    const host = await createShell(['ADMIN']);
+    const router = TestBed.inject(Router);
+    const inventoryLink = [...primaryLinks(host)].find(
+      (a) => a.querySelector('.nav-label')?.textContent?.trim() === 'Inventario',
+    )!;
+
+    for (const url of [
+      '/app/inventory',
+      '/app/inventory?tab=movements',
+      '/app/inventory/settings',
+      '/app/inventory/settings/categories',
+      '/app/inventory/settings/brands',
+    ]) {
+      await router.navigateByUrl(url);
+      await settle();
+      expect(inventoryLink.classList.contains('active'), url).toBe(true);
+    }
+
+    await router.navigateByUrl('/app/customers');
+    await settle();
+    expect(inventoryLink.classList.contains('active')).toBe(false);
   });
 
   it('el menú de usuario sustituye a la cápsula: disparador con chevron y sin logout suelto', async () => {
@@ -352,7 +402,7 @@ describe('AdminShell (navegación e identidad)', () => {
       await settle();
     }
 
-    it('abre con cabecera (nombre, correo, rol) y solo "Cerrar sesión" como acción', async () => {
+    it('abre con cabecera (nombre, correo, rol) y acciones de cuenta + Cerrar sesión', async () => {
       const host = await createShell(['ADMIN']);
       expect(trigger(host).getAttribute('aria-expanded')).toBe('false');
 
@@ -363,8 +413,12 @@ describe('AdminShell (navegación e identidad)', () => {
       expect(header.textContent).toContain('Ana María Pérez Gómez');
       expect(header.textContent).toContain('ana@fleet.local');
       expect(header.textContent).toContain('Administrador');
-      expect(menuItems()).toEqual(['Cerrar sesión']);
-      expect(overlay().textContent).not.toMatch(/Perfil|Configuración/);
+      const items = menuItems().join(' ');
+      expect(items).toContain('Mi perfil');
+      expect(items).toContain('Seguridad y acceso');
+      expect(items).toContain('Notificaciones');
+      expect(items).toContain('Cerrar sesión');
+      expect(overlay().textContent).not.toMatch(/Vincular Google/);
     });
 
     it('Escape cierra el menú y devuelve el foco al disparador', async () => {
@@ -395,7 +449,10 @@ describe('AdminShell (navegación e identidad)', () => {
       const host = await createShell(['ADMIN']);
       await openMenu(host);
 
-      overlay().querySelector<HTMLButtonElement>('.mat-mdc-menu-item')!.click();
+      const logoutItem = [
+        ...overlay().querySelectorAll<HTMLButtonElement>('.mat-mdc-menu-item'),
+      ].find((item) => item.textContent?.includes('Cerrar sesión'));
+      logoutItem!.click();
       await afterMenuTransition();
 
       expect(logout).toHaveBeenCalledTimes(1);

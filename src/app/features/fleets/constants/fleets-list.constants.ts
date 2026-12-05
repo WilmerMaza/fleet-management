@@ -12,17 +12,20 @@ export const FLEET_PAGE_DESCRIPTION = 'Agrupación de vehículos por empresa cli
 
 export const FLEET_LIST_DEFAULT_PAGE_SIZE = 25;
 export const FLEET_LIST_PAGE_SIZES = [10, 25, 50, 100] as const;
-export const FLEET_LIST_SKELETON_ROWS = 25;
+/** Filas de skeleton compactas; no igualar pageSize alto (25). */
+export const FLEET_LIST_SKELETON_ROWS = 8;
 export const FLEET_SEARCH_DEBOUNCE_MS = 300;
 export const FLEET_LIST_LOAD_ERROR = 'No se pudieron cargar las flotas.';
 
 export const FLEET_FILTER_KEYS = {
   search: 'search',
+  customerId: 'customerId',
   status: 'status',
 } as const;
 
 export const FLEET_LIST_URL_PARAMS = {
   search: 'q',
+  customerId: 'customer',
   status: 'status',
   page: 'page',
   pageSize: 'size',
@@ -43,6 +46,13 @@ export const FLEET_FILTER_CONTROLS: FleetFilterControl[] = [
     label: 'Buscar',
     type: 'text',
     placeholder: 'Nombre de flota o cliente…',
+  },
+  {
+    key: FLEET_FILTER_KEYS.customerId,
+    label: 'Cliente',
+    type: 'select',
+    /** Opciones de empresas: las completa `FleetsPage` al cargar clientes. */
+    options: [],
   },
   {
     key: FLEET_FILTER_KEYS.status,

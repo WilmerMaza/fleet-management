@@ -82,6 +82,7 @@ src/app/
 src/styles/       tokens SCSS ($color-*, spacing, motion…)
 design-system/    MASTER.md, DESIGN.md, manual KONTI, ASSETS.md
   assets/         referencias visuales de marca (png)
+  components/     specs de componentes compartidos (p. ej. DIALOGS.md)
   screens/        specs de pantallas por slug
 docs/             plan, contratos API, playbook, skills
 .cursor/rules/    reglas IA
@@ -170,6 +171,8 @@ Ver `docs/DESIGN_PLAYBOOK.md`. Resumen:
 | Disabled       | contraste AA + no solo opacidad  |
 
 Shared: `shared/table`, `filters`, `skeleton`, `empty-state`, `loading`, `error-state`, `dialogs`, `forms`.
+
+**Diálogos:** contrato vigente en [`components/DIALOGS.md`](./components/DIALOGS.md) · tokens `src/styles/_dialogs.scss` · regla `.cursor/rules/dialogs-fleet.mdc`.
 
 Controles (DECISIONS.md n.º 38): acciones con `mat-flat-button` (CTA petrol), `mat-stroked-button` (secundaria) y `mat-button` (terciaria); campos con `mat-form-field appearance="outline"` + clase `.fleet-field` (40 px, etiqueta visible encima); menús con `MatMenu`; tooltips con `MatTooltip`. La identidad sale de los tokens KONTI asignados a las variables `--mat-*` en `styles.scss`, nunca de estilos locales por pantalla. `.btn` queda en Login; `fleet-confirm-dialog` ya usa Material.
 

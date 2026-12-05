@@ -1,6 +1,8 @@
 // Tipografía KONTI — Inter (producto) + Manrope (marca)
 // Fuente: design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
 
+@use 'breakpoints' as bp;
+
 $font-family-brand: 'Manrope', 'Segoe UI', system-ui, sans-serif;
 $font-family-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
 $font-family-mono: 'Inter', ui-monospace, monospace;
@@ -9,12 +11,17 @@ $font-family-mono: 'Inter', ui-monospace, monospace;
 $font-size-xs: 0.75rem; // Caption 12
 $font-size-sm: 0.875rem; // Body small 14
 $font-size-md: 1rem; // Body 16
-$font-size-lg: 1.125rem; // H4 18
+$font-size-lg: 1.125rem; // Section title / H4 18
 $font-size-xl: 1.25rem; // H3 20
 $font-size-2xl: 1.5rem; // H2 24
-$font-size-3xl: 2rem; // H1 32
+$font-size-3xl: 2rem; // Display legacy 32 (no H1 de cabina)
 $font-size-display: 2.5rem; // Display 40
 $font-size-kpi: 2rem; // KPI 28–36
+
+// H1 operativo de cabina SaaS (auditoría UX Clientes 2026-12)
+$font-size-page-title-mobile: 1.375rem; // 22
+$font-size-page-title-tablet: 1.5rem; // 24
+$font-size-page-title-desktop: 1.75rem; // 28
 
 $font-weight-regular: 400;
 $font-weight-medium: 500;
@@ -23,3 +30,27 @@ $font-weight-bold: 700;
 
 $line-height-tight: 1.25;
 $line-height-normal: 1.45;
+
+/// Título de página (H1) responsive: 22 → 24 → 28.
+@mixin fleet-page-title {
+  font-family: $font-family-sans;
+  font-size: $font-size-page-title-mobile;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+
+  @include bp.up(bp.$bp-tablet) {
+    font-size: $font-size-page-title-tablet;
+  }
+
+  @include bp.up(bp.$bp-desktop) {
+    font-size: $font-size-page-title-desktop;
+  }
+}
+
+/// Título de sección de formularios/detalle: 18 / 600.
+@mixin fleet-section-title {
+  font-family: $font-family-sans;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+}

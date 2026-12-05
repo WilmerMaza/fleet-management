@@ -1,0 +1,525 @@
+/**
+ * Modal de cámara — evidencia para técnico en celular (móvil primero).
+ * En <640px ocupa casi toda la pantalla; en desktop queda como hoja compacta.
+ */
+@use 'styles/breakpoints' as bp;
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+@use 'styles/dialogs' as dialog;
+@use 'styles/elevation' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  touch-action: manipulation;
+}
+
+.camera-header {
+  flex: 0 0 auto;
+  padding: $spacing-md $spacing-md 0;
+  padding-top: max($spacing-md, env(safe-area-inset-top, 0px));
+}
+
+h2[mat-dialog-title] {
+  margin: 0;
+  padding: 0;
+  color: $color-text-primary;
+  font-family: $font-family-brand;
+  font-size: dialog.$dialog-title-size;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  text-wrap: balance;
+}
+
+.camera-lead {
+  margin: $spacing-2xs 0 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.camera-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $spacing-sm;
+  min-width: 0;
+  min-height: 0;
+  padding: $spacing-sm $spacing-md;
+}
+
+.camera-toolbar {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-2xs;
+  width: 100%;
+  padding: $spacing-2xs;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+}
+
+.camera-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2xs;
+  min-height: 3rem;
+  appearance: none;
+  border: 0;
+  border-radius: $radius-sm;
+  padding: $spacing-xs $spacing-sm;
+  background: transparent;
+  color: $color-text-secondary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition:
+    background-color $motion-fast $easing-standard,
+    color $motion-fast $easing-standard,
+    box-shadow $motion-fast $easing-standard;
+
+  .mat-icon {
+    font-size: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &.is-active {
+    background: $color-surface;
+    color: $color-primary;
+    box-shadow:
+      0 0 0 1px $color-border,
+      $elevation-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.camera-stage {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  min-height: 42dvh;
+  border-radius: $radius-lg;
+  background: $color-surface-dark;
+  box-shadow: inset 0 0 0 1px rgba($color-ink, 0.35);
+
+  &.is-ready {
+    box-shadow:
+      inset 0 0 0 1px rgba($color-accent, 0.28),
+      0 12px 28px rgba($color-ink, 0.18);
+  }
+}
+
+.camera-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  &.is-mirrored {
+    transform: scaleX(-1);
+  }
+}
+
+.camera-canvas {
+  display: none;
+}
+
+.camera-frame {
+  pointer-events: none;
+  position: absolute;
+  inset: $spacing-md;
+  z-index: 2;
+}
+
+.camera-corner {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgba($color-accent, 0.85);
+
+  &--tl {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: $radius-sm;
+  }
+
+  &--tr {
+    top: 0;
+    right: 0;
+    border-left: 0;
+    border-bottom: 0;
+    border-top-right-radius: $radius-sm;
+  }
+
+  &--bl {
+    bottom: 0;
+    left: 0;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-left-radius: $radius-sm;
+  }
+
+  &--br {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: $radius-sm;
+  }
+}
+
+.camera-stage-fade {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 28%;
+  background: linear-gradient(to top, rgba($color-ink, 0.55), transparent);
+}
+
+.camera-flash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba($color-surface, 0.88);
+  animation: camera-flash $motion-base $easing-standard both;
+}
+
+.camera-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  gap: $spacing-sm;
+  justify-items: center;
+  color: $color-text-on-primary;
+  font-size: $font-size-sm;
+  background: rgba($color-surface-dark, 0.92);
+}
+
+.camera-rec {
+  position: absolute;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-height: 2rem;
+  border-radius: $radius-pill;
+  padding: $spacing-2xs $spacing-sm;
+  background: rgba($color-ink, 0.72);
+  color: $color-text-on-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(6px);
+}
+
+.camera-rec-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: $color-danger;
+  animation: camera-pulse 1.2s $easing-standard infinite;
+}
+
+.camera-rec-label {
+  letter-spacing: 0.04em;
+}
+
+.camera-rec-max {
+  opacity: 0.7;
+  font-weight: $font-weight-regular;
+}
+
+.camera-controls {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: center;
+  gap: $spacing-xs;
+  width: 100%;
+  padding-block: $spacing-xs;
+  padding-bottom: max($spacing-xs, env(safe-area-inset-bottom, 0px));
+}
+
+.camera-shutter-hint {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.camera-shutter-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 3.5rem;
+  align-items: center;
+  justify-items: center;
+  column-gap: $spacing-md;
+  width: 100%;
+  max-width: 18rem;
+  min-height: 5.5rem;
+}
+
+.camera-side-slot {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.camera-side-btn {
+  display: grid;
+  place-content: center;
+  justify-self: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  border: 1px solid $color-border;
+  border-radius: 50%;
+  background: $color-surface;
+  color: $color-primary;
+  cursor: pointer;
+  transition:
+    background-color $motion-fast $easing-standard,
+    border-color $motion-fast $easing-standard,
+    transform $motion-fast $easing-standard;
+
+  .mat-icon {
+    font-size: 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.camera-shutter {
+  --shutter-size: 5.25rem;
+  position: relative;
+  width: var(--shutter-size);
+  height: var(--shutter-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+
+  &.is-video .camera-shutter-inner {
+    border-radius: $radius-sm;
+    background: $color-danger;
+  }
+
+  &.is-recording {
+    .camera-shutter-ring {
+      border-color: $color-danger;
+    }
+
+    .camera-shutter-inner {
+      inset: 1.45rem;
+      border-radius: $radius-sm;
+      background: $color-danger;
+    }
+  }
+}
+
+.camera-shutter-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid $color-ink;
+  border-radius: 50%;
+  background: $color-surface;
+  box-shadow: $elevation-1;
+}
+
+.camera-shutter-inner {
+  position: absolute;
+  inset: 0.55rem;
+  border-radius: 50%;
+  background: $gradient-primary;
+  transition:
+    inset $motion-fast $easing-standard,
+    border-radius $motion-fast $easing-standard,
+    background-color $motion-fast $easing-standard;
+}
+
+.camera-error-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $spacing-sm;
+  align-items: start;
+  width: 100%;
+  margin-block: auto;
+  padding: $spacing-md;
+  border: 1px solid rgba($color-danger, 0.25);
+  border-radius: $radius-md;
+  background: rgba($color-danger, 0.06);
+}
+
+.camera-error-icon {
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-md;
+  background: rgba($color-danger, 0.12);
+  color: $color-danger;
+
+  .mat-icon {
+    font-size: 1.35rem;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}
+
+.camera-error-copy {
+  min-width: 0;
+}
+
+.camera-error-title {
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.camera-error-text {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.camera-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: stretch;
+  gap: dialog.$dialog-gap-actions;
+  margin: 0;
+  min-height: 0;
+  padding-bottom: max(0px, env(safe-area-inset-bottom, 0px));
+  /* Padding horizontal/vertical: styles.scss (D-FOOT). */
+}
+
+@keyframes camera-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba($color-danger, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 0.45rem rgba($color-danger, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba($color-danger, 0);
+  }
+}
+
+@keyframes camera-flash {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-rec-dot,
+  .camera-flash,
+  .camera-shutter,
+  .camera-side-btn,
+  .camera-mode,
+  .camera-shutter-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tablet/desktop: hoja compacta centrada (técnico usa celular; esto es fallback). */
+@include bp.up(bp.$bp-tablet) {
+  :host {
+    max-height: min(90dvh, 52rem);
+  }
+
+  .camera-header {
+    padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x 0;
+  }
+
+  .camera-body {
+    gap: $spacing-md;
+    padding: $spacing-md dialog.$dialog-pad-x $spacing-sm;
+  }
+
+  .camera-stage {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+    max-height: min(52vh, 28rem);
+    flex: 0 0 auto;
+  }
+
+  .camera-toolbar,
+  .camera-controls {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .camera-shutter {
+    --shutter-size: 4.75rem;
+  }
+
+  .camera-actions {
+    justify-content: flex-end;
+  }
+}

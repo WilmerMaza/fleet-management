@@ -7,9 +7,10 @@
  * navegación.
  *
  * Flujo:
- * - Alta correcta → hoja de vida del vehículo creado.
- * - Edición correcta → hoja de vida. Sin cambios reales no se llama a
- *   `update`: se vuelve a la hoja.
+ * - Alta/edición correcta → diálogo de resultado → hoja de vida.
+ * - Alta desde cliente (`?customerId=`) → precarga el select de cliente;
+ *   Cancelar vuelve a la ficha del cliente.
+ * - Sin cambios reales no se llama a `update`: se vuelve a la hoja.
  * - Error al guardar → se queda en el formulario con el mensaje en línea.
  * - Cancelar → listado (alta) o hoja de vida (edición).
  *
@@ -33,11 +34,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize, map, shareReplay } from 'rxjs/operators';
+import { finalize, map, shareReplay, switchMap } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { UnsavedChangesAware } from '../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
-import { APP_ROUTES, vehicleLifePath } from '../../core/navigation/routes';
+import { APP_ROUTES, customerDetailPath, vehicleLifePath } from '../../core/navigation/routes';
 import { Customer, Vehicle } from '../../data-access/models';
 import {
   CUSTOMER_REPOSITORY,
@@ -55,6 +56,7 @@ import {
   VEHICLE_NOT_FOUND_LABEL,
   VEHICLE_NOT_FOUND_TITLE,
   VEHICLE_SAVE_ERROR,
+  VEHICLE_SAVE_RESULT,
 } from './constants/vehicle-form.constants';
 import { VehicleActionsService } from './services/vehicle-actions.service';
 import { VehicleFormSubmit } from './utils/vehicle-form-payload';
@@ -81,9 +83,14 @@ export class VehicleFormPage implements UnsavedChangesAware {
   private readonly documentTitle = inject(Title);
   private readonly destroyRef = inject(DestroyRef);
   private readonly form = viewChild(VehicleFormComponent);
+  private readonly route = inject(ActivatedRoute);
 
   /** `null` en el alta. */
-  private readonly vehicleId = inject(ActivatedRoute).snapshot.paramMap.get('id');
+  private readonly vehicleId = this.route.snapshot.paramMap.get('id');
+  /** Cliente de origen (`?customerId=`) solo en alta. */
+  readonly presetCustomerId = this.vehicleId
+    ? null
+    : this.route.snapshot.queryParamMap.get('customerId');
   private leaveAllowed = false;
   private leavePrompt$: Observable<boolean> | null = null;
 
@@ -153,19 +160,22 @@ export class VehicleFormPage implements UnsavedChangesAware {
 
     this.serverError.set(null);
     this.saving.set(true);
+    const isCreate = !current;
     this.actions
-      .save(current, submit)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .save(current, submit, { notify: false })
+      .pipe(
+        switchMap((saved) => {
+          this.leaveAllowed = true;
+          this.saving.set(false);
+          return this.dialogs
+            .result(isCreate ? VEHICLE_SAVE_RESULT.created : VEHICLE_SAVE_RESULT.updated)
+            .pipe(map(() => saved));
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: (saved) => {
-          this.leaveAllowed = true;
-          void this.router
-            .navigateByUrl(vehicleLifePath(saved.id), { replaceUrl: true })
-            .then((navigated) => {
-              if (!navigated) {
-                this.saving.set(false);
-              }
-            });
+          void this.router.navigateByUrl(vehicleLifePath(saved.id), { replaceUrl: true });
         },
         error: (err: unknown) => {
           this.saving.set(false);
@@ -178,7 +188,14 @@ export class VehicleFormPage implements UnsavedChangesAware {
 
   cancel(): void {
     const current = this.vehicle();
-    void this.router.navigateByUrl(current ? vehicleLifePath(current.id) : APP_ROUTES.vehicles);
+    if (current) {
+      void this.router.navigateByUrl(vehicleLifePath(current.id));
+      return;
+    }
+    // Si el alta vino desde un cliente, volver a su ficha.
+    void this.router.navigateByUrl(
+      this.presetCustomerId ? customerDetailPath(this.presetCustomerId) : APP_ROUTES.vehicles,
+    );
   }
 
   private hasUnsavedChanges(): boolean {

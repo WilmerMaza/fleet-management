@@ -64,4 +64,49 @@ describe('VehicleActionsService', () => {
       }),
     );
   });
+
+  it('changeStatus pide confirmación warning al inactivar', () => {
+    const confirm = vi.fn(() => of(false));
+    const update = vi.fn();
+
+    TestBed.configureTestingModule({
+      providers: [
+        VehicleActionsService,
+        { provide: VEHICLE_REPOSITORY, useValue: { create: vi.fn(), update } },
+        { provide: AuthService, useValue: { businessId: () => BUSINESS_ID } },
+        { provide: FleetDialogService, useValue: { confirm } },
+        { provide: FleetToastService, useValue: { success: vi.fn(), error: vi.fn() } },
+      ],
+    });
+
+    const vehicle = {
+      id: 'v-1',
+      businessId: BUSINESS_ID,
+      customerId: 'cust-1',
+      plate: 'ABC123',
+      brand: 'Toyota',
+      line: 'Corolla',
+      year: 2020,
+      currentMileage: 1000,
+      status: 'ACTIVE',
+      createdAt: '2026-01-01T00:00:00Z',
+      updatedAt: '2026-01-01T00:00:00Z',
+    } as Vehicle;
+
+    let outcome: string | undefined;
+    TestBed.inject(VehicleActionsService)
+      .changeStatus(vehicle)
+      .subscribe((result) => {
+        outcome = result.outcome;
+      });
+
+    expect(confirm).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: '¿Inactivar vehículo?',
+        tone: 'warning',
+      }),
+    );
+    expect(update).not.toHaveBeenCalled();
+    expect(outcome).toBe('cancelled');
+  });
 });

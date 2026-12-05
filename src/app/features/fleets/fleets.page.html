@@ -8,7 +8,7 @@
 </fleet-page-header>
 
 <fleet-filters
-  [controls]="filterControls"
+  [controls]="filterControls()"
   [values]="filterValues()"
   [summary]="resultSummary()"
   (valuesChange)="onFiltersChange($event)"

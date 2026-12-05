@@ -1,0 +1,104 @@
+@if (canWrite() || canAdjust()) {
+  <section class="inventory-ops" aria-labelledby="inventory-ops-title">
+    <header class="inventory-ops-head">
+      <div class="inventory-ops-copy">
+        <h2 id="inventory-ops-title" class="inventory-ops-title">{{ copy.sectionTitle }}</h2>
+        <p class="inventory-ops-prompt">{{ copy.sectionPrompt }}</p>
+      </div>
+    </header>
+
+    <ul class="inventory-ops-groups">
+      @if (canWrite()) {
+        <li class="inventory-ops-group">
+          <button
+            type="button"
+            class="inventory-ops-trigger fleet-press"
+            mat-stroked-button
+            [matMenuTriggerFor]="enterMenu"
+            aria-haspopup="menu"
+          >
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">south</mat-icon>
+            <span class="inventory-ops-trigger-text">
+              <span class="inventory-ops-trigger-title">{{ copy.enter.title }}</span>
+              <span class="inventory-ops-trigger-desc">{{ copy.enter.description }}</span>
+            </span>
+            <mat-icon
+              class="inventory-ops-chevron"
+              fontSet="material-symbols-outlined"
+              aria-hidden="true"
+              >expand_more</mat-icon
+            >
+          </button>
+          <mat-menu #enterMenu="matMenu" class="inventory-ops-menu" xPosition="after">
+            <a mat-menu-item class="inventory-ops-menu-item" [routerLink]="entryPath()">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">login</mat-icon>
+              <span class="inventory-ops-menu-copy">
+                <span class="inventory-ops-menu-title">{{ copy.enter.manual.label }}</span>
+                <span class="inventory-ops-menu-desc">{{ copy.enter.manual.description }}</span>
+              </span>
+            </a>
+            <a mat-menu-item class="inventory-ops-menu-item" [routerLink]="purchasePath()">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                >local_shipping</mat-icon
+              >
+              <span class="inventory-ops-menu-copy">
+                <span class="inventory-ops-menu-title">{{ copy.enter.purchase.label }}</span>
+                <span class="inventory-ops-menu-desc">{{ copy.enter.purchase.description }}</span>
+              </span>
+            </a>
+          </mat-menu>
+        </li>
+
+        <li class="inventory-ops-group">
+          <button
+            type="button"
+            class="inventory-ops-trigger fleet-press"
+            mat-stroked-button
+            [matMenuTriggerFor]="exitMenu"
+            aria-haspopup="menu"
+          >
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">north</mat-icon>
+            <span class="inventory-ops-trigger-text">
+              <span class="inventory-ops-trigger-title">{{ copy.exit.title }}</span>
+              <span class="inventory-ops-trigger-desc">{{ copy.exit.description }}</span>
+            </span>
+            <mat-icon
+              class="inventory-ops-chevron"
+              fontSet="material-symbols-outlined"
+              aria-hidden="true"
+              >expand_more</mat-icon
+            >
+          </button>
+          <mat-menu #exitMenu="matMenu" class="inventory-ops-menu" xPosition="after">
+            <a mat-menu-item class="inventory-ops-menu-item" [routerLink]="exitPath()">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">logout</mat-icon>
+              <span class="inventory-ops-menu-copy">
+                <span class="inventory-ops-menu-title">{{ copy.exit.actionLabel }}</span>
+                <span class="inventory-ops-menu-desc">{{ copy.exit.description }}</span>
+              </span>
+            </a>
+            <div class="inventory-ops-menu-note" (click)="$event.stopPropagation()" role="note">
+              {{ copy.exit.orderNote }}
+            </div>
+          </mat-menu>
+        </li>
+      }
+
+      @if (canAdjust()) {
+        <li class="inventory-ops-group">
+          <a
+            class="inventory-ops-trigger fleet-press"
+            mat-stroked-button
+            [routerLink]="adjustPath()"
+          >
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">tune</mat-icon>
+            <span class="inventory-ops-trigger-text">
+              <span class="inventory-ops-trigger-title">{{ copy.adjust.title }}</span>
+              <span class="inventory-ops-trigger-desc">{{ copy.adjust.description }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

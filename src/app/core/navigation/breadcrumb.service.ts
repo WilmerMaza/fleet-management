@@ -2,9 +2,9 @@
  * Rastro de navegación (breadcrumbs) de la ruta activa.
  *
  * Lee `data.breadcrumbs` de la ruta más profunda tras cada `NavigationEnd`,
- * antepone "Inicio" y resuelve cada enlace desde `NAVIGATION_CONFIG`
- * filtrando por permisos: un paso sin permiso se pinta como texto. El último
- * paso es la página actual y nunca es enlace.
+ * antepone "Inicio" y resuelve cada enlace desde `route` explícita o desde
+ * `NAVIGATION_CONFIG` (filtrando por permisos). Un paso sin URL se pinta como
+ * texto. El último paso es la página actual y nunca es enlace.
  *
  * Las páginas de detalle llaman a `setCurrentLabel` con el nombre del
  * registro cuando lo cargan. La etiqueta se limpia en `NavigationStart`
@@ -20,6 +20,7 @@ import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { PermissionService } from '../permissions/permission.service';
 import { BREADCRUMB_DATA_KEY, BreadcrumbDef, HOME_CRUMB } from './breadcrumbs';
 import { NAVIGATION_CONFIG } from './navigation.config';
+import { PLATFORM_NAVIGATION_CONFIG } from './platform-navigation.config';
 
 export interface FleetBreadcrumb {
   readonly label: string;
@@ -85,10 +86,15 @@ export class BreadcrumbService {
   }
 
   private resolveUrl(def: BreadcrumbDef): string | null {
+    if (def.route) {
+      return def.route;
+    }
     if (!def.navId) {
       return null;
     }
-    const item = NAVIGATION_CONFIG.find((nav) => nav.id === def.navId);
+    const item =
+      NAVIGATION_CONFIG.find((nav) => nav.id === def.navId) ??
+      PLATFORM_NAVIGATION_CONFIG.find((nav) => nav.id === def.navId);
     return item && this.permissions.hasAny([...item.permissions]) ? item.route : null;
   }
 }

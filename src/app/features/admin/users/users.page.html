@@ -1,11 +1,11 @@
 <fleet-page-header
   title="Usuarios"
-  description="Crea y edita las cuentas del negocio y asígnales un rol."
+  description="Consulta miembros, invita por correo y gestiona roles del negocio."
 >
   @if (canWrite()) {
     <a mat-flat-button [routerLink]="newUserPath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
-      Nuevo usuario
+      Invitar miembro
     </a>
   }
 </fleet-page-header>
@@ -17,29 +17,66 @@
   (valuesChange)="onFiltersChange($event)"
 />
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="10" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin usuarios'"
-    [description]="
-      filtersActive()
-        ? 'Ningún usuario coincide con los filtros. Ajusta la búsqueda o el estado.'
-        : 'Aún no hay usuarios. Crea el primero para dar acceso al negocio.'
-    "
-    [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo usuario' : null"
-    (action)="goNew()"
-  />
-} @else {
-  <fleet-table
-    [columns]="columns"
-    [data]="filteredUsers()"
-    [actions]="rowActions()"
-    [showPaginator]="filteredUsers().length > 10"
-    [total]="filteredUsers().length"
-    [hidePageSize]="true"
-    (actionClick)="onRowAction($event)"
-  />
-}
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando usuarios" />
+  }
+
+  @if (loadError()) {
+    <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin usuarios'"
+      [description]="
+        filtersActive()
+          ? 'Ningún usuario coincide con los filtros. Ajusta la búsqueda o el estado.'
+          : 'Aún no hay miembros. Invita al primero por correo para darle acceso.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Invitar miembro' : null"
+      (action)="goNew()"
+    />
+  } @else {
+    @if (pendingInvitations().length) {
+      <section class="invite-section" aria-labelledby="pending-invites-title">
+        <header class="invite-section-header">
+          <h2 id="pending-invites-title" class="invite-section-title">Invitaciones pendientes</h2>
+          <p class="invite-section-hint">
+            Esperan aceptación por correo. Puedes reenviar o cancelar para volver a invitar.
+          </p>
+        </header>
+        <fleet-table
+          [columns]="invitationColumns"
+          [data]="pendingInvitations()"
+          [actions]="invitationActions()"
+          [showPaginator]="false"
+          [total]="pendingInvitations().length"
+          [hidePageSize]="true"
+          (actionClick)="onInvitationAction($event)"
+        />
+      </section>
+    }
+
+    @if (filteredUsers().length) {
+      <section class="members-section" aria-labelledby="members-title">
+        @if (pendingInvitations().length) {
+          <header class="invite-section-header">
+            <h2 id="members-title" class="invite-section-title">Miembros</h2>
+          </header>
+        }
+        <fleet-table
+          [columns]="columns"
+          [data]="filteredUsers()"
+          [actions]="rowActions()"
+          [showPaginator]="filteredUsers().length > 10"
+          [total]="filteredUsers().length"
+          [hidePageSize]="true"
+          (actionClick)="onRowAction($event)"
+        />
+      </section>
+    } @else if (filtersActive() && pendingInvitations().length) {
+      <p class="members-filter-empty">Ningún miembro coincide con los filtros.</p>
+    }
+  }
+</div>

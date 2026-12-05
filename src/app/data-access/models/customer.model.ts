@@ -21,6 +21,12 @@ export interface Customer extends Auditable {
   phone?: string;
   email?: string;
   address?: string;
+  /** DV colombiano (NIT u otros); opcional hasta emisión FE. */
+  verificationDigit?: string;
+  /** Municipio (texto); catálogo DIVIPOLA pendiente. */
+  municipality?: string;
+  /** Departamento (texto). */
+  department?: string;
 }
 
 export function customerDisplayName(c: Customer): string {

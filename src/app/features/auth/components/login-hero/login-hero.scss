@@ -8,21 +8,35 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: $spacing-3xl;
-  padding: clamp(1.75rem, 4vh, 3rem) clamp(1.5rem, 4vw, 3.5rem);
-  max-width: 40rem;
+  justify-content: flex-start;
+  // Llena la columna del grid para anclar features al fondo.
+  height: 100%;
+  min-height: 0;
+  padding: clamp(1.75rem, 4.2vh, 3.25rem) clamp(1.75rem, 4.2vw, 3.75rem) clamp(1.75rem, 4vh, 3rem);
+  max-width: 42rem;
+  // Visible: los iconos no deben recortarse; el page ya clippea el stage.
+  overflow: visible;
   color: $color-text-on-primary;
+}
+
+// Copy debajo del lockup (no centrado en mitad de pantalla).
+.hero-copy {
+  margin-top: clamp(1.5rem, 5vh, 3.25rem);
+  // Empuja la lista de beneficios al borde inferior.
+  margin-bottom: auto;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .hero-copy h1 {
   font-family: $font-family-brand;
-  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-  line-height: 1.12;
+  // Mockup ~38–42px; clamp adapta 1366–1920 sin saltos.
+  font-size: clamp(2.125rem, 1.35rem + 1.6vw, 2.625rem);
+  line-height: 1.1;
   font-weight: $font-weight-bold;
-  margin: 0 0 $spacing-md;
-  letter-spacing: -0.015em;
-  max-width: 12em;
+  margin: 0 0 clamp(0.65rem, 1.6vh, #{$spacing-md});
+  letter-spacing: -0.02em;
+  max-width: 11.5em;
 }
 
 .hero-emphasis {
@@ -32,18 +46,93 @@
 
 .hero-sub {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: clamp(0.9375rem, 0.85rem + 0.2vw, 1rem);
   line-height: 1.55;
   color: rgba($color-text-on-primary, 0.88);
-  max-width: 20rem;
+  max-width: 22rem;
 }
 
+.hero-features {
+  flex-shrink: 0;
+  margin-top: clamp(1.25rem, 3vh, #{$spacing-2xl});
+}
+
+@include login.short-height {
+  .hero-copy {
+    margin-top: clamp(0.85rem, 3vh, 1.75rem);
+  }
+
+  .hero-sub {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Solo en alturas extremas (cabina) se ocultan beneficios; el copy permanece.
+@media (max-height: 560px) {
+  .hero-features {
+    display: none;
+  }
+
+  .hero-copy {
+    margin-bottom: 0;
+  }
+}
+
+// 600–899: el hero es la banda superior. Foto propia (el page oculta stage-media).
+@include login.mid {
+  :host {
+    z-index: 1;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    padding: clamp(0.75rem, 1.8vh, 1.15rem) clamp(1.15rem, 3vw, 2rem) clamp(0.65rem, 1.6vh, 1rem);
+    background:
+      linear-gradient(
+        90deg,
+        rgba($color-ink, 0.8) 0%,
+        rgba($color-ink, 0.5) 38%,
+        rgba($color-ink, 0.16) 68%,
+        rgba($color-ink, 0) 100%
+      ),
+      url('/brand/login-hero.jpg') 88% 62% / cover no-repeat;
+  }
+
+  .hero-copy {
+    margin-top: clamp(0.45rem, 1.4vh, 0.9rem);
+    margin-bottom: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.45rem, 1rem + 1.2vw, 1.75rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-sub {
+    max-width: 36rem;
+    font-size: 0.875rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero-features {
+    margin-top: clamp(0.5rem, 1.4vh, 0.85rem);
+  }
+}
+
+// <600: marca compacta. El acceso ocupa el sheet; el mensaje largo no cabe.
 @include login.stacked {
   :host {
     max-width: none;
-    padding: $spacing-xl $spacing-xl $spacing-2xl;
-    gap: $spacing-md;
+    height: auto;
+    min-height: 0;
+    padding: $spacing-lg $spacing-xl $spacing-md;
     justify-content: flex-start;
+    background: none;
   }
 
   .hero-copy,

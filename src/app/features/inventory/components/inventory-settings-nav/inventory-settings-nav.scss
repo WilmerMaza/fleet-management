@@ -1,0 +1,55 @@
+/**
+ * Segmento compacto alineado con `.inventory-tabs` de la pantalla Inventario.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/focus' as *;
+
+:host {
+  display: block;
+  margin: 0 0 $spacing-lg;
+}
+
+.settings-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs;
+  margin: 0;
+  padding: $spacing-2xs;
+  width: fit-content;
+  max-width: 100%;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.settings-nav-link {
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border: 0;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-secondary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text-primary;
+    background: $color-surface-muted;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &.is-active {
+    color: $color-text-primary;
+    background: $color-brand-soft;
+    font-weight: $font-weight-semibold;
+  }
+}

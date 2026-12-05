@@ -1,11 +1,12 @@
 /**
- * Hoja de vida: historial denso a la izquierda, fichas compactas a la derecha.
+ * Hoja de vida: historial denso a la izquierda, acordeón contextual a la derecha.
  */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
 @use 'styles/focus' as *;
+@use 'styles/motion' as *;
 @use 'styles/breakpoints' as bp;
 
 :host {
@@ -52,8 +53,7 @@
 .life-event-head time,
 .life-evidences h4,
 .life-next-label,
-.life-event-meta dt,
-.life-identity dt {
+.life-event-meta dt {
   font-size: $font-size-xs;
   color: $color-text-secondary;
 }
@@ -79,9 +79,36 @@
   margin: 0;
 }
 
-.life-aside {
-  display: grid;
-  gap: $spacing-md;
+.life-aside-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.life-accordion {
+  display: block;
+  --mat-expansion-container-background-color: #{$color-surface};
+  --mat-expansion-container-text-color: #{$color-text-primary};
+  --mat-expansion-container-elevation-shadow: none;
+  --mat-expansion-container-shape: 0;
+  /* Cabina densa: 40 px, tipografía quieta vs Historial (18). */
+  --mat-expansion-header-collapsed-state-height: #{$spacing-3xl};
+  --mat-expansion-header-expanded-state-height: #{$spacing-3xl};
+  --mat-expansion-header-text-font: #{$font-family-sans};
+  --mat-expansion-header-text-size: #{$font-size-sm};
+  --mat-expansion-header-text-weight: #{$font-weight-semibold};
+  --mat-expansion-header-text-line-height: #{$line-height-tight};
+  --mat-expansion-header-text-color: #{$color-text-primary};
+  --mat-expansion-header-description-color: #{$color-text-secondary};
+  --mat-expansion-header-indicator-color: #{$color-text-secondary};
+  --mat-expansion-header-hover-state-layer-color: #{$color-canvas};
+  --mat-expansion-header-focus-state-layer-color: #{$color-canvas};
+}
+
+.life-aside-meta {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  white-space: nowrap;
 }
 
 .life-panel-header {
@@ -98,6 +125,10 @@
     font-weight: $font-weight-semibold;
     line-height: $line-height-tight;
   }
+}
+
+.life-aside-empty {
+  margin-bottom: 0;
 }
 
 .life-aside-link,
@@ -350,20 +381,118 @@
   }
 }
 
+/**
+ * Ficha de identificación: cliente destacado + filas icono/etiqueta/valor
+ * (lectura de taller, no lista plana de labels).
+ */
 .life-identity {
   display: grid;
-  gap: $spacing-sm;
-  margin: $spacing-md 0 0;
+  gap: $spacing-xs;
+  margin: 0;
+}
 
-  div {
-    display: grid;
-    gap: 0.125rem;
-    min-width: 0;
+.life-identity-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: $spacing-sm;
+  align-items: start;
+  min-width: 0;
+  padding: $spacing-xs 0;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+
+  &.is-primary {
+    padding: $spacing-xs $spacing-sm;
+    margin: 0 0 $spacing-2xs;
+    border: 0;
+    border-radius: $radius-md;
+    background: $color-primary-soft;
+
+    .life-identity-icon {
+      background: $color-surface;
+      color: $color-primary;
+    }
+
+    .life-identity-copy dt {
+      color: $color-primary;
+    }
+
+    .life-identity-copy dd {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+.life-identity-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: $radius-sm;
+  background: $color-canvas;
+  color: $color-text-secondary;
+
+  mat-icon {
+    font-size: 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.life-identity-copy {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  align-content: center;
+  min-height: 2rem;
+
+  dt {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: $line-height-tight;
   }
 
   dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-2xs $spacing-xs;
     margin: 0;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-tight;
     overflow-wrap: anywhere;
+  }
+}
+
+.life-identity-copy dd.is-mono {
+  font-family: $font-family-mono;
+  font-weight: $font-weight-regular;
+  letter-spacing: 0.02em;
+}
+
+.life-identity-swatch {
+  flex-shrink: 0;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--swatch);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, $color-text-primary 28%, transparent),
+    0 0 0 1px $color-border;
+}
+
+.life-identity-link {
+  color: $color-primary;
+  text-decoration: none;
+  border-radius: $radius-sm;
+
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 
@@ -382,11 +511,79 @@
   scroll-margin-top: $spacing-xl;
 }
 
+:host ::ng-deep .life-expansion {
+  & + .life-expansion {
+    border-top: 1px solid $color-border;
+  }
+
+  .mat-expansion-panel-header {
+    padding: 0 $spacing-md;
+  }
+
+  .mat-content {
+    align-items: center;
+    gap: $spacing-sm;
+    overflow: hidden;
+  }
+
+  .mat-expansion-panel-header-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    letter-spacing: 0.01em;
+  }
+
+  .mat-expansion-panel-header-description {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .mat-expansion-indicator {
+    margin-left: $spacing-2xs;
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+    }
+  }
+
+  .mat-expansion-panel-body {
+    padding: 0 $spacing-md $spacing-md;
+  }
+
+  .mat-expansion-panel-content,
+  .mat-expansion-panel-header,
+  .mat-expansion-indicator {
+    transition-duration: $motion-base;
+  }
+
+  /* Expandido: título un tono más marcado; meta se atenúa. */
+  &.mat-expanded {
+    .mat-expansion-panel-header-title {
+      color: $color-ink;
+    }
+
+    .life-aside-meta {
+      opacity: 0.72;
+    }
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .life-kpi-link:hover .life-kpi-value,
   .life-event-link:hover,
   .life-aside-link:hover,
-  .life-evidence-more:hover {
+  .life-evidence-more:hover,
+  .life-identity-link:hover {
     color: $color-primary;
   }
 

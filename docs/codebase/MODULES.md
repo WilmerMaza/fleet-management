@@ -1,6 +1,6 @@
 # Modules
 
-Features detectadas bajo `src/app/features/` (21):
+Features detectadas bajo `src/app/features/` (22):
 
 - `account` → `src/app/features/account/`
 - `admin/dashboard` → `src/app/features/admin/dashboard/`
@@ -22,6 +22,7 @@ Features detectadas bajo `src/app/features/` (21):
 - `service-catalog` → `src/app/features/service-catalog/`
 - `service-orders` → `src/app/features/service-orders/`
 - `settings` → `src/app/features/settings/`
+- `suppliers` → `src/app/features/suppliers/`
 - `vehicles` → `src/app/features/vehicles/`
 
 ## Core
@@ -68,9 +69,6 @@ Archivos (muestra):
 - `docs/api-contracts/02-customers.md` (markdown)
 - `docs/api-contracts/13-portal-customer.md` (markdown)
 - `src/app/data-access/http/customer-http.repository.ts` (repository)
-- `src/app/data-access/mocks/customer-mock.repository.spec.ts` (unit-test)
-- `src/app/data-access/mocks/customer-mock.repository.ts` (repository)
-- `src/app/data-access/mocks/customer-search.ts` (typescript)
 - `src/app/data-access/models/customer.model.ts` (model)
 - `src/app/data-access/repositories/customer.repository.ts` (repository)
 - `src/app/features/customers/components/customer-form/customer-form.html` (template)
@@ -87,6 +85,9 @@ Archivos (muestra):
 - `src/app/features/customers/customer-form.page.html` (template)
 - `src/app/features/customers/customer-form.page.scss` (style)
 - `src/app/features/customers/customer-form.page.spec.ts` (unit-test)
+- `src/app/features/customers/customer-form.page.ts` (page)
+- `src/app/features/customers/customers.page.html` (template)
+- `src/app/features/customers/customers.page.scss` (style)
 
 Rutas relacionadas:
 

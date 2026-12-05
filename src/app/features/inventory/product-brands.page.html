@@ -1,0 +1,119 @@
+<fleet-page-header
+  title="Marcas de producto"
+  description="Catálogo de marcas independiente de las categorías."
+>
+  @if (canWrite()) {
+    <button mat-flat-button type="button" (click)="openCreate()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nueva marca
+    </button>
+  }
+</fleet-page-header>
+
+<app-inventory-settings-nav />
+
+@if (!showForm()) {
+  <fleet-filters
+    [controls]="filterControls"
+    [values]="filterValues()"
+    (valuesChange)="onFiltersChange($event)"
+  />
+}
+
+@if (showForm() && canWrite()) {
+  <section class="create-panel" [attr.aria-label]="formTitle()">
+    <header class="create-panel-header">
+      <div class="create-panel-heading">
+        <span class="create-panel-icon" aria-hidden="true">
+          <mat-icon fontSet="material-symbols-outlined">sell</mat-icon>
+        </span>
+        <h2 class="create-panel-title">{{ formTitle() }}</h2>
+      </div>
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Cerrar formulario"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="closeForm()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">close</mat-icon>
+      </button>
+    </header>
+
+    <form class="create-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (formError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+      <div class="create-fields">
+        <div class="form-field">
+          <label class="fleet-field-label" for="brand-name">
+            Nombre <span class="required-mark" aria-hidden="true"> *</span>
+          </label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="brand-name" formControlName="name" autocomplete="off" />
+          </mat-form-field>
+        </div>
+        <div class="form-field form-field--wide">
+          <label class="fleet-field-label" for="brand-desc">Descripción</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="brand-desc" formControlName="description" autocomplete="off" />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button mat-stroked-button type="button" (click)="closeForm()">Cancelar</button>
+        <button
+          mat-flat-button
+          type="submit"
+          class="fleet-press"
+          [class.is-saving]="saving()"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            Guardar
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+}
+
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Actualizando marcas" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (empty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin marcas'"
+      [description]="
+        filtersActive()
+          ? 'Prueba con otros filtros.'
+          : 'Crea la primera marca para asociarla a productos.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nueva marca' : null"
+      (action)="openCreate()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="filtered()"
+      [actions]="actions"
+      [showPaginator]="filtered().length > 10"
+      [total]="filtered().length"
+      [hidePageSize]="true"
+      [rowLabel]="brandRowLabel"
+      (actionClick)="onAction($event.action.id, $event.row)"
+    />
+  }
+</div>

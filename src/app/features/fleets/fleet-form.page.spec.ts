@@ -13,6 +13,7 @@ import {
   FLEET_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
+import { FleetFormComponent } from './components/fleet-form/fleet-form';
 import { FLEET_DISCARD_CONFIRM } from './constants/fleet-form.constants';
 import { FleetFormPage } from './fleet-form.page';
 import { FleetActionsService } from './services/fleet-actions.service';
@@ -82,12 +83,15 @@ describe('FleetFormPage', () => {
     return fixture.componentInstance;
   }
 
-  const fill = (id: string, value: string) => {
-    const el = host.querySelector<HTMLInputElement | HTMLSelectElement>(id)!;
-    el.value = value;
-    el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input'));
+  const fleetForm = (): FleetFormComponent =>
+    fixture.debugElement.query((el) => el.componentInstance instanceof FleetFormComponent)
+      .componentInstance as FleetFormComponent;
+
+  const patchForm = (value: { customerId?: string; name?: string; description?: string }) => {
+    fleetForm().form.patchValue(value);
     fixture.detectChanges();
   };
+
   const submit = () => {
     host.querySelector('form')!.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
@@ -100,9 +104,10 @@ describe('FleetFormPage', () => {
     expect(host.querySelector('[role="alert"]')?.textContent).toContain(
       'Completa cliente y nombre de la flota.',
     );
+    expect(host.querySelector('fleet-search-select')).not.toBeNull();
+    expect(host.querySelector('mat-form-field.fleet-field')).not.toBeNull();
 
-    fill('#fleet-customer', 'co-1');
-    fill('#fleet-name', 'Norte');
+    patchForm({ customerId: 'co-1', name: 'Norte' });
     submit();
     await fixture.whenStable();
     expect(save).toHaveBeenCalled();
@@ -119,7 +124,7 @@ describe('FleetFormPage', () => {
   it('canLeave pide confirmación solo con cambios', async () => {
     const page = await createPage();
     expect(page.canLeave()).toBe(true);
-    fill('#fleet-name', 'Borrador');
+    patchForm({ name: 'Borrador' });
     confirm.mockReturnValue(of(true));
     const result = page.canLeave();
     expect(result).not.toBe(true);
@@ -130,11 +135,10 @@ describe('FleetFormPage', () => {
   it('error al guardar conserva el valor escrito', async () => {
     await createPage();
     save.mockReturnValue(throwError(() => new Error('Duplicada')));
-    fill('#fleet-customer', 'co-1');
-    fill('#fleet-name', 'Norte');
+    patchForm({ customerId: 'co-1', name: 'Norte' });
     submit();
     await fixture.whenStable();
-    expect(host.querySelector<HTMLInputElement>('#fleet-name')!.value).toBe('Norte');
+    expect(fleetForm().form.controls.name.value).toBe('Norte');
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('Duplicada');
   });
 });

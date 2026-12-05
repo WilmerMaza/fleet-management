@@ -54,7 +54,7 @@ describe('CustomerFormPage', () => {
         provideRouter([]),
         { provide: CUSTOMER_REPOSITORY, useValue: { getById } },
         { provide: CustomerActionsService, useValue: { save } },
-        { provide: FleetDialogService, useValue: { confirm } },
+        { provide: FleetDialogService, useValue: { confirm, result: () => of(true) } },
         {
           provide: AuthService,
           useValue: { businessId: () => BUSINESS_ID, user: () => ({ id: 'user-1' }) },

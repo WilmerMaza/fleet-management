@@ -21,6 +21,9 @@ const OPTIONAL_FIELDS = [
   'phone',
   'email',
   'address',
+  'verificationDigit',
+  'municipality',
+  'department',
 ] as const;
 
 @Injectable()
@@ -130,6 +133,9 @@ function normalizeCustomer(row: Customer): Customer {
     phone: row.phone ?? undefined,
     email: row.email ?? undefined,
     address: row.address ?? undefined,
+    verificationDigit: row.verificationDigit ?? undefined,
+    municipality: row.municipality ?? undefined,
+    department: row.department ?? undefined,
   };
 }
 

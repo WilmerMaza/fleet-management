@@ -1,0 +1,250 @@
+<fleet-page-header
+  title="Categorías de producto"
+  description="Organiza el catálogo en categorías y subcategorías (máximo dos niveles)."
+>
+  @if (canWrite()) {
+    <button mat-flat-button type="button" (click)="openCreateRoot()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nueva categoría
+    </button>
+  }
+</fleet-page-header>
+
+<app-inventory-settings-nav />
+
+@if (!showForm()) {
+  <fleet-filters
+    [controls]="filterControls"
+    [values]="filterValues()"
+    (valuesChange)="onFiltersChange($event)"
+  />
+}
+
+@if (showForm() && canWrite()) {
+  <section class="create-panel" [attr.aria-label]="formTitle()">
+    <header class="create-panel-header">
+      <div class="create-panel-heading">
+        <span class="create-panel-icon" aria-hidden="true">
+          <mat-icon fontSet="material-symbols-outlined">category</mat-icon>
+        </span>
+        <div>
+          <h2 class="create-panel-title">{{ formTitle() }}</h2>
+          @if (formMode() === 'create-sub' && parentName(); as parent) {
+            <p class="create-panel-hint">Pertenece a: {{ parent }}</p>
+          }
+        </div>
+      </div>
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Cerrar formulario"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="closeForm()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">close</mat-icon>
+      </button>
+    </header>
+
+    <form class="create-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (formError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+      <div class="create-fields">
+        <div class="form-field">
+          <label class="fleet-field-label" for="cat-name">
+            Nombre <span class="required-mark" aria-hidden="true"> *</span>
+          </label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="cat-name" formControlName="name" autocomplete="off" />
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="cat-code">Código</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="cat-code" formControlName="code" autocomplete="off" />
+          </mat-form-field>
+        </div>
+        <div class="form-field form-field--wide">
+          <label class="fleet-field-label" for="cat-desc">Descripción</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="cat-desc" formControlName="description" autocomplete="off" />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button mat-stroked-button type="button" (click)="closeForm()">Cancelar</button>
+        <button
+          mat-flat-button
+          type="submit"
+          class="fleet-press"
+          [class.is-saving]="saving()"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            Guardar
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+}
+
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Actualizando categorías" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (empty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin categorías'"
+      [description]="
+        filtersActive()
+          ? 'Prueba con otros filtros.'
+          : 'Crea la primera categoría para clasificar productos.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nueva categoría' : null"
+      (action)="openCreateRoot()"
+    />
+  } @else {
+    <ul class="cat-tree" role="tree" aria-label="Categorías">
+      @for (root of filtered(); track root.id) {
+        <li
+          class="cat-node cat-node--root"
+          role="treeitem"
+          aria-selected="false"
+          [attr.aria-expanded]="isExpanded(root.id)"
+        >
+          <div class="cat-row">
+            <button
+              type="button"
+              class="cat-toggle"
+              [attr.aria-label]="isExpanded(root.id) ? 'Contraer' : 'Expandir'"
+              (click)="toggle(root.id)"
+            >
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+                {{ isExpanded(root.id) ? 'expand_more' : 'chevron_right' }}
+              </mat-icon>
+            </button>
+            <div class="cat-main">
+              <span class="cat-level">Categoría</span>
+              <span class="cat-name">{{ root.name }}</span>
+              @if (root.code) {
+                <span class="cat-code mono">{{ root.code }}</span>
+              }
+              <span class="cat-meta"
+                >{{ root.productCount ?? 0 }} productos ·
+                {{ (root.children?.length ?? 0).toLocaleString('es-CO') }} subcategorías</span
+              >
+              <span class="cat-status" [class.is-inactive]="!root.isActive">
+                {{ root.isActive ? 'Activa' : 'Inactiva' }}
+              </span>
+            </div>
+            @if (canWrite()) {
+              <div class="cat-actions">
+                <button
+                  mat-icon-button
+                  type="button"
+                  [attr.aria-label]="'Acciones de ' + root.name"
+                  [matMenuTriggerFor]="rootMenu"
+                >
+                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                    >more_vert</mat-icon
+                  >
+                </button>
+                <mat-menu #rootMenu="matMenu" xPosition="before" class="fleet-row-menu">
+                  <button mat-menu-item type="button" (click)="openCreateSub(root)">
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                      >subdirectory_arrow_right</mat-icon
+                    >
+                    <span>Subcategoría</span>
+                  </button>
+                  <button mat-menu-item type="button" (click)="openEdit(root)">
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">edit</mat-icon>
+                    <span>Editar</span>
+                  </button>
+                  <button
+                    mat-menu-item
+                    type="button"
+                    [class.danger]="root.isActive"
+                    (click)="toggleActive(root)"
+                  >
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+                      {{ root.isActive ? 'toggle_off' : 'toggle_on' }}
+                    </mat-icon>
+                    <span>{{ root.isActive ? 'Desactivar' : 'Activar' }}</span>
+                  </button>
+                </mat-menu>
+              </div>
+            }
+          </div>
+
+          @if (isExpanded(root.id) && (root.children?.length ?? 0) > 0) {
+            <ul class="cat-children" role="group">
+              @for (child of root.children; track child.id) {
+                <li class="cat-node cat-node--child" role="treeitem" aria-selected="false">
+                  <div class="cat-row">
+                    <span class="cat-indent" aria-hidden="true"></span>
+                    <div class="cat-main">
+                      <span class="cat-level cat-level--sub">Subcategoría</span>
+                      <span class="cat-name">{{ child.name }}</span>
+                      @if (child.code) {
+                        <span class="cat-code mono">{{ child.code }}</span>
+                      }
+                      <span class="cat-meta">{{ child.productCount ?? 0 }} productos</span>
+                      <span class="cat-status" [class.is-inactive]="!child.isActive">
+                        {{ child.isActive ? 'Activa' : 'Inactiva' }}
+                      </span>
+                    </div>
+                    @if (canWrite()) {
+                      <div class="cat-actions">
+                        <button
+                          mat-icon-button
+                          type="button"
+                          [attr.aria-label]="'Acciones de ' + child.name"
+                          [matMenuTriggerFor]="childMenu"
+                        >
+                          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                            >more_vert</mat-icon
+                          >
+                        </button>
+                        <mat-menu #childMenu="matMenu" xPosition="before" class="fleet-row-menu">
+                          <button mat-menu-item type="button" (click)="openEdit(child)">
+                            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                              >edit</mat-icon
+                            >
+                            <span>Editar</span>
+                          </button>
+                          <button
+                            mat-menu-item
+                            type="button"
+                            [class.danger]="child.isActive"
+                            (click)="toggleActive(child)"
+                          >
+                            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+                              {{ child.isActive ? 'toggle_off' : 'toggle_on' }}
+                            </mat-icon>
+                            <span>{{ child.isActive ? 'Desactivar' : 'Activar' }}</span>
+                          </button>
+                        </mat-menu>
+                      </div>
+                    }
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

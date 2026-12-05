@@ -1,0 +1,23 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <div class="card load-error" role="alert">
+    <h2>{{ notFoundTitle }}</h2>
+    <p>{{ message }}</p>
+    <div class="load-error-actions">
+      <a mat-stroked-button [routerLink]="inventoryPath">{{ notFoundLabel }}</a>
+      <button mat-flat-button type="button" (click)="retry()">Reintentar</button>
+    </div>
+  </div>
+} @else {
+  <fleet-page-header [title]="copy.title" [description]="description()" />
+
+  <app-product-form
+    [product]="product()"
+    [saving]="saving()"
+    [serverError]="serverError()"
+    [submitLabel]="copy.submitLabel"
+    (submitted)="onSubmit($event)"
+    (cancelled)="cancel()"
+  />
+}

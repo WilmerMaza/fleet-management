@@ -1,7 +1,24 @@
 /**
  * Listado de roles: columnas de código y conteo en cifras tabulares.
  */
+@use 'styles/colors' as *;
+@use 'styles/radius' as *;
 @use 'styles/typography' as *;
+@use 'styles/z-index' as *;
+
+.list-results {
+  position: relative;
+}
+
+.reload-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: $z-base;
+  border-radius: $radius-md $radius-md 0 0;
+  overflow: hidden;
+  --mat-progress-bar-active-indicator-color: #{$color-primary};
+  --mat-progress-bar-track-color: #{$color-primary-soft};
+}
 
 .col-name {
   font-weight: $font-weight-medium;

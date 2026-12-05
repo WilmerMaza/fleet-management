@@ -2,7 +2,7 @@
  * Traduce el cuerpo de error del API KONTI a un Error de UI.
  */
 import { HttpErrorResponse } from '@angular/common/http';
-import { BusinessSelectionRequiredError } from '../../data-access/models';
+import { AccountExistsError, BusinessSelectionRequiredError } from '../../data-access/models';
 
 export function toApiError(error: unknown): Error {
   if (!(error instanceof HttpErrorResponse)) {
@@ -15,6 +15,9 @@ export function toApiError(error: unknown): Error {
   };
   if (error.status === 409 && body?.code === 'SELECT_BUSINESS') {
     return new BusinessSelectionRequiredError(body.details?.businesses ?? []);
+  }
+  if (error.status === 409 && body?.code === 'ACCOUNT_EXISTS') {
+    return new AccountExistsError();
   }
   return new Error(body?.message || error.message || 'No se pudo completar la operación');
 }

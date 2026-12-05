@@ -25,6 +25,10 @@ export interface Paginated<T> {
 export type ListSortDir = 'asc' | 'desc';
 
 export interface ListQuery {
+  categoryId?: string;
+  brandId?: string;
+  /** Cliente del taller (p. ej. flotas de una empresa). */
+  customerId?: string;
   search?: string;
   page?: number;
   pageSize?: number;

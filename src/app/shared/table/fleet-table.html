@@ -1,159 +1,261 @@
-<div class="fleet-table-wrap">
-  <!-- Área con scroll horizontal: solo la tabla; el paginador queda fijo debajo -->
-  <div
-    class="fleet-table-scroll"
-    [class.is-scrolled-start]="scrolledStart()"
-    [class.is-scrolled-end]="scrolledEnd()"
-    (scroll)="onTableScroll($event)"
-  >
-    <table mat-table [dataSource]="data()" class="fleet-table" [style.min-width]="tableMinWidth()">
-      @for (col of columns(); track col.key) {
-        <ng-container
-          [matColumnDef]="col.key"
-          [sticky]="col.sticky === 'start'"
-          [stickyEnd]="col.sticky === 'end'"
-        >
-          <th
-            mat-header-cell
-            *matHeaderCellDef
-            [style.width]="col.minWidth ?? null"
-            [class.col-sticky-start]="col.sticky === 'start'"
-            [class.col-sticky-end]="col.sticky === 'end'"
-            [attr.aria-sort]="ariaSort(col)"
-          >
-            @if (sortField(col)) {
-              <button
-                type="button"
-                class="col-sort fleet-press"
-                [attr.aria-label]="'Ordenar por ' + col.header"
-                (click)="onSort(col); $event.stopPropagation()"
-              >
-                <span>{{ col.header }}</span>
-                <mat-icon
-                  class="col-sort-icon"
-                  fontSet="material-symbols-outlined"
-                  aria-hidden="true"
-                  >{{ sortIcon(col) }}</mat-icon
-                >
-              </button>
-            } @else {
-              {{ col.header }}
-            }
-          </th>
-          <td
-            mat-cell
-            *matCellDef="let row"
-            [class]="col.className"
-            [class.col-sticky-start]="col.sticky === 'start'"
-            [class.col-sticky-end]="col.sticky === 'end'"
-            [fleetOverflowTooltip]="cellTooltip(row, col)"
-          >
-            @switch (col.type) {
-              @case ('badge') {
-                <span class="fleet-chip" [ngClass]="col.cellClass?.(row) || null">
-                  {{ cellValue(row, col) }}
-                </span>
-              }
-              @default {
-                <!-- Celda principal con enlace: vía accesible de la fila (n.º 22 A) -->
-                @if (cellLink(row, col); as link) {
-                  <a
-                    class="cell-text cell-link"
-                    [class.tabular-nums]="col.type === 'number'"
-                    [ngClass]="col.cellClass?.(row) || null"
-                    [routerLink]="link"
-                    (click)="$event.stopPropagation()"
-                    >{{ cellValue(row, col) }}</a
-                  >
-                } @else if (col.type === 'number') {
-                  <span class="tabular-nums">{{ cellValue(row, col) }}</span>
-                } @else {
-                  <span class="cell-text" [ngClass]="col.cellClass?.(row) || null">
+<div class="fleet-table-wrap" [class.is-cards]="useCards()">
+  @if (useCards()) {
+    <ul class="fleet-table-cards" role="list">
+      @for (row of data(); track rowKey(row)) {
+        <li class="fleet-table-card" role="listitem">
+          <div class="fleet-table-card-main">
+            @for (col of cardColumns(); track col.key) {
+              @switch (cardRole(col)) {
+                @case ('title') {
+                  <div class="fleet-table-card-title">
+                    @if (cellLink(row, col); as link) {
+                      <a class="cell-link" [routerLink]="link" (click)="$event.stopPropagation()">{{
+                        cellValue(row, col)
+                      }}</a>
+                    } @else {
+                      <span class="cell-text">{{ cellValue(row, col) }}</span>
+                    }
+                  </div>
+                }
+                @case ('badge') {
+                  <span class="fleet-chip" [ngClass]="col.cellClass?.(row) || null">
                     {{ cellValue(row, col) }}
                   </span>
                 }
+                @default {
+                  <div class="fleet-table-card-meta">
+                    <span class="fleet-table-card-meta-label">{{ col.header }}</span>
+                    <span class="cell-text" [ngClass]="col.cellClass?.(row) || null">{{
+                      cellValue(row, col)
+                    }}</span>
+                  </div>
+                }
               }
             }
-          </td>
-        </ng-container>
-      }
+          </div>
 
-      @if (actions().length) {
-        <ng-container matColumnDef="_actions">
-          <th
-            mat-header-cell
-            *matHeaderCellDef
-            class="actions-cell"
-            [style.width]="actionsColumnWidth()"
+          @if (visibleActions(row); as acts) {
+            @if (acts.length === 1) {
+              <button
+                class="row-action"
+                type="button"
+                [class.danger]="acts[0].danger"
+                [attr.data-row-actions]="rowKey(row)"
+                (click)="actionClick.emit({ action: acts[0], row })"
+              >
+                @if (acts[0].icon) {
+                  <mat-icon
+                    class="row-action-icon"
+                    fontSet="material-symbols-outlined"
+                    aria-hidden="true"
+                    >{{ acts[0].icon }}</mat-icon
+                  >
+                }
+                {{ acts[0].label }}
+              </button>
+            } @else if (acts.length > 1) {
+              <button
+                mat-icon-button
+                type="button"
+                class="fleet-table-card-actions"
+                [attr.aria-label]="actionsTriggerLabel(row)"
+                [attr.data-row-actions]="rowKey(row)"
+                [matMenuTriggerFor]="cardMenu"
+              >
+                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                  >more_vert</mat-icon
+                >
+              </button>
+              <mat-menu #cardMenu="matMenu" xPosition="before" class="fleet-row-menu">
+                @for (act of acts; track act.id) {
+                  <button
+                    mat-menu-item
+                    type="button"
+                    [class.danger]="act.danger"
+                    (click)="actionClick.emit({ action: act, row })"
+                  >
+                    @if (act.icon) {
+                      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
+                        act.icon
+                      }}</mat-icon>
+                    }
+                    <span>{{ act.label }}</span>
+                  </button>
+                }
+              </mat-menu>
+            }
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <!-- Área con scroll horizontal: solo la tabla; el paginador queda fijo debajo -->
+    <div
+      class="fleet-table-scroll"
+      [class.is-scrollable]="canScrollX()"
+      [class.is-scrolled-start]="scrolledStart()"
+      [class.is-scrolled-end]="scrolledEnd()"
+      (scroll)="onTableScroll($event)"
+    >
+      @if (canScrollX()) {
+        <p class="fleet-table-scroll-hint" aria-hidden="true">Desliza para ver más columnas</p>
+      }
+      <table
+        mat-table
+        [dataSource]="data()"
+        class="fleet-table"
+        [style.min-width]="tableMinWidth()"
+      >
+        @for (col of columns(); track col.key) {
+          <ng-container
+            [matColumnDef]="col.key"
+            [sticky]="col.sticky === 'start'"
+            [stickyEnd]="col.sticky === 'end'"
           >
-            Acciones
-          </th>
-          <td mat-cell *matCellDef="let row" class="actions-cell">
-            @if (visibleActions(row); as acts) {
-              @if (acts.length === 1) {
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              [style.width]="col.minWidth ?? null"
+              [class.col-num]="col.type === 'number'"
+              [class.col-sticky-start]="col.sticky === 'start'"
+              [class.col-sticky-end]="col.sticky === 'end'"
+              [attr.aria-sort]="ariaSort(col)"
+            >
+              @if (sortField(col)) {
                 <button
-                  class="row-action"
                   type="button"
-                  [class.danger]="acts[0].danger"
-                  [attr.data-row-actions]="rowKey(row)"
-                  (click)="actionClick.emit({ action: acts[0], row }); $event.stopPropagation()"
+                  class="col-sort fleet-press"
+                  [attr.aria-label]="'Ordenar por ' + col.header"
+                  (click)="onSort(col); $event.stopPropagation()"
                 >
-                  @if (acts[0].icon) {
-                    <mat-icon
-                      class="row-action-icon"
-                      fontSet="material-symbols-outlined"
-                      aria-hidden="true"
-                      >{{ acts[0].icon }}</mat-icon
-                    >
-                  }
-                  {{ acts[0].label }}
-                </button>
-              } @else if (acts.length > 1) {
-                <button
-                  mat-icon-button
-                  type="button"
-                  [attr.aria-label]="actionsTriggerLabel(row)"
-                  [attr.data-row-actions]="rowKey(row)"
-                  [matMenuTriggerFor]="menu"
-                  (click)="$event.stopPropagation()"
-                >
-                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
-                    >more_vert</mat-icon
+                  <span>{{ col.header }}</span>
+                  <mat-icon
+                    class="col-sort-icon"
+                    fontSet="material-symbols-outlined"
+                    aria-hidden="true"
+                    >{{ sortIcon(col) }}</mat-icon
                   >
                 </button>
-                <mat-menu #menu="matMenu" xPosition="before" class="fleet-row-menu">
-                  @for (act of acts; track act.id) {
-                    <button
-                      mat-menu-item
-                      type="button"
-                      [class.danger]="act.danger"
-                      (click)="actionClick.emit({ action: act, row })"
-                    >
-                      @if (act.icon) {
-                        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
-                          act.icon
-                        }}</mat-icon>
-                      }
-                      <span>{{ act.label }}</span>
-                    </button>
-                  }
-                </mat-menu>
+              } @else {
+                {{ col.header }}
               }
-            }
-          </td>
-        </ng-container>
-      }
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row"
+              [class]="col.className"
+              [class.col-num]="col.type === 'number'"
+              [class.col-sticky-start]="col.sticky === 'start'"
+              [class.col-sticky-end]="col.sticky === 'end'"
+              [fleetOverflowTooltip]="cellTooltip(row, col)"
+            >
+              @switch (col.type) {
+                @case ('badge') {
+                  <span class="fleet-chip" [ngClass]="col.cellClass?.(row) || null">
+                    {{ cellValue(row, col) }}
+                  </span>
+                }
+                @default {
+                  <!-- Celda principal con enlace: vía accesible de la fila (n.º 22 A) -->
+                  @if (cellLink(row, col); as link) {
+                    <a
+                      class="cell-text cell-link"
+                      [class.tabular-nums]="col.type === 'number'"
+                      [ngClass]="col.cellClass?.(row) || null"
+                      [routerLink]="link"
+                      (click)="$event.stopPropagation()"
+                      >{{ cellValue(row, col) }}</a
+                    >
+                  } @else if (col.type === 'number') {
+                    <span class="tabular-nums">{{ cellValue(row, col) }}</span>
+                  } @else {
+                    <span class="cell-text" [ngClass]="col.cellClass?.(row) || null">
+                      {{ cellValue(row, col) }}
+                    </span>
+                  }
+                }
+              }
+            </td>
+          </ng-container>
+        }
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
-      <!-- Clic en fila = atajo de ratón; sin role/tabindex (n.º 22 A) -->
-      <tr
-        mat-row
-        *matRowDef="let row; columns: displayedColumns()"
-        [class.clickable]="clickableRows()"
-        (click)="onRowActivate(row)"
-      ></tr>
-    </table>
-  </div>
+        @if (actions().length) {
+          <ng-container matColumnDef="_actions">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              class="actions-cell"
+              [style.width]="actionsColumnWidth()"
+            >
+              Acciones
+            </th>
+            <td mat-cell *matCellDef="let row" class="actions-cell">
+              @if (visibleActions(row); as acts) {
+                @if (acts.length === 1) {
+                  <button
+                    class="row-action"
+                    type="button"
+                    [class.danger]="acts[0].danger"
+                    [attr.data-row-actions]="rowKey(row)"
+                    (click)="actionClick.emit({ action: acts[0], row }); $event.stopPropagation()"
+                  >
+                    @if (acts[0].icon) {
+                      <mat-icon
+                        class="row-action-icon"
+                        fontSet="material-symbols-outlined"
+                        aria-hidden="true"
+                        >{{ acts[0].icon }}</mat-icon
+                      >
+                    }
+                    {{ acts[0].label }}
+                  </button>
+                } @else if (acts.length > 1) {
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="actionsTriggerLabel(row)"
+                    [attr.data-row-actions]="rowKey(row)"
+                    [matMenuTriggerFor]="menu"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                      >more_vert</mat-icon
+                    >
+                  </button>
+                  <mat-menu #menu="matMenu" xPosition="before" class="fleet-row-menu">
+                    @for (act of acts; track act.id) {
+                      <button
+                        mat-menu-item
+                        type="button"
+                        [class.danger]="act.danger"
+                        (click)="actionClick.emit({ action: act, row })"
+                      >
+                        @if (act.icon) {
+                          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
+                            act.icon
+                          }}</mat-icon>
+                        }
+                        <span>{{ act.label }}</span>
+                      </button>
+                    }
+                  </mat-menu>
+                }
+              }
+            </td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+        <!-- Clic en fila = atajo de ratón; sin role/tabindex (n.º 22 A) -->
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns()"
+          [class.clickable]="clickableRows()"
+          (click)="onRowActivate(row)"
+        ></tr>
+      </table>
+    </div>
+  }
 
   @if (showPaginator()) {
     <mat-paginator

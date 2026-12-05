@@ -1,18 +1,21 @@
 /**
- * Directorio de usuarios: listado, alta, edición e (in)activación.
+ * Directorio de usuarios: miembros activos e invitaciones pendientes.
  *
- * Los roles se muestran con el nombre del catálogo cuando existe. El filtro
- * sigue en cliente. Escritura exige `UsersAdmin`.
+ * Las invitaciones no crean usuario hasta aceptarse; por eso viven en una
+ * sección aparte con reenvío y cancelación. Filtro de miembros en cliente.
  */
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { AuthService } from '../../../core/auth/auth.service';
 import { APP_ROUTES, userEditPath } from '../../../core/navigation/routes';
 import { PermissionService } from '../../../core/permissions/permission.service';
 import { FleetPermission } from '../../../core/permissions/permissions';
-import { Role, User } from '../../../data-access/models';
+import { BusinessInvitation, Role, User } from '../../../data-access/models';
 import { AUTH_REPOSITORY, ROLE_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
 import { FleetDialogService } from '../../../shared/dialogs/fleet-dialog.service';
 import { FleetEmptyStateComponent } from '../../../shared/empty-state/fleet-empty-state';
@@ -29,12 +32,20 @@ import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-
 import { FleetTableComponent } from '../../../shared/table/fleet-table';
 import { FleetToastService } from '../../../shared/toast/fleet-toast.service';
 
+const INVITE_STATUS_LABEL: Record<string, string> = {
+  PENDING: 'Pendiente',
+  ACCEPTED: 'Aceptada',
+  EXPIRED: 'Expirada',
+  REVOKED: 'Cancelada',
+};
+
 @Component({
   selector: 'app-users-page',
   imports: [
     RouterLink,
     MatButtonModule,
     MatIconModule,
+    MatProgressBarModule,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
@@ -58,10 +69,13 @@ export class UsersPage implements OnInit {
   readonly canWrite = () => this.permissions.can(FleetPermission.UsersAdmin);
 
   readonly users = signal<User[]>([]);
+  readonly invitations = signal<BusinessInvitation[]>([]);
   readonly roles = signal<Role[]>([]);
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly filterValues = signal<FleetFilterValues>({ search: '', status: '' });
+  readonly reloading = computed(() => this.loading() && this.loaded());
 
   readonly roleNames = computed(() => {
     const map = new Map<string, string>();
@@ -96,15 +110,28 @@ export class UsersPage implements OnInit {
     return list;
   });
 
+  readonly pendingInvitations = computed(() =>
+    this.invitations().filter((row) => row.status === 'PENDING'),
+  );
+
   readonly isEmpty = computed(
-    () => !this.loading() && !this.loadError() && this.filteredUsers().length === 0,
+    () =>
+      !this.loading() &&
+      !this.loadError() &&
+      this.filteredUsers().length === 0 &&
+      this.pendingInvitations().length === 0,
   );
   readonly resultSummary = computed(() => {
     if (this.loading() || this.loadError()) {
       return null;
     }
-    const total = this.filteredUsers().length;
-    return `${total.toLocaleString('es-CO')} ${total === 1 ? 'usuario' : 'usuarios'}`;
+    const members = this.filteredUsers().length;
+    const pending = this.pendingInvitations().length;
+    const memberLabel = `${members.toLocaleString('es-CO')} ${members === 1 ? 'usuario' : 'usuarios'}`;
+    if (!pending) {
+      return memberLabel;
+    }
+    return `${memberLabel} · ${pending.toLocaleString('es-CO')} ${pending === 1 ? 'invitación' : 'invitaciones'}`;
   });
 
   readonly filterControls: FleetFilterControl[] = [
@@ -148,6 +175,33 @@ export class UsersPage implements OnInit {
     },
   ];
 
+  readonly invitationColumns: FleetTableColumn<BusinessInvitation>[] = [
+    { key: 'email', header: 'Email', value: (row) => row.email, className: 'col-name' },
+    {
+      key: 'role',
+      header: 'Rol',
+      value: (row) => this.roleNames().get(row.roleCode) ?? row.roleCode,
+    },
+    {
+      key: 'status',
+      header: 'Estado',
+      type: 'badge',
+      value: (row) => INVITE_STATUS_LABEL[row.status] ?? row.status,
+      cellClass: (row) =>
+        row.status === 'PENDING'
+          ? 'tone-warn'
+          : row.status === 'ACCEPTED'
+            ? 'tone-ok'
+            : 'tone-muted',
+    },
+    {
+      key: 'expiresAt',
+      header: 'Expira',
+      type: 'date',
+      value: (row) => row.expiresAt,
+    },
+  ];
+
   readonly rowActions = computed<FleetTableAction<User>[]>(() => {
     if (!this.canWrite()) {
       return [];
@@ -167,6 +221,27 @@ export class UsersPage implements OnInit {
         label: 'Activar',
         icon: 'check_circle',
         visible: (user) => user.status === 'INACTIVE',
+      },
+    ];
+  });
+
+  readonly invitationActions = computed<FleetTableAction<BusinessInvitation>[]>(() => {
+    if (!this.canWrite()) {
+      return [];
+    }
+    return [
+      {
+        id: 'resend',
+        label: 'Reenviar',
+        icon: 'send',
+        visible: (row) => row.status === 'PENDING',
+      },
+      {
+        id: 'revoke',
+        label: 'Cancelar invitación',
+        icon: 'cancel',
+        danger: true,
+        visible: (row) => row.status === 'PENDING',
       },
     ];
   });
@@ -193,6 +268,19 @@ export class UsersPage implements OnInit {
     }
   }
 
+  onInvitationAction(event: {
+    action: FleetTableAction<BusinessInvitation>;
+    row: BusinessInvitation;
+  }): void {
+    if (event.action.id === 'resend') {
+      this.resendInvitation(event.row);
+      return;
+    }
+    if (event.action.id === 'revoke') {
+      this.confirmRevoke(event.row);
+    }
+  }
+
   reload(): void {
     this.loading.set(true);
     this.loadError.set(null);
@@ -201,9 +289,14 @@ export class UsersPage implements OnInit {
       next: (roles) => this.roles.set(roles),
       error: () => this.roles.set([]),
     });
-    this.repo.listUsers(businessId).subscribe({
-      next: (users) => {
+    forkJoin({
+      users: this.repo.listUsers(businessId),
+      invitations: this.repo.listInvitations(businessId).pipe(catchError(() => of([]))),
+    }).subscribe({
+      next: ({ users, invitations }) => {
         this.users.set(users);
+        this.invitations.set(invitations);
+        this.loaded.set(true);
         this.loading.set(false);
       },
       error: (err: Error) => {
@@ -211,6 +304,45 @@ export class UsersPage implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  private resendInvitation(row: BusinessInvitation): void {
+    this.repo.resendInvitation(this.auth.businessId(), row.id).subscribe({
+      next: (result) => {
+        if (result.emailSent) {
+          this.toast.success(`Invitación reenviada a ${row.email}.`);
+        } else {
+          this.toast.error(
+            'No se pudo enviar el correo. Revisa la configuración de notificaciones e inténtalo de nuevo.',
+          );
+        }
+        this.reload();
+      },
+      error: (err: Error) => this.toast.error(err.message || 'No se pudo reenviar la invitación.'),
+    });
+  }
+
+  private confirmRevoke(row: BusinessInvitation): void {
+    this.dialogs
+      .confirm({
+        title: `¿Cancelar invitación a ${row.email}?`,
+        message: 'El enlace dejará de servir. Después podrás invitar de nuevo el mismo correo.',
+        confirmLabel: 'Cancelar invitación',
+        tone: 'danger',
+      })
+      .subscribe((ok) => {
+        if (ok !== true) {
+          return;
+        }
+        this.repo.revokeInvitation(this.auth.businessId(), row.id).subscribe({
+          next: () => {
+            this.toast.success(`Invitación a ${row.email} cancelada.`);
+            this.reload();
+          },
+          error: (err: Error) =>
+            this.toast.error(err.message || 'No se pudo cancelar la invitación.'),
+        });
+      });
   }
 
   private confirmStatus(user: User): void {
@@ -222,7 +354,7 @@ export class UsersPage implements OnInit {
           ? 'No podrá iniciar sesión hasta que lo actives de nuevo.'
           : 'Volverá a poder iniciar sesión con su contraseña.',
         confirmLabel: inactivate ? 'Inactivar' : 'Activar',
-        danger: inactivate,
+        ...(inactivate ? { tone: 'warning' as const } : {}),
       })
       .subscribe((ok) => {
         if (ok !== true) {

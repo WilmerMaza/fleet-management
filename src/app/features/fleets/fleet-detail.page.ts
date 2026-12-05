@@ -3,7 +3,8 @@
  *
  * Cabecera con cliente y estado. Indicadores de `getSummary` (vehículos, no
  * documentos). Tabla de asignados via `VEHICLE_REPOSITORY.list({ fleetId })`.
- * Asignar y desasignar viven aquí, no en el listado.
+ * El picker de asignación solo ofrece activos del cliente **sin** flota
+ * (`fleetId == null`). Asignar/desasignar viven aquí, no en el listado.
  *
  * Relacionados: FLEETS_SPEC.md, docs/api-contracts/04-fleets.md.
  */
@@ -28,6 +29,10 @@ import { FLEET_REPOSITORY, VEHICLE_REPOSITORY } from '../../data-access/tokens/r
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
+import {
+  FleetSearchSelectComponent,
+  FleetSearchSelectOption,
+} from '../../shared/forms/fleet-search-select';
 import { FLEET_DATE_TIME_FORMAT } from '../../shared/format/fleet-date-format';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
@@ -65,6 +70,7 @@ type EligibleOutcome = { ok: true; items: Vehicle[] } | { ok: false };
     FleetSkeletonComponent,
     FleetErrorStateComponent,
     FleetEmptyStateComponent,
+    FleetSearchSelectComponent,
     FleetTableComponent,
     FleetLoadErrorComponent,
   ],
@@ -172,6 +178,12 @@ export class FleetDetailPage {
     const items = this.eligible();
     return items !== null && items.length === 0;
   });
+  readonly assignSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    (this.eligible() ?? []).map((v) => ({
+      value: v.id,
+      label: `${v.plate} · ${v.brand} ${v.line}`,
+    })),
+  );
 
   constructor() {
     effect(() => {
@@ -382,7 +394,8 @@ export class FleetDetailPage {
       .pipe(
         map((page): EligibleOutcome => ({
           ok: true,
-          items: page.items.filter((v) => v.fleetId !== this.fleetId),
+          // Solo sin flota: evita reasignar desde otra y errores de operador.
+          items: page.items.filter((v) => v.fleetId == null),
         })),
         catchError(() => of<EligibleOutcome>({ ok: false })),
       );

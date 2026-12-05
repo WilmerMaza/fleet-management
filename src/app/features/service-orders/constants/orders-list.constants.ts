@@ -14,11 +14,11 @@ import {
 } from '../../../shared/status/fleet-status-labels';
 
 export const ORDER_PAGE_DESCRIPTION =
-  'Consulta y abre el trabajo. El técnico ejecuta desde la ficha, en el taller o en escritorio.';
+  'Órdenes abiertas sin técnico asignado: el equipo las toma del listado y ejecuta desde la ficha.';
 
 export const ORDER_LIST_DEFAULT_PAGE_SIZE = 25;
 export const ORDER_LIST_PAGE_SIZES = [10, 25, 50, 100] as const;
-export const ORDER_LIST_SKELETON_ROWS = 10;
+export const ORDER_LIST_SKELETON_ROWS = 8;
 export const ORDER_SEARCH_DEBOUNCE_MS = 300;
 export const ORDER_LIST_LOAD_ERROR = 'No se pudieron cargar las órdenes.';
 

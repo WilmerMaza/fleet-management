@@ -4,14 +4,57 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 
-// Breakpoint de apilado foto + sheet (decisión documentada en LOGIN_SPEC: 900px).
-$stack-breakpoint: 900px;
+// Escritorio ≥1200: split del mockup.
+// Tablet horizontal 900–1199: mismo split, escala menor.
+// Intermedio 600–899: columna (mensaje + acceso), sin ocultar beneficios.
+// Móvil <600: marca compacta + sheet. `stacked` = solo móvil
+// (antes 900px: a 838px desaparecían título y beneficios).
+$bp-desktop: 1200px;
+$bp-tablet: 900px;
+$bp-mobile: 600px;
+$stack-breakpoint: $bp-mobile;
+
+// Alturas cortas: densificar solo cuando hace falta. 760/640 evita apretar
+// cabinas medias (~680–780) donde aún cabe el layout con aire.
+$short-height: 760px;
+$compact-height: 640px;
 
 // Alto del selector de idioma; la página reserva esta franja sobre la card.
 $lang-band: 2.25rem;
 
+@mixin tablet-only {
+  @media (min-width: $bp-tablet) and (max-width: ($bp-desktop - 1px)) {
+    @content;
+  }
+}
+
+@mixin mid {
+  @media (min-width: $bp-mobile) and (max-width: ($bp-tablet - 1px)) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: ($bp-mobile - 1px)) {
+    @content;
+  }
+}
+
+// Compat: los includes existentes de `stacked` aplican solo al móvil.
 @mixin stacked {
-  @media (max-width: $stack-breakpoint) {
+  @include mobile {
+    @content;
+  }
+}
+
+@mixin short-height {
+  @media (max-height: $short-height) {
+    @content;
+  }
+}
+
+@mixin compact-height {
+  @media (max-height: $compact-height) {
     @content;
   }
 }

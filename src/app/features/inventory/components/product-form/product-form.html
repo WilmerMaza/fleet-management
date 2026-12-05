@@ -1,0 +1,200 @@
+<div class="card create-card">
+  <form class="product-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (alertMessage(); as message) {
+      <div class="form-alert" role="alert" tabindex="-1">
+        <p>{{ message }}</p>
+      </div>
+    }
+
+    @for (section of sections; track section.id) {
+      <section class="form-section" [attr.aria-labelledby]="sectionTitleId(section.id)">
+        <header class="form-section-header">
+          <h2 class="form-section-title" [id]="sectionTitleId(section.id)">{{ section.title }}</h2>
+          <p class="form-section-description">{{ section.description }}</p>
+        </header>
+        <div class="form-section-body">
+          @if (section.id === 'classification') {
+            <div class="form-fields">
+              @if (!catalogLoading() && !hasConfiguredCategories()) {
+                <p class="field-hint classification-empty" role="status">
+                  {{ emptyCatalogHint }}
+                  <a [routerLink]="settingsCategoriesPath">Ir a categorías</a>
+                </p>
+              }
+
+              <div class="form-field">
+                <label class="fleet-field-label" for="product-root-category">
+                  Categoría
+                  @if (hasConfiguredCategories()) {
+                    <span class="required-mark" aria-hidden="true"> *</span>
+                  }
+                </label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <mat-select
+                    id="product-root-category"
+                    formControlName="rootCategoryId"
+                    panelClass="fleet-select-panel"
+                    placeholder="Seleccione…"
+                    [attr.aria-required]="hasConfiguredCategories() ? 'true' : null"
+                  >
+                    <mat-option [value]="null">Sin categoría</mat-option>
+                    @for (cat of rootCategories(); track cat.id) {
+                      <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <p class="field-hint">
+                  <a [routerLink]="settingsCategoriesPath">Administrar categorías</a>
+                </p>
+              </div>
+
+              <div class="form-field">
+                <label class="fleet-field-label" for="product-subcategory">Subcategoría</label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <mat-select
+                    id="product-subcategory"
+                    formControlName="subcategoryId"
+                    panelClass="fleet-select-panel"
+                    placeholder="Opcional"
+                  >
+                    <mat-option [value]="null">Sin subcategoría</mat-option>
+                    @for (sub of subcategoryOptions(); track sub.id) {
+                      <mat-option [value]="sub.id">{{ sub.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-field">
+                <label class="fleet-field-label" for="product-brand">Marca</label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <mat-select
+                    id="product-brand"
+                    formControlName="brandId"
+                    panelClass="fleet-select-panel"
+                    placeholder="Opcional"
+                  >
+                    <mat-option [value]="null">Sin marca</mat-option>
+                    @for (brand of brands(); track brand.id) {
+                      <mat-option [value]="brand.id">{{ brand.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <p class="field-hint">
+                  <a [routerLink]="settingsBrandsPath">Administrar marcas</a>
+                </p>
+              </div>
+            </div>
+          } @else {
+            <div class="form-fields">
+              @for (field of fieldsOf(section.id); track field.name) {
+                <div class="form-field" [class.form-field--wide]="field.wide">
+                  <label class="fleet-field-label" [for]="field.id">
+                    {{ field.label }}
+                    @if (field.required) {
+                      <span class="required-mark" aria-hidden="true"> *</span>
+                    }
+                  </label>
+                  @if (field.control === 'select') {
+                    <mat-form-field
+                      appearance="outline"
+                      class="fleet-field"
+                      subscriptSizing="dynamic"
+                    >
+                      <mat-select
+                        [id]="field.id"
+                        formControlName="unit"
+                        panelClass="fleet-select-panel"
+                        placeholder="Seleccione…"
+                        aria-required="true"
+                      >
+                        @for (unit of units; track unit.value) {
+                          <mat-option [value]="unit.value">{{ unit.label }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  } @else if (field.control === 'textarea') {
+                    <mat-form-field
+                      appearance="outline"
+                      class="fleet-field"
+                      subscriptSizing="dynamic"
+                    >
+                      <textarea
+                        matInput
+                        [id]="field.id"
+                        formControlName="description"
+                        rows="3"
+                      ></textarea>
+                    </mat-form-field>
+                  } @else if (field.name === 'price') {
+                    <mat-form-field
+                      appearance="outline"
+                      class="fleet-field"
+                      subscriptSizing="dynamic"
+                    >
+                      <input
+                        matInput
+                        [id]="field.id"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        formControlName="price"
+                        fleetMoney
+                        [attr.aria-required]="field.required ? 'true' : null"
+                      />
+                    </mat-form-field>
+                  } @else {
+                    <mat-form-field
+                      appearance="outline"
+                      class="fleet-field"
+                      subscriptSizing="dynamic"
+                    >
+                      <input
+                        matInput
+                        [id]="field.id"
+                        [type]="field.inputType ?? 'text'"
+                        [formControlName]="field.name"
+                        [attr.aria-required]="field.required ? 'true' : null"
+                        [attr.min]="field.min ?? (field.inputType === 'number' ? 0 : null)"
+                        [attr.step]="field.step ?? null"
+                      />
+                    </mat-form-field>
+                  }
+                  @if (field.hint) {
+                    <p class="field-hint">{{ field.hint }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <div class="form-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="cancel()"
+      >
+        Cancelar
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        class="fleet-press"
+        [class.is-saving]="saving()"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+          <span>Guardando…</span>
+        } @else {
+          {{ submitLabel() }}
+        }
+      </button>
+    </div>
+  </form>
+</div>

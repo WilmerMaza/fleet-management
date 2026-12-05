@@ -1,0 +1,149 @@
+<header class="camera-header">
+  <h2 mat-dialog-title>Evidencia</h2>
+  <p class="camera-lead">Foto o video con la cámara trasera del celular.</p>
+</header>
+
+<div mat-dialog-content class="camera-body">
+  @if (error(); as message) {
+    <div class="camera-error-card" role="alert">
+      <div class="camera-error-icon" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">videocam_off</mat-icon>
+      </div>
+      <div class="camera-error-copy">
+        <p class="camera-error-title">Sin acceso a la cámara</p>
+        <p class="camera-error-text">{{ message }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="camera-toolbar" role="tablist" aria-label="Modo de captura">
+      <button
+        type="button"
+        role="tab"
+        class="camera-mode"
+        [class.is-active]="mode() === 'photo'"
+        [attr.aria-selected]="mode() === 'photo'"
+        [disabled]="recording() || capturing()"
+        (click)="setMode('photo')"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">photo_camera</mat-icon>
+        Foto
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="camera-mode"
+        [class.is-active]="mode() === 'video'"
+        [attr.aria-selected]="mode() === 'video'"
+        [disabled]="recording() || capturing()"
+        (click)="setMode('video')"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">videocam</mat-icon>
+        Video
+      </button>
+    </div>
+
+    <div
+      class="camera-stage"
+      [class.is-ready]="ready()"
+      [attr.aria-busy]="starting() ? 'true' : null"
+    >
+      @if (starting()) {
+        <div class="camera-loading">
+          <mat-spinner diameter="36" aria-label="Abriendo cámara" />
+          <span>Abriendo cámara…</span>
+        </div>
+      }
+
+      <video
+        #video
+        class="camera-video"
+        [class.is-mirrored]="facingLabel() === 'Frontal'"
+        playsinline
+        muted
+        autoplay
+        [hidden]="!ready()"
+      ></video>
+      <canvas #canvas class="camera-canvas" aria-hidden="true"></canvas>
+
+      <div class="camera-frame" aria-hidden="true">
+        <span class="camera-corner camera-corner--tl"></span>
+        <span class="camera-corner camera-corner--tr"></span>
+        <span class="camera-corner camera-corner--bl"></span>
+        <span class="camera-corner camera-corner--br"></span>
+      </div>
+
+      <div class="camera-stage-fade" aria-hidden="true"></div>
+
+      @if (flash()) {
+        <div class="camera-flash" aria-hidden="true"></div>
+      }
+
+      @if (recording()) {
+        <div class="camera-rec" aria-live="polite">
+          <span class="camera-rec-dot" aria-hidden="true"></span>
+          <span class="camera-rec-label">REC</span>
+          <span class="camera-rec-time">{{ elapsedLabel() }}</span>
+          <span class="camera-rec-max">/ {{ maxVideoLabel }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="camera-controls">
+      <p class="camera-shutter-hint">
+        @if (capturing()) {
+          Guardando…
+        } @else if (mode() === 'video') {
+          {{ recording() ? 'Toca para detener' : 'Toca para grabar · máx. 30 s' }}
+        } @else {
+          Toca para capturar
+        }
+      </p>
+
+      <div class="camera-shutter-row">
+        <span class="camera-side-slot" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="camera-shutter"
+          [class.is-video]="mode() === 'video'"
+          [class.is-recording]="recording()"
+          [disabled]="!ready() || capturing()"
+          [attr.aria-busy]="capturing() ? 'true' : null"
+          [attr.aria-label]="
+            mode() === 'video'
+              ? recording()
+                ? 'Detener grabación'
+                : 'Iniciar grabación'
+              : 'Capturar foto'
+          "
+          (click)="snap()"
+        >
+          <span class="camera-shutter-ring" aria-hidden="true"></span>
+          <span class="camera-shutter-inner" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          class="camera-side-btn"
+          [disabled]="!ready() || recording() || capturing() || starting()"
+          (click)="flipCamera()"
+          [attr.aria-label]="
+            'Cambiar a cámara ' + (facingLabel() === 'Trasera' ? 'frontal' : 'trasera')
+          "
+        >
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cameraswitch</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<mat-dialog-actions class="camera-actions" align="end">
+  <button mat-stroked-button type="button" class="fleet-press" (click)="cancel()">Cancelar</button>
+  @if (error()) {
+    <button mat-stroked-button type="button" class="fleet-press" (click)="useFilePicker()">
+      Elegir archivo
+    </button>
+    <button mat-flat-button type="button" class="fleet-press" (click)="retry()">Reintentar</button>
+  }
+</mat-dialog-actions>

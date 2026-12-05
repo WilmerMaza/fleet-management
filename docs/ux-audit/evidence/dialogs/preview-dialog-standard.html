@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KONTI Dialog Standard — Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --text-secondary: #64748b;
+        --surface: #ffffff;
+        --canvas: #f7f9fa;
+        --border: #e2e8f0;
+        --control-border: #7a8699;
+        --petrol: #0f5b5b;
+        --petrol-bright: #168080;
+        --petrol-pressed: #0a4545;
+        --warning-strong: #8a5300;
+        --danger-strong: #a12c2f;
+        --scrim: rgba(15, 23, 42, 0.45);
+        --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        --radius: 12px;
+        --pad-x: 24px;
+        --pad-header-top: 24px;
+        --pad-header-bottom: 20px;
+        --pad-footer-y: 20px; /* propuesto */
+        --gap-actions: 12px;
+        --gap-copy: 8px;
+        --dialog-w: 384px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--canvas);
+        padding: 32px 24px 64px;
+      }
+
+      h1 {
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+      .lead {
+        margin: 0 0 28px;
+        color: var(--text-secondary);
+        font-size: 14px;
+        max-width: 56rem;
+      }
+
+      .section-title {
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 36px 0 16px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 28px;
+        align-items: start;
+      }
+
+      .stage {
+        background: #0f172a;
+        border-radius: 16px;
+        padding: 28px 20px 32px;
+        position: relative;
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .stage::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(247, 249, 250, 0.12), transparent 40%),
+          repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 23px,
+            rgba(255, 255, 255, 0.04) 23px,
+            rgba(255, 255, 255, 0.04) 24px
+          );
+        pointer-events: none;
+      }
+      .stage-label {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        z-index: 2;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .stage-label.bad {
+        background: #a12c2f;
+      }
+      .stage-label.good {
+        background: #0f5b5b;
+      }
+
+      /* —— Dialog shell —— */
+      .dialog {
+        position: relative;
+        z-index: 1;
+        width: min(var(--dialog-w), 100%);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dialog-copy {
+        display: grid;
+        gap: var(--gap-copy);
+        padding: var(--pad-header-top) var(--pad-x) var(--pad-header-bottom);
+      }
+      .dialog-title {
+        margin: 0;
+        font-family: Manrope, system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .dialog-body {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--text-secondary);
+      }
+
+      .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: var(--gap-actions);
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      /* HOY (roto) */
+      .is-broken .dialog-actions {
+        padding: 0;
+      }
+
+      /* PROPUESTO */
+      .is-fixed .dialog-actions {
+        padding: var(--pad-footer-y) var(--pad-x);
+      }
+
+      .btn {
+        appearance: none;
+        border: none;
+        cursor: default;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      .btn-ghost {
+        background: var(--surface);
+        color: var(--petrol);
+        border: 1px solid var(--control-border);
+      }
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(
+          135deg,
+          var(--petrol-bright) 0%,
+          var(--petrol) 48%,
+          var(--petrol-pressed) 100%
+        );
+      }
+      .btn-warning {
+        color: #fff;
+        background: var(--warning-strong);
+      }
+      .btn-danger {
+        color: #fff;
+        background: var(--danger-strong);
+      }
+
+      .callout {
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        text-align: center;
+        max-width: 28rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .callout strong {
+        color: var(--ink);
+      }
+
+      .guide {
+        outline: 1px dashed rgba(25, 195, 177, 0.85);
+        outline-offset: -1px;
+      }
+
+      .anatomy {
+        margin-top: 8px;
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .anatomy code {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        background: #e2e8f0;
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: var(--ink);
+      }
+
+      .mobile-stage .dialog {
+        width: min(100%, 340px);
+      }
+      .mobile-stage .is-fixed .dialog-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .mobile-stage .is-fixed .btn {
+        width: 100%;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .swatch i {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>KONTI Dialog — cómo quedaría</h1>
+    <p class="lead">
+      Mockup estático con tokens reales (no es la app). Izquierda = estado actual (footer pad 0).
+      Derecha = estándar propuesto (footer pad 20×24, botones lejos del radio).
+    </p>
+
+    <div class="legend">
+      <span class="swatch"><i style="background: #0f5b5b"></i> Primary · petrol</span>
+      <span class="swatch"><i style="background: #8a5300"></i> Warning · #8A5300</span>
+      <span class="swatch"><i style="background: #a12c2f"></i> Danger · #A12C2F</span>
+      <span class="swatch"
+        ><i style="background: transparent; outline: 1px dashed #19c3b1"></i> Guía de padding</span
+      >
+    </div>
+
+    <p class="section-title">1. Antes / Después — Descarte (Danger)</p>
+    <div class="row">
+      <div>
+        <div class="stage">
+          <span class="stage-label bad">Hoy · pad 0</span>
+          <div class="dialog is-broken">
+            <div class="dialog-copy">
+              <h2 class="dialog-title">¿Descartar cambios?</h2>
+              <p class="dialog-body">Los datos que escribiste no se guardarán.</p>
+            </div>
+            <div class="dialog-actions">
+              <button class="btn btn-ghost" type="button">Seguir editando</button>
+              <button class="btn btn-danger" type="button">Descartar</button>
+            </div>
+          </div>
+        </div>
+        <p class="callout">CTA a <strong>0–1 px</strong> del borde · invade el radio 12 px.</p>
+      </div>
+      <div>
+        <div class="stage">
+          <span class="stage-label good">Propuesto · pad 20 / 24</span>
+          <div class="dialog is-fixed">
+            <div class="dialog-copy">
+              <h2 class="dialog-title">¿Descartar cambios?</h2>
+              <p class="dialog-body">Los datos que escribiste no se guardarán.</p>
+            </div>
+            <div class="dialog-actions guide">
+              <button class="btn btn-ghost" type="button">Seguir editando</button>
+              <button class="btn btn-danger" type="button">Descartar</button>
+            </div>
+          </div>
+        </div>
+        <p class="callout">
+          Footer con <strong>20 px</strong> vertical y <strong>24 px</strong> horizontal · botones
+          dentro del radio.
+        </p>
+      </div>
+    </div>
+
+    <p class="section-title">2. Variantes semánticas (mismo shell)</p>
+    <div class="row">
+      <div class="stage">
+        <span class="stage-label good">Primary</span>
+        <div class="dialog is-fixed">
+          <div class="dialog-copy">
+            <h2 class="dialog-title">¿Activar cliente?</h2>
+            <p class="dialog-body">Juan Pérez volverá a estar disponible en operaciones.</p>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="button">Activar</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <span class="stage-label good">Warning</span>
+        <div class="dialog is-fixed">
+          <div class="dialog-copy">
+            <h2 class="dialog-title">¿Inactivar cliente?</h2>
+            <p class="dialog-body">
+              Juan Pérez quedará inactivo. Podrás activarlo de nuevo cuando quieras.
+            </p>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" type="button">Cancelar</button>
+            <button class="btn btn-warning" type="button">Inactivar</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <span class="stage-label good">Danger</span>
+        <div class="dialog is-fixed">
+          <div class="dialog-copy">
+            <h2 class="dialog-title">¿Eliminar registro?</h2>
+            <p class="dialog-body">Esta acción no se puede deshacer.</p>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" type="button">Cancelar</button>
+            <button class="btn btn-danger" type="button">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-title">3. Mobile (&lt; 640) — acciones en columna full-width</p>
+    <div class="row mobile-stage" style="max-width: 420px">
+      <div class="stage">
+        <span class="stage-label good">390 · propuesto</span>
+        <div class="dialog is-fixed">
+          <div class="dialog-copy">
+            <h2 class="dialog-title">¿Descartar cambios?</h2>
+            <p class="dialog-body">Los datos que escribiste no se guardarán.</p>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" type="button">Seguir editando</button>
+            <button class="btn btn-danger" type="button">Descartar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anatomy">
+      <div>
+        Shell: radio <code>12px</code> · borde <code>#E2E8F0</code> · sombra elevación 2 · ancho
+        <code>24rem</code>
+      </div>
+      <div>
+        Header pad: <code>24 / 24 / 20 / 24</code> · Footer pad propuesto:
+        <code>20 / 24 / 20 / 24</code> · gap botones <code>12</code>
+      </div>
+      <div>Archivo: <code>docs/ux-audit/evidence/dialogs/preview-dialog-standard.html</code></div>
+    </div>
+  </body>
+</html>

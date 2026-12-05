@@ -1,7 +1,51 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/spacing' as *;
+@use 'styles/z-index' as *;
+
+.list-results {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.reload-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: $z-base;
+  border-radius: $radius-md $radius-md 0 0;
+  overflow: hidden;
+  --mat-progress-bar-active-indicator-color: #{$color-primary};
+  --mat-progress-bar-track-color: #{$color-primary-soft};
+}
 
 :host ::ng-deep .col-name .cell-text {
   font-weight: $font-weight-semibold;
   color: $color-text-primary;
+}
+
+.invite-section-header {
+  margin: 0 0 $spacing-sm;
+}
+
+.invite-section-title {
+  margin: 0;
+  @include fleet-section-title;
+  color: $color-text-primary;
+}
+
+.invite-section-hint {
+  margin: $spacing-2xs 0 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
+}
+
+.members-filter-empty {
+  margin: 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
 }

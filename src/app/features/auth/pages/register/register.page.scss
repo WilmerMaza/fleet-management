@@ -1,0 +1,63 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-xl $spacing-lg;
+  background: $color-canvas;
+}
+
+.register-brand {
+  text-align: center;
+  max-width: 28rem;
+
+  .brand {
+    margin: 0;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    margin: $spacing-xs 0;
+    font-size: $font-size-xl;
+    color: $color-text-primary;
+  }
+
+  .lead {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+.register-card {
+  width: min(28rem, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-lg;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.error {
+  margin: 0;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+}
+
+.footer-link {
+  margin: $spacing-sm 0 0;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}

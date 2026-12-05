@@ -10,29 +10,39 @@
   (valuesChange)="onFiltersChange($event)"
 />
 
-@if (loading()) {
-  <fleet-skeleton variant="table" [rows]="10" />
-} @else if (loadError()) {
-  <fleet-error-state [message]="loadError()!" (retry)="reload()" />
-} @else if (isEmpty()) {
-  <fleet-empty-state
-    [title]="filtersActive() ? 'Sin resultados' : 'Sin mantenimientos'"
-    [description]="
-      filtersActive()
-        ? 'Ningún mantenimiento coincide con los filtros. Limpia la búsqueda o cambia el estado.'
-        : 'Completa una orden de servicio para generar programaciones por reglas.'
-    "
-  />
-} @else {
-  <fleet-table
-    [columns]="columns"
-    [data]="filteredItems()"
-    [actions]="actions"
-    [showPaginator]="filteredItems().length > 10"
-    [total]="filteredItems().length"
-    [hidePageSize]="true"
-    [clickableRows]="true"
-    (actionClick)="onAction($event)"
-    (rowClick)="onRowClick($event)"
-  />
-}
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar
+      class="reload-bar"
+      mode="indeterminate"
+      aria-label="Actualizando mantenimientos"
+    />
+  }
+
+  @if (loadError()) {
+    <fleet-error-state [message]="loadError()!" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin mantenimientos'"
+      [description]="
+        filtersActive()
+          ? 'Ningún mantenimiento coincide con los filtros. Limpia la búsqueda o cambia el estado.'
+          : 'Completa una orden de servicio para generar programaciones por reglas.'
+      "
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="filteredItems()"
+      [actions]="actions"
+      [showPaginator]="filteredItems().length > 10"
+      [total]="filteredItems().length"
+      [hidePageSize]="true"
+      [clickableRows]="true"
+      (actionClick)="onAction($event)"
+      (rowClick)="onRowClick($event)"
+    />
+  }
+</div>

@@ -70,9 +70,17 @@
   <!-- Región: Vehículos del cliente (relación Vehicle.customerId, DC-3) -->
   <section class="detail-vehicles" aria-labelledby="customer-vehicles-title">
     <header class="detail-vehicles-header">
-      <h2 id="customer-vehicles-title" class="detail-section-title">Vehículos</h2>
-      @if (vehiclesSummary(); as summary) {
-        <span class="detail-vehicles-count">{{ summary }}</span>
+      <div class="detail-vehicles-heading">
+        <h2 id="customer-vehicles-title" class="detail-section-title">Vehículos</h2>
+        @if (vehiclesSummary(); as summary) {
+          <span class="detail-vehicles-count">{{ summary }}</span>
+        }
+      </div>
+      @if (canWriteVehicles()) {
+        <a mat-flat-button [routerLink]="vehiclesNewPath" [queryParams]="{ customerId: c.id }">
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+          Agregar vehículo
+        </a>
       }
     </header>
 
@@ -97,6 +105,8 @@
             icon="directions_car"
             title="Sin vehículos"
             description="Este cliente no tiene vehículos registrados."
+            [actionLabel]="canWriteVehicles() ? 'Agregar vehículo' : null"
+            (action)="goNewVehicle()"
           />
         } @else {
           <fleet-table

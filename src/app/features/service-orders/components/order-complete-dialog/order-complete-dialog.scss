@@ -1,15 +1,40 @@
 /**
  * Diálogo de cierre: hechos (km) separados de la decisión y de las consecuencias.
+ * Shell KONTI: `fleet-complete-dialog-panel` + tokens `_dialogs.scss` /
+ * padding de footer restaurado en `styles.scss`.
  */
 @use 'styles/colors' as *;
 @use 'styles/controls' as *;
+@use 'styles/dialogs' as dialog;
 @use 'styles/radius' as *;
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 
+:host {
+  display: block;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 h2[mat-dialog-title] {
+  margin: 0;
+  padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x 0;
   color: $color-text-primary;
-  margin-bottom: $spacing-2xs;
+  font-family: $font-family-brand;
+  font-size: dialog.$dialog-title-size;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+}
+
+mat-dialog-content {
+  margin: 0;
+  padding: $spacing-sm dialog.$dialog-pad-x dialog.$dialog-pad-y-header-bottom;
+  max-height: dialog.$dialog-content-max-h;
+  overflow: auto;
 }
 
 .complete-ref {
@@ -133,8 +158,9 @@ h2[mat-dialog-title] {
   }
 }
 
-mat-dialog-actions {
-  gap: $spacing-sm;
+.fleet-complete-actions {
+  @include dialog.dialog-actions-end;
+  @include dialog.dialog-actions-mobile-stack;
 }
 
 @media (prefers-reduced-motion: reduce) {

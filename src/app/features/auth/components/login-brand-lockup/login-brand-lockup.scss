@@ -32,11 +32,11 @@
 
 // Sobre la foto del hero.
 :host(.is-on-dark) {
-  gap: $spacing-sm;
+  gap: $spacing-md;
 
   .symbol {
-    width: 4.25rem;
-    height: 4.25rem;
+    width: clamp(3.25rem, 7vh, 4.5rem);
+    height: clamp(3.25rem, 7vh, 4.5rem);
   }
 
   .text {
@@ -44,15 +44,32 @@
   }
 
   .name {
-    font-size: $font-size-display;
+    font-size: clamp(2.25rem, 1.8rem + 1vw, 2.75rem);
     letter-spacing: 0.08em;
     color: $color-text-on-primary;
   }
 
   .tagline {
-    font-size: $font-size-sm;
-    line-height: 1.25;
+    font-size: clamp(0.8125rem, 0.75rem + 0.15vw, 0.9375rem);
+    line-height: 1.3;
     color: rgba($color-text-on-primary, 0.82);
+  }
+
+  @include login.mid {
+    gap: $spacing-sm;
+
+    .symbol {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .name {
+      font-size: 1.85rem;
+    }
+
+    .tagline {
+      font-size: 0.75rem;
+    }
   }
 
   @include login.stacked {
@@ -76,8 +93,8 @@
   gap: 0.85rem;
 
   .symbol {
-    width: 4.5rem;
-    height: 4.5rem;
+    width: clamp(3.25rem, 7vh, 4.5rem);
+    height: clamp(3.25rem, 7vh, 4.5rem);
   }
 
   .text {
@@ -85,7 +102,7 @@
   }
 
   .name {
-    font-size: 1.85rem;
+    font-size: clamp(1.35rem, 2.8vh, 1.85rem);
     letter-spacing: 0.1em;
     color: $color-ink;
   }
@@ -94,5 +111,30 @@
     font-size: 0.8rem;
     line-height: 1.3;
     color: $color-text-secondary;
+  }
+
+  @include login.mid {
+    gap: 0.55rem;
+
+    .symbol {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .name {
+      font-size: 1.25rem;
+    }
+
+    .tagline {
+      font-size: 0.7rem;
+    }
+  }
+
+  @include login.compact-height {
+    gap: 0.55rem;
+
+    .tagline {
+      display: none;
+    }
   }
 }

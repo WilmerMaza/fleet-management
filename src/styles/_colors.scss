@@ -21,8 +21,18 @@ $color-text-on-primary: #ffffff;
 $color-ink: #0f172a; // Primary — confianza, solidez
 $color-primary: #0f5b5b; // Secondary — movilidad, tecnología (CTA)
 $color-primary-pressed: #0a4545;
+$color-primary-bright: #168080; // Highlight del degradado CTA (mock login)
 $color-primary-soft: #d1fae5;
 $color-primary-overlay: rgba(15, 91, 91, 0.1);
+
+// CTA primario canónico: cuadro redondeado (`$radius-md`) + degradado petrol.
+// Usar en `.btn`, `mat-flat-button` y cualquier acción primaria de producto.
+$gradient-primary: linear-gradient(
+  135deg,
+  $color-primary-bright 0%,
+  $color-primary 48%,
+  $color-primary-pressed 100%
+);
 
 $color-accent: #19c3b1; // Acción, progreso
 $color-accent-pressed: #14a899;
@@ -60,6 +70,9 @@ $color-info-text: #1d4ed8;
 // Relleno de acción destructiva (.btn.danger): blanco sobre $color-danger da
 // 4,37 (falla AA en 16 px); sobre danger-text da 7,20.
 $color-danger-strong: $color-danger-text;
+
+// Relleno de acción warning (inactivar/suspender): blanco sobre warning-text ≥ AA.
+$color-warning-strong: $color-warning-text;
 
 // Estado neutro (inactivo, borrador; D11)
 $color-neutral-soft: $color-surface-muted;

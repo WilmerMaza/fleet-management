@@ -9,40 +9,46 @@
   </fleet-page-header>
 
   <section class="block">
-    <h2>Cliente</h2>
+    <h2 class="fleet-section-title">Cliente</h2>
     <label class="check">
       <input type="checkbox" [(ngModel)]="finalConsumer" />
       Consumidor final
     </label>
     @if (!finalConsumer) {
-      <label class="fleet-field-label" for="sale-customer">Cliente registrado</label>
-      <select id="sale-customer" [(ngModel)]="customerId">
-        <option value="">Seleccione…</option>
-        @for (customer of customers(); track customer.id) {
-          <option [value]="customer.id">{{ customerName(customer) }}</option>
-        }
-      </select>
+      <fleet-search-select
+        [(ngModel)]="customerId"
+        label="Cliente registrado"
+        searchPlaceholder="Buscar cliente…"
+        [options]="customerSelectOptions()"
+      />
     }
   </section>
 
   <section class="block">
-    <h2>Productos</h2>
+    <h2 class="fleet-section-title">Productos</h2>
     <label class="fleet-field-label" for="sale-search">Buscar por nombre o SKU</label>
-    <input id="sale-search" type="search" [(ngModel)]="search" placeholder="Aceite, filtro…" />
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="sale-search"
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Aceite, filtro…"
+      />
+    </mat-form-field>
     <div class="add-row">
-      <label class="fleet-field-label" for="sale-product">Producto</label>
-      <select id="sale-product" [(ngModel)]="productId">
-        <option value="">Seleccione…</option>
-        @for (product of visibleProducts(); track product.id) {
-          <option [value]="product.id">
-            {{ product.name }} · {{ product.sku }} ·
-            {{ money(product.price || 0, currencyCode()) }} / {{ product.unit }} · Disponible
-            {{ product.stock }}
-          </option>
-        }
-      </select>
-      <label class="fleet-field-label" for="sale-qty">Cantidad</label>
-      <input id="sale-qty" [(ngModel)]="quantity" inputmode="decimal" />
+      <fleet-search-select
+        [(ngModel)]="productId"
+        label="Producto"
+        searchPlaceholder="Buscar producto…"
+        [options]="productSelectOptions()"
+      />
+      <div class="qty-field">
+        <label class="fleet-field-label" for="sale-qty">Cantidad</label>
+        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+          <input matInput id="sale-qty" [(ngModel)]="quantity" inputmode="decimal" />
+        </mat-form-field>
+      </div>
       <button mat-stroked-button type="button" (click)="addProduct()">Agregar</button>
     </div>
     <ul class="lines">
@@ -56,12 +62,15 @@
             </p>
           </div>
           <label class="fleet-field-label" [attr.for]="'qty-' + line.productId">Cantidad</label>
-          <input
-            [id]="'qty-' + line.productId"
-            [ngModel]="line.quantity"
-            (ngModelChange)="setQuantity(line.productId, $event)"
-            inputmode="decimal"
-          />
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              [id]="'qty-' + line.productId"
+              [ngModel]="line.quantity"
+              (ngModelChange)="setQuantity(line.productId, $event)"
+              inputmode="decimal"
+            />
+          </mat-form-field>
           <button type="button" class="text-action" (click)="remove(line.productId)">Quitar</button>
         </li>
       } @empty {
@@ -71,7 +80,7 @@
   </section>
 
   <section class="block">
-    <h2>Resumen</h2>
+    <h2 class="fleet-section-title">Resumen</h2>
     <p>Subtotal {{ money(totals().gross, totals().currencyCode) }}</p>
     <p>Descuentos {{ money(totals().discount, totals().currencyCode) }}</p>
     <p>Impuestos: sin tarifa configurada. No se calcula un impuesto.</p>

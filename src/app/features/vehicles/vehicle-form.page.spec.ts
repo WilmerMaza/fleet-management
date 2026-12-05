@@ -6,6 +6,7 @@
  * formulario y el payload de alta (`fleetId: null`, `status: 'ACTIVE'`).
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { firstValueFrom, Observable, of, Subject, throwError } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
@@ -16,10 +17,11 @@ import {
   CUSTOMER_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
-import { VEHICLE_DISCARD_CONFIRM } from './constants/vehicle-form.constants';
-import { VehicleFormPage } from './vehicle-form.page';
-import { VehicleActionsService } from './services/vehicle-actions.service';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
+import { VehicleFormComponent } from './components/vehicle-form/vehicle-form';
+import { VEHICLE_DISCARD_CONFIRM } from './constants/vehicle-form.constants';
+import { VehicleActionsService } from './services/vehicle-actions.service';
+import { VehicleFormPage } from './vehicle-form.page';
 
 const BUSINESS_ID = 'biz-test';
 
@@ -39,7 +41,7 @@ const EXISTING: Vehicle = {
   businessId: BUSINESS_ID,
   customerId: 'cust-1',
   fleetId: null,
-  plate: 'ABC1',
+  plate: 'ABC123',
   brand: 'Mazda',
   line: '3',
   year: 2020,
@@ -80,7 +82,7 @@ describe('VehicleFormPage', () => {
           },
         },
         { provide: VehicleActionsService, useValue: { save } },
-        { provide: FleetDialogService, useValue: { confirm } },
+        { provide: FleetDialogService, useValue: { confirm, result: () => of(true) } },
         {
           provide: AuthService,
           useValue: { businessId: () => BUSINESS_ID, user: () => ({ id: 'user-1' }) },
@@ -89,7 +91,10 @@ describe('VehicleFormPage', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            snapshot: { paramMap: convertToParamMap(id ? { id } : {}) },
+            snapshot: {
+              paramMap: convertToParamMap(id ? { id } : {}),
+              queryParamMap: convertToParamMap({}),
+            },
           },
         },
       ],
@@ -131,13 +136,21 @@ describe('VehicleFormPage', () => {
     return section;
   }
 
+  function vehicleForm(): VehicleFormComponent {
+    return fixture.debugElement.query(By.directive(VehicleFormComponent))
+      .componentInstance as VehicleFormComponent;
+  }
+
   function fillValidVehicle(): void {
-    const select = host.querySelector<HTMLSelectElement>('#vehicle-customer')!;
-    select.value = 'cust-1';
-    select.dispatchEvent(new Event('change'));
+    vehicleForm().form.patchValue({
+      customerId: 'cust-1',
+      brand: 'Renault',
+      line: 'Logan',
+      plate: 'XYZ987',
+    });
     fill('vehicle-plate', 'XYZ987');
-    fill('vehicle-brand', 'Renault');
     fill('vehicle-line', 'Logan');
+    fixture.detectChanges();
   }
 
   const submit = () => {
@@ -167,19 +180,20 @@ describe('VehicleFormPage', () => {
     expect(navigateByUrl).toHaveBeenCalledWith(vehicleLifePath('v-new'), { replaceUrl: true });
   });
 
-  it('alta inválida no llama a save y muestra el texto actual', async () => {
+  it('alta inválida no llama a save y marca campos en error', async () => {
     await createPage();
     expect(host.querySelector('mat-dialog-container')).toBeNull();
     buttonByText('Crear vehículo')!.click();
     fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
     expect(save).not.toHaveBeenCalled();
     const form = host.querySelector('form')!;
-    const alert = form.querySelector('[role="alert"]')!;
-    const firstSection = form.querySelector('section')!;
-    expect(alert.textContent).toContain('Completa cliente, placa, marca, línea y kilometraje.');
-    expect(alert.compareDocumentPosition(firstSection) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(
-      0,
-    );
+    expect(form.querySelector('.form-alert')).toBeNull();
+    expect(form.textContent).toContain('Selecciona el cliente.');
+    expect(form.textContent).toContain('Ingresa la placa.');
+    expect(form.querySelector('fleet-search-select.ng-invalid')).toBeTruthy();
+    expect(form.querySelector('.fleet-field-error, mat-error')).toBeTruthy();
   });
 
   it('organiza el formulario en Asignación, Descripción y Lectura', async () => {
@@ -189,25 +203,22 @@ describe('VehicleFormPage', () => {
     ).toEqual(['Asignación', 'Descripción', 'Lectura']);
 
     const assignment = sectionByTitle('Asignación');
-    expect([...assignment.querySelectorAll('input, select')].map((field) => field.id)).toEqual([
-      'vehicle-customer',
-      'vehicle-plate',
-    ]);
+    expect(
+      [...assignment.querySelectorAll('input')].map((field) => field.id).filter(Boolean),
+    ).toEqual(['vehicle-customer', 'vehicle-plate']);
 
     const description = sectionByTitle('Descripción');
-    expect([...description.querySelectorAll('input, select')].map((field) => field.id)).toEqual([
-      'vehicle-brand',
-      'vehicle-line',
-      'vehicle-year',
-      'vehicle-color',
-      'vehicle-fuel',
-    ]);
+    expect(
+      [...description.querySelectorAll('input, mat-select')]
+        .map((field) => field.id)
+        .filter(Boolean),
+    ).toEqual(['vehicle-brand', 'vehicle-line', 'vehicle-year', 'vehicle-color', 'vehicle-fuel']);
 
     const reading = sectionByTitle('Lectura');
     expect(reading.querySelector('.form-section-description')?.textContent?.trim()).toBe(
       'Kilometraje actual del vehículo.',
     );
-    expect([...reading.querySelectorAll('input, select')].map((field) => field.id)).toEqual([
+    expect([...reading.querySelectorAll('input')].map((field) => field.id)).toEqual([
       'vehicle-mileage',
     ]);
   });
@@ -237,7 +248,7 @@ describe('VehicleFormPage', () => {
 
     pending.error(new Error('Placa duplicada'));
     fixture.detectChanges();
-    expect(host.querySelector<HTMLInputElement>('#vehicle-plate')?.value).toBe('XYZ987');
+    expect(host.querySelector<HTMLInputElement>('#vehicle-plate')?.value).toBe('XYZ-987');
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('Placa duplicada');
     expect(buttonByText('Crear vehículo')).toBeTruthy();
   });
@@ -250,14 +261,14 @@ describe('VehicleFormPage', () => {
 
   it('con cambios pendientes canLeave pregunta y conserva valores si se cancela el descarte', async () => {
     const page = await createPage();
-    fill('vehicle-plate', 'DIRTY');
+    fill('vehicle-plate', 'DIRTY1');
     confirm.mockReturnValue(of(false));
 
     const allowed = await firstValueFrom(page.canLeave() as Observable<boolean>);
 
     expect(confirm).toHaveBeenCalledWith(VEHICLE_DISCARD_CONFIRM);
     expect(allowed).toBe(false);
-    expect(host.querySelector<HTMLInputElement>('#vehicle-plate')?.value).toBe('DIRTY');
+    expect(host.querySelector<HTMLInputElement>('#vehicle-plate')?.value).toBe('DIR-TY1');
   });
 
   it('vehículo de edición inexistente muestra el estado de página', async () => {

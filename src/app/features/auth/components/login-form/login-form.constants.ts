@@ -16,5 +16,4 @@ export const LOGIN_FORM_MESSAGES = {
   invalidEmail: 'Ingresa un correo válido.',
   passwordRequired: 'La contraseña es obligatoria.',
   submitting: 'Entrando…',
-  selectBusiness: 'Esta cuenta opera en más de un negocio. Elige a cuál entrar.',
 } as const;

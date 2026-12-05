@@ -1,5 +1,6 @@
 /**
- * Proyección de la hoja de vida: evidencias por evento y próximo mantenimiento.
+ * Proyección de la hoja de vida: evidencias por evento, próximo mantenimiento
+ * y ficha de identificación (sidebar).
  *
  * Las evidencias son polimórficas (`attachments.entityType` + `entityId`). Se
  * asocian al ítem de historial con `relatedEntityType` / `relatedEntityId`:
@@ -11,16 +12,55 @@
  */
 import {
   Attachment,
+  Customer,
+  customerDisplayName,
   MaintenanceSchedule,
+  Vehicle,
   VehicleLifeHistoryItem,
   VehicleMileageLog,
 } from '../../../data-access/models';
-import { orderDetailPath } from '../../../core/navigation/routes';
+import { customerDetailPath, orderDetailPath } from '../../../core/navigation/routes';
+import { VEHICLE_FUEL_TYPES } from '../constants/vehicle-form.constants';
 import {
   VEHICLE_LIFE_TYPE_LABEL,
   VEHICLE_MILEAGE_SOURCE_LABEL,
   VehicleLifeEventType,
 } from '../constants/vehicle-life.constants';
+
+/** Fila de la tarjeta Identificación (sidebar). */
+export interface VehicleIdentityField {
+  readonly id: string;
+  readonly label: string;
+  readonly value: string;
+  /** Ligadura Material Symbols Outlined. */
+  readonly icon: string;
+  readonly href?: string;
+  /** Cliente: fila destacada. */
+  readonly primary?: boolean;
+  /** VIN u otros códigos: tipografía tabular. */
+  readonly mono?: boolean;
+  /** Hex para pastilla de color (solo si el nombre es reconocible). */
+  readonly swatch?: string;
+}
+
+/** Colores de taller frecuentes → pastilla (sin inventar si no coincide). */
+const VEHICLE_COLOR_SWATCH: Readonly<Record<string, string>> = {
+  blanco: '#f5f5f4',
+  negro: '#1c1917',
+  gris: '#78716c',
+  plata: '#a8a29e',
+  plateado: '#a8a29e',
+  rojo: '#dc2626',
+  azul: '#2563eb',
+  verde: '#16a34a',
+  amarillo: '#eab308',
+  naranja: '#ea580c',
+  cafe: '#92400e',
+  café: '#92400e',
+  beige: '#d6d3d1',
+  dorado: '#ca8a04',
+  vino: '#9f1239',
+};
 
 export interface VehicleLifeEventView {
   readonly item: VehicleLifeHistoryItem;
@@ -153,4 +193,107 @@ export function evidenceCount(events: readonly VehicleLifeEventView[]): number {
     }
   }
   return ids.size;
+}
+
+export function fuelTypeLabel(value: string | null | undefined): string | null {
+  const raw = value?.trim();
+  if (!raw) {
+    return null;
+  }
+  const known = VEHICLE_FUEL_TYPES.find((opt) => opt.value === raw);
+  return known?.label ?? raw;
+}
+
+export function vehicleColorSwatch(color: string | null | undefined): string | undefined {
+  const key = color?.trim().toLowerCase();
+  if (!key) {
+    return undefined;
+  }
+  return VEHICLE_COLOR_SWATCH[key];
+}
+
+/**
+ * Ficha de identificación para el aside: cliente primero (enlace opcional),
+ * luego atributos con icono. Omite vacíos.
+ */
+export function buildVehicleIdentityFields(
+  vehicle: Vehicle | null,
+  customer: Customer | null,
+  options: { customerHref?: boolean } = {},
+): VehicleIdentityField[] {
+  if (!vehicle) {
+    return [];
+  }
+  const fields: VehicleIdentityField[] = [];
+
+  if (customer) {
+    fields.push({
+      id: 'customer',
+      label: 'Cliente',
+      value: customerDisplayName(customer),
+      icon: 'person',
+      primary: true,
+      href: options.customerHref ? customerDetailPath(customer.id) : undefined,
+    });
+  }
+
+  if (vehicle.vin) {
+    fields.push({
+      id: 'vin',
+      label: 'VIN',
+      value: vehicle.vin,
+      icon: 'qr_code_2',
+      mono: true,
+    });
+  }
+
+  if (vehicle.year) {
+    fields.push({
+      id: 'year',
+      label: 'Año',
+      value: String(vehicle.year),
+      icon: 'calendar_month',
+    });
+  }
+
+  if (vehicle.color) {
+    fields.push({
+      id: 'color',
+      label: 'Color',
+      value: vehicle.color,
+      icon: 'palette',
+      swatch: vehicleColorSwatch(vehicle.color),
+    });
+  }
+
+  const fuel = fuelTypeLabel(vehicle.fuelType);
+  if (fuel) {
+    fields.push({
+      id: 'fuel',
+      label: 'Combustible',
+      value: fuel,
+      icon: 'local_gas_station',
+    });
+  }
+
+  if (vehicle.vehicleType) {
+    fields.push({
+      id: 'type',
+      label: 'Tipo',
+      value: vehicle.vehicleType,
+      icon: 'directions_car',
+    });
+  }
+
+  if (vehicle.engineCapacity) {
+    fields.push({
+      id: 'engine',
+      label: 'Cilindrada',
+      value: vehicle.engineCapacity,
+      icon: 'settings',
+      mono: true,
+    });
+  }
+
+  return fields;
 }

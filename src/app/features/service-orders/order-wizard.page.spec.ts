@@ -61,11 +61,11 @@ describe('OrderWizardPage', () => {
     fixture.detectChanges();
   }
 
-  it('pinta etiquetas nativas y no usa mat-form-field', async () => {
+  it('usa Material / search-select en el paso 1', async () => {
     await setup();
-    expect(host.querySelector('mat-form-field')).toBeNull();
-    expect(host.querySelector('label.fleet-field-label')?.textContent).toContain('Cliente');
-    expect(host.querySelector('select#order-customer')).not.toBeNull();
+    expect(host.querySelector('fleet-search-select')).not.toBeNull();
+    expect(host.querySelector('mat-form-field.fleet-field')).not.toBeNull();
+    expect(host.querySelector('select#order-customer')).toBeNull();
     expect(host.querySelector('h2')?.textContent).toContain('1. Cliente y vehículo');
   });
 

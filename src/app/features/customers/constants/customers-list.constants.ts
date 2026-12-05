@@ -25,7 +25,8 @@ export const CUSTOMER_PAGE_DESCRIPTION =
   'Gestiona las personas naturales y empresas asociadas a tu negocio.';
 
 /** Tamaño de página del mock; el skeleton inicial pinta las mismas filas. */
-export const CUSTOMER_LIST_SKELETON_ROWS = 20;
+/** Filas de skeleton ≈ pageSize corto: evitar muro de barras animadas. */
+export const CUSTOMER_LIST_SKELETON_ROWS = 8;
 
 export const CUSTOMER_ROW_ACTIONS = {
   view: 'view',
@@ -117,6 +118,8 @@ export const CUSTOMER_TABLE_COLUMNS: FleetTableColumn<Customer>[] = [
     value: (c) => customerDisplayName(c),
     className: 'col-name',
     minWidth: '13rem',
+    sticky: 'start',
+    card: 'title',
     link: (c) => customerDetailPath(c.id),
     ord: true,
   },
@@ -127,6 +130,7 @@ export const CUSTOMER_TABLE_COLUMNS: FleetTableColumn<Customer>[] = [
     value: (c) => customerTypeLabel(c),
     cellClass: () => 'tone-muted',
     minWidth: '7rem',
+    card: 'badge',
     ord: true,
   },
   {
@@ -151,6 +155,7 @@ export const CUSTOMER_TABLE_COLUMNS: FleetTableColumn<Customer>[] = [
     value: (c) => customerStatusLabel(c),
     cellClass: (c) => (c.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
     minWidth: '7rem',
+    card: 'badge',
     ord: true,
   },
 ];

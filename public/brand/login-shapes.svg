@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1100" fill="none" preserveAspectRatio="none">
-  <polygon points="60,0 120,0 108,1100 96,1100" fill="#19C3B1" fill-opacity="0.28"/>
-  <polygon points="96,0 210,0 150,1100 134,1100" fill="#19C3B1"/>
-  <polygon points="86,0 104,0 140,1100 132,1100" fill="#0F5B5B" fill-opacity="0.45"/>
-  <polygon points="150,0 210,0 150,1100 146,1100" fill="#D1FAE5" fill-opacity="0.22"/>
+<!--
+  Referencia. Geometría activa: login.page.html (viewBox 1920×1080).
+  Base ~70/30 (vertical x=1344). |m|=260/160. Franjas al ~50% de grosor previo.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none" preserveAspectRatio="none">
+  <polygon points="1266,0 1507,0 1322,300 1081,300" fill="#19BBAA" fill-opacity="0.6"/>
+  <polygon points="1308,240 1443,240 1273,520 1138,520" fill="#75D8D0" fill-opacity="0.56"/>
+  <polygon points="1182,780 1372,780 1187,1080 997,1080" fill="#19BBAA" fill-opacity="0.54"/>
+  <polygon points="1504,0 1920,0 1920,1080 1184,1080 1344,820 1344,260" fill="#FFFFFF"/>
 </svg>

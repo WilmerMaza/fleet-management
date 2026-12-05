@@ -1,8 +1,5 @@
 <!-- Región: Header -->
-<fleet-page-header
-  title="Catálogo de servicios"
-  description="Tipos configurables por negocio. CAMBIO_ACEITE es solo un código."
->
+<fleet-page-header [title]="pageCopy.title" [description]="pageCopy.description">
   @if (canWrite()) {
     <button mat-flat-button type="button" (click)="openCreate()">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
@@ -11,48 +8,130 @@
   }
 </fleet-page-header>
 
-<!-- Región: Filtros -->
-<fleet-filters
-  [controls]="filterControls"
-  [values]="filterValues()"
-  [summary]="resultSummary()"
-  (valuesChange)="onFiltersChange($event)"
-/>
+<!-- Región: Filtros (ocultos con el formulario abierto) -->
+@if (!showForm()) {
+  <fleet-filters
+    [controls]="filterControls()"
+    [values]="filterValues()"
+    [summary]="resultSummary()"
+    (valuesChange)="onFiltersChange($event)"
+  />
+}
 
-<!-- Región: Alta en la página -->
+<!-- Región: Formulario contextual (crear / editar) -->
 @if (showForm() && canWrite()) {
-  <div class="card create-card" (keydown.escape)="onCreateEscape($event)">
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
-      <div class="form-field">
-        <label class="fleet-field-label" for="service-code">Código</label>
-        <input
-          id="service-code"
-          formControlName="code"
-          placeholder="REVISION_FRENOS"
-          aria-required="true"
-        />
+  <section
+    class="create-panel"
+    [attr.aria-label]="formTitle()"
+    (keydown.escape)="onFormEscape($event)"
+  >
+    <header class="create-panel-header">
+      <div class="create-panel-heading">
+        <span class="create-panel-icon" aria-hidden="true">
+          <mat-icon fontSet="material-symbols-outlined">{{ formIcon() }}</mat-icon>
+        </span>
+        <div class="create-panel-copy">
+          <h2 class="create-panel-title">{{ formTitle() }}</h2>
+          <p class="create-panel-hint">{{ formHint() }}</p>
+        </div>
       </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="service-name">Nombre</label>
-        <input id="service-name" formControlName="name" aria-required="true" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="service-category">Categoría</label>
-        <input id="service-category" formControlName="category" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="service-description">Descripción</label>
-        <input id="service-description" formControlName="description" />
-      </div>
-      @if (formError()) {
-        <p class="error span-full" role="alert">{{ formError() }}</p>
+      <button
+        mat-icon-button
+        type="button"
+        class="create-panel-close"
+        aria-label="Cerrar formulario"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="closeForm()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">close</mat-icon>
+      </button>
+    </header>
+
+    <form class="create-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (formError(); as message) {
+        <div class="form-alert" role="alert" tabindex="-1">
+          <p>{{ message }}</p>
+        </div>
       }
-      <div class="form-actions span-full">
-        <button mat-flat-button type="submit">Guardar</button>
-        <button mat-stroked-button type="button" (click)="closeCreate()">Cancelar</button>
+
+      <div class="create-fields">
+        <div class="form-field">
+          <label class="fleet-field-label" for="service-code">
+            Código
+            <span class="required-mark" aria-hidden="true"> *</span>
+          </label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="service-code"
+              formControlName="code"
+              placeholder="Ej. 01, ACEITE…"
+              autocomplete="off"
+              aria-required="true"
+            />
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="service-name">
+            Nombre
+            <span class="required-mark" aria-hidden="true"> *</span>
+          </label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="service-name"
+              formControlName="name"
+              autocomplete="off"
+              aria-required="true"
+            />
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="service-category">Categoría</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="service-category" formControlName="category" autocomplete="off" />
+          </mat-form-field>
+        </div>
+        <div class="form-field">
+          <label class="fleet-field-label" for="service-description">Descripción</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="service-description"
+              formControlName="description"
+              autocomplete="off"
+            />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [attr.aria-disabled]="saving() ? 'true' : null"
+          (click)="closeForm()"
+        >
+          {{ formCopy.cancel }}
+        </button>
+        <button
+          mat-flat-button
+          type="submit"
+          class="fleet-press"
+          [class.is-saving]="saving()"
+          [attr.aria-disabled]="saving() ? 'true' : null"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>{{ formCopy.saving }}</span>
+          } @else {
+            {{ formCopy.submit }}
+          }
+        </button>
       </div>
     </form>
-  </div>
+  </section>
 }
 
 <!-- Región: Resultados -->
@@ -68,14 +147,14 @@
   @if (loadError(); as message) {
     <fleet-error-state [message]="message" (retry)="reload()" />
   } @else if (!loaded()) {
-    <fleet-skeleton variant="table" [rows]="10" />
+    <fleet-skeleton variant="table" [rows]="8" />
   } @else if (isEmpty()) {
     <fleet-empty-state
       [title]="filtersActive() ? 'Sin resultados' : 'Sin tipos de servicio'"
       [description]="
         filtersActive()
           ? 'Ningún tipo coincide con los filtros. Limpia la búsqueda o cambia el estado.'
-          : 'Define el catálogo genérico del negocio (sin tablas especiales por servicio).'
+          : 'Aún no hay tipos. Crea el primero con el código que use tu taller.'
       "
       [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo tipo' : null"
       (action)="openCreate()"
@@ -84,9 +163,15 @@
     <fleet-table
       [columns]="columns"
       [data]="filteredItems()"
+      [actions]="rowActions()"
+      [rowLabel]="rowLabel"
       [showPaginator]="filteredItems().length > 10"
       [total]="filteredItems().length"
       [hidePageSize]="true"
+      [sortBy]="sortBy()"
+      [sortDir]="sortDir()"
+      (actionClick)="onRowAction($event)"
+      (sortChange)="onSortChange($event)"
     />
   }
 </div>

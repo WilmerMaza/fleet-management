@@ -44,5 +44,5 @@ export const FLEET_DISCARD_CONFIRM: FleetConfirmDialogData = {
   message: 'Los datos que escribiste no se guardarán.',
   confirmLabel: 'Descartar',
   cancelLabel: 'Seguir editando',
-  danger: true,
+  tone: 'danger',
 };

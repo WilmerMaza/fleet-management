@@ -213,7 +213,22 @@
               />
             </div>
             <mat-divider />
+            <a mat-menu-item [routerLink]="accountProfileRoute">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">person</mat-icon>
+              <span>Mi perfil</span>
+            </a>
+            <a mat-menu-item [routerLink]="accountSecurityRoute">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">shield</mat-icon>
+              <span>Seguridad y acceso</span>
+            </a>
+            <a mat-menu-item [routerLink]="accountNotificationsRoute">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                >notifications</mat-icon
+              >
+              <span>Notificaciones</span>
+            </a>
             @if (otherBusinesses().length) {
+              <mat-divider />
               <p class="user-menu-label">Cambiar de negocio</p>
               @for (business of otherBusinesses(); track business.id) {
                 <button mat-menu-item type="button" (click)="switchBusiness(business.id)">
@@ -221,8 +236,8 @@
                   <span>{{ business.name }}</span>
                 </button>
               }
-              <mat-divider />
             }
+            <mat-divider />
             <button mat-menu-item type="button" (click)="logout()">
               <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">logout</mat-icon>
               <span>Cerrar sesión</span>

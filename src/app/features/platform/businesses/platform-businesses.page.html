@@ -1,0 +1,40 @@
+<fleet-page-header title="Empresas registradas" [description]="description">
+  @if (canWrite()) {
+    <a mat-flat-button [routerLink]="createPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nueva empresa
+    </a>
+  }
+</fleet-page-header>
+
+<div class="platform-businesses-results" [attr.aria-busy]="loading() || reloading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar class="reload-bar" mode="indeterminate" aria-label="Actualizando empresas" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="retry()" />
+  } @else if (loading()) {
+    <fleet-skeleton variant="table" [rows]="6" />
+  } @else if (isEmpty()) {
+    <fleet-empty-state
+      title="Sin empresas"
+      description="Todavía no hay empresas registradas en KONTI."
+      [actionLabel]="canWrite() ? 'Crear la primera' : null"
+      (action)="goCreate()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="items()"
+      [total]="items().length"
+      [pageSize]="items().length || 10"
+      [pageIndex]="0"
+      [showPaginator]="false"
+      [hidePageSize]="true"
+      [rowLabel]="businessRowLabel"
+      [clickableRows]="true"
+      (rowClick)="openBusiness($event)"
+    />
+  }
+</div>

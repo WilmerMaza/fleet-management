@@ -1,0 +1,31 @@
+---
+description: Restricciones de preparación FE (doc 11) — sin DIAN, sin IVA inventado
+alwaysApply: true
+---
+
+# Preparación facturación electrónica
+
+Fuente: `docs/arquitectura-comercial/11-preparacion-facturacion-electronica.md`.
+Complementa README comercial, `06-decisiones-tecnicas` y `10-ventas-directas`. **No** sustituye `docs/api-contracts/`.
+
+## Obligatorio
+
+1. Respetar modelos y contratos actuales.
+2. Precio comercial del producto = `salePrice` en API; distinto de stock y de costo.
+3. Antes de tocar contratos, revisar el mapeo front `price` ↔ API `salePrice` (`InventoryHttpRepository`).
+4. Exponer precio de venta en ficha de producto solo si el alcance está aprobado (DT-04 producto).
+5. Conservar precisión de cantidades API `Decimal(14,3)`; no degradar a enteros en el contrato HTTP.
+6. Unidad = texto actual (`unit`); no inventar códigos DIAN.
+7. No inventar tarifas IVA ni clasificación tributaria.
+8. No implementar costos ni valoración monetaria de inventario.
+9. Separar movimientos de inventario de documentos comerciales.
+10. Completar orden ≠ emitir factura; no auto-convertir órdenes.
+11. Cambios de catálogo no reescriben operaciones históricas (snapshots).
+12. Preparar snapshots comerciales; **no** implementar motor de facturación / DIAN / PT.
+
+## Proceso
+
+- Antes de cambiar modelo o contrato: comprobar si el dato ya existe; documentar el gap en el doc 11 o en el contrato.
+- Campos tributarios pendientes (FE-01…FE-07) **permanecen pendientes** hasta decisión validada.
+- `ServiceType` sin precio hasta desbloquear DT-04 servicio.
+- `Product.cost` del front no se persiste ni se usa para FE.

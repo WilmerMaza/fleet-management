@@ -1,10 +1,16 @@
 /**
  * Líneas de producto de un servicio: previsto, precio copiado y disponibilidad.
  *
- * La cantidad prevista se edita aquí. El consumo solo se guarda con el botón,
- * para no registrar un uso a medias. No mueve inventario.
+ * Controles Material KONTI (`.fleet-field`). Outline con grosor fijo para no
+ * saltar al foco; anillo suave vía overlay (sin borde verde grueso).
+ *
+ * Usado / sin usar queda opcional (`consumption`) para un flujo de cierre
+ * futuro; no se muestra al editar la orden.
  */
 import { Component, input, output } from '@angular/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import {
   Product,
   ServiceOrderProductUsage,
@@ -30,6 +36,7 @@ export interface ConsumptionEdit {
 
 @Component({
   selector: 'app-order-product-lines',
+  imports: [MatFormFieldModule, MatInputModule, MatSelectModule],
   templateUrl: './order-product-lines.html',
   styleUrl: './order-product-lines.scss',
 })
@@ -89,8 +96,7 @@ export class OrderProductLinesComponent {
     this.plannedChange.emit({ productId: line.productId, quantity: value });
   }
 
-  onReplace(line: ServiceOrderProductUsage, event: Event): void {
-    const nextProductId = (event.target as HTMLSelectElement).value;
+  onReplaceSelect(line: ServiceOrderProductUsage, nextProductId: string): void {
     if (!nextProductId || nextProductId === line.productId) {
       return;
     }

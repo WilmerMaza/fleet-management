@@ -1,0 +1,184 @@
+/**
+ * Recepción de compra: secciones con tipografía KONTI canónica.
+ *
+ * Misma composición que stock-op / producto: tarjeta a ancho del shell,
+ * cabecera de sección a la izquierda y cuerpo de campos a la derecha.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/breakpoints' as bp;
+
+$section-header-width: 16rem;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.receipt-card {
+  width: 100%;
+  max-width: none;
+  margin-bottom: $spacing-md;
+  padding: 0;
+}
+
+.receipt-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-alert {
+  margin: $spacing-xl $spacing-xl 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: $section-header-width minmax(0, 1fr);
+    column-gap: $spacing-2xl;
+    align-items: start;
+  }
+}
+
+.form-section-title {
+  @include fleet-section-title;
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-section-body {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field--wide {
+  @include bp.up(bp.$bp-desktop) {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-field .fleet-field,
+.form-field fleet-search-select {
+  width: 100%;
+}
+
+.form-field .fleet-field {
+  margin-bottom: 0;
+}
+
+.field-hint {
+  margin: $spacing-2xs 0 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  a {
+    color: $color-primary;
+  }
+}
+
+.lines-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $spacing-md;
+}
+
+.lines-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.line-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-canvas;
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: minmax(0, 2.4fr) minmax(7rem, 1fr) minmax(5rem, 0.75fr) auto;
+    align-items: end;
+  }
+}
+
+.line-remove {
+  justify-self: end;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+
+  button[type='submit'] {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.back-link {
+  margin-top: $spacing-md;
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-alert {
+    margin: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: $spacing-sm $spacing-md;
+  }
+}

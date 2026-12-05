@@ -7,15 +7,20 @@
 import { Component, computed, HostListener, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { finalize, map } from 'rxjs/operators';
+import { environment } from '../../../../environments/environment';
 import { AuthService } from '../../../core/auth/auth.service';
 import { UnsavedChangesAware } from '../../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../../core/navigation/breadcrumb.service';
 import { APP_ROUTES } from '../../../core/navigation/routes';
 import { PermissionService } from '../../../core/permissions/permission.service';
+import { MemberInviteResult } from '../../../data-access/models/account.model';
 import { Role, User } from '../../../data-access/models';
 import { AUTH_REPOSITORY, ROLE_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
 import { FleetDialogService } from '../../../shared/dialogs/fleet-dialog.service';
@@ -28,7 +33,7 @@ const DISCARD = {
   title: '¿Descartar cambios?',
   message: 'Se perderán los datos del usuario que aún no guardas.',
   confirmLabel: 'Descartar',
-  danger: true,
+  tone: 'danger' as const,
 };
 
 @Component({
@@ -36,6 +41,9 @@ const DISCARD = {
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
     FleetPageHeaderComponent,
     FleetSkeletonComponent,
     FleetErrorStateComponent,
@@ -83,13 +91,20 @@ export class UserFormPage implements UnsavedChangesAware {
 
   readonly isSelf = computed(() => this.auth.user()?.id === this.user()?.id);
   readonly title = computed(() =>
-    this.editing ? `Editar ${this.user()?.fullName ?? 'usuario'}` : 'Nuevo usuario',
+    this.editing
+      ? `Editar ${this.user()?.fullName ?? 'usuario'}`
+      : this.inviteMode()
+        ? 'Invitar miembro'
+        : 'Nuevo usuario',
   );
   readonly description = computed(() =>
     this.editing
-      ? 'Cambia datos, roles o estado. La contraseña solo se actualiza si la escribes.'
-      : 'El usuario entra con el correo y la contraseña que definas aquí.',
+      ? environment.useHttpBackend
+        ? 'Ajusta roles o estado de la membresía. El alta de credenciales es por invitación.'
+        : 'Cambia datos, roles o estado. La contraseña solo se actualiza si la escribes.'
+      : 'Enviamos una invitación por correo. El empleado define su acceso al aceptarla.',
   );
+  readonly inviteMode = computed(() => !this.editing && environment.useHttpBackend);
   readonly selectedRolesCaption = computed(() => {
     const names = this.roles()
       .filter((role) => this.selectedRoles().includes(role.code))
@@ -110,15 +125,28 @@ export class UserFormPage implements UnsavedChangesAware {
   constructor() {
     const businessId = this.auth.businessId();
     this.rolesRepo.list(businessId).subscribe({
-      next: (roles) => this.roles.set(roles),
+      next: (roles) => {
+        this.roles.set(roles);
+        if (!this.editing && !this.selectedRoles().length && roles.length) {
+          this.selectedRoles.set([roles[0]!.code]);
+        }
+      },
       error: () => this.roles.set([]),
     });
     if (this.userId) {
       this.load(this.userId);
     } else {
+      this.form.controls.fullName.clearValidators();
+      this.form.controls.password.clearValidators();
+      this.form.controls.fullName.updateValueAndValidity();
+      this.form.controls.password.updateValueAndValidity();
       this.loading.set(false);
       this.savedSnapshot = this.snapshot();
     }
+  }
+
+  selectInviteRole(code: string): void {
+    this.selectedRoles.set([code]);
   }
 
   toggleRole(code: string, event: Event): void {
@@ -159,7 +187,12 @@ export class UserFormPage implements UnsavedChangesAware {
   }
 
   save(): void {
-    if (this.form.invalid) {
+    if (this.inviteMode()) {
+      if (this.form.controls.email.invalid) {
+        this.form.controls.email.markAsTouched();
+        return;
+      }
+    } else if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
@@ -171,36 +204,57 @@ export class UserFormPage implements UnsavedChangesAware {
     this.saving.set(true);
     this.serverError.set(null);
     const businessId = this.auth.businessId();
-    const request$ = this.editing
-      ? this.repo.updateUser(businessId, this.userId!, {
-          fullName: value.fullName.trim(),
-          email: value.email.trim(),
-          phone: value.phone.trim() || null,
+    const onError = (err: Error) => {
+      this.saving.set(false);
+      this.serverError.set(err.message || 'No se pudo guardar el usuario.');
+    };
+    const afterSuccess = () => {
+      this.leaveAllowed = true;
+      this.permissions.reload(businessId);
+      void this.router.navigateByUrl(APP_ROUTES.users);
+    };
+
+    if (this.editing) {
+      this.repo
+        .updateUser(businessId, this.userId!, {
+          ...(environment.useHttpBackend
+            ? {}
+            : {
+                fullName: value.fullName.trim(),
+                email: value.email.trim(),
+                phone: value.phone.trim() || null,
+                password: value.password.trim() || undefined,
+              }),
           roleCodes: this.selectedRoles(),
           status: this.isSelf() ? 'ACTIVE' : value.status,
-          password: value.password.trim() || undefined,
         })
-      : this.repo.createUser(businessId, {
-          fullName: value.fullName.trim(),
-          email: value.email.trim(),
-          phone: value.phone.trim() || undefined,
-          roleCodes: this.selectedRoles(),
-          password: value.password,
+        .subscribe({
+          next: (user: User) => {
+            this.auth.replaceSessionUser(user);
+            this.toast.success(`Se actualizó ${user.fullName}.`);
+            afterSuccess();
+          },
+          error: onError,
         });
-    request$.subscribe({
-      next: (user) => {
-        this.leaveAllowed = true;
-        this.auth.replaceSessionUser(user);
-        this.permissions.reload(businessId);
-        this.toast.success(
-          this.editing ? `Se actualizó ${user.fullName}.` : `Se creó ${user.fullName}.`,
-        );
-        void this.router.navigateByUrl(APP_ROUTES.users);
+      return;
+    }
+
+    const invitePayload = {
+      email: value.email.trim(),
+      roleCode: this.selectedRoles()[0]!,
+    };
+    this.repo.createUser(businessId, invitePayload).subscribe({
+      next: (invite: MemberInviteResult) => {
+        if (invite.emailSent) {
+          this.toast.success(`Invitación enviada a ${invite.email}.`);
+        } else {
+          this.toast.error(
+            `La invitación a ${invite.email} quedó registrada, pero el correo no se envió. Reenvíala desde Usuarios.`,
+          );
+        }
+        afterSuccess();
       },
-      error: (err: Error) => {
-        this.saving.set(false);
-        this.serverError.set(err.message || 'No se pudo guardar el usuario.');
-      },
+      error: onError,
     });
   }
 

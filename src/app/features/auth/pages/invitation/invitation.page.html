@@ -1,0 +1,65 @@
+<main class="invite-page">
+  <header class="invite-brand">
+    <p class="brand">KONTI</p>
+    <h1>Invitación a un negocio</h1>
+  </header>
+
+  @if (loading()) {
+    <fleet-skeleton variant="detail" />
+  } @else if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="retry()" />
+    <a mat-stroked-button routerLink="/auth/login">Ir al inicio de sesión</a>
+  } @else if (preview(); as invite) {
+    <section class="invite-card" aria-label="Detalle de la invitación">
+      <p>
+        Te invitaron a <strong>{{ invite.businessName }}</strong> como
+        <strong>{{ invite.roleCode }}</strong
+        >.
+      </p>
+      <dl>
+        <div>
+          <dt>Correo invitado</dt>
+          <dd>{{ invite.email }}</dd>
+        </div>
+        <div>
+          <dt>Válida hasta</dt>
+          <dd>
+            <time [attr.datetime]="invite.expiresAt">{{ invite.expiresAt | date: 'medium' }}</time>
+          </dd>
+        </div>
+      </dl>
+
+      @if (!isAuthenticated()) {
+        <p class="hint">
+          Debes entrar con <strong>{{ invite.email }}</strong> (Google o contraseña). Después vuelve
+          automáticamente a esta pantalla para aceptar.
+        </p>
+        <div class="invite-actions">
+          <button
+            mat-flat-button
+            type="button"
+            [disabled]="googleLoading()"
+            (click)="continueWithGoogle()"
+          >
+            {{ googleLoading() ? 'Conectando…' : 'Continuar con Google' }}
+          </button>
+          <a mat-stroked-button [href]="loginPath()">Iniciar con contraseña</a>
+        </div>
+      } @else if (emailMismatch()) {
+        <p class="warn" role="alert">
+          Sesión actual: <strong>{{ sessionEmail() }}</strong
+          >. Esta invitación es solo para <strong>{{ invite.email }}</strong
+          >.
+        </p>
+        <button mat-flat-button type="button" (click)="logout()">
+          Cerrar sesión e ingresar como {{ invite.email }}
+        </button>
+      } @else {
+        <p class="hint">Sesión correcta. Confirma para unirte a {{ invite.businessName }}.</p>
+        <button mat-flat-button type="button" [disabled]="accepting()" (click)="accept()">
+          {{ accepting() ? 'Aceptando…' : 'Aceptar invitación' }}
+        </button>
+      }
+    </section>
+  }
+</main>

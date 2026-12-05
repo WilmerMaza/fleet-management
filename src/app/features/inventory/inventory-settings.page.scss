@@ -1,0 +1,80 @@
+@use 'styles/spacing' as *;
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/breakpoints' as bp;
+
+.settings-grid {
+  display: grid;
+  gap: $spacing-md;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 52rem;
+  }
+}
+
+.settings-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+  background: $color-surface;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.settings-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-primary;
+
+  mat-icon {
+    font-size: 1.35rem;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}
+
+.settings-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+  flex: 1;
+}
+
+.settings-card-title {
+  @include fleet-section-title;
+  color: $color-text-primary;
+}
+
+.settings-card-desc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.settings-card-chevron {
+  color: $color-text-secondary;
+  flex: 0 0 auto;
+}

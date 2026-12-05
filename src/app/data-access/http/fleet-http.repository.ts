@@ -24,6 +24,9 @@ export class FleetHttpRepository extends FleetRepository {
     if (query.search) {
       params = params.set('search', query.search);
     }
+    if (query.customerId) {
+      params = params.set('customerId', query.customerId);
+    }
     if (query.status) {
       params = params.set('status', query.status);
     }

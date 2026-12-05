@@ -5,6 +5,8 @@
  * contraseña. No llama a AuthService: emite `submitted` con el valor válido
  * y la página orquesta la autenticación y la navegación.
  *
+ * La elección de negocio multi-tenant vive en un modal de la página, no aquí.
+ *
  * `rememberMe` arranca en `true` (decisión existente; el mockup se
  * contradice entre desktop y móvil, REQUIRES_DECISION en LOGIN_SPEC).
  *
@@ -14,8 +16,6 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { LoginFormValue } from '../../models/login.models';
-
-export type LoginBusinessOption = { readonly id: string; readonly name: string };
 import { LOGIN_FORM_MESSAGES } from './login-form.constants';
 
 @Component({
@@ -32,8 +32,6 @@ export class LoginFormComponent {
   readonly error = input<string | null>(null);
   /** Aviso informativo (acciones aún no disponibles). */
   readonly notice = input<string | null>(null);
-  /** Negocios de una identidad con más de un tenant; vacío = no se muestra. */
-  readonly businesses = input<readonly LoginBusinessOption[]>([]);
 
   readonly submitted = output<LoginFormValue>();
   readonly forgotPassword = output<void>();
@@ -47,8 +45,14 @@ export class LoginFormComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
     rememberMe: [true],
-    businessId: [''],
   });
+
+  /** Prefill tras ACCOUNT_EXISTS (correo del ID token de Google). */
+  prefillEmail(email: string): void {
+    this.form.controls.email.setValue(email);
+    this.form.controls.password.setValue('');
+    this.form.controls.password.markAsUntouched();
+  }
 
   protected togglePassword(): void {
     this.showPassword.update((visible) => !visible);
@@ -65,17 +69,12 @@ export class LoginFormComponent {
       this.validationError.set(LOGIN_FORM_MESSAGES.invalidForm);
       return;
     }
-    if (this.businesses().length && !this.form.controls.businessId.value) {
-      this.validationError.set(LOGIN_FORM_MESSAGES.selectBusiness);
-      return;
-    }
     this.validationError.set(null);
     const value = this.form.getRawValue();
     this.submitted.emit({
       email: value.email,
       password: value.password,
       rememberMe: value.rememberMe,
-      businessId: value.businessId || undefined,
     });
   }
 }

@@ -8,6 +8,8 @@ import { Component, computed, HostListener, inject, signal } from '@angular/core
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -38,7 +40,7 @@ const DISCARD = {
   title: '¿Descartar cambios?',
   message: 'Se perderán los permisos y el nombre que aún no guardas.',
   confirmLabel: 'Descartar',
-  danger: true,
+  tone: 'danger' as const,
 };
 
 @Component({
@@ -46,6 +48,8 @@ const DISCARD = {
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
     FleetPageHeaderComponent,
     FleetSkeletonComponent,
     FleetErrorStateComponent,

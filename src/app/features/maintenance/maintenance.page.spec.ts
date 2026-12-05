@@ -10,6 +10,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { MaintenanceSchedule, Paginated, Vehicle } from '../../data-access/models';
 import {
   MAINTENANCE_REPOSITORY,
+  SERVICE_CATALOG_REPOSITORY,
   VEHICLE_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
 import { MaintenancePage } from './maintenance.page';
@@ -69,6 +70,12 @@ describe('MaintenancePage', () => {
           },
         },
         { provide: VEHICLE_REPOSITORY, useValue: { list: () => of(vehicles) } },
+        {
+          provide: SERVICE_CATALOG_REPOSITORY,
+          useValue: {
+            list: () => of([{ id: 'st-1', code: 'CAMBIO_ACEITE', name: 'Cambio de aceite' }]),
+          },
+        },
         { provide: AuthService, useValue: { businessId: () => BUSINESS_ID } },
       ],
     }).compileComponents();
@@ -104,6 +111,8 @@ describe('MaintenancePage', () => {
     );
     expect(host.querySelector('mat-menu')).toBeNull();
     expect(host.querySelector('.fleet-chip')?.className).toContain('tone-danger');
+    expect(host.textContent).toContain('Cambio de aceite');
+    expect(host.textContent).not.toContain('CAMBIO_ACEITE');
     row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     expect(navigate).toHaveBeenCalledWith(['/app/vehicles', 'v-1']);
   });

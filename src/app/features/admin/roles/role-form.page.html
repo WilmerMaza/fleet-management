@@ -13,23 +13,40 @@
     <div class="form-grid">
       <div class="form-field">
         <label class="fleet-field-label" for="role-name">Nombre</label>
-        <input id="role-name" type="text" [formControl]="form.controls.name" autocomplete="off" />
-        @if (form.controls.name.invalid && form.controls.name.touched) {
-          <p class="role-field-error" role="alert">Escribe un nombre para el rol.</p>
-        }
+        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+          <input
+            matInput
+            id="role-name"
+            type="text"
+            [formControl]="form.controls.name"
+            autocomplete="off"
+          />
+          @if (form.controls.name.invalid && form.controls.name.touched) {
+            <mat-error>Escribe un nombre para el rol.</mat-error>
+          }
+        </mat-form-field>
       </div>
       <div class="form-field">
         <label class="fleet-field-label" for="role-code">Código</label>
-        <input id="role-code" type="text" [value]="generatedCode()" readonly />
-        <p class="role-hint">Se usa al asignar el rol a un usuario.</p>
+        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+          <input matInput id="role-code" type="text" [value]="generatedCode()" readonly />
+          <mat-hint>Se usa al asignar el rol a un usuario.</mat-hint>
+        </mat-form-field>
       </div>
       <div class="form-field span-full">
         <label class="fleet-field-label" for="role-description">Descripción (opcional)</label>
-        <input id="role-description" type="text" [formControl]="form.controls.description" />
+        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+          <input
+            matInput
+            id="role-description"
+            type="text"
+            [formControl]="form.controls.description"
+          />
+        </mat-form-field>
       </div>
     </div>
 
-    <h2 class="role-matrix-title">Acceso por módulo</h2>
+    <h2 class="role-matrix-title fleet-section-title">Acceso por módulo</h2>
     <p class="role-matrix-lead">
       Ver muestra el módulo en el menú. Editar cubre altas y cambios. Eliminar cubre el borrado
       cuando el módulo lo tenga.

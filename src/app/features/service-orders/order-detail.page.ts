@@ -1,28 +1,42 @@
 /**
- * Ficha operativa de una orden: servicios, evidencias, transiciones e historial.
+ * Ficha de orden: resumen al entrar; modo trabajo bajo demanda.
  *
- * Las evidencias se asocian a la orden (`entityType=SERVICE_ORDER`). No hay
- * tareas persistentes ni estado por ítem. El historial sale de `listActivity`.
- * Completar pide el km de cierre (`PATCH mileage` y luego `POST complete`).
+ * Al abrir se muestra solo lectura. «Editar orden» abre un borrador local:
+ * Guardar persiste; Cancelar / salir con cambios pide descarte (mismo patrón
+ * que formularios + `unsavedChangesGuard`).
+ * `?mode=work` fuerza el modo trabajo. Evidencias = `SERVICE_ORDER`.
  *
  * Relacionados: ORDERS_SPEC.md, docs/api-contracts/06-service-orders.md.
  */
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, computed, ElementRef, inject, OnInit, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  HostListener,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { EMPTY, forkJoin, Observable, of } from 'rxjs';
-import { catchError, finalize, switchMap } from 'rxjs/operators';
+import { concat, EMPTY, forkJoin, Observable, of } from 'rxjs';
+import { catchError, finalize, map, shareReplay, switchMap, toArray } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
+import { UnsavedChangesAware } from '../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
 import { APP_ROUTES, vehicleLifePath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import {
   ATTACHMENT_REPOSITORY,
+  CUSTOMER_REPOSITORY,
   INVENTORY_REPOSITORY,
   SERVICE_CATALOG_REPOSITORY,
   SERVICE_ORDER_REPOSITORY,
@@ -32,9 +46,9 @@ import {
 import {
   Attachment,
   AuditLog,
+  Customer,
+  customerDisplayName,
   Product,
-  ServiceAuthorization,
-  ServiceItemExecutionStatus,
   ServiceOrder,
   ServiceOrderItem,
   ServiceOrderProductUsage,
@@ -56,21 +70,39 @@ import {
   SERVICE_ORDER_STATUS_LABEL,
   serviceOrderStatusTone,
 } from '../../shared/status/fleet-status-labels';
+import { OrderCameraDialogComponent } from './components/order-camera-dialog/order-camera-dialog';
 import {
   OrderCompleteDialogComponent,
   OrderCompleteDialogData,
 } from './components/order-complete-dialog/order-complete-dialog';
 import {
   ORDER_CANCEL_CONFIRM,
+  ORDER_CANCEL_EDIT,
+  ORDER_DISCARD_EDIT,
+  ORDER_ENTER_WORK_OPEN,
+  ORDER_ENTER_WORK_PROGRESS,
   ORDER_EVIDENCE_FAILED,
   ORDER_EVIDENCE_SAVED,
   ORDER_INVALID_ID,
   ORDER_LOAD_ERROR,
   ORDER_OBSERVATIONS_SAVED,
+  ORDER_SAVE_WORK,
   ORDER_STATUS_FAILED,
+  ORDER_WORK_SAVED_MESSAGE,
+  ORDER_WORK_SAVED_TITLE,
   orderStatusActions,
 } from './constants/order-detail.constants';
 import { orderActivityActor, orderActivityTitle } from './utils/order-activity';
+import {
+  buildOrderWorkOps,
+  cloneOrder,
+  newDraftItemId,
+  OrderWorkOp,
+  ordersEqualForWork,
+} from './utils/order-work-draft';
+
+type OrderDetailViewMode = 'summary' | 'work';
+type OrderDetailTab = 'services' | 'evidence' | 'notes' | 'history';
 
 interface PendingUpload {
   readonly id: string;
@@ -85,6 +117,8 @@ interface PendingUpload {
   imports: [
     MatButtonModule,
     MatIconModule,
+    MatMenuModule,
+    MatTooltipModule,
     RouterLink,
     DatePipe,
     DecimalPipe,
@@ -98,10 +132,11 @@ interface PendingUpload {
   templateUrl: './order-detail.page.html',
   styleUrl: './order-detail.page.scss',
 })
-export class OrderDetailPage implements OnInit {
+export class OrderDetailPage implements OnInit, UnsavedChangesAware {
   private readonly route = inject(ActivatedRoute);
   private readonly auth = inject(AuthService);
   private readonly orders = inject(SERVICE_ORDER_REPOSITORY);
+  private readonly customers = inject(CUSTOMER_REPOSITORY);
   private readonly vehicles = inject(VEHICLE_REPOSITORY);
   private readonly attachments = inject(ATTACHMENT_REPOSITORY);
   private readonly inventory = inject(INVENTORY_REPOSITORY);
@@ -113,6 +148,12 @@ export class OrderDetailPage implements OnInit {
   private readonly dialog = inject(MatDialog);
   private readonly toast = inject(FleetToastService);
   private loadedVehicle: Vehicle | null = null;
+  /** Snapshot al entrar a editar; Cancelar restaura esto. */
+  private editBaseline: ServiceOrder | null = null;
+  private notesBaseline = '';
+  private leavePrompt$: Observable<boolean> | null = null;
+  /** Marca explícita de borrador tocado (más fiable que solo el fingerprint). */
+  private readonly workDirty = signal(false);
   private readonly galleryInput = viewChild<ElementRef<HTMLInputElement>>('galleryInput');
   private readonly cameraInput = viewChild<ElementRef<HTMLInputElement>>('cameraInput');
 
@@ -123,14 +164,16 @@ export class OrderDetailPage implements OnInit {
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
   readonly mutating = signal(false);
+  readonly savingWork = signal(false);
   readonly savingNotes = signal(false);
   readonly notes = signal('');
   readonly pending = signal<PendingUpload[]>([]);
   readonly evidenceLabel = signal('');
   readonly products = signal<Product[]>([]);
   readonly serviceTypes = signal<ServiceType[]>([]);
-  readonly authorizations = signal<ServiceAuthorization[]>([]);
   readonly workError = signal<string | null>(null);
+  readonly viewMode = signal<OrderDetailViewMode>('summary');
+  readonly detailTab = signal<OrderDetailTab>('services');
   readonly price = formatCatalogPrice;
   extraServiceId = '';
   extraProductId = '';
@@ -144,13 +187,23 @@ export class OrderDetailPage implements OnInit {
   readonly ordersPath = APP_ROUTES.orders;
   readonly activityTitle = orderActivityTitle;
   readonly activityActor = orderActivityActor;
+  readonly saveWorkLabel = ORDER_SAVE_WORK;
+  readonly cancelEditLabel = ORDER_CANCEL_EDIT;
 
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.OrdersWrite));
   readonly canComplete = computed(() => this.permissions.can(FleetPermission.OrdersComplete));
-  readonly canAuthorize = computed(() => this.permissions.can(FleetPermission.OrdersAuthorize));
   readonly isOpenWork = computed(() => {
     const status = this.order()?.status;
     return status === 'OPEN' || status === 'IN_PROGRESS' || status === 'DRAFT';
+  });
+  /** Edición de productos / evidencias / notas: solo en modo trabajo. */
+  readonly isEditingWork = computed(
+    () => this.canWrite() && this.isOpenWork() && this.viewMode() === 'work',
+  );
+  readonly canEnterWork = computed(() => this.canWrite() && this.isOpenWork());
+  readonly enterWorkLabel = computed(() => {
+    const status = this.order()?.status;
+    return status === 'IN_PROGRESS' ? ORDER_ENTER_WORK_PROGRESS : ORDER_ENTER_WORK_OPEN;
   });
   readonly statusActions = computed(() => {
     const order = this.order();
@@ -161,7 +214,21 @@ export class OrderDetailPage implements OnInit {
       (action) => !action.complete || this.canComplete(),
     );
   });
-  readonly primaryAction = computed(() => this.statusActions()[0] ?? null);
+  /**
+   * CTA de ciclo de vida (Iniciar / Completar). Oculto en edición para dejar
+   * espacio a Guardar; sigue disponible en el menú ⋮.
+   */
+  readonly primaryAction = computed(() => {
+    if (this.isEditingWork()) {
+      return null;
+    }
+    return this.statusActions().find((action) => !action.danger) ?? null;
+  });
+  /** Acciones secundarias + destructiva en menú «Más». */
+  readonly menuActions = computed(() => {
+    const primary = this.primaryAction();
+    return this.statusActions().filter((action) => action !== primary);
+  });
   readonly vehiclePath = computed(() => {
     const id = this.order()?.vehicleId;
     return id ? vehicleLifePath(id) : APP_ROUTES.vehicles;
@@ -176,6 +243,122 @@ export class OrderDetailPage implements OnInit {
     this.reload();
   }
 
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.hasUnsavedWork()) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  }
+
+  canLeave(): boolean | Observable<boolean> {
+    if (!this.hasUnsavedWork() || !this.auth.user()) {
+      return true;
+    }
+    this.leavePrompt$ ??= this.promptDiscard().pipe(
+      finalize(() => (this.leavePrompt$ = null)),
+      shareReplay({ bufferSize: 1, refCount: false }),
+    );
+    return this.leavePrompt$;
+  }
+
+  private promptDiscard(): Observable<boolean> {
+    return this.dialogs.confirm(ORDER_DISCARD_EDIT).pipe(map((discard) => discard === true));
+  }
+
+  enterWorkMode(): void {
+    if (!this.canEnterWork()) {
+      return;
+    }
+    this.captureEditBaseline();
+    this.viewMode.set('work');
+    this.workError.set(null);
+  }
+
+  cancelWorkEdit(): void {
+    if (this.savingWork()) {
+      return;
+    }
+    // Siempre pedir confirmación si el borrador se tocó (flag o diff).
+    if (!this.hasUnsavedWork()) {
+      this.discardWorkEdit();
+      return;
+    }
+    this.promptDiscard().subscribe((ok) => {
+      if (ok) {
+        this.discardWorkEdit();
+      }
+    });
+  }
+
+  onNotesDraft(value: string): void {
+    this.notes.set(value);
+    if (this.editBaseline) {
+      this.workDirty.set(true);
+    }
+  }
+
+  saveWorkEdit(): void {
+    const baseline = this.editBaseline;
+    const draft = this.order();
+    if (!baseline || !draft || this.savingWork()) {
+      return;
+    }
+    if (!this.hasUnsavedWork()) {
+      this.discardWorkEdit();
+      return;
+    }
+
+    const ops = buildOrderWorkOps(baseline, draft);
+    const notesChanged = (this.notes().trim() || '') !== (this.notesBaseline.trim() || '');
+    this.workError.set(null);
+    this.savingWork.set(true);
+
+    const persist$ =
+      ops.length === 0
+        ? of(draft)
+        : concat(...ops.map((op) => this.applyWorkOp(op))).pipe(
+            toArray(),
+            map((results) => results[results.length - 1] ?? draft),
+          );
+
+    persist$
+      .pipe(
+        switchMap((updated) => {
+          if (!notesChanged) {
+            return of(updated);
+          }
+          return this.orders.update(this.auth.businessId(), updated.id, {
+            observations: this.notes().trim() || undefined,
+          });
+        }),
+        finalize(() => this.savingWork.set(false)),
+      )
+      .subscribe({
+        next: (updated) => {
+          this.order.set(updated);
+          this.notes.set(updated.observations ?? '');
+          this.editBaseline = null;
+          this.notesBaseline = '';
+          this.workDirty.set(false);
+          this.viewMode.set('summary');
+          this.workError.set(null);
+          this.refreshActivity(updated.id);
+          void this.dialogs.result({
+            title: ORDER_WORK_SAVED_TITLE,
+            message: ORDER_WORK_SAVED_MESSAGE,
+            confirmLabel: 'Entendido',
+            tone: 'success',
+          });
+        },
+        error: (err: Error) => this.workError.set(err.message || ORDER_STATUS_FAILED),
+      });
+  }
+
+  setDetailTab(tab: OrderDetailTab): void {
+    this.detailTab.set(tab);
+  }
+
   reload(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) {
@@ -183,14 +366,22 @@ export class OrderDetailPage implements OnInit {
       this.loading.set(false);
       return;
     }
+    const forceWork = this.route.snapshot.queryParamMap.get('mode') === 'work';
+    // No pisar una sesión de edición en curso (baseline + dirty).
+    const keepEditSession = this.viewMode() === 'work' && this.editBaseline !== null;
+    if (!keepEditSession) {
+      this.viewMode.set(forceWork ? 'work' : 'summary');
+    }
     this.loading.set(true);
     this.loadError.set(null);
     const businessId = this.auth.businessId();
     this.orders.getById(businessId, id).subscribe({
       next: (order) => {
-        this.order.set(order);
-        this.notes.set(order.observations ?? '');
-        this.breadcrumbs.setCurrentLabel(`Orden #${order.orderNumber}`);
+        if (!keepEditSession) {
+          this.order.set(order);
+          this.notes.set(order.observations ?? '');
+        }
+        this.breadcrumbs.setCurrentLabel(`Orden #${(this.order() ?? order).orderNumber}`);
         forkJoin({
           evidences: this.attachments
             .list(businessId, 'SERVICE_ORDER', id)
@@ -198,6 +389,11 @@ export class OrderDetailPage implements OnInit {
           activity: this.orders
             .listActivity(businessId, id)
             .pipe(catchError(() => of([] as AuditLog[]))),
+          customer: order.customerId
+            ? this.customers
+                .getById(businessId, order.customerId)
+                .pipe(catchError(() => of(null as Customer | null)))
+            : of(null as Customer | null),
           vehicle: order.vehicleId
             ? this.vehicles.getById(businessId, order.vehicleId).pipe(catchError(() => of(null)))
             : of(null as Vehicle | null),
@@ -207,19 +403,37 @@ export class OrderDetailPage implements OnInit {
               catchError(() => of({ items: [] as Product[], total: 0, page: 1, pageSize: 200 })),
             ),
           catalog: this.catalog.list(businessId).pipe(catchError(() => of([] as ServiceType[]))),
-          authorizations: this.orders
-            .listAuthorizations(businessId, id)
-            .pipe(catchError(() => of([] as ServiceAuthorization[]))),
         }).subscribe({
-          next: ({ evidences, activity, vehicle, products, catalog, authorizations }) => {
+          next: ({ evidences, activity, customer, vehicle, products, catalog }) => {
             this.evidences.set(evidences);
             this.activity.set(activity);
             this.vehicleMileage.set(vehicle?.currentMileage ?? null);
             this.loadedVehicle = vehicle;
             this.products.set(products.items);
             this.serviceTypes.set(catalog);
-            this.authorizations.set(authorizations);
+            if (!keepEditSession) {
+              // API Nest puede no traer proyecciones; completar desde entidades.
+              this.order.update((current) =>
+                current
+                  ? {
+                      ...current,
+                      customerName:
+                        current.customerName ||
+                        (customer ? customerDisplayName(customer) : undefined),
+                      vehiclePlate: current.vehiclePlate || vehicle?.plate,
+                      vehicleLabel:
+                        current.vehicleLabel ||
+                        (vehicle
+                          ? `${vehicle.plate} · ${vehicle.brand} ${vehicle.line}`
+                          : undefined),
+                    }
+                  : current,
+              );
+            }
             this.loading.set(false);
+            if (this.viewMode() === 'work' && !this.editBaseline) {
+              this.captureEditBaseline();
+            }
           },
         });
       },
@@ -233,6 +447,10 @@ export class OrderDetailPage implements OnInit {
   saveNotes(): void {
     const order = this.order();
     if (!order || this.savingNotes() || !this.canWrite() || !this.isOpenWork()) {
+      return;
+    }
+    // En modo edición las notas van con Guardar del header.
+    if (this.isEditingWork()) {
       return;
     }
     this.savingNotes.set(true);
@@ -268,10 +486,20 @@ export class OrderDetailPage implements OnInit {
     return this.serviceTypes().filter((type) => type.status === 'ACTIVE' && !taken.has(type.id));
   }
 
+  /** Servicios más recientes primero (posición / alta). */
+  itemsDesc(order: ServiceOrder): ServiceOrderItem[] {
+    return [...order.items].reverse();
+  }
+
+  /** Productos del servicio: último agregado primero. */
+  usagesDesc(item: ServiceOrderItem): ServiceOrderProductUsage[] {
+    return [...item.productUsages].reverse();
+  }
+
   addExtraService(): void {
     const order = this.order();
     const type = this.serviceTypes().find((item) => item.id === this.extraServiceId);
-    if (!order || !type || !this.canWrite()) {
+    if (!order || !type || !this.isEditingWork()) {
       return;
     }
     const vehicle = this.loadedVehicle;
@@ -306,22 +534,22 @@ export class OrderDetailPage implements OnInit {
             suggestionId: line.suggestionId,
             ruleId: line.ruleId,
           }));
-          this.orders
-            .addItem(this.auth.businessId(), order.id, {
-              serviceTypeId: type.id,
-              serviceTypeCode: type.code,
-              serviceTypeName: type.name,
-              productUsages,
-              ...this.actor(),
-            })
-            .subscribe({
-              next: (updated) => {
-                this.order.set(updated);
-                this.extraServiceId = '';
-                this.refreshActivity(updated.id);
+          this.patchOrderLocal({
+            ...order,
+            items: [
+              ...order.items,
+              {
+                id: newDraftItemId(),
+                serviceTypeId: type.id,
+                serviceTypeCode: type.code,
+                serviceTypeName: type.name,
+                origin: 'ADDITIONAL',
+                executionStatus: 'PENDING_AUTHORIZATION',
+                productUsages,
               },
-              error: (err: Error) => this.workError.set(err.message),
-            });
+            ],
+          });
+          this.extraServiceId = '';
         },
         error: (err: Error) => this.workError.set(err.message),
       });
@@ -334,36 +562,40 @@ export class OrderDetailPage implements OnInit {
       this.workError.set('Elige un producto activo y una cantidad.');
       return;
     }
+    if (item.productUsages.some((u) => u.productId === product.id)) {
+      this.workError.set('Ese producto ya está en el servicio.');
+      return;
+    }
     this.workError.set(null);
-    this.orders
-      .addProductUsage(
-        this.auth.businessId(),
-        order.id,
-        item.id,
-        {
-          productId: product.id,
-          productName: product.name,
-          sku: product.sku,
-          quantity: this.extraQty,
-          plannedQuantity: this.extraQty,
-          reservedQuantity: 0,
-          unit: product.unit,
-          unitPrice: product.price,
-          source: 'MANUAL',
-        },
-        this.actor(),
-      )
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
+    this.patchOrderLocal({
+      ...order,
+      items: order.items.map((row) =>
+        row.id === item.id
+          ? {
+              ...row,
+              productUsages: [
+                ...row.productUsages,
+                {
+                  productId: product.id,
+                  productName: product.name,
+                  sku: product.sku,
+                  quantity: this.extraQty,
+                  plannedQuantity: this.extraQty,
+                  reservedQuantity: 0,
+                  unit: product.unit,
+                  unitPrice: product.price,
+                  source: 'MANUAL',
+                },
+              ],
+            }
+          : row,
+      ),
+    });
+    this.extraProductId = '';
   }
 
   onPlanned(item: ServiceOrderItem, productId: string, quantity: number): void {
-    this.patchUsage(item, productId, { quantity, plannedQuantity: quantity });
+    this.patchUsageLocal(item.id, productId, { quantity, plannedQuantity: quantity });
   }
 
   onRemoveUsage(item: ServiceOrderItem, productId: string): void {
@@ -371,15 +603,17 @@ export class OrderDetailPage implements OnInit {
     if (!order) {
       return;
     }
-    this.orders
-      .removeProductUsage(this.auth.businessId(), order.id, item.id, productId, this.actor())
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
+    this.patchOrderLocal({
+      ...order,
+      items: order.items.map((row) =>
+        row.id === item.id
+          ? {
+              ...row,
+              productUsages: row.productUsages.filter((u) => u.productId !== productId),
+            }
+          : row,
+      ),
+    });
   }
 
   onReplaceUsage(item: ServiceOrderItem, productId: string, nextProductId: string): void {
@@ -387,7 +621,7 @@ export class OrderDetailPage implements OnInit {
     if (!product) {
       return;
     }
-    this.patchUsage(item, productId, {
+    this.patchUsageLocal(item.id, productId, {
       productId: product.id,
       productName: product.name,
       sku: product.sku,
@@ -396,98 +630,8 @@ export class OrderDetailPage implements OnInit {
     });
   }
 
-  onConsumption(
-    item: ServiceOrderItem,
-    productId: string,
-    consumedQuantity: number,
-    unusedQuantity: number,
-  ): void {
-    const order = this.order();
-    if (!order) {
-      return;
-    }
-    this.orders
-      .recordConsumption(
-        this.auth.businessId(),
-        order.id,
-        item.id,
-        productId,
-        consumedQuantity,
-        unusedQuantity,
-        this.actor(),
-      )
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.workError.set(null);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
-  }
-
-  requestAuth(item: ServiceOrderItem): void {
-    const order = this.order();
-    if (!order) {
-      return;
-    }
-    this.orders
-      .requestAuthorization(this.auth.businessId(), order.id, item.id, this.actor())
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.reloadAuthorizations(updated.id);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
-  }
-
-  decideAuth(item: ServiceOrderItem, decision: 'APPROVED' | 'REJECTED'): void {
-    const order = this.order();
-    if (!order || !item.authorizationId) {
-      return;
-    }
-    this.orders
-      .decideAuthorization(
-        this.auth.businessId(),
-        order.id,
-        item.authorizationId,
-        decision,
-        this.actor(),
-      )
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.reloadAuthorizations(updated.id);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
-  }
-
-  recordResult(
-    item: ServiceOrderItem,
-    status: Extract<ServiceItemExecutionStatus, 'DONE' | 'NOT_PERFORMED'>,
-  ): void {
-    const order = this.order();
-    if (!order) {
-      return;
-    }
-    this.orders
-      .recordItemResult(this.auth.businessId(), order.id, item.id, status, this.actor())
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.workError.set(null);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
-  }
-
-  private patchUsage(
-    item: ServiceOrderItem,
+  private patchUsageLocal(
+    itemId: string,
     productId: string,
     patch: Partial<ServiceOrderProductUsage>,
   ): void {
@@ -495,26 +639,120 @@ export class OrderDetailPage implements OnInit {
     if (!order) {
       return;
     }
-    this.orders
-      .updateProductUsage(this.auth.businessId(), order.id, item.id, productId, patch, this.actor())
-      .subscribe({
-        next: (updated) => {
-          this.order.set(updated);
-          this.refreshActivity(updated.id);
-        },
-        error: (err: Error) => this.workError.set(err.message),
-      });
+    this.patchOrderLocal({
+      ...order,
+      items: order.items.map((row) =>
+        row.id === itemId
+          ? {
+              ...row,
+              productUsages: row.productUsages.map((u) =>
+                u.productId === productId ? { ...u, ...patch } : u,
+              ),
+            }
+          : row,
+      ),
+    });
+  }
+
+  private patchOrderLocal(next: ServiceOrder): void {
+    this.order.set(next);
+    this.workDirty.set(true);
+  }
+
+  private captureEditBaseline(): void {
+    const order = this.order();
+    if (!order) {
+      return;
+    }
+    this.editBaseline = cloneOrder(order);
+    this.notesBaseline = this.notes();
+    this.workDirty.set(false);
+  }
+
+  private discardWorkEdit(): void {
+    if (this.editBaseline) {
+      this.order.set(cloneOrder(this.editBaseline));
+    }
+    this.notes.set(this.notesBaseline);
+    this.editBaseline = null;
+    this.notesBaseline = '';
+    this.workDirty.set(false);
+    this.extraServiceId = '';
+    this.extraProductId = '';
+    this.viewMode.set('summary');
+    this.workError.set(null);
+  }
+
+  private hasUnsavedWork(): boolean {
+    if (this.workDirty()) {
+      return true;
+    }
+    const baseline = this.editBaseline;
+    const current = this.order();
+    if (!baseline || !current) {
+      return false;
+    }
+    if (buildOrderWorkOps(baseline, current).length > 0) {
+      return true;
+    }
+    if (!ordersEqualForWork(baseline, current)) {
+      return true;
+    }
+    return (this.notes().trim() || '') !== (this.notesBaseline.trim() || '');
+  }
+
+  private applyWorkOp(op: OrderWorkOp): Observable<ServiceOrder> {
+    const order = this.order();
+    if (!order) {
+      return EMPTY;
+    }
+    const businessId = this.auth.businessId();
+    const actor = this.actor();
+    let request$: Observable<ServiceOrder>;
+    switch (op.kind) {
+      case 'addItem':
+        request$ = this.orders.addItem(businessId, order.id, {
+          serviceTypeId: op.serviceTypeId,
+          serviceTypeCode: op.serviceTypeCode,
+          serviceTypeName: op.serviceTypeName,
+          productUsages: op.productUsages,
+          ...actor,
+        });
+        break;
+      case 'addUsage':
+        request$ = this.orders.addProductUsage(businessId, order.id, op.itemId, op.usage, actor);
+        break;
+      case 'updateUsage':
+        request$ = this.orders.updateProductUsage(
+          businessId,
+          order.id,
+          op.itemId,
+          op.productId,
+          op.patch,
+          actor,
+        );
+        break;
+      case 'removeUsage':
+        request$ = this.orders.removeProductUsage(
+          businessId,
+          order.id,
+          op.itemId,
+          op.productId,
+          actor,
+        );
+        break;
+    }
+    return request$.pipe(
+      map((updated) => {
+        this.order.set(updated);
+        return updated;
+      }),
+    );
   }
 
   private actor(): { actorUserId: string; actorName: string } {
     const user = this.auth.requireUser();
     return { actorUserId: user.id, actorName: user.fullName };
-  }
-
-  private reloadAuthorizations(orderId: string): void {
-    this.orders.listAuthorizations(this.auth.businessId(), orderId).subscribe({
-      next: (items) => this.authorizations.set(items),
-    });
   }
 
   runStatus(to: ServiceOrderStatus, complete = false, danger = false): void {
@@ -536,8 +774,35 @@ export class OrderDetailPage implements OnInit {
   }
 
   pickFiles(kind: 'gallery' | 'camera'): void {
-    const ref = kind === 'camera' ? this.cameraInput() : this.galleryInput();
-    ref?.nativeElement.click();
+    if (kind === 'gallery') {
+      this.galleryInput()?.nativeElement.click();
+      return;
+    }
+    this.openCamera();
+  }
+
+  /** Abre la cámara del celular (`getUserMedia`); fallback al input nativo. */
+  private openCamera(): void {
+    this.dialog
+      .open(OrderCameraDialogComponent, {
+        // Ancho base centrado en PC; CSS lo pasa a fullscreen solo en <640px.
+        width: '28rem',
+        maxWidth: 'calc(100vw - 2rem)',
+        maxHeight: '92dvh',
+        autoFocus: 'dialog',
+        restoreFocus: true,
+        panelClass: 'fleet-camera-dialog-panel',
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (result instanceof File) {
+          this.uploadFile(result);
+          return;
+        }
+        if (result === 'file-picker') {
+          this.cameraInput()?.nativeElement.click();
+        }
+      });
   }
 
   onFilesSelected(event: Event): void {
@@ -625,6 +890,7 @@ export class OrderDetailPage implements OnInit {
                 autoFocus: 'first-tabbable',
                 restoreFocus: true,
                 disableClose: true,
+                panelClass: 'fleet-complete-dialog-panel',
               },
             )
             .afterClosed();
@@ -653,13 +919,23 @@ export class OrderDetailPage implements OnInit {
       });
   }
 
-  private applyStatusChange(order: ServiceOrder, request$: Observable<ServiceOrder>): void {
+  private applyStatusChange(
+    order: ServiceOrder,
+    request$: Observable<ServiceOrder>,
+    options?: { enterWork?: boolean },
+  ): void {
     this.mutating.set(true);
     request$.pipe(finalize(() => this.mutating.set(false))).subscribe({
       next: (updated) => {
         this.order.set(updated);
         this.toast.success(`Orden #${updated.orderNumber}: ${this.statusLabel[updated.status]}`);
         this.refreshActivity(updated.id);
+        if (options?.enterWork || updated.status === 'IN_PROGRESS') {
+          this.enterWorkMode();
+        }
+        if (updated.status === 'COMPLETED' || updated.status === 'CANCELLED') {
+          this.viewMode.set('summary');
+        }
       },
       error: (err: Error) => this.toast.error(err.message || ORDER_STATUS_FAILED),
     });

@@ -1,0 +1,51 @@
+<div class="fleet-search-select">
+  @if (label(); as text) {
+    <label class="fleet-field-label" [attr.for]="fieldId()">
+      {{ text }}
+      @if (required()) {
+        <span class="required-mark" aria-hidden="true"> *</span>
+      }
+    </label>
+  }
+
+  <mat-form-field
+    appearance="outline"
+    class="fleet-field"
+    [class.mat-form-field-invalid]="showError()"
+    subscriptSizing="dynamic"
+  >
+    <input
+      #inputEl
+      matInput
+      type="text"
+      autocomplete="off"
+      [id]="fieldId()"
+      [placeholder]="inputPlaceholder()"
+      [disabled]="disabled()"
+      [attr.aria-required]="required() ? 'true' : null"
+      [attr.aria-invalid]="showError() ? 'true' : null"
+      [attr.aria-describedby]="showError() ? errorId() : null"
+      [matAutocomplete]="auto"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    />
+    <mat-autocomplete
+      #auto="matAutocomplete"
+      panelClass="fleet-select-panel"
+      [displayWith]="displayOption"
+      (optionSelected)="onOptionSelected($event)"
+    >
+      @for (opt of filteredOptions(); track opt.value) {
+        <!-- preventDefault: el blur del input no cierra antes del click -->
+        <mat-option [value]="opt" (mousedown)="$event.preventDefault()">{{ opt.label }}</mat-option>
+      }
+      @if (filteredOptions().length === 0) {
+        <mat-option disabled>Sin coincidencias</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  @if (showError()) {
+    <p class="fleet-field-error" [id]="errorId()" role="alert">{{ errorMessage() }}</p>
+  }
+</div>

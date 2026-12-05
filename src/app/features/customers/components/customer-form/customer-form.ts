@@ -15,8 +15,12 @@
  * página para el guard de salida, el aviso de recarga y para no llamar a
  * `update` si nada cambió. El cliente se lee una sola vez en `ngOnInit`.
  *
+ * Controles Material (`mat-form-field.fleet-field` + `matInput` / `mat-select`)
+ * alineados al patrón de Vehículos y a `formularios-fleet.mdc`. Tipo de
+ * documento: catálogo cerrado (`PERSON_DOCUMENT_TYPES`).
+ *
  * Relacionados: customer-form.page.ts, constants/customer-form.constants.ts,
- * utils/customer-form-payload.ts.
+ * utils/customer-form-payload.ts, shared/forms/document-types.ts.
  */
 import {
   afterNextRender,
@@ -35,10 +39,14 @@ import {
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
 import { map } from 'rxjs/operators';
 import { Customer, CustomerType } from '../../../../data-access/models';
+import { PERSON_DOCUMENT_TYPES } from '../../../../shared/forms/document-types';
 import {
   CUSTOMER_EMAIL_ERROR,
   CUSTOMER_FIELD_REQUIRED_ERRORS,
@@ -62,7 +70,15 @@ import {
 
 @Component({
   selector: 'app-customer-form',
-  imports: [ReactiveFormsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule],
+  imports: [
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+  ],
   templateUrl: './customer-form.html',
   styleUrl: './customer-form.scss',
 })
@@ -82,6 +98,7 @@ export class CustomerFormComponent implements OnInit {
 
   readonly sections = CUSTOMER_FORM_SECTIONS;
   readonly typeOptions = CUSTOMER_TYPE_OPTIONS;
+  readonly documentTypeOptions = PERSON_DOCUMENT_TYPES;
   readonly editing = computed(() => this.customer() !== null);
 
   readonly form = inject(FormBuilder).nonNullable.group({
@@ -141,10 +158,6 @@ export class CustomerFormComponent implements OnInit {
     return `cf-${name}`;
   }
 
-  errorId(name: CustomerFormFieldName): string {
-    return `cf-${name}-error`;
-  }
-
   sectionTitleId(id: CustomerFormSectionId): string {
     return `cf-section-${id}`;
   }
@@ -199,7 +212,13 @@ export class CustomerFormComponent implements OnInit {
   private focusFirstInvalid(): void {
     afterNextRender(
       () => {
-        this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        const hostEl = this.host.nativeElement;
+        const invalid =
+          hostEl.querySelector<HTMLElement>('.mat-mdc-form-field.ng-invalid input') ??
+          hostEl.querySelector<HTMLElement>('.mat-mdc-form-field.ng-invalid .mat-mdc-select') ??
+          hostEl.querySelector<HTMLElement>('input.ng-invalid') ??
+          hostEl.querySelector<HTMLElement>('mat-select.ng-invalid');
+        invalid?.focus();
       },
       { injector: this.injector },
     );

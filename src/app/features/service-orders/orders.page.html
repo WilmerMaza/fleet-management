@@ -30,7 +30,7 @@
       [description]="
         filtersActive()
           ? 'Ninguna orden coincide. Prueba otro número, placa o estado.'
-          : 'Crea una orden con los servicios del catálogo y el técnico la ejecuta desde la ficha.'
+          : 'Crea una orden con los servicios del catálogo. Queda en el listado para que un técnico la tome.'
       "
       [actionLabel]="!filtersActive() && canWrite() ? 'Nueva orden' : null"
       (action)="goNew()"

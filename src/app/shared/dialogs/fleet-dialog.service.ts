@@ -1,19 +1,21 @@
 /**
- * Helper para abrir el diálogo de confirmación Fleet.
+ * Helper para abrir diálogos Fleet (confirmación y resultado).
  *
- * Foco: al abrir va al contenedor del diálogo (`autoFocus: 'dialog'`), de modo
- * que el lector de pantalla anuncia título y mensaje antes que los botones y
- * ninguna acción —tampoco la destructiva— queda preseleccionada. Al cerrar,
- * MatDialog devuelve el foco al disparador (`restoreFocus`). Si el disparador
- * era un ítem de `mat-menu` (se destruye al cerrarse), quien abre debe enfocar
- * el trigger del menú tras `afterClosed()`.
+ * Confirmación: foco al contenedor (`autoFocus: 'dialog'`) para anunciar
+ * título/mensaje antes que los botones. Resultado: foco al CTA (única acción).
+ * Al cerrar, MatDialog restaura el foco al disparador (`restoreFocus`).
  *
- * Emite `true` (confirmar), `false` (cancelar) o `undefined` (Escape/backdrop).
+ * Paneles: `fleet-*-dialog-panel`. Shell global + footer inset en `styles.scss`
+ * (`styles/_dialogs.scss`). Contrato: `design-system/components/DIALOGS.md`.
+ *
+ * `confirm` emite `true` / `false` / `undefined` (Escape/backdrop).
+ * `result` emite al cerrar (CTA, Escape o backdrop); el guardado ya ocurrió.
  */
 import { inject, Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { FleetConfirmDialogComponent, FleetConfirmDialogData } from './fleet-confirm-dialog';
+import { FleetResultDialogComponent, FleetResultDialogData } from './fleet-result-dialog';
 
 @Injectable({ providedIn: 'root' })
 export class FleetDialogService {
@@ -24,9 +26,25 @@ export class FleetDialogService {
       FleetConfirmDialogComponent,
       {
         data,
-        width: '28rem',
+        width: '24rem',
         autoFocus: 'dialog',
         restoreFocus: true,
+        panelClass: 'fleet-confirm-dialog-panel',
+      },
+    );
+    return ref.afterClosed();
+  }
+
+  /** Feedback post-mutación (éxito/error/info). Un solo CTA. */
+  result(data: FleetResultDialogData): Observable<boolean | undefined> {
+    const ref = this.dialog.open<FleetResultDialogComponent, FleetResultDialogData, boolean>(
+      FleetResultDialogComponent,
+      {
+        data,
+        width: '24rem',
+        autoFocus: 'first-tabbable',
+        restoreFocus: true,
+        panelClass: 'fleet-result-dialog-panel',
       },
     );
     return ref.afterClosed();

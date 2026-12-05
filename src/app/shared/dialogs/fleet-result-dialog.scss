@@ -1,0 +1,132 @@
+/**
+ * Resultado modal: icono semántico + título + un CTA (feedback de mutación).
+ * Entrada: scale 0.96 + opacity (nunca desde 0). Motion ≤ 250 ms ease-out.
+ * Footer: tokens `_dialogs.scss` + padding global en `styles.scss`.
+ */
+@use 'styles/colors' as *;
+@use 'styles/dialogs' as dialog;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/motion' as *;
+
+:host {
+  display: block;
+}
+
+.fleet-result {
+  --ease-out: #{$easing-emphasized};
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: center;
+  animation: fleet-result-in $motion-slow var(--ease-out) both;
+}
+
+.fleet-result-body {
+  display: grid;
+  justify-items: center;
+  gap: $spacing-sm;
+  padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x dialog.$dialog-pad-y-header-bottom;
+}
+
+.fleet-result-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: $radius-pill;
+  margin: 0;
+
+  mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.fleet-result[data-tone='success'] .fleet-result-icon {
+  background: $color-success-soft;
+  color: $color-success-text;
+}
+
+.fleet-result[data-tone='danger'] .fleet-result-icon {
+  background: $color-danger-soft;
+  color: $color-danger-text;
+}
+
+.fleet-result[data-tone='info'] .fleet-result-icon {
+  background: $color-info-soft;
+  color: $color-info-text;
+}
+
+.fleet-result-title {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-brand;
+  font-size: dialog.$dialog-title-size;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+  text-align: center;
+}
+
+.fleet-result-content {
+  margin: 0;
+  padding: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.fleet-result-message {
+  margin: 0;
+  max-width: 20rem;
+  color: $color-text-secondary;
+  font-size: dialog.$dialog-body-size;
+  line-height: $line-height-normal;
+  text-align: center;
+}
+
+.fleet-result-actions {
+  /* Feedback (Success/Info/Danger): sin hairline — distinto de confirm sí/no. */
+  @include dialog.dialog-actions-result;
+}
+
+.fleet-result-cta {
+  min-width: 10rem;
+  transition: transform $motion-fast $easing-standard;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible:not(:disabled) {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fleet-result-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-result {
+    animation: none;
+  }
+
+  .fleet-result-cta {
+    transition: none;
+
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}

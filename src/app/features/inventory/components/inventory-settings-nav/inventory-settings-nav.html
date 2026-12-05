@@ -1,0 +1,26 @@
+@if (visible()) {
+  <nav class="settings-nav" aria-label="Secciones de configuración de inventario">
+    @if (canCategories()) {
+      <a
+        class="settings-nav-link"
+        [routerLink]="categoriesPath"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        Categorías
+      </a>
+    }
+    @if (canBrands()) {
+      <a
+        class="settings-nav-link"
+        [routerLink]="brandsPath"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        Marcas
+      </a>
+    }
+  </nav>
+}

@@ -26,11 +26,13 @@ export function buildFleetListQuery(
   sortDir: ListSortDir = 'asc',
 ): FleetListQuery {
   const search = (values[FLEET_FILTER_KEYS.search] ?? '').trim();
+  const customerId = (values[FLEET_FILTER_KEYS.customerId] ?? '').trim();
   const status = values[FLEET_FILTER_KEYS.status] as EntityStatus | '' | undefined;
   return {
     page,
     pageSize,
     ...(search ? { search } : {}),
+    ...(customerId ? { customerId } : {}),
     ...(status ? { status } : {}),
     ...(sortBy !== 'name' ? { sortBy } : {}),
     ...(sortDir !== 'asc' ? { sortDir } : {}),
@@ -42,6 +44,7 @@ export function serializeFleetListQuery(query: FleetListQuery): string {
     query.page ?? 1,
     query.pageSize ?? FLEET_LIST_DEFAULT_PAGE_SIZE,
     query.search ?? '',
+    query.customerId ?? '',
     query.status ?? '',
     query.sortBy ?? 'name',
     query.sortDir ?? 'asc',
@@ -53,7 +56,7 @@ export function sameFleetListQuery(a: FleetListQuery, b: FleetListQuery): boolea
 }
 
 export function hasFleetListFilters(query: FleetListQuery | null): boolean {
-  return !!query && !!(query.search || query.status);
+  return !!query && !!(query.search || query.customerId || query.status);
 }
 
 export function onlySearchChanged(previous: FleetFilterValues, next: FleetFilterValues): boolean {
@@ -66,6 +69,7 @@ export function onlySearchChanged(previous: FleetFilterValues, next: FleetFilter
 export function queryCriteriaChanged(previous: FleetListQuery, next: FleetListQuery): boolean {
   return (
     (previous.search ?? '') !== (next.search ?? '') ||
+    (previous.customerId ?? '') !== (next.customerId ?? '') ||
     (previous.status ?? '') !== (next.status ?? '') ||
     (previous.sortBy ?? 'name') !== (next.sortBy ?? 'name') ||
     (previous.sortDir ?? 'asc') !== (next.sortDir ?? 'asc') ||
@@ -77,6 +81,7 @@ export function queryCriteriaChanged(previous: FleetListQuery, next: FleetListQu
 export function fleetListFilterValues(query: FleetListQuery): FleetFilterValues {
   return {
     [FLEET_FILTER_KEYS.search]: query.search ?? '',
+    [FLEET_FILTER_KEYS.customerId]: query.customerId ?? '',
     [FLEET_FILTER_KEYS.status]: query.status ?? '',
   };
 }
@@ -88,6 +93,7 @@ export function fleetListQueryToParams(query: FleetListQuery): Params {
   const sortDir = query.sortDir ?? 'asc';
   return {
     ...(query.search ? { [FLEET_LIST_URL_PARAMS.search]: query.search } : {}),
+    ...(query.customerId ? { [FLEET_LIST_URL_PARAMS.customerId]: query.customerId } : {}),
     ...(query.status ? { [FLEET_LIST_URL_PARAMS.status]: query.status } : {}),
     ...(page > 1 ? { [FLEET_LIST_URL_PARAMS.page]: String(page) } : {}),
     ...(pageSize !== FLEET_LIST_DEFAULT_PAGE_SIZE
@@ -100,6 +106,7 @@ export function fleetListQueryToParams(query: FleetListQuery): Params {
 
 export function fleetListQueryFromParams(params: ParamMap): FleetListQuery {
   const search = (params.get(FLEET_LIST_URL_PARAMS.search) ?? '').trim();
+  const customerId = (params.get(FLEET_LIST_URL_PARAMS.customerId) ?? '').trim();
   const status = params.get(FLEET_LIST_URL_PARAMS.status) as EntityStatus | null;
   const page = Number(params.get(FLEET_LIST_URL_PARAMS.page));
   const size = Number(params.get(FLEET_LIST_URL_PARAMS.pageSize));
@@ -107,6 +114,7 @@ export function fleetListQueryFromParams(params: ParamMap): FleetListQuery {
     page: Number.isInteger(page) && page > 1 ? page : 1,
     pageSize: parsePageSize(size),
     ...(search ? { search } : {}),
+    ...(customerId ? { customerId } : {}),
     ...(status && STATUSES.includes(status) ? { status } : {}),
     ...(parseSortBy(params.get(FLEET_LIST_URL_PARAMS.sortBy)) !== 'name'
       ? { sortBy: parseSortBy(params.get(FLEET_LIST_URL_PARAMS.sortBy)) }

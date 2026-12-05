@@ -22,6 +22,7 @@ import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-s
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { paymentStatusLabel, saleStatusLabel } from './sales.page';
+import { saleActorFromUser } from './utils/sale-actor';
 
 @Component({
   selector: 'app-sale-detail-page',
@@ -231,7 +232,7 @@ export class SaleDetailPage implements OnInit {
       });
   }
 
-  private actor(): { actorUserId: string } {
-    return { actorUserId: this.auth.requireUser().id };
+  private actor() {
+    return saleActorFromUser(this.auth.requireUser());
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Formulario de usuario: campos de alta y roles.
+ * Formulario de invitación / edición de usuario.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
@@ -35,7 +35,20 @@ describe('UserFormPage', () => {
       imports: [UserFormPage],
       providers: [
         provideRouter([]),
-        { provide: AUTH_REPOSITORY, useValue: { createUser: () => of({}) } },
+        {
+          provide: AUTH_REPOSITORY,
+          useValue: {
+            createUser: () =>
+              of({
+                invitationId: 'inv-1',
+                email: 'nuevo@konti.test',
+                roleCode: 'OPERATOR',
+                expiresAt: '2026-12-12T00:00:00Z',
+                emailSent: true,
+                emailDeliveryId: null,
+              }),
+          },
+        },
         { provide: ROLE_REPOSITORY, useValue: { list: () => of(roles) } },
         {
           provide: AuthService,
@@ -52,13 +65,13 @@ describe('UserFormPage', () => {
     fixture.detectChanges();
   });
 
-  it('pide nombre, correo, contraseña y roles en el alta', () => {
+  it('en alta por invitación pide correo y rol, sin contraseña', () => {
     const text = fixture.nativeElement.textContent as string;
-    expect(text).toContain('Nuevo usuario');
-    expect(text).toContain('Contraseña');
+    expect(text).toContain('Invitar miembro');
     expect(text).toContain('Operador');
     expect(text).toContain('Órdenes, clientes y vehículos del día a día.');
     expect(text).not.toContain('OPERATOR');
-    expect(fixture.nativeElement.querySelector('#user-password')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#user-password')).toBeNull();
+    expect(fixture.componentInstance.selectedRoles()).toEqual(['OPERATOR']);
   });
 });

@@ -8,6 +8,8 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { APP_ROUTES, saleDetailPath } from '../../core/navigation/routes';
@@ -21,8 +23,13 @@ import {
 import { Customer, Product, customerDisplayName } from '../../data-access/models';
 import { decimalToMillis, millisToDecimal, priceLine } from '../../data-access/sales/sale-money';
 import { formatMoney } from '../../shared/format/catalog-price';
+import {
+  FleetSearchSelectComponent,
+  FleetSearchSelectOption,
+} from '../../shared/forms/fleet-search-select';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
+import { saleActorFromUser } from './utils/sale-actor';
 
 interface DraftLine {
   productId: string;
@@ -41,6 +48,9 @@ interface DraftLine {
     FormsModule,
     RouterLink,
     MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FleetSearchSelectComponent,
     FleetPageHeaderComponent,
     FleetSkeletonComponent,
   ],
@@ -77,6 +87,20 @@ export class SaleFormPage implements OnInit {
       .filter((product) => product.status === 'ACTIVE' && Number.isSafeInteger(product.price))
       .filter((product) => !term || `${product.name} ${product.sku}`.toLowerCase().includes(term));
   }
+
+  readonly customerSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    this.customers().map((customer) => ({
+      value: customer.id,
+      label: customerDisplayName(customer),
+    })),
+  );
+
+  readonly productSelectOptions = computed<FleetSearchSelectOption[]>(() =>
+    this.visibleProducts().map((product) => ({
+      value: product.id,
+      label: `${product.name} · ${product.sku} · ${this.money(product.price || 0, this.currencyCode())} / ${product.unit} · Disponible ${product.stock}`,
+    })),
+  );
 
   readonly totals = computed(() => {
     let gross = 0;
@@ -181,7 +205,7 @@ export class SaleFormPage implements OnInit {
       return;
     }
     this.saving.set(true);
-    const actor = { actorUserId: this.auth.requireUser().id };
+    const actor = saleActorFromUser(this.auth.requireUser());
     try {
       if (!this.savedId) {
         const draft = await firstValueFrom(

@@ -1,0 +1,27 @@
+<fleet-page-header
+  title="Notificaciones"
+  description="Ajusta cómo quieres recibir avisos operativos. Los correos de seguridad e invitaciones siempre se envían."
+/>
+
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="reload()" />
+} @else {
+  <form class="prefs-form" [formGroup]="form" (ngSubmit)="save()">
+    <mat-slide-toggle formControlName="inAppOperational">
+      Avisos operativos dentro de KONTI
+    </mat-slide-toggle>
+    <mat-slide-toggle formControlName="emailOperational">
+      Resúmenes y avisos operativos por correo
+    </mat-slide-toggle>
+
+    <p class="locked-note">
+      Seguridad, autenticación e invitaciones a la cuenta no se pueden desactivar.
+    </p>
+
+    <div class="motion-actions">
+      <button mat-flat-button color="primary" type="submit" [disabled]="saving()">Guardar</button>
+    </div>
+  </form>
+}

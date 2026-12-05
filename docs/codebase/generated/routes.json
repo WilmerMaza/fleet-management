@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-27T02:39:11.255Z",
+  "generatedAt": "2026-12-05T16:16:15.265Z",
   "routes": [
     {
       "path": "/",
@@ -209,7 +209,9 @@
       "canActivate": [
         "permissionGuard"
       ],
-      "canDeactivate": [],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
       "canMatch": [],
       "title": "Nueva empresa · Plataforma KONTI",
       "evidence": "Routes array object literal",
@@ -899,7 +901,9 @@
       "canActivate": [
         "permissionGuard"
       ],
-      "canDeactivate": [],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
       "canMatch": [],
       "title": null,
       "evidence": "Routes array object literal",
@@ -971,6 +975,79 @@
       "canDeactivate": [],
       "canMatch": [],
       "title": "Venta · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/suppliers",
+      "pathSegment": "suppliers",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/suppliers/suppliers.page",
+        "resolved": "src/app/features/suppliers/suppliers.page.ts",
+        "symbol": "SuppliersPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Proveedores · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/suppliers/new",
+      "pathSegment": "suppliers/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/suppliers/supplier-form.page",
+        "resolved": "src/app/features/suppliers/supplier-form.page.ts",
+        "symbol": "SupplierFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Nuevo proveedor · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/suppliers/:id/edit",
+      "pathSegment": "suppliers/:id/edit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/suppliers/supplier-form.page",
+        "resolved": "src/app/features/suppliers/supplier-form.page.ts",
+        "symbol": "SupplierFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Editar proveedor · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },

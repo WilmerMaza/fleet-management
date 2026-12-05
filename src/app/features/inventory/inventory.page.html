@@ -1,69 +1,48 @@
-<!-- Región: Header -->
-<fleet-page-header
-  title="Inventario"
-  description="Productos, existencias y movimientos. Se descuenta al completar órdenes."
->
+<!-- Región: Header — catálogo separado de operaciones -->
+<fleet-page-header title="Inventario" [description]="pageDescription">
+  <fleet-page-help
+    fleetHeaderMeta
+    [heading]="pageHelp.heading"
+    [paragraphs]="pageHelp.paragraphs"
+    [bullets]="pageHelp.bullets"
+  />
+  @if (canConfigureCatalog()) {
+    <a mat-stroked-button class="fleet-press" [routerLink]="settingsPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">settings</mat-icon>
+      Configuración
+    </a>
+  }
   @if (canWrite()) {
-    <button mat-flat-button type="button" (click)="openCreate()">
+    <a
+      mat-flat-button
+      class="fleet-press"
+      [routerLink]="newProductPath"
+      [attr.title]="opsCatalogHint"
+    >
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nuevo producto
-    </button>
+    </a>
   }
 </fleet-page-header>
 
-<!-- Región: Filtros (texto y existencias en cliente) -->
-<fleet-filters
-  [controls]="filterControls"
-  [values]="filterValues()"
-  [summary]="resultSummary()"
-  (valuesChange)="onFiltersChange($event)"
-/>
+<!-- Región: Pestañas Productos | Movimientos -->
+<nav class="inventory-tabs" role="tablist" aria-label="Secciones de inventario">
+  @for (tab of views; track tab.id) {
+    <button
+      type="button"
+      class="inventory-tab"
+      role="tab"
+      [id]="'inventory-tab-' + tab.id"
+      [attr.aria-selected]="view() === tab.id"
+      [attr.aria-controls]="'inventory-panel-' + tab.id"
+      [class.is-active]="view() === tab.id"
+      (click)="setView(tab.id)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</nav>
 
-<!-- Región: Alta de producto en la página -->
-@if (showForm() && canWrite()) {
-  <div class="card create-card" (keydown.escape)="onCreateEscape($event)">
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="saveProduct()">
-      <div class="form-field">
-        <label class="fleet-field-label" for="product-sku">SKU</label>
-        <input id="product-sku" formControlName="sku" aria-required="true" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="product-name">Nombre</label>
-        <input id="product-name" formControlName="name" aria-required="true" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="product-category">Categoría</label>
-        <input id="product-category" formControlName="category" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="product-unit">Unidad</label>
-        <input id="product-unit" formControlName="unit" aria-required="true" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="product-stock">Stock</label>
-        <input id="product-stock" type="number" formControlName="stock" aria-required="true" />
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="product-min-stock">Stock mínimo</label>
-        <input
-          id="product-min-stock"
-          type="number"
-          formControlName="minStock"
-          aria-required="true"
-        />
-      </div>
-      @if (formError()) {
-        <p class="error span-full" role="alert">{{ formError() }}</p>
-      }
-      <div class="form-actions span-full">
-        <button mat-flat-button type="submit">Guardar</button>
-        <button mat-stroked-button type="button" (click)="closeCreate()">Cancelar</button>
-      </div>
-    </form>
-  </div>
-}
-
-<!-- Región: Productos y movimientos -->
 <div class="list-results" [attr.aria-busy]="loading()">
   @if (reloading() && !loadError()) {
     <mat-progress-bar
@@ -76,75 +55,124 @@
   @if (loadError(); as message) {
     <fleet-error-state [message]="message" (retry)="reload()" />
   } @else if (!loaded()) {
-    <fleet-skeleton variant="table" [rows]="10" />
-  } @else if (isEmpty()) {
-    <fleet-empty-state
-      [title]="filtersActive() ? 'Sin resultados' : 'Sin productos'"
-      [description]="
-        filtersActive()
-          ? 'Ningún producto coincide con los filtros. Ajusta la búsqueda o el nivel de stock.'
-          : 'Agrega el primer producto para controlar existencias y descuentos en órdenes.'
-      "
-      [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo producto' : null"
-      (action)="openCreate()"
-    />
-  } @else {
-    <div class="grid cols-2 inventory-layout">
-      <section>
-        <h2 class="section-title">Productos</h2>
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (view() === 'products') {
+    <div
+      class="inventory-panel"
+      role="tabpanel"
+      id="inventory-panel-products"
+      aria-labelledby="inventory-tab-products"
+    >
+      <app-inventory-ops-panel
+        [canWrite]="canWrite()"
+        [canAdjust]="canAdjust()"
+        [entryPath]="entryPath"
+        [exitPath]="exitPath"
+        [adjustPath]="adjustPath"
+        [purchasePath]="purchasePath"
+      />
+
+      <!-- Indicadores (datos reales) -->
+      <ul class="inventory-kpis" aria-label="Resumen de existencias">
+        <li class="inventory-kpi">
+          <button type="button" class="inventory-kpi-btn" (click)="applyStockFilter('')">
+            <span class="inventory-kpi-label">Total productos</span>
+            <span class="inventory-kpi-value tabular-nums">{{
+              stockStats().total.toLocaleString('es-CO')
+            }}</span>
+          </button>
+        </li>
+        <li class="inventory-kpi">
+          <button type="button" class="inventory-kpi-btn" (click)="applyStockFilter('low')">
+            <span class="inventory-kpi-label">Stock bajo</span>
+            <span class="inventory-kpi-value tabular-nums tone-warn">{{
+              stockStats().low.toLocaleString('es-CO')
+            }}</span>
+          </button>
+        </li>
+        <li class="inventory-kpi">
+          <button type="button" class="inventory-kpi-btn" (click)="applyStockFilter('out')">
+            <span class="inventory-kpi-label">Agotados</span>
+            <span class="inventory-kpi-value tabular-nums tone-danger">{{
+              stockStats().out.toLocaleString('es-CO')
+            }}</span>
+          </button>
+        </li>
+      </ul>
+
+      <fleet-filters
+        [controls]="productFilterControls()"
+        [values]="productFilters()"
+        [summary]="productResultSummary()"
+        (valuesChange)="onProductFiltersChange($event)"
+      />
+
+      @if (productsEmpty()) {
+        <fleet-empty-state
+          [title]="productFiltersActive() ? emptyCopy.noResults.title : emptyCopy.noProducts.title"
+          [description]="
+            productFiltersActive()
+              ? emptyCopy.noResults.description
+              : emptyCopy.noProducts.description
+          "
+          [actionLabel]="!productFiltersActive() && canWrite() ? emptyCopy.noProducts.action : null"
+          (action)="goNewProduct()"
+        />
+      } @else {
         <fleet-table
+          class="inventory-table"
           [columns]="productColumns"
           [data]="filteredProducts()"
+          [actions]="productActions"
           [showPaginator]="filteredProducts().length > 10"
           [total]="filteredProducts().length"
           [hidePageSize]="true"
+          [rowLabel]="productRowLabel"
+          (actionClick)="onProductAction($event.action.id, $event.row)"
+        />
+      }
+    </div>
+  } @else {
+    <div
+      class="inventory-panel"
+      role="tabpanel"
+      id="inventory-panel-movements"
+      aria-labelledby="inventory-tab-movements"
+    >
+      @if (movementsError(); as message) {
+        <fleet-error-state [message]="message" (retry)="reload()" />
+      } @else {
+        <fleet-filters
+          [controls]="movementFilterControls()"
+          [values]="movementFilters()"
+          [summary]="movementResultSummary()"
+          (valuesChange)="onMovementFiltersChange($event)"
         />
 
-        @if (canWrite()) {
-          <div class="card entry-card">
-            <h3>Ingreso rápido</h3>
-            <form class="toolbar" [formGroup]="entryForm" (ngSubmit)="registerEntry()">
-              <div class="form-field">
-                <label class="fleet-field-label" for="entry-product">Producto</label>
-                <select id="entry-product" formControlName="productId" aria-required="true">
-                  <option value="">Seleccione…</option>
-                  @for (p of products(); track p.id) {
-                    <option [value]="p.id">{{ p.name }}</option>
-                  }
-                </select>
-              </div>
-              <div class="form-field">
-                <label class="fleet-field-label" for="entry-quantity">Cantidad</label>
-                <input
-                  id="entry-quantity"
-                  type="number"
-                  formControlName="quantity"
-                  aria-required="true"
-                />
-              </div>
-              <button mat-flat-button type="submit">Registrar entrada</button>
-            </form>
-          </div>
-        }
-      </section>
-
-      <section>
-        <h2 class="section-title">Movimientos</h2>
-        @if (movements().length === 0) {
+        @if (movementsEmpty()) {
           <fleet-empty-state
-            title="Sin movimientos"
-            description="Los ingresos y salidas aparecerán aquí."
+            [title]="
+              movementFiltersActive()
+                ? emptyCopy.noMovementResults.title
+                : emptyCopy.noMovements.title
+            "
+            [description]="
+              movementFiltersActive()
+                ? emptyCopy.noMovementResults.description
+                : emptyCopy.noMovements.description
+            "
           />
         } @else {
           <fleet-table
+            class="inventory-table"
             [columns]="movementColumns"
-            [data]="movements()"
-            [showPaginator]="movements().length > 10"
-            [total]="movements().length"
+            [data]="filteredMovements()"
+            [showPaginator]="filteredMovements().length > 10"
+            [total]="filteredMovements().length"
             [hidePageSize]="true"
           />
         }
-      </section>
+      }
     </div>
   }
 </div>

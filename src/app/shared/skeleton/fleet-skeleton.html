@@ -1,16 +1,23 @@
-<div class="fleet-skeleton" [attr.data-variant]="variant()" aria-busy="true" aria-label="Cargando">
-  @if (variant() === 'detail') {
-    <div class="sk-line sk-title"></div>
-    <div class="sk-line"></div>
-    <div class="sk-line sk-short"></div>
-    <div class="sk-block"></div>
-  } @else {
-    @for (r of rowIndexes(); track r) {
-      <div class="sk-row">
-        <div class="sk-line"></div>
-        <div class="sk-line sk-mid"></div>
-        <div class="sk-line sk-short"></div>
-      </div>
+@if (revealed()) {
+  <div
+    class="fleet-skeleton"
+    [attr.data-variant]="variant()"
+    aria-busy="true"
+    aria-label="Cargando"
+  >
+    @if (variant() === 'detail') {
+      <div class="sk-line sk-title"></div>
+      <div class="sk-line"></div>
+      <div class="sk-line sk-short"></div>
+      <div class="sk-block"></div>
+    } @else {
+      @for (r of rowIndexes(); track r) {
+        <div class="sk-row">
+          <div class="sk-line"></div>
+          <div class="sk-line sk-mid"></div>
+          <div class="sk-line sk-short"></div>
+        </div>
+      }
     }
-  }
-</div>
+  </div>
+}

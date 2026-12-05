@@ -1,0 +1,38 @@
+@use 'styles/spacing' as *;
+@use 'styles/colors' as *;
+
+.security-section {
+  margin-bottom: $spacing-2xl;
+
+  h2 {
+    margin: 0 0 $spacing-sm;
+    font-size: 1.125rem;
+  }
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  max-width: 32rem;
+}
+
+.hint {
+  color: $color-text-secondary;
+  margin: 0 0 $spacing-md;
+}
+
+.status-ok {
+  color: $color-success;
+  margin: 0 0 $spacing-md;
+}
+
+.field-error {
+  color: $color-danger;
+  margin: 0;
+}
+
+.motion-actions {
+  display: flex;
+  justify-content: flex-start;
+}

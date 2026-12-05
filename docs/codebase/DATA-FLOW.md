@@ -10,7 +10,7 @@ Route (app.routes.ts)
   → UI shared (table/filters/states)
 ```
 
-## Rutas inventariadas (60)
+## Rutas inventariadas (63)
 
 - `/` · redirect→app/dashboard · guards: —
 - `/auth/login` · lazy:src/app/features/auth/pages/login/login.page.ts#LoginPage · guards: guestGuard
@@ -21,7 +21,7 @@ Route (app.routes.ts)
 - `/app` · redirect→dashboard · guards: —
 - `/app/dashboard` · lazy:src/app/features/admin/dashboard/dashboard.page.ts#DashboardPage · guards: permissionGuard
 - `/app/admin/businesses` · lazy:src/app/features/platform/businesses/platform-businesses.page.ts#PlatformBusinessesPage · guards: permissionGuard
-- `/app/admin/businesses/new` · lazy:src/app/features/platform/businesses/platform-business-create.page.ts#PlatformBusinessCreatePage · guards: permissionGuard
+- `/app/admin/businesses/new` · lazy:src/app/features/platform/businesses/platform-business-create.page.ts#PlatformBusinessCreatePage · guards: permissionGuard|unsavedChangesGuard
 - `/app/admin/businesses/:id` · lazy:src/app/features/platform/businesses/platform-business-detail.page.ts#PlatformBusinessDetailPage · guards: permissionGuard
 - `/app/admin/strategy` · lazy:src/app/features/platform/strategy/platform-strategy.page.ts#PlatformStrategyPage · guards: permissionGuard
 - `/app/plan` · lazy:src/app/features/plan/plan.page.ts#PlanPage · guards: permissionGuard
@@ -50,10 +50,13 @@ Route (app.routes.ts)
 - `/app/service-catalog/:id` · lazy:src/app/features/service-catalog/service-suggestions.page.ts#ServiceSuggestionsPage · guards: permissionGuard
 - `/app/orders` · lazy:src/app/features/service-orders/orders.page.ts#OrdersPage · guards: permissionGuard|orderListContextGuard
 - `/app/orders/new` · lazy:src/app/features/service-orders/order-wizard.page.ts#OrderWizardPage · guards: permissionGuard
-- `/app/orders/:id` · lazy:src/app/features/service-orders/order-detail.page.ts#OrderDetailPage · guards: permissionGuard
+- `/app/orders/:id` · lazy:src/app/features/service-orders/order-detail.page.ts#OrderDetailPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/sales` · lazy:src/app/features/sales/sales.page.ts#SalesPage · guards: permissionGuard
 - `/app/sales/new` · lazy:src/app/features/sales/sale-form.page.ts#SaleFormPage · guards: permissionGuard
 - `/app/sales/:id` · lazy:src/app/features/sales/sale-detail.page.ts#SaleDetailPage · guards: permissionGuard
+- `/app/suppliers` · lazy:src/app/features/suppliers/suppliers.page.ts#SuppliersPage · guards: permissionGuard
+- `/app/suppliers/new` · lazy:src/app/features/suppliers/supplier-form.page.ts#SupplierFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/suppliers/:id/edit` · lazy:src/app/features/suppliers/supplier-form.page.ts#SupplierFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/inventory` · lazy:src/app/features/inventory/inventory.page.ts#InventoryPage · guards: permissionGuard
 - `/app/inventory/settings` · lazy:src/app/features/inventory/inventory-settings.page.ts#InventorySettingsPage · guards: permissionGuard
 - `/app/inventory/settings/categories` · lazy:src/app/features/inventory/product-categories.page.ts#ProductCategoriesPage · guards: permissionGuard
@@ -90,9 +93,9 @@ Route (app.routes.ts)
 - `src/app/features/customers/customers.page.ts:127` inject(Router)
 - `src/app/features/customers/customers.page.ts:128` inject(ActivatedRoute)
 - `src/app/features/customers/customers.page.ts:129` inject(Injector)
-- `src/app/features/customers/components/customer-form/customer-form.ts:70` inject(ElementRef)
-- `src/app/features/customers/components/customer-form/customer-form.ts:71` inject(Injector)
-- `src/app/features/customers/components/customer-form/customer-form.ts:87` inject(FormBuilder)
+- `src/app/features/customers/components/customer-form/customer-form.ts:86` inject(ElementRef)
+- `src/app/features/customers/components/customer-form/customer-form.ts:87` inject(Injector)
+- `src/app/features/customers/components/customer-form/customer-form.ts:104` inject(FormBuilder)
 - `src/app/features/customers/customer-form.page.ts:76` inject(Router)
 - `src/app/features/customers/customer-form.page.ts:77` inject(AuthService)
 - `src/app/features/customers/customer-form.page.ts:78` inject(CUSTOMER_REPOSITORY)

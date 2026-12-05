@@ -12,6 +12,7 @@
  */
 import { CustomerType } from '../../../data-access/models';
 import { FleetConfirmDialogData } from '../../../shared/dialogs/fleet-confirm-dialog';
+import { DEFAULT_PERSON_DOCUMENT_TYPE } from '../../../shared/forms/document-types';
 
 export type CustomerFormFieldName =
   | 'firstName'
@@ -35,6 +36,8 @@ export interface CustomerFormField {
   inputType?: 'text' | 'email' | 'tel';
   autocomplete?: string;
   required?: boolean;
+  /** Select de catálogo (p. ej. tipo de documento). */
+  control?: 'text' | 'select';
   /** Ocupa las 2 columnas del grid en desktop. */
   wide?: boolean;
 }
@@ -63,7 +66,7 @@ export const CUSTOMER_TYPE_OPTIONS: { value: CustomerType; label: string; hint: 
   { value: 'COMPANY', label: 'Empresa', hint: 'Persona jurídica con NIT' },
 ];
 
-export const CUSTOMER_DEFAULT_DOCUMENT_TYPE = 'CC';
+export const CUSTOMER_DEFAULT_DOCUMENT_TYPE = DEFAULT_PERSON_DOCUMENT_TYPE;
 
 const SHARED_FIELDS: CustomerFormField[] = [
   { name: 'phone', label: 'Teléfono', section: 'contact', inputType: 'tel', autocomplete: 'tel' },
@@ -98,7 +101,13 @@ export const CUSTOMER_FORM_FIELDS: Record<CustomerType, CustomerFormField[]> = {
       section: 'identification',
       autocomplete: 'family-name',
     },
-    { name: 'documentType', label: 'Tipo de documento', section: 'identification', required: true },
+    {
+      name: 'documentType',
+      label: 'Tipo de documento',
+      section: 'identification',
+      required: true,
+      control: 'select',
+    },
     {
       name: 'documentNumber',
       label: 'Número de documento',
@@ -124,7 +133,7 @@ export const CUSTOMER_FORM_FIELDS: Record<CustomerType, CustomerFormField[]> = {
 
 export const CUSTOMER_FIELD_REQUIRED_ERRORS: Partial<Record<CustomerFormFieldName, string>> = {
   firstName: 'Ingresa los nombres.',
-  documentType: 'Ingresa el tipo de documento.',
+  documentType: 'Selecciona el tipo de documento.',
   documentNumber: 'Ingresa el número de documento.',
   legalName: 'Ingresa la razón social.',
   nit: 'Ingresa el NIT.',
@@ -152,6 +161,22 @@ export const CUSTOMER_TOASTS = {
   activated: 'Cliente activado',
 } as const;
 
+/** Diálogo de resultado tras guardar (patrón Success — referencia visual). */
+export const CUSTOMER_SAVE_RESULT = {
+  created: {
+    title: 'Cliente creado',
+    message: 'Ya está registrado. Continúa en su ficha.',
+    confirmLabel: 'Ver ficha',
+    tone: 'success' as const,
+  },
+  updated: {
+    title: 'Cambios guardados',
+    message: 'Actualizamos los datos del cliente.',
+    confirmLabel: 'Ver ficha',
+    tone: 'success' as const,
+  },
+} as const;
+
 export const CUSTOMER_FORM_PAGE_COPY = {
   create: {
     title: 'Nuevo cliente',
@@ -170,5 +195,5 @@ export const CUSTOMER_DISCARD_CONFIRM: FleetConfirmDialogData = {
   message: 'Los datos que escribiste no se guardarán.',
   confirmLabel: 'Descartar',
   cancelLabel: 'Seguir editando',
-  danger: true,
+  tone: 'danger',
 };

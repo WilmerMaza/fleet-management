@@ -1,0 +1,183 @@
+/**
+ * Alta de empresa (plataforma): layout denso a ancho útil.
+ *
+ * Cabeceras de sección arriba (no rail lateral) para que la grilla de 2
+ * columnas use todo el ancho del card. En formularios cortos el rail
+ * desperdiciaba ~16 rem sin aportar jerarquía suficiente.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/elevation' as *;
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+}
+
+.create-form {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $elevation-1;
+}
+
+.form-intro {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-xl 0;
+}
+
+.form-note {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-lg $spacing-xl;
+
+  & + & {
+    border-top: 1px solid $color-border;
+    padding-top: $spacing-lg;
+  }
+}
+
+.form-section-header {
+  display: grid;
+  gap: $spacing-2xs;
+  max-width: 40rem;
+}
+
+.form-section-title {
+  @include fleet-section-title;
+  margin: 0;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-sm $spacing-lg;
+  align-items: start;
+
+  @include bp.up(bp.$bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.form-field-admin {
+  /* Misma medida de columna que «Correo de la empresa» (no estira a todo el ancho). */
+  min-width: 0;
+}
+
+.field-error {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-field-error-text;
+}
+
+.hint {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-error {
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+  border-radius: 0 0 $radius-lg $radius-lg;
+}
+
+.saving-spinner {
+  display: inline-block;
+  margin-right: $spacing-2xs;
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+.invite-result {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  max-width: 44rem;
+
+  h2 {
+    margin: 0;
+    font-size: $font-size-xl;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+  }
+}
+
+.invite-result-message {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: 1.5;
+
+  &.warn {
+    color: $color-danger;
+  }
+}
+
+.invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-intro {
+    padding: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-md;
+  }
+
+  .form-actions {
+    padding: $spacing-sm $spacing-md;
+  }
+}

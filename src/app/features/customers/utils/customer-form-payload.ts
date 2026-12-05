@@ -4,7 +4,7 @@
  * Los obligatorios se validan sobre el valor recortado (un campo con solo
  * espacios cuenta como vacío). El correo es opcional y, si tiene texto, debe
  * tener formato válido (DC-8). El payload solo incluye los campos del tipo
- * elegido más los compartidos, recortados; vacío → `undefined`.
+ * elegido más los compartidos, normalizados; vacío → `undefined`.
  *
  * Contrato PATCH pendiente (AU-F6 / DX-6): con un backend HTTP, `undefined`
  * se omite al serializar y vaciar un campo opcional en la edición no lo
@@ -17,6 +17,13 @@
  */
 import { AbstractControl, ValidationErrors, Validators } from '@angular/forms';
 import { Customer, CustomerType } from '../../../data-access/models';
+import { matchPersonDocumentType } from '../../../shared/forms/document-types';
+import {
+  normalizeEmail,
+  normalizeOptionalText,
+  normalizePhone,
+  normalizeUpperCode,
+} from '../../../shared/forms/fleet-form-normalize';
 import {
   CUSTOMER_DEFAULT_DOCUMENT_TYPE,
   CUSTOMER_FORM_FIELDS,
@@ -52,7 +59,7 @@ export function customerFormInitialValue(customer: Customer | null): CustomerFor
     type: customer?.type ?? 'PERSON',
     firstName: customer?.firstName ?? '',
     lastName: customer?.lastName ?? '',
-    documentType: customer?.documentType ?? CUSTOMER_DEFAULT_DOCUMENT_TYPE,
+    documentType: matchPersonDocumentType(customer?.documentType ?? CUSTOMER_DEFAULT_DOCUMENT_TYPE),
     documentNumber: customer?.documentNumber ?? '',
     legalName: customer?.legalName ?? '',
     tradeName: customer?.tradeName ?? '',
@@ -79,8 +86,29 @@ export function buildCustomerFieldsPayload(
 ): CustomerFieldsPayload {
   const payload: CustomerFieldsPayload = {};
   for (const field of CUSTOMER_FORM_FIELDS[type]) {
-    const cleaned = (value[field.name] ?? '').trim();
-    payload[field.name] = cleaned || undefined;
+    const raw = value[field.name] ?? '';
+    switch (field.name) {
+      case 'email':
+        payload.email = normalizeOptionalText(raw) ? normalizeEmail(raw) : undefined;
+        break;
+      case 'phone': {
+        const phone = normalizePhone(raw);
+        payload.phone = phone || undefined;
+        break;
+      }
+      case 'documentType':
+        payload.documentType = matchPersonDocumentType(raw);
+        break;
+      case 'documentNumber':
+      case 'nit': {
+        const code = normalizeUpperCode(raw);
+        payload[field.name] = code || undefined;
+        break;
+      }
+      default:
+        payload[field.name] = normalizeOptionalText(raw);
+        break;
+    }
   }
   return payload;
 }

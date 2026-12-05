@@ -3,12 +3,30 @@
  *
  * El alta envía `fleetId: null` y `status: 'ACTIVE'`. La edición no toca
  * flota ni estado (igual que Clientes: el estado cambia por Inactivar/Activar).
- * El color vacío no se manda. El kilometraje y el año salen como número.
  *
- * Relacionados: components/vehicle-form, constants/vehicle-form.constants.ts.
+ * Normalización (antes de API/mock):
+ * - Placa: `normalizeVehiclePlate` (ABC123)
+ * - Marca / combustible: valor canónico del catálogo
+ * - Línea / color: espacios colapsados; color vacío → omitido
+ * - Año y km: enteros ≥ 0
+ *
+ * Relacionados: components/vehicle-form, shared/forms/fleet-form-normalize.ts.
  */
 import { Vehicle } from '../../../data-access/models';
-import { VEHICLE_FORM_DEFAULTS } from '../constants/vehicle-form.constants';
+import { normalizeVehiclePlate } from '../../../shared/forms/fleet-plate';
+import {
+  collapseWhitespace,
+  matchCatalogOption,
+  matchCatalogValue,
+  normalizeNonNegativeInt,
+  normalizeOptionalText,
+  normalizeRequiredText,
+} from '../../../shared/forms/fleet-form-normalize';
+import {
+  VEHICLE_BRANDS,
+  VEHICLE_FORM_DEFAULTS,
+  VEHICLE_FUEL_TYPES,
+} from '../constants/vehicle-form.constants';
 
 export interface VehicleFormValue {
   customerId: string;
@@ -36,10 +54,13 @@ export interface VehicleFormSubmit {
   readonly changed: boolean;
 }
 
-export function vehicleFormInitialValue(vehicle: Vehicle | null): VehicleFormValue {
+export function vehicleFormInitialValue(
+  vehicle: Vehicle | null,
+  presetCustomerId?: string | null,
+): VehicleFormValue {
   return {
-    customerId: vehicle?.customerId ?? '',
-    plate: vehicle?.plate ?? '',
+    customerId: vehicle?.customerId ?? presetCustomerId?.trim() ?? '',
+    plate: normalizeVehiclePlate(vehicle?.plate ?? ''),
     brand: vehicle?.brand ?? '',
     line: vehicle?.line ?? '',
     year: vehicle?.year ?? VEHICLE_FORM_DEFAULTS.year,
@@ -49,33 +70,38 @@ export function vehicleFormInitialValue(vehicle: Vehicle | null): VehicleFormVal
   };
 }
 
+/** Payload listo para persistir (misma función que usa el submit). */
+export function buildVehicleFieldsPayload(value: VehicleFormValue): VehicleFieldsPayload {
+  const fuelType = matchCatalogOption(value.fuelType, VEHICLE_FUEL_TYPES);
+  const year = normalizeNonNegativeInt(value.year);
+  return {
+    customerId: collapseWhitespace(value.customerId),
+    plate: normalizeVehiclePlate(value.plate),
+    brand: matchCatalogValue(value.brand, VEHICLE_BRANDS),
+    line: normalizeRequiredText(value.line),
+    year: year > 0 ? year : VEHICLE_FORM_DEFAULTS.year,
+    color: normalizeOptionalText(value.color),
+    fuelType: fuelType || undefined,
+    currentMileage: normalizeNonNegativeInt(value.currentMileage),
+  };
+}
+
 export function hasVehicleFormChanges(
   initial: VehicleFormValue,
   current: VehicleFormValue,
 ): boolean {
+  const a = buildVehicleFieldsPayload(initial);
+  const b = buildVehicleFieldsPayload(current);
   return (
-    initial.customerId !== current.customerId ||
-    initial.plate.trim() !== current.plate.trim() ||
-    initial.brand.trim() !== current.brand.trim() ||
-    initial.line.trim() !== current.line.trim() ||
-    Number(initial.year) !== Number(current.year) ||
-    initial.color.trim() !== current.color.trim() ||
-    initial.fuelType.trim() !== current.fuelType.trim() ||
-    Number(initial.currentMileage) !== Number(current.currentMileage)
+    a.customerId !== b.customerId ||
+    a.plate !== b.plate ||
+    a.brand !== b.brand ||
+    a.line !== b.line ||
+    a.year !== b.year ||
+    (a.color ?? '') !== (b.color ?? '') ||
+    (a.fuelType ?? '') !== (b.fuelType ?? '') ||
+    a.currentMileage !== b.currentMileage
   );
-}
-
-export function buildVehicleFieldsPayload(value: VehicleFormValue): VehicleFieldsPayload {
-  return {
-    customerId: value.customerId,
-    plate: value.plate.trim(),
-    brand: value.brand.trim(),
-    line: value.line.trim(),
-    year: Number(value.year),
-    color: value.color.trim() || undefined,
-    fuelType: value.fuelType.trim(),
-    currentMileage: Number(value.currentMileage),
-  };
 }
 
 export function buildVehicleCreatePayload(fields: VehicleFieldsPayload): VehicleCreatePayload {

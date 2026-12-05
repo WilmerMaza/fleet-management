@@ -1,0 +1,226 @@
+/**
+ * Paso inline de negocio en la card de login.
+ * Selección: check + sombra (sin borde de color). CTA petrol cuando está listo.
+ */
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/motion' as *;
+@use 'styles/elevation' as *;
+@use '../../styles/login-shared' as login;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.business-step {
+  display: grid;
+  gap: clamp(0.85rem, 1.8vh, #{$spacing-md});
+}
+
+.dialog-header {
+  display: grid;
+  gap: $spacing-xs;
+  text-align: left;
+}
+
+#login-business-title {
+  margin: 0;
+  color: $color-text-primary;
+  font-family: $font-family-brand;
+  font-size: clamp(1.35rem, 2.6vh, 1.55rem);
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.empty {
+  margin: 0;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  background: $color-surface-muted;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: 1.45;
+}
+
+.business-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.15rem;
+  list-style: none;
+  max-height: min(15.5rem, 36vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.business-list > li {
+  animation: business-row-in $motion-slow cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 40ms);
+}
+
+.business-option {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 0.7rem;
+  border: none;
+  border-radius: $radius-lg;
+  background: $color-surface-muted;
+  color: $color-text-primary;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background-color $motion-fast cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow $motion-fast cubic-bezier(0.23, 1, 0.32, 1),
+    transform $motion-fast cubic-bezier(0.23, 1, 0.32, 1);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(.is-selected):not(:disabled) {
+      background: $color-surface;
+      box-shadow: $elevation-1;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-focus-ring;
+    outline-offset: 2px;
+  }
+
+  &.is-selected {
+    background: $color-surface;
+    box-shadow: $elevation-2;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-primary;
+  font-family: $font-family-brand;
+  font-size: 0.85rem;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+}
+
+.name {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: $font-weight-medium;
+  line-height: 1.3;
+}
+
+.radio {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid $color-border-strong;
+  border-radius: 50%;
+  background: $color-surface;
+  box-shadow: inset 0 0 0 0 $color-primary;
+  transition:
+    border-color $motion-fast cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow $motion-fast cubic-bezier(0.23, 1, 0.32, 1);
+
+  .is-selected & {
+    border-color: $color-primary;
+    box-shadow: inset 0 0 0 0.28rem $color-primary;
+  }
+}
+
+.dialog-actions {
+  display: grid;
+  gap: $spacing-sm;
+  justify-items: stretch;
+}
+
+// Bloque full-width: look canónico `.btn` (radio md + degradado petrol).
+.enter {
+  width: 100%;
+  min-height: clamp(3rem, 6.2vh, 3.35rem);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+  }
+
+  &:disabled {
+    background-color: $color-border;
+    background-image: none;
+    color: $color-text-secondary;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.text-link {
+  @include login.text-link;
+  justify-self: center;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+}
+
+@keyframes business-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-list > li {
+    animation: none;
+  }
+
+  .business-option {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}

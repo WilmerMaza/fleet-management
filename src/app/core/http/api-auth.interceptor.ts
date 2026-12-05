@@ -12,7 +12,13 @@ export const apiAuthInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith(environment.apiBaseUrl)) {
     return next(req);
   }
-  if (req.url.includes('/auth/login')) {
+  if (
+    req.url.includes('/auth/login') ||
+    req.url.includes('/auth/register') ||
+    req.url.includes('/auth/google') ||
+    req.url.includes('/auth/refresh') ||
+    req.url.includes('/auth/logout')
+  ) {
     return next(req);
   }
   const auth = inject(AuthService);

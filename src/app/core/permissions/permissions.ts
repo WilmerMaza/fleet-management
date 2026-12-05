@@ -13,6 +13,7 @@ export const FleetPermission = {
   NavOrders: 'nav.orders',
   NavServiceCatalog: 'nav.service_catalog',
   NavInventory: 'nav.inventory',
+  NavSuppliers: 'nav.suppliers',
   NavMaintenance: 'nav.maintenance',
   NavNotifications: 'nav.notifications',
   NavDocuments: 'nav.documents',
@@ -44,11 +45,25 @@ export const FleetPermission = {
   SalesCancel: 'sales.cancel',
   SalesSensitive: 'sales.sensitive.read',
   InventoryWrite: 'inventory.write',
+  /** Ajustes de existencias (conteo físico). */
+  InventoryAdjust: 'inventory.adjust',
   InventoryDelete: 'inventory.delete',
+  SuppliersWrite: 'suppliers.write',
+  SuppliersDelete: 'suppliers.delete',
+  InventoryCategoriesRead: 'inventory.categories.read',
+  InventoryCategoriesWrite: 'inventory.categories.write',
+  InventoryBrandsRead: 'inventory.brands.read',
+  InventoryBrandsWrite: 'inventory.brands.write',
   UsersAdmin: 'users.admin',
   UsersDelete: 'users.delete',
   RolesWrite: 'roles.write',
   RolesDelete: 'roles.delete',
+  /** Consola plataforma (SUPER_ADMIN). */
+  NavPlatformBusinesses: 'nav.platform.businesses',
+  PlatformBusinessesRead: 'platform.businesses.read',
+  PlatformBusinessesWrite: 'platform.businesses.write',
+  NavPlatformStrategy: 'nav.platform.strategy',
+  PlatformStrategyRead: 'platform.strategy.read',
 } as const;
 
 export type FleetPermission = (typeof FleetPermission)[keyof typeof FleetPermission];

@@ -25,6 +25,7 @@
 @use 'styles/status-tones' as *;
 @use 'styles/breakpoints' as bp;
 @use 'styles/z-index' as *;
+@use 'styles/dialogs' as dialog;
 
 html {
   @include mat.theme(
@@ -118,6 +119,7 @@ html:has(app-admin-shell) {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   color-scheme: light;
   background: $color-canvas;
   color: $color-text-primary;
@@ -125,6 +127,15 @@ body {
   font-size: $font-size-md;
   line-height: $line-height-normal;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Login a pantalla completa: sin scroll de documento (el panel/card hacen
+   scroll interno solo si hace falta). */
+html:has(app-login-page),
+html:has(app-login-page) body {
+  height: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
 }
 
 /* Bloqueo de scroll con el drawer abierto. Va en la raíz: con `overflow-y` en
@@ -158,6 +169,21 @@ p {
   @include focus-ring;
 }
 
+/*
+ * Primario filled (`.btn` / mat-flat): anillo petrol sobre el mismo verde se
+ * lee como “borde raro”. Ink mantiene ≥ 3:1 sobre el degradado y el canvas.
+ */
+.btn:not(.ghost, .tertiary, .accent, .danger):focus-visible,
+.mat-mdc-unelevated-button:focus-visible,
+.mat-mdc-protected-button:focus-visible {
+  @include focus-ring($color: $color-ink);
+}
+
+/* Clic con ratón: CDK marca mouse-focused — sin anillo (IT-5 / shell). */
+.mat-mdc-button-base.cdk-mouse-focused:focus {
+  outline: none;
+}
+
 /* Los ítems viven en un panel con overflow: anillo hacia dentro. */
 .mat-mdc-menu-item:focus-visible {
   @include focus-ring($offset: $focus-ring-offset-inset);
@@ -173,11 +199,16 @@ p {
 }
 
 .page-header h1 {
+  @include fleet-page-title;
   margin-bottom: $spacing-2xs;
-  font-family: $font-family-sans;
-  font-size: $font-size-3xl;
-  font-weight: $font-weight-bold;
-  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+/* Título de sección compartido (formularios / detalle): 18 / 600. */
+.fleet-section-title {
+  @include fleet-section-title;
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
 }
 
 .page-header p {
@@ -234,10 +265,20 @@ p {
   margin-bottom: $spacing-md;
 }
 
-input,
+/* width:100% solo en campos de texto; radio/checkbox deben quedar intrínsecos
+   (si no, en filas flex el control se come el label y el texto colapsa a 0). */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
 select,
 textarea {
   width: 100%;
+  font: inherit;
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'],
+input[type='color'],
+input[type='file'] {
   font: inherit;
 }
 
@@ -265,8 +306,9 @@ label {
   color: $color-text-secondary;
 }
 
-/* Botón KONTI. Primario = petrol (D2). `font: inherit` conserva el 16 / 600
-   del CTA de cabecera actual; el alto mínimo es el del control (IT-4).
+/* Botón KONTI. Primario = petrol con degradado + radio md (cuadro redondeado).
+   Estándar de producto (login mock + app): no pill. `font: inherit` conserva
+   el 16 / 600 de cabecera; alto mínimo = control (IT-4).
    Jerarquía: `.btn` primario · `.btn.ghost` secundario · `.btn.tertiary`
    terciario · `.btn.danger` destructivo · `.btn.accent` destacado no primario ·
    `.btn.icon` modificador de solo icono. */
@@ -284,7 +326,8 @@ label {
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  background: $color-primary;
+  background-color: $color-primary;
+  background-image: $gradient-primary;
   color: $color-text-on-primary;
   transition:
     filter $motion-fast $easing-standard,
@@ -293,7 +336,7 @@ label {
 }
 
 .btn:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
 }
 
 .btn:focus-visible {
@@ -302,12 +345,14 @@ label {
 
 /* Acción destacada no primaria (IT-11): texto ink sobre accent (8,06). */
 .btn.accent {
-  background: $color-accent;
+  background-color: $color-accent;
+  background-image: none;
   color: $color-text-on-accent;
 }
 
 .btn.ghost {
-  background: $color-surface;
+  background-color: $color-surface;
+  background-image: none;
   color: $color-primary;
   border: 1px solid $color-control-border;
 }
@@ -318,7 +363,8 @@ label {
 }
 
 .btn.danger {
-  background: $color-danger-strong;
+  background-color: $color-danger-strong;
+  background-image: none;
   color: $color-text-on-primary;
 }
 
@@ -327,7 +373,8 @@ label {
 .btn.tertiary {
   padding-inline: $spacing-sm;
   border: 1px solid transparent;
-  background: transparent;
+  background-color: transparent;
+  background-image: none;
   color: $color-text-secondary;
   font-weight: $font-weight-medium;
 }
@@ -335,7 +382,8 @@ label {
 .btn.tertiary:hover {
   filter: none;
   border-color: $color-control-border;
-  background: $color-surface;
+  background-color: $color-surface;
+  background-image: none;
   color: $color-text-primary;
 }
 
@@ -352,13 +400,15 @@ label {
 .btn.ghost:active:not(:disabled),
 .btn.tertiary:active:not(:disabled) {
   filter: none;
-  background: $color-surface-muted;
+  background-color: $color-surface-muted;
+  background-image: none;
 }
 
 /* Disabled sin opacidad (D3, MASTER §10). El borde va como sombra interior
    para no cambiar el alto de botones que no tienen borde. */
 .btn:disabled {
-  background: $color-surface;
+  background-color: $color-surface;
+  background-image: none;
   color: $color-text-secondary;
   box-shadow: inset 0 0 0 1px $color-border-strong;
   cursor: not-allowed;
@@ -435,21 +485,220 @@ label {
 
   --mat-select-panel-background-color: #{$color-surface};
   --mat-select-container-elevation-shadow: #{$elevation-2};
+  /* Autocomplete M3 usa surface-container (tinte verdoso del seed cyan);
+     forzar la misma superficie blanca que el mat-select. */
+  --mat-autocomplete-background-color: #{$color-surface};
   --mat-option-label-text-font: #{$font-family-sans};
   --mat-option-label-text-size: #{$font-size-sm};
   --mat-option-label-text-tracking: normal;
   --mat-option-label-text-color: #{$color-text-primary};
-  --mat-option-selected-state-label-text-color: #{$color-primary};
-  --mat-option-selected-state-layer-color: #{$color-primary-overlay};
+  --mat-option-selected-state-label-text-color: #{$color-text-primary};
+  --mat-option-selected-state-layer-color: #{$color-surface-muted};
   --mat-option-hover-state-layer-color: #{$color-surface-muted};
   --mat-option-focus-state-layer-color: #{$color-surface-muted};
 }
 
-.mat-mdc-unelevated-button:not(:disabled):active {
+/* Primario Material = mismo degradado petrol que `.btn` (estándar app). */
+.mat-mdc-unelevated-button:not(:disabled) {
+  background-color: $color-primary;
+  background-image: $gradient-primary;
+  transition:
+    filter $motion-fast $easing-standard,
+    background-color $motion-base $easing-standard;
+}
+
+/*
+ * Press: solo brillo — `scale` + degradado deja un halo/borde verde en el
+ * antialias (Crear flota, Crear vehículo, etc.). Gana a `.fleet-press:active`
+ * encapsulado por mayor especificidad.
+ */
+.mat-mdc-unelevated-button:not(:disabled):active,
+.mat-mdc-unelevated-button.fleet-press:not(:disabled):active {
   background-color: $color-primary-pressed;
+  background-image: $gradient-primary;
+  filter: brightness(0.92);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mat-mdc-unelevated-button:not(:disabled) {
+    transition: none;
+  }
+}
+
+/*
+ * Diálogos KONTI — shell global (contrato: design-system/components/DIALOGS.md).
+ * Tokens: `styles/_dialogs.scss`. El reset MDC pone title/content/actions en 0;
+ * el padding del footer se restaura AQUÍ con mayor especificidad (nunca solo
+ * en el SCSS encapsulado del componente — D-FOOT).
+ */
+.mat-mdc-dialog-container:has(fleet-confirm-dialog),
+.mat-mdc-dialog-container:has(fleet-result-dialog),
+.mat-mdc-dialog-container:has(app-order-complete-dialog),
+.fleet-confirm-dialog-panel,
+.fleet-result-dialog-panel,
+.fleet-complete-dialog-panel,
+.fleet-camera-dialog-panel {
+  --mat-dialog-container-shape: #{dialog.$dialog-radius};
+}
+
+.mat-mdc-dialog-container:has(fleet-confirm-dialog) .mat-mdc-dialog-surface,
+.mat-mdc-dialog-container:has(fleet-result-dialog) .mat-mdc-dialog-surface,
+.mat-mdc-dialog-container:has(app-order-complete-dialog) .mat-mdc-dialog-surface,
+.mat-mdc-dialog-container:has(app-order-camera-dialog) .mat-mdc-dialog-surface,
+.fleet-confirm-dialog-panel .mat-mdc-dialog-surface,
+.fleet-result-dialog-panel .mat-mdc-dialog-surface,
+.fleet-complete-dialog-panel .mat-mdc-dialog-surface,
+.fleet-camera-dialog-panel .mat-mdc-dialog-surface {
+  border-radius: dialog.$dialog-radius;
+  border: dialog.$dialog-border;
+  box-shadow: dialog.$dialog-elevation;
+  overflow: hidden;
+}
+
+.cdk-overlay-pane:has(fleet-confirm-dialog),
+.cdk-overlay-pane:has(fleet-result-dialog),
+.cdk-overlay-pane.fleet-confirm-dialog-panel,
+.cdk-overlay-pane.fleet-result-dialog-panel {
+  width: min(#{dialog.$dialog-width-sm}, #{dialog.$dialog-width-max}) !important;
+  max-width: dialog.$dialog-width-max;
+}
+
+.cdk-overlay-pane:has(app-order-complete-dialog),
+.cdk-overlay-pane.fleet-complete-dialog-panel {
+  width: min(#{dialog.$dialog-width-md}, #{dialog.$dialog-width-max}) !important;
+  max-width: dialog.$dialog-width-max;
+}
+
+/*
+ * Cámara: por defecto hoja centrada (PC / pruebas en escritorio).
+ * Pantalla completa solo en móvil real (< 640).
+ */
+.cdk-overlay-pane:has(app-order-camera-dialog),
+.cdk-overlay-pane.fleet-camera-dialog-panel {
+  width: min(28rem, #{dialog.$dialog-width-max}) !important;
+  max-width: dialog.$dialog-width-max !important;
+  height: auto !important;
+  max-height: min(92dvh, 56rem) !important;
+}
+
+.fleet-camera-dialog-panel .mat-mdc-dialog-surface,
+.mat-mdc-dialog-container:has(app-order-camera-dialog) .mat-mdc-dialog-surface {
+  border-radius: dialog.$dialog-radius;
+  border: dialog.$dialog-border;
+  height: auto;
+  max-height: min(92dvh, 56rem);
+}
+
+.mat-mdc-dialog-container:has(app-order-camera-dialog) {
+  height: auto;
+  max-height: min(92dvh, 56rem);
+}
+
+.mat-mdc-dialog-container:has(app-order-camera-dialog) .mat-mdc-dialog-component-host,
+.mat-mdc-dialog-container:has(app-order-camera-dialog) app-order-camera-dialog {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: min(92dvh, 56rem);
+  min-height: 0;
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .cdk-overlay-pane:has(app-order-camera-dialog),
+  .cdk-overlay-pane.fleet-camera-dialog-panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  .fleet-camera-dialog-panel .mat-mdc-dialog-surface,
+  .mat-mdc-dialog-container:has(app-order-camera-dialog) .mat-mdc-dialog-surface {
+    border-radius: 0;
+    border: 0;
+    height: 100%;
+    max-height: 100dvh;
+  }
+
+  .mat-mdc-dialog-container:has(app-order-camera-dialog) {
+    --mat-dialog-container-max-width: 100vw;
+    height: 100%;
+    max-height: 100dvh;
+  }
+
+  .mat-mdc-dialog-container:has(app-order-camera-dialog) .mat-mdc-dialog-component-host,
+  .mat-mdc-dialog-container:has(app-order-camera-dialog) app-order-camera-dialog {
+    height: 100%;
+    max-height: 100%;
+  }
+}
+
+/* Reset MDC: tipografía/ejes los controla el componente; title/content sin pad. */
+.mat-mdc-dialog-container:has(fleet-confirm-dialog),
+.mat-mdc-dialog-container:has(fleet-result-dialog),
+.mat-mdc-dialog-container:has(app-order-complete-dialog),
+.mat-mdc-dialog-container:has(app-order-camera-dialog) {
+  .mat-mdc-dialog-title,
+  .mdc-dialog__title,
+  .mat-mdc-dialog-content,
+  .mdc-dialog__content {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .mat-mdc-dialog-title::before {
+    display: none;
+  }
+
+  .mat-mdc-dialog-actions,
+  .mdc-dialog__actions {
+    margin: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .mat-mdc-dialog-actions .mat-mdc-button-base + .mat-mdc-button-base {
+    margin-left: 0;
+  }
+}
+
+/*
+ * Footer inset canónico — gana al reset anterior (clase de región + :has).
+ * Prohibido dejar solo padding en el SCSS del componente.
+ */
+.mat-mdc-dialog-container:has(fleet-confirm-dialog) .fleet-confirm-actions,
+.mat-mdc-dialog-container:has(fleet-result-dialog) .fleet-result-actions,
+.mat-mdc-dialog-container:has(app-order-complete-dialog) .fleet-complete-actions,
+.mat-mdc-dialog-container:has(app-order-camera-dialog) .camera-actions {
+  padding: dialog.$dialog-pad-y-footer dialog.$dialog-pad-x;
+}
+
+@include bp.down(dialog.$dialog-mobile-max) {
+  .mat-mdc-dialog-container:has(fleet-confirm-dialog) .fleet-confirm-actions,
+  .mat-mdc-dialog-container:has(app-order-complete-dialog) .fleet-complete-actions,
+  .mat-mdc-dialog-container:has(app-order-camera-dialog) .camera-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    .mat-mdc-button-base {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  .mat-mdc-dialog-container:has(fleet-result-dialog) .fleet-result-actions {
+    .mat-mdc-button-base {
+      width: 100%;
+      margin: 0;
+    }
+  }
 }
 
 .mat-mdc-unelevated-button:disabled {
+  background-image: none;
   box-shadow: inset 0 0 0 1px $color-border-strong;
 }
 
@@ -462,6 +711,37 @@ label {
   font-size: $spacing-lg;
   width: $spacing-lg;
   height: $spacing-lg;
+}
+
+/* Spinner de mutación en botones Material: el label MDC es `display: block`
+   y, sin flex, el spinner apila / deforma el botón («Guardando…»). */
+.mat-mdc-button-base .mdc-button__label:has(.saving-spinner),
+.mat-mdc-button-base .mdc-button__label:has(.mat-mdc-progress-spinner),
+.mat-mdc-button-base .mdc-button__label:has(.mat-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  white-space: nowrap;
+}
+
+.mat-mdc-button-base .saving-spinner,
+.mat-mdc-button-base .mat-mdc-progress-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.mat-mdc-unelevated-button .saving-spinner,
+.mat-mdc-unelevated-button .mat-mdc-progress-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+/* Ancho estable al pasar de «Guardar» a spinner + «Guardando…». */
+.mat-mdc-unelevated-button.is-saving,
+.mat-mdc-unelevated-button.fleet-press:has(.mat-mdc-progress-spinner),
+.mat-mdc-unelevated-button.fleet-press:has(.saving-spinner) {
+  min-width: 9rem;
 }
 
 /* Campo KONTI sobre mat-form-field (outline). */
@@ -517,6 +797,18 @@ label {
     width: $spacing-lg;
     height: $spacing-lg;
     box-sizing: content-box;
+  }
+
+  .mat-mdc-form-field-icon-suffix > .mat-icon {
+    padding: 0 $spacing-sm 0 $spacing-xs;
+    font-size: $spacing-lg;
+    width: $spacing-lg;
+    height: $spacing-lg;
+    box-sizing: content-box;
+  }
+
+  .mat-datepicker-toggle {
+    color: $color-text-secondary;
   }
 }
 
@@ -667,6 +959,96 @@ th {
   margin-top: $spacing-2xs;
 }
 
+/* Menú de operaciones de inventario: título + microcopy por ítem. */
+.mat-mdc-menu-panel.inventory-ops-menu {
+  min-width: 18rem;
+  max-width: 22rem;
+
+  .mat-mdc-menu-item {
+    min-height: auto;
+    height: auto;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    padding-top: $spacing-sm;
+    padding-bottom: $spacing-sm;
+    white-space: normal;
+    line-height: $line-height-tight;
+  }
+
+  .mat-mdc-menu-item .mat-icon {
+    margin-top: 0.15rem;
+    color: $color-primary;
+  }
+
+  .inventory-ops-menu-copy {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .inventory-ops-menu-title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .inventory-ops-menu-desc {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-regular;
+    color: $color-text-secondary;
+  }
+
+  .inventory-ops-menu-note {
+    margin: 0 $spacing-sm $spacing-sm;
+    padding: $spacing-sm;
+    border-radius: $radius-sm;
+    background: $color-surface-muted;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: $line-height-normal;
+  }
+}
+
+/* Panel de ayuda de página (icono info junto al H1). Overlay fuera del host. */
+.mat-mdc-menu-panel.fleet-page-help-panel {
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0;
+
+  .fleet-page-help-body {
+    padding: $spacing-md $spacing-lg;
+  }
+
+  .fleet-page-help-heading {
+    margin: 0 0 $spacing-sm;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .fleet-page-help-text {
+    margin: 0 0 $spacing-sm;
+    font-size: $font-size-sm;
+    line-height: $line-height-normal;
+    color: $color-text-secondary;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .fleet-page-help-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: $font-size-sm;
+    line-height: $line-height-normal;
+    color: $color-text-secondary;
+
+    li + li {
+      margin-top: $spacing-2xs;
+    }
+  }
+}
+
 /* Menú de acciones por fila: compacto, alineado al disparador.
    El overlay vive fuera del componente: el tamaño del icono se fija aquí. */
 .mat-mdc-menu-panel.fleet-row-menu {
@@ -729,10 +1111,16 @@ th {
   }
 }
 
-/* Panel del select de filtros Fleet (panelClass) */
-.fleet-select-panel.mat-mdc-select-panel {
+/* Panel de select / autocomplete Fleet (panelClass) */
+.fleet-select-panel.mat-mdc-select-panel,
+.fleet-select-panel.mat-mdc-autocomplete-panel {
   border-radius: $radius-md;
-  border: 1px solid var(--border);
+  border: 1px solid $color-border;
+  background-color: $color-surface;
+}
+
+.mat-mdc-autocomplete-panel {
+  background-color: $color-surface;
 }
 
 @media (max-width: 900px) {

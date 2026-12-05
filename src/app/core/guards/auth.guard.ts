@@ -3,12 +3,19 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { RoleCode } from '../../data-access/models';
 import { NAVIGATION_CONFIG } from '../navigation/navigation.config';
+import { PLATFORM_NAVIGATION_CONFIG } from '../navigation/platform-navigation.config';
 import { APP_ROUTES } from '../navigation/routes';
 import { PermissionService } from '../permissions/permission.service';
 
 function homeForSession(): string {
+  const auth = inject(AuthService);
+  if (auth.hasOnboarding()) {
+    return APP_ROUTES.onboardingPending;
+  }
   const permissions = inject(PermissionService);
-  const item = NAVIGATION_CONFIG.find((n) => permissions.hasAny([...n.permissions]));
+  const nav =
+    auth.user()?.platformRole === 'SUPER_ADMIN' ? PLATFORM_NAVIGATION_CONFIG : NAVIGATION_CONFIG;
+  const item = nav.find((n) => permissions.hasAny([...n.permissions]));
   return item?.route ?? APP_ROUTES.login;
 }
 

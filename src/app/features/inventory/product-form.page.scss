@@ -1,0 +1,30 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+
+:host {
+  display: block;
+}
+
+.load-error {
+  padding: $spacing-xl;
+  max-width: 32rem;
+
+  h2 {
+    margin: 0 0 $spacing-sm;
+    font-size: $font-size-lg;
+    color: $color-text-primary;
+  }
+
+  p {
+    margin: 0 0 $spacing-md;
+    color: $color-text-secondary;
+  }
+}
+
+.load-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}

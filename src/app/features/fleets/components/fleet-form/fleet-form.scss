@@ -51,10 +51,8 @@ $section-body-stacked-max-width: 40rem;
 }
 
 .form-section-title {
+  @include fleet-section-title;
   margin: 0 0 $spacing-2xs;
-  font-size: $font-size-md;
-  font-weight: $font-weight-semibold;
-  line-height: $line-height-tight;
   color: $color-text-primary;
 }
 
@@ -83,6 +81,10 @@ $section-body-stacked-max-width: 40rem;
   @include bp.up(bp.$bp-desktop) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.form-field fleet-search-select {
+  display: block;
 }
 
 .form-field-wide {

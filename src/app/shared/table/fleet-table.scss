@@ -27,7 +27,51 @@
 }
 
 .fleet-table-scroll {
+  position: relative;
   overflow: auto;
+
+  /* Affordance de scroll horizontal (tablet / tablas anchas). */
+  &.is-scrollable::before,
+  &.is-scrollable::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 3;
+    width: $spacing-xl;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity $motion-fast $easing-standard;
+  }
+
+  &.is-scrollable::before {
+    left: 0;
+    background: linear-gradient(to right, $color-surface, transparent);
+  }
+
+  &.is-scrollable::after {
+    right: 0;
+    background: linear-gradient(to left, $color-surface, transparent);
+  }
+
+  &.is-scrollable:not(.is-scrolled-start)::before,
+  &.is-scrollable:not(.is-scrolled-end)::after {
+    opacity: 1;
+  }
+}
+
+.fleet-table-scroll-hint {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  margin: 0;
+  padding: $spacing-2xs $spacing-md;
+  background: $color-surface-muted;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid $color-border;
 }
 
 .fleet-table {
@@ -201,6 +245,17 @@
   text-align: right;
 }
 
+/* Columnas `type: 'number'`: alinear a la derecha + cifras tabulares (CL-V1). */
+th.col-num,
+td.col-num {
+  text-align: right;
+}
+
+td.col-num .tabular-nums {
+  display: inline-block;
+  text-align: right;
+}
+
 .col-sort {
   display: inline-flex;
   align-items: center;
@@ -291,4 +346,66 @@ th[aria-sort='descending'] .col-sort-icon {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
   font-family: $font-family-mono;
+}
+
+/* —— Cards mobile (viewport < 640 px, columnas con `card`) —— */
+.fleet-table-wrap.is-cards {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.fleet-table-cards {
+  display: grid;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fleet-table-card {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $elevation-1;
+}
+
+.fleet-table-card-main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs $spacing-sm;
+  min-width: 0;
+}
+
+.fleet-table-card-title {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.fleet-table-card-title .cell-link {
+  font-weight: $font-weight-semibold;
+}
+
+.fleet-table-card-meta {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.fleet-table-card-meta-label {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.fleet-table-card-actions {
+  flex-shrink: 0;
+  margin-left: auto;
 }

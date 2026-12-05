@@ -37,14 +37,28 @@ Evitar grids de “cards iguales” para catálogos de vehículos/órdenes.
 ## 4. Acciones
 
 - Primaria: Verde Petrol (`$color-primary`) o Acento (`$color-accent`) según énfasis.
-- Destructiva: danger + confirmación (`fleet-confirm-dialog`).
+- Destructiva / warning / primary en confirmaciones: estándar vigente
+  (`design-system/components/DIALOGS.md`). Entry: `FleetDialogService`.
 - Secundarias: ghost / outline.
 
 ## 5. Formularios
 
+**Fuente de verdad enforce:** `.cursor/rules/formularios-fleet.mdc`  
+**API shared:** `src/app/shared/forms/` (`fleet-form-normalize`, `fleet-search-select`, `fleetPlate`)  
+**Referencia:** `features/vehicles` (UI Material + payload) y `features/customers` (payload).
+
 - Reactive Forms.
-- Labels arriba; errores bajo el campo.
-- `form-grid` 2 columnas en desktop → 1 en móvil.
+- Labels arriba (`.fleet-field-label`); errores bajo el campo.
+- Controles con **Angular Material** + tokens KONTI:
+  - Texto / número: `mat-form-field.fleet-field` + `matInput`
+  - Select: `mat-form-field.fleet-field` + `mat-select` (`panelClass="fleet-select-panel"`)
+  - Select con búsqueda: `fleet-search-select` (`mat-autocomplete`, tipar en el mismo campo)
+  - Placa: `matInput` + directiva `fleetPlate` (máscara `ABC-123`)
+- **Normalizar en el payload** — obligatorio en formularios nuevos:
+  1. `utils/<dominio>-form-payload.ts` con `build*FieldsPayload`
+  2. Helpers de `shared/forms/fleet-form-normalize.ts` (nunca `getRawValue()` crudo al repo)
+  3. Email minúsculas · teléfono dígitos · códigos/placa mayúsculas · catálogos canónicos · opcionales vacíos → `undefined`
+- `form-grid` / grilla de sección: 2 columnas en desktop → 1 en móvil.
 - Wizards: pasos numerados; no perder estado al navegar atrás dentro del wizard.
 
 ## 6. Estados
@@ -109,8 +123,9 @@ resultados          → skeleton | error | vacío | fleet-table
 
 - Preferir **página** (`/new`, `/:id/edit`) + `unsavedChangesGuard` (Clientes, Vehículos). No usar modal ni tarjeta embebida en el listado para el CRUD.
 - Tarjeta en la misma página solo si la spec del módulo lo exige (p. ej. alta corta de catálogo).
-- Campos: `.fleet-field-label` + input nativo (DX-9 B), no `mat-form-field` salvo filtros.
-- Mutación: `disabled` nativo + «Guardando…». Confirmaciones: `fleet-confirm-dialog` (Material).
+- Campos: `.fleet-field-label` + `mat-form-field.fleet-field` (Material); selects con búsqueda → `fleet-search-select`.
+- Payload: `build*FieldsPayload` + `fleet-form-normalize` (ver §5 y regla `formularios-fleet`).
+- Mutación: «Guardando…» + spinner mientras corre la petición. Éxito en formulario: `FleetDialogService.result` (feedback tipo SweetAlert, un CTA) y luego navegar — no toast + salto abrupto. Confirmaciones sí/no: `fleet-confirm-dialog`. Toast: listados / cambio de estado.
 
 ### Shell
 
@@ -125,5 +140,6 @@ Referencia viva: `features/customers`. No extraer un «super listado» hasta que
 - [ ] Tokens `$color-*` (sin hex sueltos nuevos)
 - [ ] Estados loading/empty/error contemplados
 - [ ] Permiso de ruta declarado
+- [ ] Formularios: Material + `build*FieldsPayload` normalizado (regla `formularios-fleet`)
 - [ ] No tocó Repository/contratos si era design-only
 - [ ] `ng build` OK

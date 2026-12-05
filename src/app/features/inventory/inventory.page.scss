@@ -1,44 +1,162 @@
-@use 'styles/spacing' as *;
+/**
+ * Inventario: pestañas, KPIs compactos y tabla a ancho completo.
+ */
 @use 'styles/colors' as *;
+@use 'styles/spacing' as *;
 @use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/focus' as *;
+@use 'styles/breakpoints' as bp;
 
-.create-card {
-  margin-bottom: $spacing-md;
+:host {
+  display: block;
 }
 
-/* H3 / H4 del manual §9 en Inter (D4, n.º 8). */
-.section-title {
-  margin: 0 0 $spacing-sm;
-  font-size: $font-size-lg;
+.inventory-tabs {
+  display: flex;
+  gap: $spacing-2xs;
+  margin: 0 0 $spacing-lg;
+  padding: $spacing-2xs;
+  width: fit-content;
+  max-width: 100%;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.inventory-tab {
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border: 0;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-secondary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text-primary;
+    background: $color-surface-muted;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &.is-active {
+    color: $color-text-primary;
+    background: $color-brand-soft;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.inventory-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 $spacing-md;
+  padding: 0;
+  list-style: none;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  @include bp.down(bp.$bp-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inventory-kpi {
+  min-width: 0;
+  border-right: 1px solid $color-border;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  @include bp.down(bp.$bp-tablet) {
+    border-right: 0;
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.inventory-kpi-btn {
+  display: grid;
+  gap: $spacing-2xs;
+  width: 100%;
+  margin: 0;
+  padding: $spacing-md $spacing-lg;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+
+  &:hover {
+    background: $color-surface-muted;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.inventory-kpi-label {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.inventory-kpi-value {
+  font-size: $font-size-xl;
   font-weight: $font-weight-semibold;
   line-height: $line-height-tight;
   color: $color-text-primary;
-}
 
-.inventory-layout {
-  align-items: start;
-}
-
-.entry-card {
-  margin-top: $spacing-md;
-
-  h3 {
-    margin: 0 0 $spacing-sm;
-    font-size: $font-size-md;
-    font-weight: $font-weight-semibold;
+  &.tone-warn {
+    color: $color-warning-text;
   }
 
-  select {
-    max-width: 14rem;
-  }
-
-  input[type='number'] {
-    max-width: 6rem;
+  &.tone-danger {
+    color: $color-danger-text;
   }
 }
 
-:host ::ng-deep .col-name .cell-text {
-  font-weight: $font-weight-semibold;
+.inventory-panel {
+  min-width: 0;
+}
+
+.inventory-table {
+  display: block;
+  width: 100%;
+}
+
+:host ::ng-deep .col-sku .cell-text,
+:host ::ng-deep .col-sku a {
   font-family: $font-family-mono;
   font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+:host ::ng-deep .col-price .cell-text {
+  font-variant-numeric: tabular-nums;
+  color: $color-text-secondary;
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .inventory-tabs {
+    width: 100%;
+  }
+
+  .inventory-tab {
+    flex: 1;
+    text-align: center;
+  }
 }

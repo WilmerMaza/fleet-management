@@ -61,9 +61,7 @@ $section-body-stacked-max-width: 40rem;
 
 .form-section-title {
   margin: 0 0 $spacing-2xs;
-  font-size: $font-size-md;
-  font-weight: $font-weight-semibold;
-  line-height: $line-height-tight;
+  @include fleet-section-title;
   color: $color-text-primary;
 }
 
@@ -110,6 +108,17 @@ $section-body-stacked-max-width: 40rem;
 
 .saving-spinner {
   --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+/* Campos Material a ancho de columna. */
+.form-field .fleet-field,
+.form-field fleet-search-select {
+  width: 100%;
+}
+
+.form-field .fleet-field {
+  /* Hint de placa sin empujar la grilla en exceso. */
+  margin-bottom: 0;
 }
 
 @include bp.down(bp.$bp-tablet) {

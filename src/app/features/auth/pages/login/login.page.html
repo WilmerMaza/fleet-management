@@ -1,56 +1,98 @@
 <!--
   Login KONTI — composición de página.
   Spec: design-system/screens/login/LOGIN_SPEC.md · Mockup: design-system/screens/login/mockup.png
-  Orden de capas: decorativas (z 0–2) → hero (z 3) → panel de acceso (z 4).
+
+  Capas (z):
+    0 foto full-bleed · 1 viñeta · 2 SVG (franjas bajo blanco → panel) ·
+    3 hero · 4 card · 5 idioma.
+
+  En el SVG: franjas primero, panel blanco encima (sella el límite sin hairline).
+  Card = rectángulo convencional encima de todo el decor.
 -->
 <div class="login-page">
-  <!-- Capas decorativas: foto del hero, viñeta oscura y banda diagonal teal (Región B) -->
   <div class="stage-media" aria-hidden="true"></div>
   <div class="stage-overlay" aria-hidden="true"></div>
-  <div class="stage-shapes" aria-hidden="true">
-    <img class="stage-shapes-img" src="/brand/login-shapes.svg" alt="" />
-  </div>
 
-  <!-- Región A · Hero: lockup on-dark, titular y beneficios -->
+  <!--
+    viewBox 1920×1080 (≈16:9). Superficie blanca: path cerrado a top/right/bottom.
+
+    Contorno izquierdo (ASCII aprobado — punta inferior hacia FUERA):
+                     ┌──────────────
+                    /
+                   |
+                   |
+                  /
+                 └────────────────
+
+    Reparto base ~70% foto / 30% blanco (tramo vertical en x=1344).
+    Pendiente canónica |m|=260/160=1.625 (~58.4°) — diagonales sin cambiar de ángulo:
+      Inferior P4(1184,1080) → P5(1344,820)  Δx=+160 Δy=-260
+      Superior P6(1344,260) → P1(1504,0)     Δx=+160 Δy=-260
+
+    P1(1504,0) P2(1920,0) P3(1920,1080) P4(1184,1080) P5(1344,820) P6(1344,260)
+    Franjas: grosor ≈50% del iteración anterior; misma |m|; +3px solape.
+  -->
+  <svg
+    class="stage-decor"
+    viewBox="0 0 1920 1080"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <polygon class="band-top" points="1266,0 1507,0 1322,300 1081,300" />
+    <polygon class="band-middle" points="1308,240 1443,240 1273,520 1138,520" />
+    <polygon class="band-bottom" points="1182,780 1372,780 1187,1080 997,1080" />
+
+    <polygon
+      class="auth-panel-shape"
+      points="1504,0 1920,0 1920,1080 1184,1080 1344,820 1344,260"
+    />
+  </svg>
+
   <app-login-hero />
 
-  <!-- Región C · Panel de autenticación -->
   <section class="panel">
-    <!-- Selector de idioma: fuera de la card, solo desktop -->
     <app-login-language-selector
       class="panel-lang"
       [language]="language"
       (opened)="showPending(pendingActions.language)"
     />
 
-    <!-- Card flotante de acceso -->
-    <div class="login-card">
-      <!-- Lockup on-light: solo desktop -->
+    <div class="login-card" [attr.data-step]="step()">
       <app-login-brand-lockup class="card-brand" variant="on-light" decorative />
 
-      <!-- Formulario: encabezado, campos, selector de negocio y CTA -->
-      <app-login-form
-        [loading]="loading()"
-        [error]="error()"
-        [notice]="notice()"
-        [businesses]="businesses()"
-        (submitted)="submit($event)"
-        (forgotPassword)="showPending(pendingActions.forgotPassword)"
-      />
+      @if (step() === 'credentials') {
+        <app-login-form
+          [loading]="loading()"
+          [error]="error()"
+          [notice]="notice()"
+          (submitted)="submit($event)"
+          (forgotPassword)="showPending(pendingActions.forgotPassword)"
+        />
 
-      <!-- Proveedores externos: divider + Google / Microsoft -->
-      <app-login-social-providers
-        [providers]="socialProviders"
-        (selected)="showPending($event.label)"
-      />
+        <app-login-social-providers
+          class="card-social"
+          [providers]="socialProviders"
+          (selected)="onSocialSelected($event)"
+        />
 
-      <!-- Pie: contacto comercial -->
-      <p class="footer-text">
-        ¿No tienes una cuenta?
-        <button type="button" class="text-link" (click)="showPending(pendingActions.contact)">
-          Contáctanos
-        </button>
-      </p>
+        <p class="footer-text">
+          ¿Nueva empresa?
+          <button type="button" class="text-link" (click)="showPending(pendingActions.contact)">
+            Contáctanos
+          </button>
+        </p>
+      } @else {
+        <app-login-business-dialog
+          [businesses]="businesses()"
+          [loading]="loading()"
+          (confirmed)="confirmBusiness($event)"
+          (cancelled)="useOtherAccount()"
+        />
+        @if (error()) {
+          <p class="step-error" role="alert">{{ error() }}</p>
+        }
+      }
     </div>
   </section>
 </div>

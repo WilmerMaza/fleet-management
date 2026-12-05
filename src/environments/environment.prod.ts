@@ -4,4 +4,5 @@ export const environment = {
   useHttpBackend: true,
   apiBaseUrl: '/api/v1',
   appName: 'KONTI',
+  googleClientId: '',
 };

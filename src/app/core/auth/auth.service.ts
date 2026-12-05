@@ -2,8 +2,9 @@
  * Sesión del usuario y negocio activo (un tenant por sesión).
  *
  * D4/D5: con HTTP el refresh vive en cookie HttpOnly; el access queda en
- * memoria. F5 / reload de `ng serve` → `restoreSession()` vía cookie + CSRF
- * en sessionStorage. Mocks siguen con refresh en memoria.
+ * memoria. F5 → `restoreSession()` (A3 `/auth/restore`) sin rotar refresh;
+ * CSRF se rehidrata desde JSON. Access expirado → `refreshSession()` rota.
+ * Mocks siguen con refresh en memoria.
  */
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -42,6 +43,7 @@ export class AuthService {
 
   private readonly sessionSignal = signal<AuthSession | null>(null);
   private refreshInFlight: Observable<AuthSession> | null = null;
+  private restoreInFlight: Observable<boolean> | null = null;
 
   readonly session = this.sessionSignal.asReadonly();
   readonly isAuthenticated = computed(() => !!this.sessionSignal());
@@ -128,18 +130,25 @@ export class AuthService {
   }
 
   /**
-   * Bootstrap tras F5: renueva access con cookie HttpOnly.
-   * No redirige si falla (invitado en login).
+   * Bootstrap tras F5: A3 restore (access + CSRF) sin rotar refresh.
+   * Deduplica llamadas concurrentes de arranque. No redirige si falla.
    */
   restoreSession(): Observable<boolean> {
     if (!environment.useHttpBackend) {
       return of(false);
     }
-    return this.authRepo.refresh().pipe(
-      tap((session) => this.setSession(session)),
-      map(() => true),
-      catchError(() => of(false)),
-    );
+    if (!this.restoreInFlight) {
+      this.restoreInFlight = this.authRepo.restore().pipe(
+        tap((session) => this.setSession(session)),
+        map(() => true),
+        catchError(() => of(false)),
+        finalize(() => {
+          this.restoreInFlight = null;
+        }),
+        shareReplay(1),
+      );
+    }
+    return this.restoreInFlight;
   }
 
   refreshSession(): Observable<AuthSession> {

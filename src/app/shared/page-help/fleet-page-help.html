@@ -1,0 +1,25 @@
+<button
+  mat-icon-button
+  type="button"
+  class="fleet-page-help-trigger"
+  [attr.aria-label]="label()"
+  [matMenuTriggerFor]="helpMenu"
+>
+  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">info</mat-icon>
+</button>
+
+<mat-menu #helpMenu="matMenu" xPosition="after" class="fleet-page-help-panel">
+  <div class="fleet-page-help-body" role="note" (click)="$event.stopPropagation()">
+    <p class="fleet-page-help-heading">{{ heading() }}</p>
+    @for (text of paragraphs(); track $index) {
+      <p class="fleet-page-help-text">{{ text }}</p>
+    }
+    @if (bullets().length) {
+      <ul class="fleet-page-help-list">
+        @for (item of bullets(); track $index) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    }
+  </div>
+</mat-menu>

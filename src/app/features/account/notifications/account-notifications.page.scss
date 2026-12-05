@@ -1,0 +1,19 @@
+@use 'styles/spacing' as *;
+@use 'styles/colors' as *;
+
+.prefs-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  max-width: 36rem;
+}
+
+.locked-note {
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+  margin: $spacing-xs 0 0;
+}
+
+.motion-actions {
+  margin-top: $spacing-md;
+}

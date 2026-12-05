@@ -1,0 +1,38 @@
+<fleet-page-header
+  title="Configuración de inventario"
+  description="Administra las categorías y marcas con las que clasificas tus productos."
+/>
+
+<nav class="settings-grid" aria-label="Opciones de configuración">
+  @if (canCategories()) {
+    <a class="settings-card" [routerLink]="categoriesPath">
+      <span class="settings-card-icon" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">category</mat-icon>
+      </span>
+      <span class="settings-card-body">
+        <span class="settings-card-title">Categorías</span>
+        <span class="settings-card-desc">
+          Categorías principales y subcategorías (máximo dos niveles).
+        </span>
+      </span>
+      <mat-icon class="settings-card-chevron" fontSet="material-symbols-outlined" aria-hidden="true"
+        >chevron_right</mat-icon
+      >
+    </a>
+  }
+
+  @if (canBrands()) {
+    <a class="settings-card" [routerLink]="brandsPath">
+      <span class="settings-card-icon" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">sell</mat-icon>
+      </span>
+      <span class="settings-card-body">
+        <span class="settings-card-title">Marcas</span>
+        <span class="settings-card-desc">Catálogo de marcas independientes de la categoría.</span>
+      </span>
+      <mat-icon class="settings-card-chevron" fontSet="material-symbols-outlined" aria-hidden="true"
+        >chevron_right</mat-icon
+      >
+    </a>
+  }
+</nav>

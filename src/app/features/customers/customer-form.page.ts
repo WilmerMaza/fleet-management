@@ -7,9 +7,8 @@
  * `CustomerActionsService.save`, el estado de guardado y la navegación.
  *
  * Flujo:
- * - Alta correcta → consulta del cliente creado (id devuelto por `create`).
- * - Edición correcta → consulta del cliente. Sin cambios reales no se llama a
- *   `update` ni hay toast (AU-F5): se vuelve a la consulta.
+ * - Alta/edición correcta → diálogo de resultado → ficha del cliente.
+ * - Sin cambios reales no se llama a `update` (AU-F5): se vuelve a la ficha.
  * - Error al guardar → se queda en el formulario con el mensaje en línea y
  *   los valores intactos. `saving` bloquea envíos duplicados.
  * - Cancelar → listado (alta) o consulta (edición).
@@ -37,7 +36,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize, map, shareReplay } from 'rxjs/operators';
+import { finalize, map, shareReplay, switchMap } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { UnsavedChangesAware } from '../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
@@ -56,6 +55,7 @@ import {
   CUSTOMER_NOT_FOUND_LABEL,
   CUSTOMER_NOT_FOUND_TITLE,
   CUSTOMER_SAVE_ERROR,
+  CUSTOMER_SAVE_RESULT,
 } from './constants/customer-form.constants';
 import { CustomerActionsService } from './services/customer-actions.service';
 import { customerDocumentLabel } from './utils/customer-format';
@@ -153,20 +153,23 @@ export class CustomerFormPage implements UnsavedChangesAware {
 
     this.serverError.set(null);
     this.saving.set(true);
+    const isCreate = !current;
     this.actions
-      .save(current, submit)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .save(current, submit, { notify: false })
+      .pipe(
+        switchMap((saved) => {
+          this.leaveAllowed = true;
+          this.saving.set(false);
+          return this.dialogs
+            .result(isCreate ? CUSTOMER_SAVE_RESULT.created : CUSTOMER_SAVE_RESULT.updated)
+            .pipe(map(() => saved));
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: (saved) => {
-          this.leaveAllowed = true;
           // `replaceUrl`: "Atrás" desde la consulta no vuelve a abrir el formulario ya enviado.
-          void this.router
-            .navigateByUrl(customerDetailPath(saved.id), { replaceUrl: true })
-            .then((navigated) => {
-              if (!navigated) {
-                this.saving.set(false);
-              }
-            });
+          void this.router.navigateByUrl(customerDetailPath(saved.id), { replaceUrl: true });
         },
         error: (err: unknown) => {
           this.saving.set(false);

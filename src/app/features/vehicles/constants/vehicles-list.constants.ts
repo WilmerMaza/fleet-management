@@ -15,7 +15,7 @@ import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-
 export const VEHICLE_PAGE_DESCRIPTION =
   'Registra vehículos y abre su hoja de vida. La placa es la búsqueda principal.';
 
-export const VEHICLE_LIST_SKELETON_ROWS = 10;
+export const VEHICLE_LIST_SKELETON_ROWS = 8;
 
 export const VEHICLE_LIST_LOAD_ERROR = 'No se pudieron cargar los vehículos.';
 
@@ -106,7 +106,7 @@ export function vehicleTableColumns(
       key: 'mileage',
       header: 'Km',
       type: 'number',
-      value: (v) => v.currentMileage.toLocaleString('es-CO'),
+      value: (v) => `${v.currentMileage.toLocaleString('es-CO')} km`,
       minWidth: '7rem',
     },
     {

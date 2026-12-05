@@ -3,8 +3,8 @@
  *
  * `group` separa la lista principal del grupo plegable de módulos próximos;
  * `section` agrupa la lista principal bajo encabezados (General, Operación,
- * Inventario, Mantenimiento, Configuración). `icon` es una ligadura de Material Symbols Outlined;
- * el tipo cerrado evita nombres mal escritos que se pintarían como texto.
+ * Inventario, Administración). El sidenav solo lista módulos globales; las
+ * secciones internas viven en el contenido de cada módulo.
  *
  * Relacionados: navigation.config.ts, layout/admin-shell.html.
  */
@@ -13,8 +13,7 @@ import { FleetPermission } from '../permissions/permissions';
 export type NavigationGroup = 'primary' | 'upcoming';
 
 /** Sección con encabezado dentro del grupo principal. */
-export type NavigationSectionId =
-  'general' | 'operation' | 'inventory' | 'maintenance' | 'settings';
+export type NavigationSectionId = 'general' | 'operation' | 'inventory' | 'settings' | 'platform';
 
 export interface NavigationSection {
   readonly id: NavigationSectionId;
@@ -37,7 +36,12 @@ export type NavigationIcon =
   | 'notifications'
   | 'bar_chart'
   | 'person'
-  | 'business';
+  | 'business'
+  | 'apartment'
+  | 'account_tree'
+  | 'settings'
+  | 'category'
+  | 'sell';
 
 export interface NavigationItem {
   readonly id: string;

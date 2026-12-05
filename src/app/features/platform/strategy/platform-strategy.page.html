@@ -1,0 +1,149 @@
+<fleet-page-header title="Estrategia y líneas de negocio" [description]="description">
+  <span fleetHeaderMeta class="strategy-updated">Actualizado {{ snapshot.updatedAt }}</span>
+</fleet-page-header>
+
+<section class="strategy-vision" aria-labelledby="strategy-vision-title">
+  <h2 id="strategy-vision-title" class="strategy-section-title">Visión</h2>
+  <p class="strategy-principle">{{ snapshot.principle }}</p>
+  <p class="strategy-tagline">{{ snapshot.tagline }}</p>
+  <p class="strategy-note">{{ snapshot.verticalNote }}</p>
+</section>
+
+<section class="strategy-summary" aria-labelledby="strategy-matrix-title">
+  <div class="strategy-summary-head">
+    <h2 id="strategy-matrix-title" class="strategy-section-title">Matriz de líneas</h2>
+    <p class="strategy-summary-meta">
+      {{ statusCounts.IN_DEVELOPMENT }} en desarrollo · {{ statusCounts.VISION }} en visión ·
+      {{ linesTotal }} en total
+    </p>
+  </div>
+
+  <div class="strategy-filters" role="group" aria-label="Filtrar por estado">
+    @for (option of filterOptions; track option.id) {
+      <button
+        type="button"
+        mat-stroked-button
+        [class.strategy-filter-active]="filter() === option.id"
+        (click)="setFilter(option.id)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  <fleet-table
+    [columns]="matrixColumns"
+    [data]="lines()"
+    [total]="lines().length"
+    [pageSize]="lines().length || 4"
+    [pageIndex]="0"
+    [showPaginator]="false"
+    [hidePageSize]="true"
+    [rowLabel]="lineRowLabel"
+    [clickableRows]="true"
+    (rowClick)="selectLine($event)"
+  />
+</section>
+
+@if (selectedLine(); as line) {
+  <section class="strategy-detail" [attr.aria-labelledby]="'line-' + line.id">
+    <header class="strategy-detail-head">
+      <div>
+        <p class="strategy-detail-kicker">Línea de negocio</p>
+        <h2 [id]="'line-' + line.id">{{ line.name }}</h2>
+      </div>
+      <div class="strategy-detail-badges">
+        <fleet-badge [label]="statusLabel[line.status]" [tone]="statusTone[line.status]" />
+        <fleet-badge [label]="'Prioridad ' + priorityLabel[line.priority]" tone="neutral" />
+      </div>
+    </header>
+
+    <dl class="strategy-fields">
+      <div>
+        <dt>Descripción</dt>
+        <dd>{{ line.description }}</dd>
+      </div>
+      <div>
+        <dt>Objetivo estratégico</dt>
+        <dd>{{ line.strategicGoal }}</dd>
+      </div>
+      <div>
+        <dt>Propuesta de valor</dt>
+        <dd>{{ line.valueProposition }}</dd>
+      </div>
+      <div>
+        <dt>Público objetivo</dt>
+        <dd>{{ line.targetAudience }}</dd>
+      </div>
+      <div>
+        <dt>Modelo comercial</dt>
+        <dd>{{ line.commercialModel }}</dd>
+      </div>
+      <div>
+        <dt>Dependencias</dt>
+        <dd>
+          <ul class="strategy-inline-list">
+            @for (dep of line.dependencies; track dep) {
+              <li>{{ dep }}</li>
+            }
+          </ul>
+        </dd>
+      </div>
+      <div class="strategy-fields-span">
+        <dt>Observaciones</dt>
+        <dd>{{ line.notes }}</dd>
+      </div>
+    </dl>
+
+    <h3 class="strategy-subhead">Capacidades principales</h3>
+    <div class="strategy-capabilities">
+      @for (group of line.capabilityGroups; track group.area) {
+        <div class="strategy-capability">
+          <h4>{{ group.area }}</h4>
+          <ul>
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<section class="strategy-block" aria-labelledby="strategy-offer-title">
+  <h2 id="strategy-offer-title" class="strategy-section-title">Oferta comercial prevista</h2>
+  <p class="strategy-block-lead">
+    Servicios contratables por empresa. La contratación no duplica inventarios ni sistemas
+    paralelos.
+  </p>
+  <ul class="strategy-offer-list">
+    @for (item of offer; track item.id) {
+      <li>
+        <strong>{{ item.name }}</strong>
+        <span>{{ item.role }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="strategy-block" aria-labelledby="strategy-principles-title">
+  <h2 id="strategy-principles-title" class="strategy-section-title">Principios arquitectónicos</h2>
+  <ol class="strategy-principles">
+    @for (principle of principles; track principle.order) {
+      <li>{{ principle.text }}</li>
+    }
+  </ol>
+</section>
+
+<section class="strategy-block strategy-governance" aria-labelledby="strategy-gov-title">
+  <h2 id="strategy-gov-title" class="strategy-section-title">Gobernanza</h2>
+  <p class="strategy-block-lead">
+    Contemplado aquí no autoriza desarrollo. Cada iniciativa debe pasar por:
+  </p>
+  <ol class="strategy-gates">
+    @for (gate of gates; track gate) {
+      <li>{{ gate }}</li>
+    }
+  </ol>
+</section>

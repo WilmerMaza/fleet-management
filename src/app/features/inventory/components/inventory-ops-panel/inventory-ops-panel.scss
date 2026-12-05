@@ -1,0 +1,103 @@
+/**
+ * Operaciones de inventario: fila compacta de intenciones + menús con microcopy.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/focus' as *;
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+  margin: 0 0 $spacing-md;
+}
+
+.inventory-ops {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.inventory-ops-head {
+  min-width: 0;
+}
+
+.inventory-ops-title {
+  margin: 0;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.inventory-ops-prompt {
+  margin: $spacing-2xs 0 0;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.inventory-ops-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inventory-ops-group {
+  min-width: 0;
+}
+
+.inventory-ops-trigger {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: $spacing-sm;
+  width: 100%;
+  height: auto !important;
+  min-height: 3.25rem;
+  padding: $spacing-sm $spacing-md !important;
+  text-align: left;
+  white-space: normal !important;
+  line-height: $line-height-tight;
+
+  mat-icon:not(.inventory-ops-chevron) {
+    flex: 0 0 auto;
+    margin-top: 0.1rem;
+    color: $color-primary;
+  }
+}
+
+.inventory-ops-trigger-text {
+  display: grid;
+  gap: 0.15rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.inventory-ops-trigger-title {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.inventory-ops-trigger-desc {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+  color: $color-text-secondary;
+}
+
+.inventory-ops-chevron {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  margin-left: auto;
+  color: $color-text-secondary;
+  font-size: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}

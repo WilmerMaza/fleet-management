@@ -16,11 +16,19 @@
  */
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/guards/auth.guard';
+import { operationalTenantGuard } from './core/guards/operational-tenant.guard';
 import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 import { breadcrumbData, navCrumb } from './core/navigation/breadcrumbs';
 import { loadModulePlaceholder } from './core/navigation/placeholder-loader';
+import { APP_ROUTES } from './core/navigation/routes';
 import { permissionGuard } from './core/permissions/permission.guard';
 import { FleetPermission } from './core/permissions/permissions';
+
+/** Paso intermedio enlazable hacia el hub de configuración de inventario. */
+const inventorySettingsCrumb = {
+  label: 'Configuración',
+  route: APP_ROUTES.inventorySettings,
+} as const;
 import { customerListContextGuard } from './features/customers/guards/customer-list-context.guard';
 import { fleetListContextGuard } from './features/fleets/guards/fleet-list-context.guard';
 import { orderListContextGuard } from './features/service-orders/guards/order-list-context.guard';
@@ -33,8 +41,30 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/pages/login/login.page').then((m) => m.LoginPage),
   },
   {
-    path: 'app',
+    path: 'auth/register',
+    canActivate: [guestGuard],
+    title: 'Registrar empresa · KONTI',
+    loadComponent: () =>
+      import('./features/auth/pages/register/register.page').then((m) => m.RegisterPage),
+  },
+  {
+    path: 'app/onboarding/pending',
     canActivate: [authGuard],
+    title: 'Empresa en revisión · KONTI',
+    loadComponent: () =>
+      import('./features/auth/pages/onboarding-pending/onboarding-pending.page').then(
+        (m) => m.OnboardingPendingPage,
+      ),
+  },
+  {
+    path: 'auth/invitation/:token',
+    title: 'Invitación · KONTI',
+    loadComponent: () =>
+      import('./features/auth/pages/invitation/invitation.page').then((m) => m.InvitationPage),
+  },
+  {
+    path: 'app',
+    canActivate: [authGuard, operationalTenantGuard],
     // Lazy: el shell (sidenav, menú de usuario, tooltips) no viaja en el bundle de Login.
     loadComponent: () => import('./core/layout/admin-shell').then((m) => m.AdminShell),
     children: [
@@ -47,6 +77,65 @@ export const routes: Routes = [
           import('./features/admin/dashboard/dashboard.page').then((m) => m.DashboardPage),
       },
       {
+        path: 'admin/businesses',
+        title: 'Empresas · Plataforma KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.NavPlatformBusinesses],
+          ...breadcrumbData({ label: 'Empresas' }),
+        },
+        loadComponent: () =>
+          import('./features/platform/businesses/platform-businesses.page').then(
+            (m) => m.PlatformBusinessesPage,
+          ),
+      },
+      {
+        path: 'admin/businesses/new',
+        title: 'Nueva empresa · Plataforma KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.PlatformBusinessesWrite],
+          ...breadcrumbData(
+            { label: 'Empresas', navId: 'platform-businesses' },
+            { label: 'Nueva' },
+          ),
+        },
+        loadComponent: () =>
+          import('./features/platform/businesses/platform-business-create.page').then(
+            (m) => m.PlatformBusinessCreatePage,
+          ),
+      },
+      {
+        path: 'admin/businesses/:id',
+        title: 'Empresa · Plataforma KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.NavPlatformBusinesses],
+          ...breadcrumbData(
+            { label: 'Empresas', navId: 'platform-businesses' },
+            { label: 'Detalle' },
+          ),
+        },
+        loadComponent: () =>
+          import('./features/platform/businesses/platform-business-detail.page').then(
+            (m) => m.PlatformBusinessDetailPage,
+          ),
+      },
+      {
+        path: 'admin/strategy',
+        title: 'Estrategia · Plataforma KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.NavPlatformStrategy],
+          ...breadcrumbData({ label: 'Estrategia' }),
+        },
+        loadComponent: () =>
+          import('./features/platform/strategy/platform-strategy.page').then(
+            (m) => m.PlatformStrategyPage,
+          ),
+      },
+      {
         path: 'plan',
         canActivate: [permissionGuard],
         data: {
@@ -54,6 +143,32 @@ export const routes: Routes = [
           ...breadcrumbData({ label: 'Plan del producto' }),
         },
         loadComponent: () => import('./features/plan/plan.page').then((m) => m.PlanPage),
+      },
+      {
+        path: 'cuenta/perfil',
+        title: 'Mi perfil · KONTI',
+        canActivate: [authGuard],
+        data: { ...breadcrumbData({ label: 'Mi perfil' }) },
+        loadComponent: () =>
+          import('./features/account/profile/profile.page').then((m) => m.AccountProfilePage),
+      },
+      {
+        path: 'cuenta/seguridad',
+        title: 'Seguridad y acceso · KONTI',
+        canActivate: [authGuard],
+        data: { ...breadcrumbData({ label: 'Seguridad y acceso' }) },
+        loadComponent: () =>
+          import('./features/account/security/security.page').then((m) => m.AccountSecurityPage),
+      },
+      {
+        path: 'cuenta/notificaciones',
+        title: 'Notificaciones · KONTI',
+        canActivate: [authGuard],
+        data: { ...breadcrumbData({ label: 'Notificaciones' }) },
+        loadComponent: () =>
+          import('./features/account/notifications/account-notifications.page').then(
+            (m) => m.AccountNotificationsPage,
+          ),
       },
       {
         path: 'users',
@@ -303,6 +418,7 @@ export const routes: Routes = [
       {
         path: 'orders/:id',
         canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
         data: {
           permissions: [FleetPermission.NavOrders],
           ...breadcrumbData(navCrumb('orders'), { label: 'Orden' }),
@@ -339,7 +455,43 @@ export const routes: Routes = [
           import('./features/sales/sale-detail.page').then((m) => m.SaleDetailPage),
       },
       {
+        path: 'suppliers',
+        title: 'Proveedores · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.NavSuppliers],
+          ...breadcrumbData(navCrumb('suppliers')),
+        },
+        loadComponent: () =>
+          import('./features/suppliers/suppliers.page').then((m) => m.SuppliersPage),
+      },
+      {
+        path: 'suppliers/new',
+        title: 'Nuevo proveedor · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.SuppliersWrite],
+          ...breadcrumbData(navCrumb('suppliers'), { label: 'Nuevo proveedor' }),
+        },
+        loadComponent: () =>
+          import('./features/suppliers/supplier-form.page').then((m) => m.SupplierFormPage),
+      },
+      {
+        path: 'suppliers/:id/edit',
+        title: 'Editar proveedor · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.SuppliersWrite],
+          ...breadcrumbData(navCrumb('suppliers'), { label: 'Editar proveedor' }),
+        },
+        loadComponent: () =>
+          import('./features/suppliers/supplier-form.page').then((m) => m.SupplierFormPage),
+      },
+      {
         path: 'inventory',
+        title: 'Inventario · KONTI',
         canActivate: [permissionGuard],
         data: {
           permissions: [FleetPermission.NavInventory],
@@ -347,6 +499,136 @@ export const routes: Routes = [
         },
         loadComponent: () =>
           import('./features/inventory/inventory.page').then((m) => m.InventoryPage),
+      },
+      {
+        path: 'inventory/settings',
+        title: 'Configuración de inventario · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [
+            FleetPermission.InventoryCategoriesRead,
+            FleetPermission.InventoryBrandsRead,
+          ],
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Configuración' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/inventory-settings.page').then(
+            (m) => m.InventorySettingsPage,
+          ),
+      },
+      {
+        path: 'inventory/settings/categories',
+        title: 'Categorías · Inventario · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.InventoryCategoriesRead],
+          ...breadcrumbData(navCrumb('inventory'), inventorySettingsCrumb, {
+            label: 'Categorías',
+          }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/product-categories.page').then(
+            (m) => m.ProductCategoriesPage,
+          ),
+      },
+      {
+        path: 'inventory/settings/brands',
+        title: 'Marcas · Inventario · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.InventoryBrandsRead],
+          ...breadcrumbData(navCrumb('inventory'), inventorySettingsCrumb, {
+            label: 'Marcas',
+          }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/product-brands.page').then((m) => m.ProductBrandsPage),
+      },
+      {
+        path: 'inventory/new',
+        title: 'Nuevo producto · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.InventoryWrite],
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Nuevo producto' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/product-form.page').then((m) => m.ProductFormPage),
+      },
+      {
+        path: 'inventory/entry',
+        title: 'Registrar entrada · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.InventoryWrite],
+          stockOp: 'entry',
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Entrada' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/stock-operation.page').then((m) => m.StockOperationPage),
+      },
+      {
+        path: 'inventory/exit',
+        title: 'Registrar salida · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.InventoryWrite],
+          stockOp: 'exit',
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Salida' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/stock-operation.page').then((m) => m.StockOperationPage),
+      },
+      {
+        path: 'inventory/adjust',
+        title: 'Ajustar existencias · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.InventoryAdjust],
+          stockOp: 'adjust',
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Ajuste' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/stock-operation.page').then((m) => m.StockOperationPage),
+      },
+      {
+        path: 'inventory/purchase-receipt',
+        title: 'Recepción de compra · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.InventoryWrite],
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Recepción de compra' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/purchase-receipt.page').then((m) => m.PurchaseReceiptPage),
+      },
+      {
+        path: 'inventory/:id/edit',
+        title: 'Editar producto · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.InventoryWrite],
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Editar producto' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/product-form.page').then((m) => m.ProductFormPage),
+      },
+      {
+        path: 'inventory/:id',
+        title: 'Producto · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.NavInventory],
+          ...breadcrumbData(navCrumb('inventory'), { label: 'Producto' }),
+        },
+        loadComponent: () =>
+          import('./features/inventory/product-detail.page').then((m) => m.ProductDetailPage),
       },
       {
         path: 'maintenance',

@@ -1,18 +1,31 @@
-<h2 mat-dialog-title>{{ data.title }}</h2>
-<mat-dialog-content>
-  <p>{{ data.message }}</p>
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-stroked-button type="button" [mat-dialog-close]="false">
-    {{ data.cancelLabel || 'Cancelar' }}
-  </button>
-  <button
-    mat-flat-button
-    type="button"
-    class="fleet-confirm-primary"
-    [class.is-danger]="data.danger"
-    [mat-dialog-close]="true"
-  >
-    {{ data.confirmLabel || 'Confirmar' }}
-  </button>
-</mat-dialog-actions>
+<div class="fleet-confirm" [attr.data-tone]="tone()">
+  <header class="fleet-confirm-copy" [class.has-icon]="!!toneIcon()">
+    @if (toneIcon(); as icon) {
+      <div class="fleet-confirm-icon" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">{{ icon }}</mat-icon>
+      </div>
+    }
+    <div class="fleet-confirm-text">
+      <h2 mat-dialog-title class="fleet-confirm-title">{{ data.title }}</h2>
+      <mat-dialog-content class="fleet-confirm-body">
+        <p>{{ data.message }}</p>
+      </mat-dialog-content>
+    </div>
+  </header>
+
+  <mat-dialog-actions class="fleet-confirm-actions" align="end">
+    <button mat-stroked-button type="button" [mat-dialog-close]="false">
+      {{ data.cancelLabel || 'Cancelar' }}
+    </button>
+    <button
+      mat-flat-button
+      type="button"
+      class="fleet-confirm-primary"
+      [class.is-warning]="tone() === 'warning'"
+      [class.is-danger]="tone() === 'danger'"
+      [mat-dialog-close]="true"
+    >
+      {{ data.confirmLabel || 'Confirmar' }}
+    </button>
+  </mat-dialog-actions>
+</div>

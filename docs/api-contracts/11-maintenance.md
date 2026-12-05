@@ -3,9 +3,13 @@
 ## Endpoints
 
 - `GET /businesses/{businessId}/maintenance-schedules?vehicleId=&status=`
-- `POST /businesses/{businessId}/maintenance-schedules`
-- `PATCH /businesses/{businessId}/maintenance-schedules/{id}`
+- `POST /businesses/{businessId}/maintenance-schedules` _(pendiente UI; upsert real ocurre al completar orden)_
+- `PATCH /businesses/{businessId}/maintenance-schedules/{id}` _(pendiente)_
 - `POST /businesses/{businessId}/maintenance-schedules/evaluate`
+
+## Origen
+
+La programación **no** se crea al abrir la orden. El wizard guarda `nextMaintenance*` / `maintenanceRule` (opt-in). Al `POST …/complete`, Nest hace upsert por `(vehicleId, serviceTypeCode)` si hay próximo km o fecha.
 
 ## Reglas de evaluación
 

@@ -94,10 +94,8 @@ $section-body-stacked-max-width: 40rem;
 }
 
 .form-section-title {
+  @include fleet-section-title;
   margin: 0 0 $spacing-2xs;
-  font-size: $font-size-md;
-  font-weight: $font-weight-semibold;
-  line-height: $line-height-tight;
   color: $color-text-primary;
 }
 
@@ -140,10 +138,10 @@ $section-body-stacked-max-width: 40rem;
   grid-column: 1 / -1;
 }
 
-.field-error {
-  margin: 0;
-  font-size: $font-size-sm;
-  color: $color-field-error-text;
+/* Campos Material a ancho de columna (mismo patrón que Vehículos). */
+.form-field .fleet-field {
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .field-hint {
@@ -257,8 +255,14 @@ $section-body-stacked-max-width: 40rem;
   background: $color-surface;
 }
 
-.form-actions .mdc-button[disabled] {
+.form-actions .mdc-button[disabled],
+.form-actions .form-submit.is-saving {
   cursor: progress;
+}
+
+/* Ancho estable al pasar a «Guardando…» + spinner (el label Material es block). */
+.form-actions .form-submit {
+  min-width: 9rem;
 }
 
 .saving-spinner {

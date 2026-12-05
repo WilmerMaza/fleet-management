@@ -8,7 +8,15 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { toApiError } from '../../core/http/api-error';
-import { InventoryMovement, ListQuery, Paginated, Product } from '../models';
+import {
+  AdjustStockPayload,
+  CreatePurchaseReceiptPayload,
+  InventoryMovement,
+  ListQuery,
+  Paginated,
+  Product,
+  PurchaseReceipt,
+} from '../models';
 import { InventoryRepository } from '../repositories/inventory.repository';
 
 interface ProductDto {
@@ -19,6 +27,12 @@ interface ProductDto {
   description?: string | null;
   unit: string;
   categoryId?: string | null;
+  brandId?: string | null;
+  rootCategoryId?: string | null;
+  subcategoryId?: string | null;
+  rootCategoryName?: string | null;
+  category?: { id: string; name: string; parentId?: string | null; isActive?: boolean } | null;
+  brand?: { id: string; name: string; isActive?: boolean } | null;
   stock: string;
   minStock: string;
   salePrice: string | null;
@@ -44,6 +58,26 @@ interface MovementDto {
   createdBy?: string;
 }
 
+interface PurchaseReceiptDto {
+  id: string;
+  businessId: string;
+  supplierId?: string | null;
+  supplierName: string;
+  documentRef?: string | null;
+  receivedAt: string;
+  notes?: string | null;
+  operationKey?: string | null;
+  createdBy: string;
+  createdAt: string;
+  lines: {
+    id: string;
+    productId: string;
+    quantity: string;
+    unit: string;
+    movementId?: string | null;
+  }[];
+}
+
 interface PageDto<T> {
   data: T[];
   meta: { page: number; pageSize: number; total: number };
@@ -67,6 +101,12 @@ export class InventoryHttpRepository extends InventoryRepository {
     }
     if (query.status) {
       params = params.set('status', query.status);
+    }
+    if (query.categoryId) {
+      params = params.set('categoryId', query.categoryId);
+    }
+    if (query.brandId) {
+      params = params.set('brandId', query.brandId);
     }
     return this.http
       .get<PageDto<ProductDto>>(`${this.base}/businesses/${businessId}/products`, { params })
@@ -96,8 +136,10 @@ export class InventoryHttpRepository extends InventoryRepository {
       .post<ProductDto>(`${this.base}/businesses/${businessId}/products`, {
         sku: payload.sku,
         name: payload.name,
-        description: payload.category ?? payload.reference,
+        description: payload.description ?? null,
         unit: payload.unit,
+        categoryId: payload.categoryId ?? undefined,
+        brandId: payload.brandId ?? undefined,
         initialStock: decimal3(payload.stock),
         minStock: decimal3(payload.minStock),
         salePrice: payload.price == null ? null : decimal2(payload.price),
@@ -109,15 +151,33 @@ export class InventoryHttpRepository extends InventoryRepository {
   }
 
   updateProduct(businessId: string, id: string, payload: Partial<Product>): Observable<Product> {
+    const body: Record<string, unknown> = {};
+    if (payload.sku !== undefined) {
+      body['sku'] = payload.sku;
+    }
+    if (payload.name !== undefined) {
+      body['name'] = payload.name;
+    }
+    if (payload.description !== undefined) {
+      body['description'] = payload.description ?? null;
+    }
+    if (payload.unit !== undefined) {
+      body['unit'] = payload.unit;
+    }
+    if (payload.minStock !== undefined) {
+      body['minStock'] = decimal3(payload.minStock);
+    }
+    if ('price' in payload) {
+      body['salePrice'] = payload.price == null ? null : decimal2(payload.price);
+    }
+    if ('categoryId' in payload) {
+      body['categoryId'] = payload.categoryId ?? null;
+    }
+    if ('brandId' in payload) {
+      body['brandId'] = payload.brandId ?? null;
+    }
     return this.http
-      .patch<ProductDto>(`${this.base}/businesses/${businessId}/products/${id}`, {
-        sku: payload.sku,
-        name: payload.name,
-        description: payload.category,
-        unit: payload.unit,
-        minStock: payload.minStock == null ? undefined : decimal3(payload.minStock),
-        salePrice: payload.price == null ? undefined : decimal2(payload.price),
-      })
+      .patch<ProductDto>(`${this.base}/businesses/${businessId}/products/${id}`, body)
       .pipe(
         map(toProduct),
         catchError((error) => throwError(() => toApiError(error))),
@@ -149,9 +209,71 @@ export class InventoryHttpRepository extends InventoryRepository {
         type: payload.type,
         quantity: decimal3(payload.quantity),
         reason: payload.reason,
+        operationKey: payload.operationKey,
       })
       .pipe(
         map(toMovement),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  registerExit(
+    businessId: string,
+    payload: {
+      productId: string;
+      quantity: number;
+      reason: string;
+      operationKey?: string;
+      operatedAt?: string;
+    },
+  ): Observable<InventoryMovement> {
+    return this.http
+      .post<MovementDto>(`${this.base}/businesses/${businessId}/inventory-exits`, {
+        productId: payload.productId,
+        quantity: decimal3(payload.quantity),
+        reason: payload.reason,
+        operationKey: payload.operationKey,
+        operatedAt: payload.operatedAt,
+      })
+      .pipe(
+        map(toMovement),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  adjustStock(businessId: string, payload: AdjustStockPayload): Observable<InventoryMovement> {
+    return this.http
+      .post<MovementDto>(`${this.base}/businesses/${businessId}/inventory-adjustments`, {
+        productId: payload.productId,
+        targetStock: decimal3(payload.targetStock),
+        reason: payload.reason,
+        operationKey: payload.operationKey,
+      })
+      .pipe(
+        map(toMovement),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  createPurchaseReceipt(
+    businessId: string,
+    payload: CreatePurchaseReceiptPayload,
+  ): Observable<PurchaseReceipt> {
+    return this.http
+      .post<PurchaseReceiptDto>(`${this.base}/businesses/${businessId}/purchase-receipts`, {
+        supplierId: payload.supplierId,
+        documentRef: payload.documentRef,
+        receivedAt: payload.receivedAt,
+        notes: payload.notes,
+        operationKey: payload.operationKey,
+        lines: payload.lines.map((line) => ({
+          productId: line.productId,
+          quantity: decimal3(line.quantity),
+          unit: line.unit,
+        })),
+      })
+      .pipe(
+        map(toPurchaseReceipt),
         catchError((error) => throwError(() => toApiError(error))),
       );
   }
@@ -163,8 +285,28 @@ function toProduct(dto: ProductDto): Product {
     businessId: dto.businessId,
     sku: dto.sku,
     name: dto.name,
-    category: dto.description ?? undefined,
+    description: dto.description ?? undefined,
     unit: dto.unit,
+    categoryId: dto.categoryId ?? null,
+    brandId: dto.brandId ?? null,
+    rootCategoryId: dto.rootCategoryId ?? null,
+    subcategoryId: dto.subcategoryId ?? null,
+    rootCategoryName: dto.rootCategoryName ?? null,
+    category: dto.category
+      ? {
+          id: dto.category.id,
+          name: dto.category.name,
+          parentId: dto.category.parentId ?? null,
+          isActive: dto.category.isActive,
+        }
+      : null,
+    brand: dto.brand
+      ? {
+          id: dto.brand.id,
+          name: dto.brand.name,
+          isActive: dto.brand.isActive,
+        }
+      : null,
     stock: Number(dto.stock),
     minStock: Number(dto.minStock),
     price: dto.salePrice == null ? undefined : Number(dto.salePrice),
@@ -189,6 +331,27 @@ function toMovement(dto: MovementDto): InventoryMovement {
     operationKey: dto.operationKey ?? undefined,
     createdAt: dto.createdAt,
     createdBy: dto.createdBy,
+  };
+}
+
+function toPurchaseReceipt(dto: PurchaseReceiptDto): PurchaseReceipt {
+  return {
+    id: dto.id,
+    businessId: dto.businessId,
+    supplierName: dto.supplierName,
+    documentRef: dto.documentRef ?? undefined,
+    receivedAt: dto.receivedAt,
+    notes: dto.notes ?? undefined,
+    operationKey: dto.operationKey ?? undefined,
+    createdBy: dto.createdBy,
+    createdAt: dto.createdAt,
+    lines: dto.lines.map((line) => ({
+      id: line.id,
+      productId: line.productId,
+      quantity: Number(line.quantity),
+      unit: line.unit,
+      movementId: line.movementId ?? undefined,
+    })),
   };
 }
 

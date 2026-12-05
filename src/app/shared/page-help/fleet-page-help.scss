@@ -1,0 +1,16 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fleet-page-help-trigger {
+  --mat-icon-button-state-layer-size: 2.5rem;
+  --mat-icon-button-icon-color: #{$color-text-secondary};
+
+  &:hover {
+    --mat-icon-button-icon-color: #{$color-primary};
+  }
+}

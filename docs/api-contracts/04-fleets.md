@@ -14,17 +14,18 @@
 El frontend ya envía estos parámetros en `FleetRepository.list`. El mock los aplica sobre el conjunto completo. **El backend HTTP aún no existe** (`useMocks: true`); al añadir `HttpFleetRepository` hay que respetar el mismo contrato. No simular paginación en el cliente si el API devolviera el array entero.
 
 ```http
-GET /businesses/{businessId}/fleets?search=&status=&page=1&pageSize=25&sortBy=name&sortDir=asc
+GET /businesses/{businessId}/fleets?search=&customerId=&status=&page=1&pageSize=25&sortBy=name&sortDir=asc
 ```
 
-| Param      | Default | Notas                                                                        |
-| ---------- | ------- | ---------------------------------------------------------------------------- |
-| `search`   | —       | Nombre de flota, descripción y nombre del cliente (razón / nombre comercial) |
-| `status`   | —       | `ACTIVE` \| `INACTIVE`                                                       |
-| `page`     | `1`     | Base 1                                                                       |
-| `pageSize` | `25`    | Permitidos en UI: 10, 25, 50, 100                                            |
-| `sortBy`   | `name`  | `name` \| `customerName` \| `vehicleCount` \| `status`                       |
-| `sortDir`  | `asc`   | `asc` \| `desc`                                                              |
+| Param        | Default | Notas                                                                        |
+| ------------ | ------- | ---------------------------------------------------------------------------- |
+| `search`     | —       | Nombre de flota, descripción y nombre del cliente (razón / nombre comercial) |
+| `customerId` | —       | UUID del cliente empresa dueño de la flota                                   |
+| `status`     | —       | `ACTIVE` \| `INACTIVE`                                                       |
+| `page`       | `1`     | Base 1                                                                       |
+| `pageSize`   | `25`    | Permitidos en UI: 10, 25, 50, 100                                            |
+| `sortBy`     | `name`  | `name` \| `customerName` \| `vehicleCount` \| `status`                       |
+| `sortDir`    | `asc`   | `asc` \| `desc`                                                              |
 
 Respuesta: `{ items, total, page, pageSize }`. Cada ítem incluye `customerName` y `vehicleCount` **calculados en servidor** (no hace falta un GET de vehículos por fila). Búsqueda y orden se aplican **antes** de recortar la página.
 
@@ -51,7 +52,7 @@ Respuesta: `{ items, total, page, pageSize }`. Cada ítem incluye `customerName`
 }
 ```
 
-`onTrack + upcoming + overdue === vehicleCount`. Un selector de asignación con miles de unidades del cliente queda como mejora (búsqueda paginada); el mock lista por `customerId` con `pageSize` 100 y excluye `fleetId` de la flota actual.
+`onTrack + upcoming + overdue === vehicleCount`. Un selector de asignación con miles de unidades del cliente queda como mejora (búsqueda paginada); la UI lista por `customerId` con `pageSize` 100 y **solo** vehículos sin flota (`fleetId` nulo). El API puede seguir cerrando una asignación previa si se fuerza, pero el picker no ofrece unidades de otra flota.
 
 ## Qué cubre cada capa
 

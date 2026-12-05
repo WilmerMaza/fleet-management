@@ -1,5 +1,5 @@
 /**
- * Acceso con proveedores externos del Login (divider + Google / Microsoft).
+ * Acceso con proveedores externos del Login (divider + Google).
  *
  * Los logos son SVG oficiales servidos desde `public/icons/social/` y se
  * pintan con `<img>` porque son multicolor y el nombre ya es texto visible.

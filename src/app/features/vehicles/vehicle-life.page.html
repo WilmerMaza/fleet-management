@@ -38,7 +38,7 @@
               }
             </a>
           } @else if (kpi.target === 'maintenance') {
-            <a class="life-kpi-link" href="#life-maintenance">
+            <a class="life-kpi-link" href="#life-maintenance" (click)="revealMaintenancePanel()">
               <span class="life-kpi-label">{{ kpi.label }}</span>
               <span class="life-kpi-value tabular-nums">{{ kpi.value }}</span>
               @if (kpi.hint) {
@@ -239,92 +239,134 @@
       </ol>
     </section>
 
-    <aside class="life-aside">
-      <section class="card life-panel" id="life-maintenance" aria-labelledby="life-maint-title">
-        <header class="life-panel-header">
-          <h2 id="life-maint-title">Mantenimientos programados</h2>
-          @if (canNavMaintenance()) {
-            <a class="life-aside-link" [routerLink]="maintenancePath">Ver plan</a>
-          }
-        </header>
-        @if (nextSchedule(); as next) {
-          <div class="life-next">
-            <p class="life-next-label">Próximo</p>
-            <p class="life-next-title">{{ next.serviceTypeCode }}</p>
-            <p class="life-next-due tabular-nums">
-              @if (next.nextDueMileage !== null) {
-                {{ next.nextDueMileage | number }} km
+    <aside class="life-aside card life-aside-card">
+      <mat-accordion multi displayMode="flat" class="life-accordion">
+        @if (identityFields().length) {
+          <mat-expansion-panel
+            class="life-expansion"
+            [expanded]="identityPanelOpen()"
+            (expandedChange)="identityPanelOpen.set($event)"
+          >
+            <mat-expansion-panel-header collapsedHeight="2.5rem" expandedHeight="2.5rem">
+              <mat-panel-title id="life-id-title">Identificación</mat-panel-title>
+            </mat-expansion-panel-header>
+            <dl class="life-identity">
+              @for (field of identityFields(); track field.id) {
+                <div class="life-identity-row" [class.is-primary]="field.primary">
+                  <span class="life-identity-icon" aria-hidden="true">
+                    <mat-icon fontSet="material-symbols-outlined">{{ field.icon }}</mat-icon>
+                  </span>
+                  <div class="life-identity-copy">
+                    <dt>{{ field.label }}</dt>
+                    <dd [class.tabular-nums]="field.mono" [class.is-mono]="field.mono">
+                      @if (field.swatch) {
+                        <span
+                          class="life-identity-swatch"
+                          [style.--swatch]="field.swatch"
+                          aria-hidden="true"
+                        ></span>
+                      }
+                      @if (field.href) {
+                        <a class="life-identity-link" [routerLink]="field.href">{{
+                          field.value
+                        }}</a>
+                      } @else {
+                        {{ field.value }}
+                      }
+                    </dd>
+                  </div>
+                </div>
               }
-              @if (next.nextDueMileage !== null && next.nextDueDate) {
-                <span aria-hidden="true"> · </span>
-              }
-              @if (next.nextDueDate) {
-                <time [attr.datetime]="next.nextDueDate">{{
-                  next.nextDueDate | date: dateFormat
-                }}</time>
-              }
-            </p>
-            <fleet-badge [label]="statusLabel[next.status]" [tone]="statusTone(next.status)" />
-            @if (next.lastServiceMileage !== null || next.lastServiceDate) {
-              <p class="life-muted">
-                Último:
-                @if (next.lastServiceMileage !== null) {
-                  {{ next.lastServiceMileage | number }} km
+            </dl>
+          </mat-expansion-panel>
+        }
+
+        <mat-expansion-panel
+          id="life-maintenance"
+          class="life-expansion"
+          [expanded]="maintenancePanelOpen()"
+          (expandedChange)="maintenancePanelOpen.set($event)"
+        >
+          <mat-expansion-panel-header collapsedHeight="2.5rem" expandedHeight="2.5rem">
+            <mat-panel-title id="life-maint-title">Mantenimiento</mat-panel-title>
+            @if (nextSchedule(); as next) {
+              <mat-panel-description>
+                <span class="life-aside-meta tabular-nums">{{
+                  next.nextDueMileage !== null
+                    ? (next.nextDueMileage | number) + ' km'
+                    : next.nextDueDate
+                      ? (next.nextDueDate | date: dateFormat)
+                      : statusLabel[next.status]
+                }}</span>
+              </mat-panel-description>
+            }
+          </mat-expansion-panel-header>
+          @if (nextSchedule(); as next) {
+            <div class="life-next">
+              <p class="life-next-label">Próximo</p>
+              <p class="life-next-title">{{ serviceTypeLabel(next.serviceTypeCode) }}</p>
+              <p class="life-next-due tabular-nums">
+                @if (next.nextDueMileage !== null) {
+                  {{ next.nextDueMileage | number }} km
                 }
-                @if (next.lastServiceDate) {
-                  · {{ next.lastServiceDate | date: dateFormat }}
+                @if (next.nextDueMileage !== null && next.nextDueDate) {
+                  <span aria-hidden="true"> · </span>
+                }
+                @if (next.nextDueDate) {
+                  <time [attr.datetime]="next.nextDueDate">{{
+                    next.nextDueDate | date: dateFormat
+                  }}</time>
                 }
               </p>
-            }
-            <p class="life-muted">Regla: {{ ruleLabel[next.ruleType] || next.ruleType }}</p>
-          </div>
-        }
-        @if (schedules().length > (nextSchedule() ? 1 : 0)) {
-          <ul class="life-schedule-list">
-            @for (s of schedules(); track s.id) {
-              @if (s.id !== nextSchedule()?.id) {
-                <li>
-                  <div>
-                    <strong>{{ s.serviceTypeCode }}</strong>
-                    <p class="life-muted tabular-nums">
-                      {{ s.nextDueMileage !== null ? (s.nextDueMileage | number) + ' km' : '—' }}
-                      ·
-                      {{ s.nextDueDate ? (s.nextDueDate | date: dateFormat) : '—' }}
-                    </p>
-                  </div>
-                  <fleet-badge [label]="statusLabel[s.status]" [tone]="statusTone(s.status)" />
-                </li>
+              <fleet-badge [label]="statusLabel[next.status]" [tone]="statusTone(next.status)" />
+              @if (next.lastServiceMileage !== null || next.lastServiceDate) {
+                <p class="life-muted">
+                  Último:
+                  @if (next.lastServiceMileage !== null) {
+                    {{ next.lastServiceMileage | number }} km
+                  }
+                  @if (next.lastServiceDate) {
+                    · {{ next.lastServiceDate | date: dateFormat }}
+                  }
+                </p>
               }
-            }
-          </ul>
-        } @else if (!nextSchedule()) {
-          <p class="life-muted">{{ emptyCopy.maintenance }}</p>
-        }
-      </section>
-
-      <section class="card life-panel" aria-labelledby="life-docs-title">
-        <header class="life-panel-header">
-          <h2 id="life-docs-title">Documentos</h2>
-          @if (canNavDocuments()) {
-            <a class="life-aside-link" [routerLink]="documentsPath">Ir a documentos</a>
+              <p class="life-muted">Regla: {{ ruleLabel[next.ruleType] || next.ruleType }}</p>
+            </div>
           }
-        </header>
-        <p class="life-muted">{{ emptyCopy.documents }}</p>
-      </section>
+          @if (schedules().length > (nextSchedule() ? 1 : 0)) {
+            <ul class="life-schedule-list">
+              @for (s of schedules(); track s.id) {
+                @if (s.id !== nextSchedule()?.id) {
+                  <li>
+                    <div>
+                      <strong>{{ serviceTypeLabel(s.serviceTypeCode) }}</strong>
+                      <p class="life-muted tabular-nums">
+                        {{ s.nextDueMileage !== null ? (s.nextDueMileage | number) + ' km' : '—' }}
+                        ·
+                        {{ s.nextDueDate ? (s.nextDueDate | date: dateFormat) : '—' }}
+                      </p>
+                    </div>
+                    <fleet-badge [label]="statusLabel[s.status]" [tone]="statusTone(s.status)" />
+                  </li>
+                }
+              }
+            </ul>
+          } @else if (!nextSchedule()) {
+            <p class="life-muted life-aside-empty">{{ emptyCopy.maintenance }}</p>
+          }
+        </mat-expansion-panel>
 
-      @if (identityFields().length) {
-        <section class="card life-panel" aria-labelledby="life-id-title">
-          <h2 id="life-id-title">Identificación</h2>
-          <dl class="life-identity">
-            @for (field of identityFields(); track field.label) {
-              <div>
-                <dt>{{ field.label }}</dt>
-                <dd>{{ field.value }}</dd>
-              </div>
-            }
-          </dl>
-        </section>
-      }
+        <mat-expansion-panel
+          class="life-expansion"
+          [expanded]="documentsPanelOpen()"
+          (expandedChange)="documentsPanelOpen.set($event)"
+        >
+          <mat-expansion-panel-header collapsedHeight="2.5rem" expandedHeight="2.5rem">
+            <mat-panel-title id="life-docs-title">Documentos</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p class="life-muted life-aside-empty">{{ emptyCopy.documents }}</p>
+        </mat-expansion-panel>
+      </mat-accordion>
     </aside>
   </div>
 }

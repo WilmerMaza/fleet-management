@@ -73,9 +73,13 @@ export function maintenanceStatusTone(status: MaintenanceScheduleStatus): FleetB
 export function inventoryMovementTone(type: InventoryMovementType): FleetBadgeTone {
   switch (type) {
     case 'ENTRY':
+    case 'RETURN':
       return 'ok';
     case 'EXIT':
-      return 'warn';
+      return 'danger';
+    case 'ADJUSTMENT':
+      return 'info';
+    case 'TRANSFER':
     default:
       return 'muted';
   }

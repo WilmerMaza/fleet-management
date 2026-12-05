@@ -1,0 +1,82 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+
+.invite-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  background: $color-canvas;
+}
+
+.invite-brand {
+  text-align: center;
+
+  .brand {
+    margin: 0;
+    font-family: $font-family-sans;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    margin: $spacing-xs 0 0;
+    font-size: $font-size-xl;
+    color: $color-text-primary;
+  }
+}
+
+.invite-actions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  width: 100%;
+}
+
+.invite-card {
+  width: min(28rem, 100%);
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    gap: $spacing-sm;
+  }
+
+  dt {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-text-primary;
+  }
+}
+
+.hint {
+  font-size: $font-size-sm;
+}
+
+.warn {
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+}

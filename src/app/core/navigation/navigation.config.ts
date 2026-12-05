@@ -2,18 +2,16 @@
  * Árbol único de navegación del sidenav.
  *
  * Se filtra por PermissionService; no duplicar menús por rol. La lista
- * principal se agrupa en secciones con encabezado (`NAVIGATION_SECTIONS`):
- * General, Operación, Inventario, Mantenimiento y Configuración. Una sección
- * sin ítems permitidos no se pinta. Los módulos que hoy son placeholder
- * (Documentos, Notificaciones, Reportes y los dos portales) van al grupo
- * plegable "Próximamente" para no mostrar controles inoperantes en la lista
- * principal. "Plan del producto" no aparece en el menú, pero su ruta sigue
- * existiendo. "Configuración" agrupa módulos reales (Usuarios, Roles y permisos); no hay
- * página de configuración hasta su primera funcionalidad (SETTINGS_SPEC.md).
+ * principal se agrupa en secciones (`NAVIGATION_SECTIONS`): General, Operación,
+ * Inventario y Administración. El sidenav solo lista módulos globales; las
+ * secciones internas (p. ej. Productos / Movimientos / Configuración de
+ * inventario) viven en el contenido de cada módulo, no aquí.
+ *
+ * Una sección sin ítems permitidos no se pinta. Los módulos placeholder van al
+ * grupo plegable "Próximamente". "Plan del producto" no aparece en el menú.
  *
  * El orden también decide la ruta de aterrizaje (`permissionGuard`,
- * `guestGuard`): la fija `permissions/permission.guard.spec.ts`. Todos los
- * roles internos tienen Inicio, que sigue primero.
+ * `guestGuard`). Todos los roles internos tienen Inicio, que sigue primero.
  */
 import { FleetPermission } from '../permissions/permissions';
 import { APP_ROUTES } from './routes';
@@ -23,8 +21,7 @@ export const NAVIGATION_SECTIONS: readonly NavigationSection[] = [
   { id: 'general', label: 'General' },
   { id: 'operation', label: 'Operación' },
   { id: 'inventory', label: 'Inventario' },
-  { id: 'maintenance', label: 'Mantenimiento' },
-  { id: 'settings', label: 'Configuración' },
+  { id: 'settings', label: 'Administración' },
 ];
 
 export const NAVIGATION_CONFIG: readonly NavigationItem[] = [
@@ -92,6 +89,15 @@ export const NAVIGATION_CONFIG: readonly NavigationItem[] = [
     permissions: [FleetPermission.NavServiceCatalog],
   },
   {
+    id: 'maintenance',
+    label: 'Mantenimiento',
+    route: APP_ROUTES.maintenance,
+    group: 'primary',
+    section: 'operation',
+    icon: 'engineering',
+    permissions: [FleetPermission.NavMaintenance],
+  },
+  {
     id: 'inventory',
     label: 'Inventario',
     route: APP_ROUTES.inventory,
@@ -101,13 +107,13 @@ export const NAVIGATION_CONFIG: readonly NavigationItem[] = [
     permissions: [FleetPermission.NavInventory],
   },
   {
-    id: 'maintenance',
-    label: 'Mantenimiento',
-    route: APP_ROUTES.maintenance,
+    id: 'suppliers',
+    label: 'Proveedores',
+    route: APP_ROUTES.suppliers,
     group: 'primary',
-    section: 'maintenance',
-    icon: 'engineering',
-    permissions: [FleetPermission.NavMaintenance],
+    section: 'inventory',
+    icon: 'local_shipping',
+    permissions: [FleetPermission.NavSuppliers],
   },
   {
     id: 'users',

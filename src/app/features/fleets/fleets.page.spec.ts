@@ -10,7 +10,10 @@ import { AuthService } from '../../core/auth/auth.service';
 import { fleetDetailPath, fleetEditPath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { Fleet, Paginated } from '../../data-access/models';
-import { FLEET_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
+import {
+  CUSTOMER_REPOSITORY,
+  FLEET_REPOSITORY,
+} from '../../data-access/tokens/repositories.tokens';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
 import {
   FLEET_LIST_DEFAULT_PAGE_SIZE,
@@ -57,6 +60,9 @@ function paginate(all: Fleet[], query: FleetListQuery): Paginated<Fleet> {
         (item.customerName ?? '').toLowerCase().includes(needle),
     );
   }
+  if (query.customerId) {
+    items = items.filter((item) => item.customerId === query.customerId);
+  }
   if (query.status) {
     items = items.filter((item) => item.status === query.status);
   }
@@ -102,6 +108,12 @@ describe('FleetsPage', () => {
       providers: [
         provideRouter([]),
         { provide: FLEET_REPOSITORY, useValue: { list } },
+        {
+          provide: CUSTOMER_REPOSITORY,
+          useValue: {
+            list: () => of({ items: [], total: 0, page: 1, pageSize: 100 }),
+          },
+        },
         { provide: AuthService, useValue: { businessId: () => BUSINESS_ID } },
         { provide: PermissionService, useValue: { can: () => canWrite } },
         {
@@ -214,6 +226,25 @@ describe('FleetsPage', () => {
     expect(rows().length).toBe(15);
   });
 
+  it('filtro de cliente vuelve a la página 1', async () => {
+    const all = [
+      ...buildFleets(30).map((item) => ({ ...item, customerId: 'co-1' })),
+      fleet(99, { customerId: 'co-2', name: 'Flota Cliente B', customerName: 'Cliente B' }),
+    ];
+    await setup((_b, q) => of(paginate(all, q)));
+    host.querySelector<HTMLButtonElement>('.mat-mdc-paginator-navigation-next')!.click();
+    fixture.detectChanges();
+
+    const matSelect = fixture.debugElement
+      .queryAll(By.directive(MatSelect))
+      .map((debug) => debug.componentInstance as MatSelect)[0];
+    matSelect.selectionChange.emit(new MatSelectChange(matSelect, 'co-2'));
+    fixture.detectChanges();
+
+    expect(list.mock.calls.at(-1)?.[1]).toEqual({ page: 1, pageSize: 25, customerId: 'co-2' });
+    expect(rows().length).toBe(1);
+  });
+
   it('filtro de estado con paginación vuelve a la página 1', async () => {
     const all = buildFleets(80);
     await setup((_b, q) => of(paginate(all, q)));
@@ -222,7 +253,7 @@ describe('FleetsPage', () => {
 
     const matSelect = fixture.debugElement
       .queryAll(By.directive(MatSelect))
-      .map((debug) => debug.componentInstance as MatSelect)[0];
+      .map((debug) => debug.componentInstance as MatSelect)[1];
     matSelect.selectionChange.emit(new MatSelectChange(matSelect, 'INACTIVE'));
     fixture.detectChanges();
 

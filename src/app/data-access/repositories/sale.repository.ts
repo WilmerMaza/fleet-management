@@ -17,6 +17,9 @@ import {
 
 export interface SaleActor {
   actorUserId: string;
+  /** Roles de la sesión (autorización / auditoría en API). */
+  roleCodes?: readonly string[];
+  actorName?: string;
 }
 
 export interface SaleListQuery {

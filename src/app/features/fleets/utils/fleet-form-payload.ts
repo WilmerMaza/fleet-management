@@ -7,6 +7,11 @@
  * Relacionados: components/fleet-form, fleet-form.page.ts.
  */
 import { Fleet } from '../../../data-access/models';
+import {
+  collapseWhitespace,
+  normalizeOptionalText,
+  normalizeRequiredText,
+} from '../../../shared/forms/fleet-form-normalize';
 
 export interface FleetFormValue {
   customerId: string;
@@ -40,8 +45,8 @@ export function hasFleetFormChanges(initial: FleetFormValue, current: FleetFormV
 
 export function buildFleetFieldsPayload(value: FleetFormValue): FleetFieldsPayload {
   return {
-    customerId: value.customerId,
-    name: value.name.trim(),
-    description: value.description.trim() || undefined,
+    customerId: collapseWhitespace(value.customerId),
+    name: normalizeRequiredText(value.name),
+    description: normalizeOptionalText(value.description),
   };
 }

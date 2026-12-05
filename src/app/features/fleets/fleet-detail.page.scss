@@ -60,9 +60,8 @@
 }
 
 .detail-section-title {
+  @include fleet-section-title;
   margin: 0;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-semibold;
   color: $color-text-primary;
 }
 

@@ -62,7 +62,10 @@ describe('UsersPage', () => {
         provideRouter([]),
         {
           provide: AUTH_REPOSITORY,
-          useValue: { listUsers: () => of(Array.from({ length: count }, (_, i) => user(i + 1))) },
+          useValue: {
+            listUsers: () => of(Array.from({ length: count }, (_, i) => user(i + 1))),
+            listInvitations: () => of([]),
+          },
         },
         { provide: ROLE_REPOSITORY, useValue: { list: () => of(roles) } },
         {
@@ -86,7 +89,7 @@ describe('UsersPage', () => {
     await setup(1);
     expect(host.querySelector('.filter-summary')?.textContent?.trim()).toBe('1 usuario');
     expect(host.textContent).toContain('Administrador, Operador');
-    expect(host.querySelector('fleet-page-header a')?.textContent).toContain('Nuevo usuario');
+    expect(host.querySelector('fleet-page-header a')?.textContent).toContain('Invitar miembro');
     expect(host.querySelector('a.cell-link')).not.toBeNull();
   });
 

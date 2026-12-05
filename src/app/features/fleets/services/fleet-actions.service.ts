@@ -59,7 +59,7 @@ export class FleetActionsService {
               title: '¿Inactivar flota?',
               message: `${fleet.name} quedará inactiva. Podrás activarla de nuevo cuando quieras.`,
               confirmLabel: 'Inactivar',
-              danger: false,
+              tone: 'warning',
             })
             .pipe(map((ok) => ok === true))
         : of(true);
@@ -102,7 +102,7 @@ export class FleetActionsService {
         title: '¿Quitar vehículo de la flota?',
         message: `${plate} dejará de pertenecer a ${fleet.name}. Podrás asignarlo de nuevo después.`,
         confirmLabel: 'Quitar',
-        danger: false,
+        tone: 'warning',
       })
       .pipe(
         switchMap((ok) => {

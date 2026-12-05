@@ -1,0 +1,204 @@
+<fleet-page-header
+  title="Nueva empresa"
+  description="Crea el tenant y envía una invitación de administrador por correo."
+>
+  <button mat-stroked-button type="button" (click)="cancel()">Cancelar</button>
+</fleet-page-header>
+
+@if (created(); as result) {
+  <section class="card invite-result" aria-label="Empresa creada" role="status">
+    <h2>{{ result.name }}</h2>
+    @if (result.invitation.emailSent) {
+      <p class="invite-result-message">
+        Empresa creada. Enviamos la invitación de administrador a
+        <strong>{{ result.invitation.email }}</strong
+        >.
+      </p>
+    } @else {
+      <p class="invite-result-message warn" role="alert">
+        Empresa creada, pero no pudimos enviar el correo de invitación. Revisa la configuración de
+        correo y reenvía desde el detalle de la empresa.
+      </p>
+    }
+    <p class="hint">
+      El invitado debe iniciar sesión con el correo indicado, no con la cuenta de
+      superadministrador.
+    </p>
+    <div class="invite-actions">
+      <button mat-flat-button type="button" (click)="goToDetail()">Ver empresa</button>
+      <button mat-stroked-button type="button" (click)="cancel()">Volver al listado</button>
+    </div>
+  </section>
+} @else {
+  <form class="create-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-intro">
+      <p class="form-note" aria-hidden="true">
+        Los campos marcados con <span class="required-mark">*</span> son obligatorios.
+      </p>
+
+      @if (serverError(); as message) {
+        <p class="form-error" role="alert">{{ message }}</p>
+      }
+    </div>
+
+    <section class="form-section" aria-labelledby="biz-section-company">
+      <header class="form-section-header">
+        <h2 class="form-section-title" id="biz-section-company">Empresa</h2>
+        <p class="form-section-description">
+          Datos comerciales del tenant. Solo el nombre es obligatorio.
+        </p>
+      </header>
+
+      <div class="form-fields">
+        <div class="form-field">
+          <label class="fleet-field-label" for="biz-name">
+            Nombre comercial
+            <span class="required-mark" aria-hidden="true"> *</span>
+          </label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="biz-name"
+              type="text"
+              formControlName="name"
+              autocomplete="organization"
+              maxlength="180"
+              aria-required="true"
+              [attr.aria-invalid]="showError('name') ? 'true' : null"
+              [attr.aria-describedby]="showError('name') ? 'biz-name-error' : null"
+            />
+          </mat-form-field>
+          @if (showError('name')) {
+            <p class="field-error" id="biz-name-error">{{ errorText('name') }}</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label class="fleet-field-label" for="biz-legalName">Razón social</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="biz-legalName"
+              type="text"
+              formControlName="legalName"
+              maxlength="180"
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <label class="fleet-field-label" for="biz-taxId">NIT</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input matInput id="biz-taxId" type="text" formControlName="taxId" maxlength="32" />
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <label class="fleet-field-label" for="biz-phone">Teléfono</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="biz-phone"
+              type="tel"
+              formControlName="phone"
+              maxlength="40"
+              autocomplete="tel"
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <label class="fleet-field-label" for="biz-email">Correo de la empresa</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="biz-email"
+              type="email"
+              formControlName="email"
+              maxlength="255"
+              autocomplete="email"
+              [attr.aria-invalid]="showError('email') ? 'true' : null"
+              [attr.aria-describedby]="showError('email') ? 'biz-email-error' : null"
+            />
+          </mat-form-field>
+          @if (showError('email')) {
+            <p class="field-error" id="biz-email-error">{{ errorText('email') }}</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label class="fleet-field-label" for="biz-address">Dirección</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="biz-address"
+              type="text"
+              formControlName="address"
+              maxlength="255"
+              autocomplete="street-address"
+            />
+          </mat-form-field>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="biz-section-admin">
+      <header class="form-section-header">
+        <h2 class="form-section-title" id="biz-section-admin">Administrador</h2>
+        <p class="form-section-description">
+          Recibirá la invitación para activar el acceso al taller.
+        </p>
+      </header>
+
+      <div class="form-fields">
+        <div class="form-field form-field-admin">
+          <label class="fleet-field-label" for="biz-adminEmail">
+            Correo del administrador
+            <span class="required-mark" aria-hidden="true"> *</span>
+          </label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="biz-adminEmail"
+              type="email"
+              formControlName="adminEmail"
+              maxlength="255"
+              autocomplete="email"
+              aria-required="true"
+              [attr.aria-invalid]="showError('adminEmail') ? 'true' : null"
+              [attr.aria-describedby]="
+                showError('adminEmail')
+                  ? 'biz-adminEmail-error biz-adminEmail-hint'
+                  : 'biz-adminEmail-hint'
+              "
+            />
+          </mat-form-field>
+          @if (showError('adminEmail')) {
+            <p class="field-error" id="biz-adminEmail-error">{{ errorText('adminEmail') }}</p>
+          }
+          <p class="hint" id="biz-adminEmail-hint">
+            Le enviaremos la invitación de administrador por correo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-flat-button
+        type="submit"
+        class="fleet-press"
+        [class.is-saving]="saving()"
+        [disabled]="saving()"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+          <span>Creando…</span>
+        } @else {
+          Crear e invitar
+        }
+      </button>
+    </div>
+  </form>
+}

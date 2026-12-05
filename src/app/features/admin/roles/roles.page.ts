@@ -8,6 +8,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../../core/auth/auth.service';
 import { APP_ROUTES, roleEditPath } from '../../../core/navigation/routes';
 import { PermissionService } from '../../../core/permissions/permission.service';
@@ -35,6 +36,7 @@ import { FleetToastService } from '../../../shared/toast/fleet-toast.service';
     RouterLink,
     MatButtonModule,
     MatIconModule,
+    MatProgressBarModule,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
@@ -59,8 +61,10 @@ export class RolesPage implements OnInit {
 
   readonly roles = signal<Role[]>([]);
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly loadError = signal<string | null>(null);
   readonly filterValues = signal<FleetFilterValues>({ search: '', kind: '' });
+  readonly reloading = computed(() => this.loading() && this.loaded());
 
   readonly filtersActive = computed(() => hasActiveFilters(this.filterValues()));
   readonly filteredRoles = computed(() => {
@@ -180,6 +184,7 @@ export class RolesPage implements OnInit {
     this.repo.list(this.auth.businessId()).subscribe({
       next: (roles) => {
         this.roles.set(roles);
+        this.loaded.set(true);
         this.loading.set(false);
       },
       error: (err: Error) => {
@@ -196,7 +201,7 @@ export class RolesPage implements OnInit {
         message:
           'Se quitará el rol. Los usuarios que aún lo tengan no se pueden dejar huérfanos: el sistema bloqueará el borrado.',
         confirmLabel: 'Eliminar',
-        danger: true,
+        tone: 'danger',
       })
       .subscribe((ok) => {
         if (ok !== true) {

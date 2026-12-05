@@ -3,9 +3,9 @@
  * formulario.
  *
  * `save` crea (con estado ACTIVE) o actualiza solo los campos del formulario
- * (el tipo y el estado no se envían en la edición, DC-9/DC-12) y avisa con
- * toast al terminar. Los errores se propagan para que el formulario los
- * muestre en línea sin perder lo escrito.
+ * (el tipo y el estado no se envían en la edición, DC-9/DC-12). Por defecto
+ * avisa con toast; el formulario usa `{ notify: false }` y `dialogs.result`.
+ * Los errores se propagan para el mensaje en línea sin perder lo escrito.
  *
  * `changeStatus` inactiva (con confirmación, DC-10) o activa (sin ella,
  * DC-11) mediante `update(..., { status })`: no hay borrado físico (n.º 18).
@@ -35,14 +35,26 @@ export class CustomerActionsService {
   private readonly auth = inject(AuthService);
   private readonly toast = inject(FleetToastService);
 
-  /** Alta si `existing` es `null`; edición en otro caso. Emite el cliente guardado. */
-  save(existing: Customer | null, submit: CustomerFormSubmit): Observable<Customer> {
+  /**
+   * Alta si `existing` es `null`; edición en otro caso. Emite el cliente guardado.
+   * @param options.notify `false` cuando la página muestra diálogo de resultado.
+   */
+  save(
+    existing: Customer | null,
+    submit: CustomerFormSubmit,
+    options: { notify?: boolean } = {},
+  ): Observable<Customer> {
+    const notify = options.notify !== false;
     const businessId = this.auth.businessId();
     const request$ = existing
       ? this.repo.update(businessId, existing.id, submit.fields)
       : this.repo.create(businessId, { ...submit.fields, type: submit.type, status: 'ACTIVE' });
     return request$.pipe(
-      tap(() => this.toast.success(existing ? CUSTOMER_TOASTS.updated : CUSTOMER_TOASTS.created)),
+      tap(() => {
+        if (notify) {
+          this.toast.success(existing ? CUSTOMER_TOASTS.updated : CUSTOMER_TOASTS.created);
+        }
+      }),
     );
   }
 
@@ -55,7 +67,7 @@ export class CustomerActionsService {
               title: '¿Inactivar cliente?',
               message: `${customerDisplayName(customer)} quedará inactivo. Podrás activarlo de nuevo cuando quieras.`,
               confirmLabel: 'Inactivar',
-              danger: false,
+              tone: 'warning',
             })
             .pipe(map((ok) => ok === true))
         : of(true);

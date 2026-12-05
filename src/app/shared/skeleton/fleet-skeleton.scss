@@ -2,60 +2,56 @@
 @use 'styles/radius' as *;
 @use 'styles/spacing' as *;
 
+// Sin “card” bordeada: el skeleton no debe competir con la tabla real.
 .fleet-skeleton {
   display: grid;
-  gap: $spacing-sm;
-  padding: $spacing-md;
-  background: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $radius-lg;
+  gap: $spacing-xs;
+  padding: $spacing-xs 0;
 }
 
 .sk-row {
   display: grid;
   grid-template-columns: 2fr 1.5fr 1fr;
   gap: $spacing-sm;
+  align-items: center;
+  min-height: 2.5rem;
 }
 
 .sk-line,
 .sk-block {
-  height: 0.85rem;
+  height: 0.7rem;
   border-radius: $radius-sm;
-  /* Neutro: el verde de marca queda para la acción principal (manual §7). */
-  background: linear-gradient(
-    90deg,
-    $color-surface-muted 25%,
-    $color-border 50%,
-    $color-surface-muted 75%
-  );
-  background-size: 200% 100%;
-  animation: fleet-shimmer 1.2s ease-in-out infinite;
+  background: $color-surface-muted;
+  // Pulso suave (Motion bajo); no shimmer horizontal infinito.
+  animation: fleet-skeleton-pulse 1.5s ease-in-out infinite;
 }
 
 .sk-title {
-  height: 1.4rem;
-  width: 40%;
+  height: 1.1rem;
+  width: 36%;
 }
 
 .sk-mid {
-  width: 80%;
+  width: 75%;
 }
 
 .sk-short {
-  width: 55%;
+  width: 48%;
 }
 
 .sk-block {
-  height: 6rem;
-  margin-top: $spacing-sm;
+  height: 2.75rem;
+  margin-top: $spacing-xs;
+  width: 100%;
 }
 
-@keyframes fleet-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
+@keyframes fleet-skeleton-pulse {
+  0%,
   100% {
-    background-position: -200% 0;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -63,6 +59,5 @@
   .sk-line,
   .sk-block {
     animation: none;
-    background: $color-surface-muted;
   }
 }

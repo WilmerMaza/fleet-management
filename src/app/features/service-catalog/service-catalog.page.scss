@@ -1,14 +1,166 @@
 @use 'styles/spacing' as *;
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+@use 'styles/breakpoints' as bp;
 
-.create-card {
+.create-panel {
+  position: relative;
   margin-bottom: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border: 1px solid $color-border-strong;
+  border-left: 3px solid $color-primary;
+  border-radius: $radius-md;
+  background: $color-surface;
+  box-shadow: $elevation-1;
 }
 
-:host ::ng-deep .col-name .cell-text {
+.create-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $color-border;
+}
+
+.create-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.create-panel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-primary;
+
+  mat-icon {
+    font-size: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.create-panel-title {
+  margin: 0;
+  font-family: $font-family-sans;
+  font-size: $font-size-md;
   font-weight: $font-weight-semibold;
-  font-family: $font-family-mono;
-  font-size: $font-size-sm;
   color: $color-text-primary;
+  line-height: $line-height-tight;
+}
+
+.create-panel-hint {
+  margin: $spacing-2xs 0 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.create-panel-close {
+  margin: -0.25rem -0.35rem 0 0;
+  color: $color-text-secondary;
+}
+
+.create-form {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.create-fields {
+  display: grid;
+  gap: $spacing-sm $spacing-md;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.form-field .fleet-field {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.required-mark {
+  color: $color-danger;
+}
+
+.form-alert {
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+  border: 1px solid $color-danger;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+
+  p {
+    margin: 0;
+    font-size: $font-size-sm;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding-top: $spacing-xs;
+  border-top: 1px solid $color-border;
+}
+
+.form-actions .mat-mdc-unelevated-button.is-saving,
+.form-actions .mat-mdc-outlined-button[aria-disabled='true'],
+.create-panel-close[aria-disabled='true'] {
+  cursor: progress;
+  pointer-events: none;
+}
+
+.saving-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+.list-results {
+  min-width: 0;
+}
+
+:host ::ng-deep {
+  .col-code .cell-text {
+    font-weight: $font-weight-semibold;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fleet-table td {
+    vertical-align: middle;
+  }
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .create-panel {
+    padding: $spacing-md;
+  }
+
+  .create-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

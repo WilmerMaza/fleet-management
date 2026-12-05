@@ -13,6 +13,19 @@ export class BusinessSelectionRequiredError extends Error {
   }
 }
 
+/**
+ * Google reconoce el correo pero la cuenta KONTI ya existe con contraseña.
+ * El login guarda el ID token y pide la contraseña para vincular (D3).
+ */
+export class AccountExistsError extends Error {
+  readonly code = 'ACCOUNT_EXISTS' as const;
+
+  constructor() {
+    super('Esta cuenta ya tiene contraseña. Introdúcela abajo para vincular Google y entrar.');
+    this.name = 'AccountExistsError';
+  }
+}
+
 export function isBusinessSelectionRequired(
   error: unknown,
 ): error is BusinessSelectionRequiredError {
@@ -27,4 +40,15 @@ export function isBusinessSelectionRequired(
     (candidate.code === 'SELECT_BUSINESS' || candidate.name === 'BusinessSelectionRequiredError') &&
     Array.isArray(candidate.businesses)
   );
+}
+
+export function isAccountExistsError(error: unknown): error is AccountExistsError {
+  if (error instanceof AccountExistsError) {
+    return true;
+  }
+  if (typeof error !== 'object' || error === null) {
+    return false;
+  }
+  const candidate = error as { code?: string; name?: string };
+  return candidate.code === 'ACCOUNT_EXISTS' || candidate.name === 'AccountExistsError';
 }

@@ -15,6 +15,7 @@ import { FleetPermission } from '../permissions/permissions';
 import { BREADCRUMB_DATA_KEY, BreadcrumbDef } from './breadcrumbs';
 import { BreadcrumbService } from './breadcrumb.service';
 import { NAVIGATION_CONFIG } from './navigation.config';
+import { PLATFORM_NAVIGATION_CONFIG } from './platform-navigation.config';
 
 @Component({ template: '' })
 class EmptyRoute {}
@@ -123,8 +124,11 @@ describe('BreadcrumbService', () => {
     expect(service.items()[1]).toEqual({ label: 'Clientes', url: null });
   });
 
-  it('cada paso de las rutas reales apunta a un ítem existente de NAVIGATION_CONFIG', () => {
-    const navIds = new Set(NAVIGATION_CONFIG.map((item) => item.id));
+  it('cada paso con navId apunta a un ítem de navegación (operativa o plataforma)', () => {
+    const navIds = new Set([
+      ...NAVIGATION_CONFIG.map((item) => item.id),
+      ...PLATFORM_NAVIGATION_CONFIG.map((item) => item.id),
+    ]);
     const declared = (shellRoute.children ?? []).flatMap(
       (child) => (child.data?.[BREADCRUMB_DATA_KEY] as readonly BreadcrumbDef[] | undefined) ?? [],
     );
@@ -135,5 +139,37 @@ describe('BreadcrumbService', () => {
         expect(navIds.has(def.navId), def.navId).toBe(true);
       }
     }
+  });
+
+  it('Inventario / Configuración / Categorías: Configuración enlaza al hub', async () => {
+    setup();
+    await router.navigateByUrl('/app/inventory/settings/categories');
+    expect(service.items()).toEqual([
+      { label: 'Inicio', url: '/app/dashboard' },
+      { label: 'Inventario', url: '/app/inventory' },
+      { label: 'Configuración', url: '/app/inventory/settings' },
+      { label: 'Categorías', url: null },
+    ]);
+  });
+
+  it('Inventario / Configuración / Marcas: Configuración enlaza al hub', async () => {
+    setup();
+    await router.navigateByUrl('/app/inventory/settings/brands');
+    expect(service.items()).toEqual([
+      { label: 'Inicio', url: '/app/dashboard' },
+      { label: 'Inventario', url: '/app/inventory' },
+      { label: 'Configuración', url: '/app/inventory/settings' },
+      { label: 'Marcas', url: null },
+    ]);
+  });
+
+  it('hub Configuración: Inicio > Inventario > Configuración', async () => {
+    setup();
+    await router.navigateByUrl('/app/inventory/settings');
+    expect(service.items()).toEqual([
+      { label: 'Inicio', url: '/app/dashboard' },
+      { label: 'Inventario', url: '/app/inventory' },
+      { label: 'Configuración', url: null },
+    ]);
   });
 });

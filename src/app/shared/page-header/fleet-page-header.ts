@@ -1,11 +1,11 @@
 /**
  * Page header canónico: título, descripción y slot de acciones.
  *
- * H1 en Inter 32 / 700 (D4, manual §9). Las acciones se proyectan como
- * contenido (`<button mat-flat-button>`, `<a mat-stroked-button>`); el CTA
- * principal es `mat-flat-button` petrol con tokens KONTI (D2, n.º 38). Por
- * debajo de 640 px título y acciones se apilan y los botones conservan una
- * línea (los botones Material son `nowrap`) (IT-10, CL-2).
+ * H1 operativo responsive (22 / 24 / 28) vía `fleet-page-title` — cabina SaaS,
+ * no display de marca. Las acciones se proyectan como contenido
+ * (`<button mat-flat-button>`, `<a mat-stroked-button>`); el CTA principal es
+ * `mat-flat-button` petrol con tokens KONTI (D2, n.º 38). Por debajo de 640 px
+ * título y acciones se apilan (IT-10, CL-2).
  *
  * Slot opcional `[fleetHeaderMeta]`: atributos del registro junto al H1 (p. ej.
  * el badge de estado), separados de las acciones (AU-D1). Sin contenido no
@@ -65,12 +65,9 @@ import { Component, input } from '@angular/core';
     }
 
     h1 {
+      @include fleet-page-title;
       min-width: 0;
       margin: 0;
-      font-family: $font-family-sans;
-      font-size: $font-size-3xl;
-      font-weight: $font-weight-bold;
-      line-height: $line-height-tight;
       color: $color-text-primary;
       overflow-wrap: anywhere;
       text-wrap: balance;

@@ -1,5 +1,5 @@
-// Layout de página del Login: grid split, capas decorativas, panel y card.
-// Los estilos de cada bloque viven en su componente (components/*).
+// Layout Login KONTI — foto full-bleed, panel SVG de 6 vértices, 3 franjas
+// independientes y card rectangular. Viewport-fit: 100dvh sin scroll de documento.
 
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
@@ -9,34 +9,48 @@
 @use 'styles/motion' as *;
 @use '../../styles/login-shared' as login;
 
-// Geometría desktop: la foto termina en el borde izquierdo de la card para que
-// el SUV (anclado a la derecha de la foto) no quede bajo la banda ni la card.
-$login-panel-width: max(25rem, 36%);
-$login-card-width: clamp(22.5rem, 28vw, 25rem);
-$login-panel-gutter: $spacing-lg;
-$login-media-width: calc(100% - #{$login-panel-gutter} - #{$login-card-width} + #{$spacing-md});
+// Columna de acceso ≈ 34–36%. Card más amplia + aire interno; densifica en bajos.
+$login-panel-width: max(29.75rem, 35%);
+$login-card-width: clamp(27rem, 32vw, 30.75rem); // ~432–492px según viewport
+$login-panel-gutter: $spacing-md;
+
+// Identidad de franjas (mockup / brief).
+$login-stripe-mint: #19bbaa;
+$login-stripe-light: #75d8d0;
+
+// Pendiente canónica del panel (viewBox 1920×1080), diagonal inferior P4→P5.
+// |m| = dy/dx = 260/160 = 1.625 (~58.4°). La diagonal superior P6→P1 usa la misma |m|.
+$login-panel-slope-dx: 160;
+$login-panel-slope-dy: 260;
 
 .login-page {
+  --login-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100svh;
+  max-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1fr) $login-panel-width;
+  grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
   overflow: hidden;
-  background: $color-canvas;
+  background: $color-ink;
 }
 
-// --- Capas decorativas ---
+// --- Capas de fondo ---
 
 .stage-media {
   position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: $login-media-width;
+  inset: 0;
   z-index: 0;
-  background: url('/brand/login-hero.jpg') 100% center / cover no-repeat;
+  // Pan alto: el SUV (derecha de la foto) entra en la zona ~70%.
+  // Zoom ~142%: lateral + rueda con presencia, sin comerse el paisaje.
+  background: url('/brand/login-hero.jpg') 130% 80% / auto 142% no-repeat;
+  background-color: $color-ink;
   pointer-events: none;
 }
 
@@ -45,49 +59,68 @@ $login-media-width: calc(100% - #{$login-panel-gutter} - #{$login-card-width} + 
   top: 0;
   left: 0;
   bottom: 0;
-  width: $login-media-width;
+  width: min(58%, 44rem);
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba($color-ink, 0.82) 0%,
-    rgba($color-ink, 0.58) 32%,
-    rgba($color-ink, 0.18) 58%,
-    rgba($color-ink, 0) 78%
+    rgba($color-ink, 0.84) 0%,
+    rgba($color-ink, 0.58) 42%,
+    rgba($color-ink, 0.16) 72%,
+    rgba($color-ink, 0) 100%
   );
 }
 
-.stage-shapes {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: calc(#{$login-panel-gutter} + #{$login-card-width} + 9rem);
-  pointer-events: none;
-  overflow: hidden;
-}
+// --- SVG: panel geométrico + 3 franjas (capa intermedia) ---
 
-.stage-shapes-img {
+.stage-decor {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  pointer-events: none;
+  overflow: visible;
 }
 
-// --- Panel de autenticación ---
+// Panel blanco: único polígono de 6 vértices (no redondeado).
+.auth-panel-shape {
+  fill: $color-surface;
+}
+
+// Franjas: mayor presencia, translúcidas (foto visible debajo).
+.band-top {
+  fill: $login-stripe-mint;
+  fill-opacity: 0.6;
+}
+
+.band-middle {
+  fill: $login-stripe-light;
+  fill-opacity: 0.56;
+}
+
+.band-bottom {
+  fill: $login-stripe-mint;
+  fill-opacity: 0.54;
+}
+
+// --- Panel de autenticación (card rectangular) ---
 
 .panel {
   position: relative;
   z-index: 4;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  // Franja superior reservada al selector de idioma: la card nunca lo solapa.
-  padding: calc(#{$spacing-lg} + #{login.$lang-band} + #{$spacing-md}) $login-panel-gutter
-    $spacing-xl;
+  // Inicio de columna = borde izquierdo sobre franjas/transición (sin clip).
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(#{$spacing-lg} + #{login.$lang-band} + #{$spacing-sm}) $login-panel-gutter
+    $spacing-lg $spacing-sm;
   background: transparent;
+  overflow-x: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .panel-lang {
@@ -100,21 +133,26 @@ $login-media-width: calc(100% - #{$login-panel-gutter} - #{$login-card-width} + 
 .login-card {
   position: relative;
   z-index: 1;
+  box-sizing: border-box;
   width: $login-card-width;
   max-width: 100%;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-block: 0;
+  margin-inline: 0;
   display: grid;
-  gap: $spacing-md;
+  gap: clamp(1.3rem, 2.7vh, 1.75rem);
   background: $color-surface;
   border-radius: $radius-2xl;
   box-shadow: $elevation-3;
-  padding: $spacing-2xl $spacing-xl $spacing-xl;
-  animation: login-card-in $motion-base $easing-standard both;
+  padding: clamp(1.85rem, 3.9vh, 2.5rem) clamp(1.9rem, 2.9vw, 2.4rem) clamp(1.7rem, 3.4vh, 2.2rem);
+  animation: login-card-in $motion-base var(--login-ease-out) both;
 }
 
 @keyframes login-card-in {
   from {
     opacity: 0;
-    transform: translateY(0.45rem);
+    transform: translateY(0.45rem) scale(0.98);
   }
   to {
     opacity: 1;
@@ -122,35 +160,160 @@ $login-media-width: calc(100% - #{$login-panel-gutter} - #{$login-card-width} + 
   }
 }
 
+.step-error {
+  margin: 0;
+  color: $color-danger;
+  font-size: $font-size-sm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    animation: none;
+  }
+}
+
 .card-brand {
   justify-content: center;
   width: fit-content;
-  margin: 0 auto $spacing-xs;
+  margin: 0 auto clamp(0.25rem, 1vh, #{$spacing-sm});
 }
 
 .footer-text {
-  margin: 0.15rem 0 0;
+  margin: 0.35rem 0 0;
   text-align: center;
   color: $color-text-secondary;
   font-size: $font-size-sm;
+  // Escritorio amplio: una línea. Pantallas estrechas: envuelve.
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .text-link {
   @include login.text-link;
 }
 
-// --- Móvil: foto arriba + sheet ---
+@include login.short-height {
+  .panel {
+    align-items: flex-start;
+    padding: calc(#{$spacing-sm} + #{login.$lang-band}) $login-panel-gutter $spacing-md $spacing-sm;
+  }
+
+  .panel-lang {
+    top: $spacing-sm;
+  }
+
+  .login-card {
+    gap: 0.65rem;
+    padding: 1.1rem 1.2rem 1rem;
+  }
+}
+
+@include login.compact-height {
+  .panel {
+    padding: calc(#{$spacing-sm} + #{login.$lang-band}) $spacing-md $spacing-md $spacing-sm;
+  }
+
+  .login-card {
+    gap: 0.55rem;
+    padding: 1rem 1.15rem 0.95rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .panel {
+    padding-top: calc(#{$spacing-2xs} + #{login.$lang-band});
+    padding-bottom: $spacing-xs;
+  }
+
+  .card-brand {
+    display: none;
+  }
+
+  .login-card {
+    gap: 0.45rem;
+    padding: 0.85rem 1rem 0.8rem;
+  }
+}
+
+@include login.tablet-only {
+  .login-page {
+    grid-template-columns: minmax(0, 1fr) minmax(28.5rem, 39%);
+  }
+
+  .stage-media {
+    background-size: auto 142%;
+    background-position: 120% 76%;
+  }
+
+  .login-card {
+    width: min(28.5rem, 100%);
+    padding: 1.65rem 1.75rem 1.55rem;
+    gap: 1.3rem;
+  }
+
+  .footer-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+// 600–899: columna. Sin geometría de escritorio.
+@include login.mid {
+  .login-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+    background: $color-canvas;
+  }
+
+  .stage-media,
+  .stage-overlay,
+  .stage-decor {
+    display: none;
+  }
+
+  .panel {
+    justify-content: center;
+    align-items: flex-start;
+    background: $color-canvas;
+    min-height: 0;
+    overflow-y: auto;
+    padding: $spacing-sm $spacing-lg $spacing-sm;
+  }
+
+  .panel-lang {
+    top: $spacing-sm;
+  }
+
+  .login-card {
+    width: min(29rem, 100%);
+    gap: 1rem;
+    padding: 1.5rem 1.7rem 1.4rem;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  .footer-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+// --- Móvil (<600): foto arriba + sheet ---
 
 @include login.stacked {
   .login-page {
     grid-template-columns: 1fr;
-    grid-template-rows: 40vh auto;
+    grid-template-rows: minmax(7rem, 30dvh) minmax(0, 1fr);
+    background: $color-canvas;
   }
 
   .stage-media,
   .stage-overlay {
+    display: block;
     width: 100%;
-    height: 42%;
+    height: 30dvh;
+    min-height: 7rem;
     bottom: auto;
   }
 
@@ -164,27 +327,48 @@ $login-media-width: calc(100% - #{$login-panel-gutter} - #{$login-card-width} + 
   }
 
   .stage-media {
-    background-position: 72% center;
+    // Franja móvil: más cuerpo del SUV (no solo el corte trasero).
+    background-size: cover;
+    background-position: 88% 60%;
   }
 
-  .stage-shapes,
-  .panel-lang,
+  .stage-decor,
   .card-brand {
     display: none;
+  }
+
+  .panel-lang {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
   }
 
   .panel {
     padding: 0;
     align-items: stretch;
     justify-content: stretch;
-    margin-top: -1.75rem;
+    margin-top: -1.25rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .login-card {
     width: 100%;
     max-width: none;
     border-radius: $radius-2xl $radius-2xl 0 0;
-    min-height: calc(60vh + 1.75rem);
-    padding: $spacing-xl $spacing-lg $spacing-2xl;
+    min-height: 100%;
+    height: auto;
+    padding: clamp(1.5rem, 3.4vh, 2rem) clamp(1.35rem, 5vw, #{$spacing-xl})
+      clamp(1.55rem, 3.6vh, #{$spacing-2xl});
+    gap: clamp(0.85rem, 1.8vh, #{$spacing-md});
+    margin-inline: 0;
+    overflow: visible;
+    box-shadow: $elevation-3;
+  }
+
+  .footer-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

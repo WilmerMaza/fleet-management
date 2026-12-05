@@ -1,0 +1,54 @@
+<main class="register-page">
+  <header class="register-brand">
+    <p class="brand">KONTI</p>
+    <h1>Registrar empresa</h1>
+    <p class="lead">Crea tu cuenta de administrador y solicita el espacio de trabajo.</p>
+  </header>
+
+  <form class="register-card" [formGroup]="form" (ngSubmit)="submit()">
+    @if (error(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre completo</mat-label>
+      <input matInput formControlName="fullName" autocomplete="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Correo</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña</mat-label>
+      <input matInput type="password" formControlName="password" autocomplete="new-password" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre de la empresa</mat-label>
+      <input matInput formControlName="businessName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>NIT / taxId (opcional)</mat-label>
+      <input matInput formControlName="taxId" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Razón social (opcional)</mat-label>
+      <input matInput formControlName="legalName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Teléfono (opcional)</mat-label>
+      <input matInput formControlName="phone" autocomplete="tel" />
+    </mat-form-field>
+
+    <button mat-flat-button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Enviando solicitud…' : 'Enviar solicitud' }}
+    </button>
+
+    <p class="footer-link">¿Ya tienes cuenta? <a routerLink="/auth/login">Iniciar sesión</a></p>
+  </form>
+</main>

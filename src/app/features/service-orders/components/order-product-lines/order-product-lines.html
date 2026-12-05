@@ -38,54 +38,82 @@
         }
       </div>
       <div class="line-actions">
-        <label class="fleet-field-label" [attr.for]="fieldId(line, 'qty')">Previsto</label>
+        <div class="line-field">
+          <label class="fleet-field-label" [attr.for]="fieldId(line, 'qty')">Previsto</label>
+          @if (editable()) {
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                [id]="fieldId(line, 'qty')"
+                type="number"
+                min="0.01"
+                step="0.01"
+                inputmode="decimal"
+                [value]="planned(line)"
+                (input)="onPlanned(line, $event)"
+                (change)="onPlanned(line, $event)"
+              />
+            </mat-form-field>
+          } @else {
+            <p>{{ planned(line) }} {{ line.unit }}</p>
+          }
+        </div>
         @if (editable()) {
-          <input
-            [id]="fieldId(line, 'qty')"
-            type="number"
-            min="0.01"
-            step="0.01"
-            [value]="planned(line)"
-            (change)="onPlanned(line, $event)"
-          />
-        } @else {
-          <p>{{ planned(line) }} {{ line.unit }}</p>
-        }
-        @if (editable()) {
-          <label class="fleet-field-label" [attr.for]="fieldId(line, 'swap')"
-            >Cambiar producto</label
-          >
-          <select [id]="fieldId(line, 'swap')" (change)="onReplace(line, $event)">
-            <option [value]="line.productId">{{ line.productName }}</option>
-            @for (product of activeProducts(); track product.id) {
-              @if (product.id !== line.productId) {
-                <option [value]="product.id">{{ product.name }}</option>
-              }
-            }
-          </select>
+          <div class="line-field">
+            <label class="fleet-field-label" [attr.for]="fieldId(line, 'swap')"
+              >Cambiar producto</label
+            >
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <mat-select
+                [id]="fieldId(line, 'swap')"
+                [value]="line.productId"
+                panelClass="fleet-select-panel"
+                (selectionChange)="onReplaceSelect(line, $event.value)"
+              >
+                <mat-option [value]="line.productId">{{ line.productName }}</mat-option>
+                @for (product of activeProducts(); track product.id) {
+                  @if (product.id !== line.productId) {
+                    <mat-option [value]="product.id">{{ product.name }}</mat-option>
+                  }
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
           <button type="button" class="text-action" (click)="remove.emit(line.productId)">
             Quitar
           </button>
         }
         @if (consumption()) {
-          <label class="fleet-field-label" [attr.for]="fieldId(line, 'used')">Usado</label>
-          <input
-            [id]="fieldId(line, 'used')"
-            #used
-            type="number"
-            min="0"
-            step="0.01"
-            [value]="line.consumedQuantity ?? 0"
-          />
-          <label class="fleet-field-label" [attr.for]="fieldId(line, 'unused')">Sin usar</label>
-          <input
-            [id]="fieldId(line, 'unused')"
-            #unused
-            type="number"
-            min="0"
-            step="0.01"
-            [value]="line.unusedQuantity ?? 0"
-          />
+          <div class="line-field">
+            <label class="fleet-field-label" [attr.for]="fieldId(line, 'used')">Usado</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                [id]="fieldId(line, 'used')"
+                #used
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                [value]="line.consumedQuantity ?? 0"
+              />
+            </mat-form-field>
+          </div>
+          <div class="line-field">
+            <label class="fleet-field-label" [attr.for]="fieldId(line, 'unused')">Sin usar</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                [id]="fieldId(line, 'unused')"
+                #unused
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                [value]="line.unusedQuantity ?? 0"
+              />
+            </mat-form-field>
+          </div>
           <button type="button" class="text-action" (click)="saveConsumption(line, used, unused)">
             Registrar uso
           </button>

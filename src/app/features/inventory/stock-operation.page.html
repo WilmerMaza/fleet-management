@@ -1,0 +1,150 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+  <p class="back-link">
+    <a mat-stroked-button [routerLink]="inventoryPath">Volver al inventario</a>
+  </p>
+} @else {
+  <fleet-page-header [title]="copy.title" [description]="copy.description">
+    <fleet-page-help
+      fleetHeaderMeta
+      [heading]="copy.help.heading"
+      [paragraphs]="copy.help.paragraphs"
+      [bullets]="copy.help.bullets"
+    />
+  </fleet-page-header>
+
+  <div class="card op-card">
+    <form class="op-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (serverError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+
+      <section class="form-section" aria-labelledby="stock-op-section-title">
+        <header class="form-section-header">
+          <h2 id="stock-op-section-title" class="form-section-title">{{ copy.sectionTitle }}</h2>
+          <p class="form-section-description">{{ copy.sectionDescription }}</p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field form-field--wide">
+              <fleet-search-select
+                formControlName="productId"
+                label="Producto"
+                placeholder="Buscar producto…"
+                searchPlaceholder="SKU o nombre…"
+                [required]="true"
+                [options]="productOptions()"
+              />
+            </div>
+
+            @if (selectedProduct(); as product) {
+              <p class="stock-hint" aria-live="polite">
+                Existencia actual:
+                <strong class="tabular-nums"
+                  >{{ product.stock.toLocaleString('es-CO') }} {{ product.unit }}</strong
+                >
+              </p>
+            }
+
+            @if (kind === 'adjust') {
+              <div class="form-field">
+                <label class="fleet-field-label" for="targetStock">
+                  Existencia física
+                  <span class="required-mark" aria-hidden="true"> *</span>
+                </label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="targetStock"
+                    type="number"
+                    formControlName="targetStock"
+                    min="0"
+                    step="0.001"
+                    inputmode="decimal"
+                  />
+                </mat-form-field>
+              </div>
+              @if (difference() !== null) {
+                <p class="stock-hint stock-hint--inline" aria-live="polite">
+                  Diferencia calculada:
+                  <strong class="tabular-nums">{{ difference()!.toLocaleString('es-CO') }}</strong>
+                </p>
+              }
+            } @else {
+              <div class="form-field">
+                <label class="fleet-field-label" for="quantity">
+                  Cantidad
+                  <span class="required-mark" aria-hidden="true"> *</span>
+                </label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="quantity"
+                    type="number"
+                    formControlName="quantity"
+                    min="0.001"
+                    step="0.001"
+                    inputmode="decimal"
+                  />
+                </mat-form-field>
+              </div>
+
+              <div class="form-field">
+                <label class="fleet-field-label" for="operatedAt">
+                  Fecha de operación
+                  <span class="required-mark" aria-hidden="true"> *</span>
+                </label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input matInput id="operatedAt" type="date" formControlName="operatedAt" />
+                </mat-form-field>
+              </div>
+            }
+
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="reason">
+                Motivo
+                @if (kind === 'exit' || kind === 'adjust') {
+                  <span class="required-mark" aria-hidden="true"> *</span>
+                }
+              </label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <textarea matInput id="reason" formControlName="reason" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [attr.aria-disabled]="saving() ? 'true' : null"
+          (click)="cancel()"
+        >
+          Cancelar
+        </button>
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="submit"
+          [class.is-saving]="saving()"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            {{ copy.submit }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+}

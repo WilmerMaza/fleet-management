@@ -1,12 +1,15 @@
 /**
- * Ficha de orden: cabina de escritorio y muelle de acción en teléfono.
+ * Ficha de orden: meta compacto + pestañas (una sección a la vez).
+ * Densidad de cabina; muelle sticky en teléfono.
  */
+@use 'styles/breakpoints' as bp;
 @use 'styles/spacing' as *;
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 @use 'styles/motion' as *;
 @use 'styles/radius' as *;
 @use 'styles/controls' as *;
+@use 'styles/elevation' as *;
 
 .fleet-press {
   transition: transform $motion-fast $easing-standard;
@@ -24,87 +27,211 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fleet-press,
-  .fleet-press:active {
+  .fleet-press:active,
+  .order-tab {
     transition: none;
     transform: none;
   }
 }
 
+.order-mode-line {
+  margin: 0 0 $spacing-sm;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+
+  &.is-work {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
 .order-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: $spacing-md;
-  margin: 0 0 $spacing-lg;
-  padding: $spacing-md;
-  background: $color-surface;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: $spacing-xs $spacing-md;
+  margin: 0 0 $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
   border-radius: $radius-md;
+  background: $color-surface;
 }
 
 .order-meta dt {
   color: $color-text-secondary;
-  font-size: 0.8125rem;
+  font-size: $font-size-xs;
+  line-height: $line-height-tight;
 }
 
 .order-meta dd {
-  margin: $spacing-2xs 0 0;
-  font-weight: $font-weight-semibold;
-}
-
-.meta-hint,
-.meta-warn {
-  display: block;
-  margin-top: $spacing-2xs;
-  font-weight: $font-weight-regular;
+  margin: 0.125rem 0 0;
+  color: $color-text-primary;
   font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
 }
 
 .meta-hint {
+  display: block;
+  margin-top: 0.125rem;
   color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
 }
 
-.meta-warn {
+.meta-warn-inline {
+  margin: 0 0 $spacing-sm;
   color: $color-warning-text;
+  font-size: $font-size-sm;
 }
 
-.order-layout {
+.order-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $spacing-md;
+  gap: 0;
   padding-bottom: 5rem;
+}
+
+.order-tabs {
+  display: flex;
+  gap: $spacing-2xs;
+  overflow-x: auto;
+  margin: 0;
+  padding: $spacing-2xs;
+  border: 1px solid $color-border;
+  border-bottom: 0;
+  border-radius: $radius-md $radius-md 0 0;
+  background: $color-surface-muted;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.order-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-height: 2.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: $radius-sm;
+  padding: $spacing-2xs $spacing-sm;
+  background: transparent;
+  color: $color-text-secondary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color $motion-fast $easing-standard,
+    color $motion-fast $easing-standard;
+
+  &.is-active {
+    background: $color-surface;
+    color: $color-primary;
+    box-shadow:
+      0 0 0 1px $color-border,
+      $elevation-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+.order-tab-count {
+  display: inline-grid;
+  place-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: $radius-pill;
+  background: $color-canvas;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+
+  .is-active & {
+    background: $color-primary-soft;
+    color: $color-primary;
+  }
 }
 
 .order-panel {
   padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: 0 0 $radius-md $radius-md;
   background: $color-surface;
-  border-radius: $radius-md;
 }
 
-.order-panel h2 {
-  margin: 0 0 $spacing-md;
-  font-size: 1.125rem;
+.order-tab-panel {
+  min-width: 0;
 }
 
-.order-panel h3 {
-  margin: 0 0 $spacing-xs;
-  font-size: 1rem;
+.panel-lead {
+  margin: 0 0 $spacing-sm;
 }
 
 .service-block {
-  margin-bottom: $spacing-md;
-  padding: $spacing-sm $spacing-md;
-  background: $color-surface-muted;
-  border-radius: $radius-md;
+  margin: 0 0 $spacing-sm;
+  padding: $spacing-sm 0;
+  border-bottom: 1px solid $color-border;
+
+  &:last-of-type {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
 }
 
-.service-block ul,
-.history {
+.service-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-2xs $spacing-sm;
+  margin-bottom: $spacing-2xs;
+}
+
+.service-block h3 {
   margin: 0;
-  padding-left: 1.1rem;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+}
+
+.service-status {
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+}
+
+.service-note {
+  margin: 0 0 $spacing-xs;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
 }
 
 .muted,
 .next-maint {
   color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.next-maint {
+  margin: $spacing-md 0 0;
+  padding-top: $spacing-sm;
+  border-top: 1px solid $color-border;
+}
+
+.error {
+  margin: $spacing-sm 0 0;
+  color: $color-danger;
+  font-size: $font-size-sm;
 }
 
 textarea,
@@ -122,9 +249,26 @@ textarea {
 
 .evidence-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: $spacing-sm;
   margin-bottom: $spacing-md;
+
+  .mat-mdc-button-base {
+    width: 100%;
+    min-height: 3rem;
+  }
+}
+
+@include bp.up(bp.$bp-tablet) {
+  .evidence-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    .mat-mdc-button-base {
+      width: auto;
+      min-width: 11rem;
+    }
+  }
 }
 
 .file-hidden {
@@ -137,15 +281,15 @@ textarea {
 
 .evidence-item {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 3.5rem 1fr;
   gap: $spacing-sm;
   align-items: center;
   margin-bottom: $spacing-sm;
 }
 
 .evidence-item img {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
   object-fit: cover;
   border-radius: $radius-sm;
   background: $color-surface-muted;
@@ -153,11 +297,81 @@ textarea {
 
 .history {
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
 .history li {
-  margin-bottom: $spacing-sm;
+  margin: 0 0 $spacing-sm;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  strong {
+    font-size: $font-size-sm;
+  }
+
+  .muted {
+    margin: 0.125rem 0 0;
+  }
+}
+
+.work-actions {
+  display: grid;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+}
+
+.work-actions--add {
+  margin: 0 0 $spacing-md;
+  padding: 0 0 $spacing-sm;
+  border-bottom: 1px solid $color-border;
+}
+
+.work-actions--inline {
+  margin: 0 0 $spacing-sm;
+  padding: 0 0 $spacing-sm;
+  border-bottom: 1px solid $color-border;
+}
+
+.work-actions button,
+.work-actions select,
+.work-actions input {
+  min-height: 2.75rem;
+}
+
+.order-more-btn {
+  color: $color-text-secondary;
+}
+
+/* `<a mat-icon-button>`: flex centra el glifo (line-height heredado lo baja). */
+.order-life-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --mat-icon-button-state-layer-size: 2.75rem;
+  --mat-icon-button-icon-color: #{$color-text-secondary};
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  line-height: 1;
+
+  .mat-icon {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.75rem;
+    line-height: 1.75rem;
+  }
+}
+
+.order-menu-danger {
+  color: $color-danger;
 }
 
 .order-dock {
@@ -176,31 +390,14 @@ textarea {
   border: 0;
 }
 
-@media (max-width: 900px) {
-  .order-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.work-actions {
-  display: grid;
-  gap: $spacing-sm;
-  margin-top: $spacing-sm;
-}
-
-.work-actions button,
-.work-actions select,
-.work-actions input {
-  min-height: 2.75rem;
-}
-
 @media (max-width: 767px) {
   .header-action {
     display: none !important;
   }
 
   .order-dock {
-    display: block;
+    display: grid;
+    gap: $spacing-sm;
     position: sticky;
     bottom: 0;
     z-index: 2;

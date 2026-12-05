@@ -30,10 +30,8 @@
 }
 
 .detail-group-title {
+  @include fleet-section-title;
   margin: 0 0 $spacing-md;
-  font-size: $font-size-md;
-  font-weight: $font-weight-semibold;
-  line-height: $line-height-tight;
   color: $color-text-primary;
 }
 
@@ -136,15 +134,23 @@
 .detail-vehicles-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: $spacing-sm;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
   margin-bottom: $spacing-md;
 }
 
+.detail-vehicles-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: $spacing-sm;
+  min-width: 0;
+}
+
 .detail-section-title {
+  @include fleet-section-title;
   margin: 0;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-semibold;
   color: $color-text-primary;
 }
 

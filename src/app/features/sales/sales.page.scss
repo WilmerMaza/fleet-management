@@ -2,6 +2,21 @@
 @use 'styles/colors' as *;
 @use 'styles/radius' as *;
 @use 'styles/motion' as *;
+@use 'styles/z-index' as *;
+
+.sales-results {
+  position: relative;
+}
+
+.reload-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: $z-base;
+  border-radius: $radius-md $radius-md 0 0;
+  overflow: hidden;
+  --mat-progress-bar-active-indicator-color: #{$color-primary};
+  --mat-progress-bar-track-color: #{$color-primary-soft};
+}
 
 .extra-filters {
   display: grid;

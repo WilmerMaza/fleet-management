@@ -10,6 +10,15 @@
  */
 export type FleetTableColumnType = 'text' | 'number' | 'badge' | 'date' | 'custom';
 
+/**
+ * Rol de la columna en la card mobile (`layout: cards` bajo 640 px).
+ * - `title`: enlace/identidad principal.
+ * - `badge`: chip (tipo, estado).
+ * - `meta`: texto secundario.
+ * - `true`: meta genérico.
+ */
+export type FleetTableCardRole = true | 'title' | 'badge' | 'meta';
+
 /** Destino de `routerLink`: ruta (`'/app/vehicles/v-1'`) o comandos (`['/app/vehicles', id]`). */
 export type FleetTableLinkCommands = string | readonly (string | number)[];
 
@@ -48,6 +57,11 @@ export interface FleetTableColumn<T = unknown> {
    * cliente: emite `sortChange` para que el listado consulte de nuevo (página 1).
    */
   ord?: true | string;
+  /**
+   * Incluye la columna en la presentación mobile (cards). Sin `card` en ninguna
+   * columna, el listado sigue en tabla también en mobile.
+   */
+  card?: FleetTableCardRole;
 }
 
 export type FleetTableSortDir = 'asc' | 'desc';

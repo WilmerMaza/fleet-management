@@ -1,0 +1,50 @@
+<fleet-page-header [title]="copy.listTitle" [description]="copy.listDescription">
+  @if (canWrite()) {
+    <a mat-flat-button [routerLink]="newPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo proveedor
+    </a>
+  }
+</fleet-page-header>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Actualizando proveedores" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (empty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin proveedores'"
+      [description]="
+        filtersActive()
+          ? 'Prueba con otros filtros.'
+          : 'Crea el primer proveedor para usarlo en recepciones de compra.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo proveedor' : null"
+      (action)="goNew()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="filtered()"
+      [actions]="actions"
+      [showPaginator]="filtered().length > 10"
+      [total]="filtered().length"
+      [hidePageSize]="true"
+      [clickableRows]="canWrite()"
+      [rowLabel]="rowLabel"
+      (actionClick)="onAction($event)"
+      (rowClick)="onRowActivate($event)"
+    />
+  }
+</div>

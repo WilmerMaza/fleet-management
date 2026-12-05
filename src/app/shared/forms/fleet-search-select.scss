@@ -1,0 +1,34 @@
+/**
+ * Layout del host. El borde de error del CVA se fuerza con tokens
+ * (`ng-invalid`/`ng-touched` viven en el host, no en el matInput interno).
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.fleet-search-select {
+  display: grid;
+  gap: $spacing-2xs;
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.fleet-field-error {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: $color-field-error-text;
+}
+
+:host.ng-invalid.ng-touched .fleet-field,
+:host.ng-invalid.ng-dirty .fleet-field {
+  --mat-form-field-outlined-outline-color: #{$color-control-border-invalid};
+  --mat-form-field-outlined-hover-outline-color: #{$color-control-border-invalid};
+  --mat-form-field-outlined-focus-outline-color: #{$color-control-border-invalid};
+}

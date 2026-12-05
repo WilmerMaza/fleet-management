@@ -16,20 +16,18 @@
       <div class="form-section-body">
         <div class="form-fields">
           <div class="form-field">
-            <label class="fleet-field-label" for="fleet-customer">
-              Empresa cliente
-              <span class="required-mark" aria-hidden="true"> *</span>
-            </label>
             @if (editing()) {
+              <span class="fleet-field-label">Empresa cliente</span>
               <p id="fleet-customer" class="readonly-value">{{ selectedCompanyName() }}</p>
               <span class="field-hint">El cliente no se cambia después del alta.</span>
             } @else {
-              <select id="fleet-customer" formControlName="customerId" aria-required="true">
-                <option value="">Seleccione…</option>
-                @for (company of companies(); track company.id) {
-                  <option [value]="company.id">{{ customerName(company) }}</option>
-                }
-              </select>
+              <fleet-search-select
+                formControlName="customerId"
+                label="Empresa cliente"
+                searchPlaceholder="Buscar empresa…"
+                [required]="true"
+                [options]="companySelectOptions()"
+              />
             }
           </div>
           <div class="form-field">
@@ -37,11 +35,26 @@
               Nombre
               <span class="required-mark" aria-hidden="true"> *</span>
             </label>
-            <input id="fleet-name" formControlName="name" aria-required="true" />
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="fleet-name"
+                formControlName="name"
+                aria-required="true"
+                autocomplete="off"
+              />
+            </mat-form-field>
           </div>
           <div class="form-field form-field-wide">
             <label class="fleet-field-label" for="fleet-description">Descripción</label>
-            <input id="fleet-description" formControlName="description" />
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="fleet-description"
+                formControlName="description"
+                autocomplete="off"
+              />
+            </mat-form-field>
           </div>
         </div>
       </div>
@@ -66,7 +79,7 @@
       >
         @if (saving()) {
           <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
-          Guardando…
+          <span>Guardando…</span>
         } @else {
           {{ submitLabel() }}
         }

@@ -59,17 +59,37 @@
                   <span class="required-mark" aria-hidden="true"> *</span>
                 }
               </label>
-              <input
-                [id]="fieldId(field.name)"
-                [type]="field.inputType ?? 'text'"
-                [formControlName]="field.name"
-                [attr.autocomplete]="field.autocomplete ?? 'off'"
-                [attr.aria-required]="field.required ? 'true' : null"
-                [attr.aria-invalid]="showError(field.name) ? 'true' : null"
-                [attr.aria-describedby]="showError(field.name) ? errorId(field.name) : null"
-              />
-              @if (showError(field.name)) {
-                <p class="field-error" [id]="errorId(field.name)">{{ errorText(field.name) }}</p>
+              @if (field.control === 'select' && field.name === 'documentType') {
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <mat-select
+                    [id]="fieldId(field.name)"
+                    formControlName="documentType"
+                    panelClass="fleet-select-panel"
+                    placeholder="Seleccione…"
+                    [attr.aria-required]="field.required ? 'true' : null"
+                  >
+                    @for (option of documentTypeOptions; track option.value) {
+                      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                    }
+                  </mat-select>
+                  @if (showError(field.name)) {
+                    <mat-error>{{ errorText(field.name) }}</mat-error>
+                  }
+                </mat-form-field>
+              } @else {
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    [id]="fieldId(field.name)"
+                    [type]="field.inputType ?? 'text'"
+                    [formControlName]="field.name"
+                    [attr.autocomplete]="field.autocomplete ?? 'off'"
+                    [attr.aria-required]="field.required ? 'true' : null"
+                  />
+                  @if (showError(field.name)) {
+                    <mat-error>{{ errorText(field.name) }}</mat-error>
+                  }
+                </mat-form-field>
               }
             </div>
           }
@@ -91,12 +111,14 @@
     <button
       mat-flat-button
       type="submit"
+      class="form-submit"
+      [class.is-saving]="saving()"
       [disabled]="saving()"
       [attr.aria-busy]="saving() ? 'true' : null"
     >
       @if (saving()) {
         <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
-        Guardando…
+        <span>Guardando…</span>
       } @else {
         {{ submitLabel() }}
       }

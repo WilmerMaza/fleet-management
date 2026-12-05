@@ -20,6 +20,11 @@ export interface BreadcrumbDef {
   readonly label: string;
   /** Ítem de `NAVIGATION_CONFIG` del que sale la ruta (y el permiso) del enlace. */
   readonly navId?: string;
+  /**
+   * Ruta explícita (p. ej. Configuración de inventario). Tiene prioridad sobre
+   * `navId` cuando ambas existen; usar cuando el paso no es un módulo del sidenav.
+   */
+  readonly route?: string;
 }
 
 /** Paso enlazado a un módulo del menú, con su misma etiqueta. */

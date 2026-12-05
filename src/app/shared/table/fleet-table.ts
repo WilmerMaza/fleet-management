@@ -26,24 +26,41 @@
  * `FleetTableColumn.sticky` fija columnas al scroll horizontal (`start` /
  * `end`). La sombra del borde solo aparece al desplazar.
  *
+ * Layout híbrido: debajo de 640 px, si alguna columna declara `card`, se
+ * renderizan cards en lugar de la tabla; en tablet/desktop se mantiene la
+ * tabla con scroll horizontal y affordance de bordes.
+ *
  * Texto recortado: `fleetOverflowTooltip` muestra el valor completo al pasar
  * el puntero, solo si la celda desborda.
  *
  * Orden: solo columnas con `ord`. La tabla no reordena `data`; emite
  * `sortChange` para que el repositorio ordene el conjunto y pagine.
  */
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgClass } from '@angular/common';
-import { Component, computed, ElementRef, inject, input, output, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
+import { map } from 'rxjs/operators';
 import { FleetOverflowTooltipDirective } from './fleet-overflow-tooltip';
 import { provideFleetPaginatorIntl } from './fleet-paginator-intl';
 import {
   FleetTableAction,
+  FleetTableCardRole,
   FleetTableColumn,
   FleetTableLinkCommands,
   FleetTablePageEvent,
@@ -51,6 +68,9 @@ import {
   FleetTableSortEvent,
   fleetTableSortField,
 } from './fleet-table.models';
+
+/** Alineado a `$bp-tablet` (640px): mobile = cards cuando hay columnas `card`. */
+const FLEET_TABLE_MOBILE_QUERY = '(max-width: 639.98px)';
 
 /**
  * Mínimo de la columna Acciones: la cabecera "Acciones" (12 px) más el padding
@@ -76,6 +96,7 @@ const FLEET_TABLE_ACTIONS_MIN_WIDTH = '6rem';
 })
 export class FleetTableComponent<T extends object = Record<string, unknown>> {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly breakpoints = inject(BreakpointObserver);
 
   readonly columns = input.required<FleetTableColumn<T>[]>();
   readonly data = input.required<T[]>();
@@ -100,6 +121,18 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
   /** Hay desplazamiento horizontal: la sombra de sticky solo se pinta entonces. */
   readonly scrolledStart = signal(false);
   readonly scrolledEnd = signal(false);
+  /** Hay overflow horizontal (para affordance aunque scrollLeft = 0). */
+  readonly canScrollX = signal(false);
+
+  private readonly isMobile = toSignal(
+    this.breakpoints.observe(FLEET_TABLE_MOBILE_QUERY).pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+
+  readonly cardColumns = computed(() => this.columns().filter((column) => !!column.card));
+
+  /** Cards solo si el listado declaró campos `card` y el viewport es mobile. */
+  readonly useCards = computed(() => this.isMobile() && this.cardColumns().length > 0);
 
   /** Suma de los `minWidth` declarados, o `null` para no alterar el layout. */
   readonly tableMinWidth = computed(() => {
@@ -119,6 +152,25 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
   readonly actionsColumnWidth = computed(() =>
     this.tableMinWidth() ? FLEET_TABLE_ACTIONS_MIN_WIDTH : null,
   );
+
+  constructor() {
+    afterRenderEffect(() => {
+      if (this.useCards()) {
+        this.canScrollX.set(false);
+        this.scrolledStart.set(false);
+        this.scrolledEnd.set(false);
+        return;
+      }
+      // Dependencias: layout / datos / columnas cambian el overflow.
+      this.data();
+      this.columns();
+      this.actions();
+      const el = this.host.nativeElement.querySelector<HTMLElement>('.fleet-table-scroll');
+      if (el) {
+        this.syncScrollState(el);
+      }
+    });
+  }
 
   readonly actionClick = output<{ action: FleetTableAction<T>; row: T }>();
   readonly pageChange = output<FleetTablePageEvent>();
@@ -179,9 +231,18 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
   }
 
   onTableScroll(event: Event): void {
-    const el = event.currentTarget as HTMLElement;
+    this.syncScrollState(event.currentTarget as HTMLElement);
+  }
+
+  cardRole(column: FleetTableColumn<T>): FleetTableCardRole {
+    return column.card ?? true;
+  }
+
+  private syncScrollState(el: HTMLElement): void {
+    const overflow = el.scrollWidth > el.clientWidth + 1;
+    this.canScrollX.set(overflow);
     this.scrolledStart.set(el.scrollLeft > 1);
-    this.scrolledEnd.set(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    this.scrolledEnd.set(overflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
   }
 
   onRowActivate(row: T): void {

@@ -3,9 +3,9 @@
  * y formulario.
  *
  * `save` crea (con flota nula y estado ACTIVE) o actualiza solo los campos
- * del formulario (el estado no se envía en la edición) y avisa con toast al
- * terminar. Los errores se propagan para que el formulario los muestre en
- * línea sin perder lo escrito.
+ * del formulario (el estado no se envía en la edición). Por defecto avisa con
+ * toast; el formulario usa `{ notify: false }` y muestra `dialogs.result`.
+ * Los errores se propagan para el mensaje en línea sin perder lo escrito.
  *
  * `changeStatus` inactiva (con confirmación) o activa (sin ella) mediante
  * `update(..., { status })`: no hay borrado físico (n.º 18).
@@ -33,14 +33,26 @@ export class VehicleActionsService {
   private readonly auth = inject(AuthService);
   private readonly toast = inject(FleetToastService);
 
-  /** Alta si `existing` es `null`; edición en otro caso. Emite el vehículo guardado. */
-  save(existing: Vehicle | null, submit: VehicleFormSubmit): Observable<Vehicle> {
+  /**
+   * Alta si `existing` es `null`; edición en otro caso. Emite el vehículo guardado.
+   * @param options.notify `false` cuando la página muestra diálogo de resultado.
+   */
+  save(
+    existing: Vehicle | null,
+    submit: VehicleFormSubmit,
+    options: { notify?: boolean } = {},
+  ): Observable<Vehicle> {
+    const notify = options.notify !== false;
     const businessId = this.auth.businessId();
     const request$ = existing
       ? this.repo.update(businessId, existing.id, submit.fields)
       : this.repo.create(businessId, buildVehicleCreatePayload(submit.fields));
     return request$.pipe(
-      tap(() => this.toast.success(existing ? VEHICLE_TOASTS.updated : VEHICLE_TOASTS.created)),
+      tap(() => {
+        if (notify) {
+          this.toast.success(existing ? VEHICLE_TOASTS.updated : VEHICLE_TOASTS.created);
+        }
+      }),
     );
   }
 
@@ -53,7 +65,7 @@ export class VehicleActionsService {
               title: '¿Inactivar vehículo?',
               message: `${vehicle.plate} quedará inactivo. Podrás activarlo de nuevo cuando quieras.`,
               confirmLabel: 'Inactivar',
-              danger: false,
+              tone: 'warning',
             })
             .pipe(map((ok) => ok === true))
         : of(true);

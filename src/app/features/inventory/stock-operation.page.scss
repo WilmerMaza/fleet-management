@@ -1,0 +1,151 @@
+/**
+ * Entrada / salida / ajuste: misma composición de sección que producto y vehículo.
+ *
+ * Tarjeta a ancho del shell; desde desktop título a la izquierda y campos a la
+ * derecha en grilla de 2 columnas para aprovechar el contenido (~1090px+).
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/breakpoints' as bp;
+
+$section-header-width: 16rem;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.op-card {
+  width: 100%;
+  max-width: none;
+  margin-bottom: $spacing-md;
+  padding: 0;
+}
+
+.op-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-alert {
+  margin: $spacing-xl $spacing-xl 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: $section-header-width minmax(0, 1fr);
+    column-gap: $spacing-2xl;
+    align-items: start;
+  }
+}
+
+.form-section-title {
+  @include fleet-section-title;
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-section-body {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field--wide {
+  @include bp.up(bp.$bp-desktop) {
+    grid-column: 1 / -1;
+  }
+}
+
+.stock-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  &--inline {
+    align-self: end;
+    padding-bottom: $spacing-md;
+  }
+}
+
+.form-field .fleet-field,
+.form-field fleet-search-select {
+  width: 100%;
+}
+
+.form-field .fleet-field {
+  margin-bottom: 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+
+  button[type='submit'] {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.back-link {
+  margin-top: $spacing-md;
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-alert {
+    margin: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: $spacing-sm $spacing-md;
+  }
+}

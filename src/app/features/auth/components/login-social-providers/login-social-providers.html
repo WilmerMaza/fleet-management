@@ -3,7 +3,7 @@
   <span>o continúa con</span>
 </div>
 
-<!-- Botones outline por proveedor (2 columnas también en móvil) -->
+<!-- Botones outline por proveedor -->
 <div class="providers">
   @for (provider of providers(); track provider.id) {
     <button type="button" class="btn provider-btn" (click)="selected.emit(provider)">
