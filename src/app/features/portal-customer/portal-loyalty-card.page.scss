@@ -1,0 +1,93 @@
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+
+.portal-loyalty {
+  min-height: 100dvh;
+  padding: $spacing-2xl $spacing-md $spacing-4xl;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba($color-accent, 0.18), transparent),
+    $color-canvas;
+  color: $color-ink;
+  font-family: $font-family-sans;
+}
+
+.portal-loyalty-brand {
+  max-width: 28rem;
+  margin: 0 auto $spacing-2xl;
+  text-align: center;
+}
+
+.portal-loyalty-eyebrow {
+  margin: 0 0 $spacing-xs;
+  font-family: $font-family-brand;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: $font-size-xs;
+  color: $color-primary;
+}
+
+.portal-loyalty-title {
+  margin: 0;
+  font-family: $font-family-brand;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-ink;
+}
+
+.portal-loyalty-state {
+  max-width: 28rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  text-align: center;
+  color: $color-text-secondary;
+}
+
+.portal-loyalty-card {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  box-shadow: 0 12px 40px rgba($color-ink, 0.06);
+}
+
+.portal-loyalty-biz {
+  margin: 0 0 $spacing-2xs;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.portal-loyalty-program {
+  margin: 0 0 $spacing-md;
+  font-family: $font-family-brand;
+  font-size: $font-size-xl;
+  color: $color-primary;
+}
+
+.portal-loyalty-progress {
+  margin: 0 0 $spacing-xs;
+  font-size: $font-size-lg;
+}
+
+.portal-loyalty-meta,
+.portal-loyalty-reward,
+.portal-loyalty-note {
+  margin: 0 0 $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.45;
+}
+
+.portal-loyalty-note {
+  margin-bottom: 0;
+  padding-top: $spacing-sm;
+  border-top: 1px solid $color-border;
+  font-size: $font-size-sm;
+}

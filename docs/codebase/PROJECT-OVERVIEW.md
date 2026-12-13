@@ -33,10 +33,10 @@
 - **asset**: 225
 - **doc**: 126
 - **other**: 125
-- **style**: 97
-- **template**: 85
-- **typescript**: 82
-- **component**: 57
+- **style**: 99
+- **template**: 87
+- **typescript**: 83
+- **component**: 58
 - **test**: 54
 - **service**: 48
 - **config**: 27

@@ -1,0 +1,40 @@
+<main class="portal-loyalty">
+  <header class="portal-loyalty-brand">
+    <p class="portal-loyalty-eyebrow">KONTI</p>
+    <h1 class="portal-loyalty-title">Tu tarjeta de fidelización</h1>
+  </header>
+
+  @if (loading()) {
+    <div class="portal-loyalty-state" aria-busy="true">
+      <mat-spinner diameter="32" />
+      <p>Cargando tarjeta…</p>
+    </div>
+  } @else if (error(); as message) {
+    <div class="portal-loyalty-state" role="alert">
+      <p>{{ message }}</p>
+    </div>
+  } @else if (card(); as c) {
+    <article class="portal-loyalty-card">
+      <p class="portal-loyalty-biz">{{ c.businessName }}</p>
+      <h2 class="portal-loyalty-program">{{ c.programName }}</h2>
+      <p class="portal-loyalty-progress">
+        <strong>{{ c.visitsInCycle }}</strong> / {{ c.visitsRequired }} visitas en este ciclo
+      </p>
+      <p class="portal-loyalty-meta">
+        Ciclo {{ c.currentCycle }} · {{ c.visitsNeeded }} para la recompensa · Total
+        {{ c.totalVisits }}
+      </p>
+      @if (c.rewardTitle) {
+        <p class="portal-loyalty-reward">
+          Recompensa: <strong>{{ c.rewardTitle }}</strong>
+          @if (c.rewardDescription) {
+            — {{ c.rewardDescription }}
+          }
+        </p>
+      }
+      <p class="portal-loyalty-note">
+        Guarda este enlace. Próximamente podrás agregarlo a Apple Wallet / Google Wallet.
+      </p>
+    </article>
+  }
+</main>

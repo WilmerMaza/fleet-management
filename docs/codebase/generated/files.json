@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T06:16:15.444Z",
+  "generatedAt": "2026-12-13T14:11:50.887Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -4832,8 +4832,8 @@
       "layer": "src",
       "feature": null,
       "classification": "routes",
-      "size": 29361,
-      "contentHash": "dc4373ec584f5dc15bf6d16320906d8099abd3dfc7fee5a8fbf83d8846b73ac0",
+      "size": 29624,
+      "contentHash": "ca1881ed43b276be83e6ecdbbeb55ecbe54bbe1441478d5505cb2909da625b69",
       "analysisStatus": "analyzed",
       "symbolCount": 2,
       "hints": {
@@ -5780,8 +5780,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 4415,
-      "contentHash": "9d05bb721db841cd012db7f6b0dd4143ef3d512f9db7f9f37a633d6a480bcecd",
+      "size": 5096,
+      "contentHash": "c90814c8e5eb6a54a2ca41f7ed4900d1debb4e792add189b0115b7b17515e9ae",
       "analysisStatus": "analyzed",
       "symbolCount": 2,
       "hints": {
@@ -6740,8 +6740,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 1620,
-      "contentHash": "5334bbd83f995480a02ce412517432e89a84d2c5c60dc7639a550a6f7b9a9d92",
+      "size": 1949,
+      "contentHash": "ef0bbd283097db4ca0651d42c5bad0df3eccab6dca59a81be6446a6cf94fd246",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
@@ -10211,13 +10211,57 @@
       }
     },
     {
+      "path": "src/app/features/loyalty/loyalty-card-qr-dialog.html",
+      "kind": "template",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "template",
+      "size": 1034,
+      "contentHash": "fb1ff42bb6d7993fe2a7bce400d2cbe343c89569bdd6133bfb17d752664bd36a",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/loyalty/loyalty-card-qr-dialog.scss",
+      "kind": "style",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "style",
+      "size": 655,
+      "contentHash": "a2ffb0bb568853eda44ac1c493a4c8fbe31ced89b6911ea8c7668492d6f3871d",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "kind": "typescript",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "typescript",
+      "size": 1224,
+      "contentHash": "4db4cf6a1f349299577fe184e1bfb71b92d5ea1b7ce8ad93c884fd1497123b20",
+      "analysisStatus": "analyzed",
+      "symbolCount": 2,
+      "hints": {
+        "isComponent": true,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
       "path": "src/app/features/loyalty/loyalty-desk.page.html",
       "kind": "template",
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 5808,
-      "contentHash": "254ed78487f41c26b28b9442a5458a0ffc855e056ae235f049b423afc049e2df",
+      "size": 6382,
+      "contentHash": "c6c46f47a32db6d075b15422b13ff68aaaa758f8c83ea81459e50fe7268b7077",
       "analysisStatus": "skipped"
     },
     {
@@ -10226,8 +10270,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 1909,
-      "contentHash": "9af7ff8978e541513a8a2666a2f6c26bb609bdbefda05b7ccaa9581e95a68ff3",
+      "size": 2022,
+      "contentHash": "323d6282b82cca084ea2afb63d4c5c6331212f5f41fb94179b73a2bb1e6c12b3",
       "analysisStatus": "skipped"
     },
     {
@@ -10236,10 +10280,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "page",
-      "size": 8727,
-      "contentHash": "3c762146f3eb20352665feacaf598e23193a95467ede124fdc1efcaaab0f7e9b",
+      "size": 10198,
+      "contentHash": "db0aff6bec255e10a588064e56afed08ea320548dac0b9dd58a9b50aea1c2d90",
       "analysisStatus": "analyzed",
-      "symbolCount": 16,
+      "symbolCount": 19,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -10956,6 +11000,50 @@
         "usesRxjs": false,
         "hasLoadComponent": false,
         "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-loyalty-card.page.html",
+      "kind": "template",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "template",
+      "size": 1404,
+      "contentHash": "7ea0a81451f7bafff0793809a8a994617b8aacebe670a79d59a9eeb7697921d6",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-loyalty-card.page.scss",
+      "kind": "style",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "style",
+      "size": 1976,
+      "contentHash": "18c3464e5c06534d7c29d3cc3e2353b10ea9caaea4e5ea3628d13def5c2b06a8",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "kind": "component",
+      "layer": "features",
+      "feature": "portal-customer",
+      "classification": "page",
+      "size": 2098,
+      "contentHash": "af1770cd40bff9b4965f47b82cfcb49539a96bb2eeccf27173c62a98c134d186",
+      "analysisStatus": "analyzed",
+      "symbolCount": 7,
+      "hints": {
+        "isComponent": true,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": true,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": true
       }
     },
     {

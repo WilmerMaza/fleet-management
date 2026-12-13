@@ -10,12 +10,13 @@ Route (app.routes.ts)
   → UI shared (table/filters/states)
 ```
 
-## Rutas inventariadas (70)
+## Rutas inventariadas (71)
 
 - `/` · redirect→app/dashboard · guards: —
 - `/portal` · — · guards: —
 - `/portal` · lazy:src/app/features/portal-customer/portal-login.page.ts#PortalLoginPage · guards: portalGuestGuard
 - `/portal/home` · lazy:src/app/features/portal-customer/portal-home.page.ts#PortalHomePage · guards: portalSessionGuard
+- `/portal/loyalty/card` · lazy:src/app/features/portal-customer/portal-loyalty-card.page.ts#PortalLoyaltyCardPage · guards: —
 - `/auth/login` · lazy:src/app/features/auth/pages/login/login.page.ts#LoginPage · guards: guestGuard
 - `/auth/register` · lazy:src/app/features/auth/pages/register/register.page.ts#RegisterPage · guards: guestGuard
 - `/app/onboarding/pending` · lazy:src/app/features/auth/pages/onboarding-pending/onboarding-pending.page.ts#OnboardingPendingPage · guards: authGuard

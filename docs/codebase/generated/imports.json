@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T06:16:15.444Z",
+  "generatedAt": "2026-12-13T14:11:50.887Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -4929,6 +4929,133 @@
           "name": "openMaintenanceRows",
           "kind": "named",
           "original": "openMaintenanceRows"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "@angular/common/http",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common/http",
+      "imported": [
+        {
+          "name": "HttpClient",
+          "kind": "named",
+          "original": "HttpClient"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "catchError",
+          "kind": "named",
+          "original": "catchError"
+        },
+        {
+          "name": "finalize",
+          "kind": "named",
+          "original": "finalize"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "../../../environments/environment",
+      "resolved": "src/environments/environment.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "environment",
+          "kind": "named",
+          "original": "environment"
         }
       ],
       "typeOnly": false,
@@ -25916,6 +26043,106 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "OnDestroy",
+          "kind": "named",
+          "original": "OnDestroy"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MAT_DIALOG_DATA",
+          "kind": "named",
+          "original": "MAT_DIALOG_DATA"
+        },
+        {
+          "name": "MatDialogModule",
+          "kind": "named",
+          "original": "MatDialogModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/loyalty/loyalty-desk.page.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -26012,6 +26239,23 @@
           "name": "MatButtonModule",
           "kind": "named",
           "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
         }
       ],
       "typeOnly": false,
@@ -26324,6 +26568,23 @@
           "name": "LOYALTY_PAGE_COPY",
           "kind": "named",
           "original": "LOYALTY_PAGE_COPY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "moduleSpecifier": "./loyalty-card-qr-dialog",
+      "resolved": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardQrDialogComponent",
+          "kind": "named",
+          "original": "LoyaltyCardQrDialogComponent"
         }
       ],
       "typeOnly": false,

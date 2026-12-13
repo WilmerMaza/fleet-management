@@ -1,10 +1,11 @@
 /**
- * Escritorio operativo: buscar cliente, afiliar a programa y registrar visita (sin QR).
+ * Escritorio operativo: buscar cliente, afiliar, mostrar QR de tarjeta y registrar visita.
  */
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -30,6 +31,7 @@ import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 import { LOYALTY_PAGE_COPY } from './constants/loyalty-form.constants';
+import { LoyaltyCardQrDialogComponent } from './loyalty-card-qr-dialog';
 
 type DeskEnrollmentView = {
   enrollment: LoyaltyEnrollment;
@@ -60,6 +62,7 @@ export class LoyaltyDeskPage implements OnInit {
   private readonly loyalty = inject(LOYALTY_REPOSITORY);
   private readonly toast = inject(FleetToastService);
   private readonly dialogs = inject(FleetDialogService);
+  private readonly matDialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly copy = LOYALTY_PAGE_COPY;
@@ -153,6 +156,7 @@ export class LoyaltyDeskPage implements OnInit {
     }
     const programId = this.enrollForm.controls.programId.value;
     this.busy.set(true);
+    const programName = this.activePrograms().find((p) => p.id === programId)?.name ?? 'Programa';
     this.loyalty
       .enroll(this.auth.businessId(), programId, customer.id, 'CABIN')
       .pipe(
@@ -160,13 +164,50 @@ export class LoyaltyDeskPage implements OnInit {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: () => {
+        next: (enrollment) => {
           this.toast.success('Cliente afiliado (sin visita automática)');
           this.enrollForm.reset({ programId: '' });
           this.loadEnrollments(customer.id);
+          this.showCardQr(enrollment.cardId, programName, this.customerLabel(customer));
         },
         error: (err: Error) => {
           this.toast.error(err.message || 'No se pudo afiliar.');
+        },
+      });
+  }
+
+  showCardQr(cardId: string, programName: string, customerName: string): void {
+    if (this.busy()) {
+      return;
+    }
+    const businessId = this.auth.businessId();
+    this.busy.set(true);
+    forkJoin({
+      link: this.loyalty.getCardRegistration(businessId, cardId),
+      qr: this.loyalty.getCardRegistrationQr(businessId, cardId),
+    })
+      .pipe(
+        finalize(() => this.busy.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: ({ link, qr }) => {
+          const qrObjectUrl = URL.createObjectURL(qr);
+          this.matDialog.open(LoyaltyCardQrDialogComponent, {
+            data: {
+              programName,
+              customerName,
+              qrObjectUrl,
+              installUrl: link.installUrl,
+            },
+            width: '26rem',
+            autoFocus: 'dialog',
+            restoreFocus: true,
+            panelClass: 'fleet-result-dialog-panel',
+          });
+        },
+        error: (err: Error) => {
+          this.toast.error(err.message || 'No se pudo generar el QR.');
         },
       });
   }

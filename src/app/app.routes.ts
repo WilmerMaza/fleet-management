@@ -58,6 +58,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/portal-customer/portal-home.page').then((m) => m.PortalHomePage),
       },
+      {
+        path: 'loyalty/card',
+        title: 'Tarjeta de fidelización · KONTI',
+        loadComponent: () =>
+          import('./features/portal-customer/portal-loyalty-card.page').then(
+            (m) => m.PortalLoyaltyCardPage,
+          ),
+      },
     ],
   },
   {

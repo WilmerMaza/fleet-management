@@ -53,4 +53,13 @@ export abstract class LoyaltyRepository {
     idempotencyKey: string,
     source?: string,
   ): Observable<RecordLoyaltyVisitResult>;
+
+  /** Link firmado de ficha digital (misma URL del QR). */
+  abstract getCardRegistration(
+    businessId: string,
+    cardId: string,
+  ): Observable<{ installUrl: string; expiresAt: string }>;
+
+  /** PNG del QR de registro de tarjeta. */
+  abstract getCardRegistrationQr(businessId: string, cardId: string): Observable<Blob>;
 }

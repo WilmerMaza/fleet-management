@@ -133,4 +133,24 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
       })
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
+
+  getCardRegistration(
+    businessId: string,
+    cardId: string,
+  ): Observable<{ installUrl: string; expiresAt: string }> {
+    return this.http
+      .get<{ installUrl: string; expiresAt: string }>(
+        `${this.root(businessId)}/cards/${cardId}/registration`,
+      )
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  getCardRegistrationQr(businessId: string, cardId: string): Observable<Blob> {
+    return this.http
+      .get(`${this.root(businessId)}/cards/${cardId}/registration-qr`, {
+        params: { format: 'png' },
+        responseType: 'blob',
+      })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
 }

@@ -116,6 +116,23 @@
                   </span>
                 }
               </div>
+              <button
+                mat-stroked-button
+                type="button"
+                [disabled]="busy()"
+                (click)="
+                  showCardQr(
+                    row.enrollment.cardId,
+                    row.programName,
+                    customer() ? customerLabel(customer()!) : 'Cliente'
+                  )
+                "
+              >
+                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                  >qr_code_2</mat-icon
+                >
+                Mostrar QR
+              </button>
             </li>
           }
         </ul>

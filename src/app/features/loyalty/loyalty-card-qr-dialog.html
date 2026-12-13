@@ -1,0 +1,28 @@
+<div class="fleet-result-dialog" role="dialog" aria-labelledby="loyalty-qr-title">
+  <header class="fleet-result-header">
+    <mat-icon class="fleet-result-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+      >qr_code_2</mat-icon
+    >
+    <h2 id="loyalty-qr-title" class="fleet-result-title">QR de la tarjeta</h2>
+    <p class="fleet-result-message">
+      {{ data.customerName }} · {{ data.programName }}. El cliente escanea para abrir su ficha
+      digital.
+    </p>
+  </header>
+
+  <div class="loyalty-qr-body">
+    <img
+      class="loyalty-qr-image"
+      [src]="data.qrObjectUrl"
+      width="280"
+      height="280"
+      alt="Código QR para registrar la tarjeta de fidelización"
+    />
+    <p class="loyalty-qr-hint">No registra visitas: solo abre la ficha del programa.</p>
+  </div>
+
+  <footer class="fleet-result-actions">
+    <button mat-stroked-button type="button" (click)="copyLink()">Copiar enlace</button>
+    <button mat-flat-button type="button" mat-dialog-close>Cerrar</button>
+  </footer>
+</div>

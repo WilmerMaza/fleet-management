@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T06:16:15.444Z",
+  "generatedAt": "2026-12-13T14:11:50.887Z",
   "routes": [
     {
       "path": "/",
@@ -75,6 +75,27 @@
       "canDeactivate": [],
       "canMatch": [],
       "title": "Mi vehículo · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/portal/loyalty/card",
+      "pathSegment": "loyalty/card",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/portal-customer/portal-loyalty-card.page",
+        "resolved": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+        "symbol": "PortalLoyaltyCardPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Tarjeta de fidelización · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },

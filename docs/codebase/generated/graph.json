@@ -3038,6 +3038,18 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/features/loyalty/loyalty-card-qr-dialog.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-card-qr-dialog.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/features/loyalty/loyalty-desk.page.html",
       "kind": "template"
     },
@@ -3211,6 +3223,18 @@
     },
     {
       "id": "src/app/features/portal-customer/portal-login.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-loyalty-card.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-loyalty-card.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
       "kind": "typescript"
     },
     {
@@ -4110,6 +4134,14 @@
       "to": "src/app/features/portal-customer/portal-home.page.ts",
       "confidence": "high",
       "evidence": "loadComponent import('./features/portal-customer/portal-home.page')"
+    },
+    {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/portal-customer/portal-loyalty-card.page')"
     },
     {
       "id": "routes_to:src/app/app.routes.ts->src/app/features/auth/pages/login/login.page.ts",
@@ -5958,6 +5990,30 @@
       "to": "src/app/features/portal-customer/portal-home.page.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './portal-home.page.scss'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-loyalty-card.page.ts->src/environments/environment.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "to": "src/environments/environment.ts",
+      "confidence": "high",
+      "evidence": "import '../../../environments/environment'"
+    },
+    {
+      "id": "uses_template:src/app/features/portal-customer/portal-loyalty-card.page.ts->src/app/features/portal-customer/portal-loyalty-card.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "to": "src/app/features/portal-customer/portal-loyalty-card.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './portal-loyalty-card.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/portal-customer/portal-loyalty-card.page.ts->src/app/features/portal-customer/portal-loyalty-card.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "to": "src/app/features/portal-customer/portal-loyalty-card.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './portal-loyalty-card.page.scss'"
     },
     {
       "id": "uses_template:src/app/features/auth/components/login-business-dialog/login-business-dialog.ts->src/app/features/auth/components/login-business-dialog/login-business-dialog.html",
@@ -11568,6 +11624,22 @@
       "evidence": "styleUrl(s): './loyalty-programs.page.scss'"
     },
     {
+      "id": "uses_template:src/app/features/loyalty/loyalty-card-qr-dialog.ts->src/app/features/loyalty/loyalty-card-qr-dialog.html",
+      "type": "uses_template",
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "to": "src/app/features/loyalty/loyalty-card-qr-dialog.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './loyalty-card-qr-dialog.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/loyalty/loyalty-card-qr-dialog.ts->src/app/features/loyalty/loyalty-card-qr-dialog.scss",
+      "type": "uses_style",
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "to": "src/app/features/loyalty/loyalty-card-qr-dialog.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './loyalty-card-qr-dialog.scss'"
+    },
+    {
       "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/core/auth/auth.service.ts",
       "type": "imports",
       "from": "src/app/features/loyalty/loyalty-desk.page.ts",
@@ -11630,6 +11702,14 @@
       "to": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
       "confidence": "high",
       "evidence": "import './constants/loyalty-form.constants'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "confidence": "high",
+      "evidence": "import './loyalty-card-qr-dialog'"
     },
     {
       "id": "uses_template:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/loyalty-desk.page.html",
