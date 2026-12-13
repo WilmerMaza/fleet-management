@@ -123,3 +123,24 @@ export interface ListLoyaltyProgramsQuery {
   status?: LoyaltyProgramStatus;
   search?: string;
 }
+
+export type LoyaltyWalletProvider = 'APPLE' | 'GOOGLE';
+
+export interface LoyaltyWalletStatus {
+  apple: boolean;
+  google: boolean;
+}
+
+export interface LoyaltyWalletPass {
+  id: string;
+  businessId: string;
+  cardId: string;
+  provider: LoyaltyWalletProvider;
+  serialNumber: string;
+  installUrl: string | null;
+  syncStatus: string;
+  syncError: string | null;
+  passVersion: number;
+  lastSyncedAt: string | null;
+  revokedAt: string | null;
+}

@@ -12,8 +12,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
-import { forkJoin, of } from 'rxjs';
-import { catchError, finalize, switchMap } from 'rxjs/operators';
+import { forkJoin, of, switchMap } from 'rxjs';
+import { catchError, finalize, map } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { APP_ROUTES } from '../../core/navigation/routes';
 import {
@@ -21,6 +21,7 @@ import {
   LoyaltyCard,
   LoyaltyEnrollment,
   LoyaltyProgram,
+  LoyaltyWalletProvider,
   customerDisplayName,
 } from '../../data-access/models';
 import {
@@ -182,23 +183,45 @@ export class LoyaltyDeskPage implements OnInit {
     }
     const businessId = this.auth.businessId();
     this.busy.set(true);
-    forkJoin({
-      link: this.loyalty.getCardRegistration(businessId, cardId),
-      qr: this.loyalty.getCardRegistrationQr(businessId, cardId),
-    })
+    this.loyalty
+      .getWalletStatus(businessId)
       .pipe(
+        switchMap((status) => {
+          const provider = this.pickWalletProvider(status);
+          if (!provider) {
+            throw new Error(
+              'Wallet no configurado. Faltan credenciales Apple PassKit y/o Google Wallet en el API.',
+            );
+          }
+          return this.loyalty.issueWalletPass(businessId, cardId, provider).pipe(
+            switchMap((pass) =>
+              this.loyalty.getWalletPassQr(businessId, pass.id).pipe(
+                map((qr) => ({
+                  pass,
+                  qr,
+                  providerLabel: provider === 'APPLE' ? 'Apple Wallet' : 'Google Wallet',
+                })),
+              ),
+            ),
+          );
+        }),
         finalize(() => this.busy.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: ({ link, qr }) => {
+        next: ({ pass, qr, providerLabel }) => {
+          if (!pass.installUrl) {
+            this.toast.error('El pase no tiene URL de instalación.');
+            return;
+          }
           const qrObjectUrl = URL.createObjectURL(qr);
           this.matDialog.open(LoyaltyCardQrDialogComponent, {
             data: {
               programName,
               customerName,
               qrObjectUrl,
-              installUrl: link.installUrl,
+              installUrl: pass.installUrl,
+              providerLabel,
             },
             width: '26rem',
             autoFocus: 'dialog',
@@ -207,9 +230,19 @@ export class LoyaltyDeskPage implements OnInit {
           });
         },
         error: (err: Error) => {
-          this.toast.error(err.message || 'No se pudo generar el QR.');
+          this.toast.error(err.message || 'No se pudo emitir el pase Wallet.');
         },
       });
+  }
+
+  /** Prefer Google (Android frecuente en taller); si no, Apple. */
+  private pickWalletProvider(status: {
+    apple: boolean;
+    google: boolean;
+  }): LoyaltyWalletProvider | null {
+    if (status.google) return 'GOOGLE';
+    if (status.apple) return 'APPLE';
+    return null;
   }
 
   recordVisit(): void {

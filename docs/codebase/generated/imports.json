@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T14:11:50.887Z",
+  "generatedAt": "2026-12-13T14:37:04.391Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -537,6 +537,21 @@
           "name": "LoyaltyReward",
           "kind": "named",
           "original": "LoyaltyReward"
+        },
+        {
+          "name": "LoyaltyWalletPass",
+          "kind": "named",
+          "original": "LoyaltyWalletPass"
+        },
+        {
+          "name": "LoyaltyWalletProvider",
+          "kind": "named",
+          "original": "LoyaltyWalletProvider"
+        },
+        {
+          "name": "LoyaltyWalletStatus",
+          "kind": "named",
+          "original": "LoyaltyWalletStatus"
         },
         {
           "name": "RecordLoyaltyVisitResult",
@@ -26380,6 +26395,11 @@
           "name": "of",
           "kind": "named",
           "original": "of"
+        },
+        {
+          "name": "switchMap",
+          "kind": "named",
+          "original": "switchMap"
         }
       ],
       "typeOnly": false,
@@ -26404,9 +26424,9 @@
           "original": "finalize"
         },
         {
-          "name": "switchMap",
+          "name": "map",
           "kind": "named",
-          "original": "switchMap"
+          "original": "map"
         }
       ],
       "typeOnly": false,
@@ -26473,6 +26493,11 @@
           "name": "LoyaltyProgram",
           "kind": "named",
           "original": "LoyaltyProgram"
+        },
+        {
+          "name": "LoyaltyWalletProvider",
+          "kind": "named",
+          "original": "LoyaltyWalletProvider"
         },
         {
           "name": "customerDisplayName",
@@ -35051,6 +35076,21 @@
           "name": "LoyaltyReward",
           "kind": "named",
           "original": "LoyaltyReward"
+        },
+        {
+          "name": "LoyaltyWalletPass",
+          "kind": "named",
+          "original": "LoyaltyWalletPass"
+        },
+        {
+          "name": "LoyaltyWalletProvider",
+          "kind": "named",
+          "original": "LoyaltyWalletProvider"
+        },
+        {
+          "name": "LoyaltyWalletStatus",
+          "kind": "named",
+          "original": "LoyaltyWalletStatus"
         },
         {
           "name": "RecordLoyaltyVisitResult",

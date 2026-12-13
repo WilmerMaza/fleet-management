@@ -10,6 +10,9 @@ import {
   LoyaltyProgram,
   LoyaltyProgramStatus,
   LoyaltyReward,
+  LoyaltyWalletPass,
+  LoyaltyWalletProvider,
+  LoyaltyWalletStatus,
   RecordLoyaltyVisitResult,
   UpdateLoyaltyProgramPayload,
 } from '../models/loyalty.model';
@@ -54,12 +57,14 @@ export abstract class LoyaltyRepository {
     source?: string,
   ): Observable<RecordLoyaltyVisitResult>;
 
-  /** Link firmado de ficha digital (misma URL del QR). */
-  abstract getCardRegistration(
+  abstract getWalletStatus(businessId: string): Observable<LoyaltyWalletStatus>;
+
+  abstract issueWalletPass(
     businessId: string,
     cardId: string,
-  ): Observable<{ installUrl: string; expiresAt: string }>;
+    provider: LoyaltyWalletProvider,
+  ): Observable<LoyaltyWalletPass>;
 
-  /** PNG del QR de registro de tarjeta. */
-  abstract getCardRegistrationQr(businessId: string, cardId: string): Observable<Blob>;
+  /** PNG del QR Add-to-Wallet (`installUrl` del pase). */
+  abstract getWalletPassQr(businessId: string, passId: string): Observable<Blob>;
 }

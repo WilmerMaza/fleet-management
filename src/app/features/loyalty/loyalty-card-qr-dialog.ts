@@ -1,5 +1,5 @@
 /**
- * Diálogo cabina: QR para registrar/abrir la ficha digital de la tarjeta.
+ * Diálogo cabina: QR Add-to-Wallet (Apple / Google).
  */
 import { Component, OnDestroy, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,6 +12,7 @@ export interface LoyaltyCardQrDialogData {
   customerName: string;
   qrObjectUrl: string;
   installUrl: string;
+  providerLabel?: string;
 }
 
 @Component({

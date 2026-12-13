@@ -3,10 +3,12 @@
     <mat-icon class="fleet-result-icon" fontSet="material-symbols-outlined" aria-hidden="true"
       >qr_code_2</mat-icon
     >
-    <h2 id="loyalty-qr-title" class="fleet-result-title">QR de la tarjeta</h2>
+    <h2 id="loyalty-qr-title" class="fleet-result-title">Agregar a Wallet</h2>
     <p class="fleet-result-message">
-      {{ data.customerName }} · {{ data.programName }}. El cliente escanea para abrir su ficha
-      digital.
+      {{ data.customerName }} · {{ data.programName }}
+      @if (data.providerLabel) {
+        · {{ data.providerLabel }}
+      }
     </p>
   </header>
 
@@ -16,9 +18,11 @@
       [src]="data.qrObjectUrl"
       width="280"
       height="280"
-      alt="Código QR para registrar la tarjeta de fidelización"
+      alt="Código QR para agregar la tarjeta a Apple Wallet o Google Wallet"
     />
-    <p class="loyalty-qr-hint">No registra visitas: solo abre la ficha del programa.</p>
+    <p class="loyalty-qr-hint">
+      El cliente escanea con el teléfono para agregar el pase a Wallet. No registra visitas.
+    </p>
   </div>
 
   <footer class="fleet-result-actions">

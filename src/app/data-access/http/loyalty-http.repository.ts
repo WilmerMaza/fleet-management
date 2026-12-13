@@ -14,6 +14,9 @@ import {
   LoyaltyProgram,
   LoyaltyProgramStatus,
   LoyaltyReward,
+  LoyaltyWalletPass,
+  LoyaltyWalletProvider,
+  LoyaltyWalletStatus,
   RecordLoyaltyVisitResult,
   UpdateLoyaltyProgramPayload,
 } from '../models/loyalty.model';
@@ -134,20 +137,26 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 
-  getCardRegistration(
-    businessId: string,
-    cardId: string,
-  ): Observable<{ installUrl: string; expiresAt: string }> {
+  getWalletStatus(businessId: string): Observable<LoyaltyWalletStatus> {
     return this.http
-      .get<{ installUrl: string; expiresAt: string }>(
-        `${this.root(businessId)}/cards/${cardId}/registration`,
-      )
+      .get<LoyaltyWalletStatus>(`${this.root(businessId)}/wallet/status`)
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 
-  getCardRegistrationQr(businessId: string, cardId: string): Observable<Blob> {
+  issueWalletPass(
+    businessId: string,
+    cardId: string,
+    provider: LoyaltyWalletProvider,
+  ): Observable<LoyaltyWalletPass> {
+    const path = provider === 'APPLE' ? 'apple' : 'google';
     return this.http
-      .get(`${this.root(businessId)}/cards/${cardId}/registration-qr`, {
+      .post<LoyaltyWalletPass>(`${this.root(businessId)}/cards/${cardId}/wallet/${path}`, {})
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  getWalletPassQr(businessId: string, passId: string): Observable<Blob> {
+    return this.http
+      .get(`${this.root(businessId)}/wallet-passes/${passId}/add-to-wallet-qr`, {
         params: { format: 'png' },
         responseType: 'blob',
       })
