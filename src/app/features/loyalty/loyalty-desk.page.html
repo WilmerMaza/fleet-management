@@ -1,0 +1,156 @@
+<fleet-page-header [title]="copy.deskTitle" [description]="copy.deskDescription">
+  <a mat-stroked-button [routerLink]="listPath">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_back</mat-icon>
+    Programas
+  </a>
+</fleet-page-header>
+
+<div class="desk-grid">
+  <section class="card desk-card" aria-labelledby="desk-search-title">
+    <header class="desk-card-header">
+      <h2 id="desk-search-title" class="desk-card-title">1. Buscar cliente</h2>
+      <p class="desk-card-desc">Por documento o NIT. El cliente debe existir en Clientes.</p>
+    </header>
+
+    <form class="desk-form" [formGroup]="searchForm" (ngSubmit)="searchCustomer()" novalidate>
+      <div class="form-field form-field--wide">
+        <label class="fleet-field-label" for="desk-doc">Documento / NIT</label>
+        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+          <input
+            matInput
+            id="desk-doc"
+            formControlName="documentNumber"
+            autocomplete="off"
+            placeholder="Ej. 1234567890"
+          />
+        </mat-form-field>
+      </div>
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="searching()"
+        [attr.aria-busy]="searching() ? 'true' : null"
+      >
+        @if (searching()) {
+          <mat-spinner diameter="16" aria-hidden="true" />
+          Buscando…
+        } @else {
+          Buscar
+        }
+      </button>
+    </form>
+
+    @if (searchError(); as message) {
+      <p class="desk-alert" role="alert">{{ message }}</p>
+    }
+
+    @if (customer(); as c) {
+      <div class="customer-hit">
+        <p class="customer-hit-name">{{ customerLabel(c) }}</p>
+        <p class="customer-hit-meta">
+          @if (c.type === 'PERSON') {
+            {{ c.documentType || 'Doc' }} {{ c.documentNumber }}
+          } @else {
+            NIT {{ c.nit }}
+          }
+        </p>
+      </div>
+    }
+  </section>
+
+  @if (customer()) {
+    <section class="card desk-card" aria-labelledby="desk-enroll-title">
+      <header class="desk-card-header">
+        <h2 id="desk-enroll-title" class="desk-card-title">2. Afiliar a programa</h2>
+        <p class="desk-card-desc">No suma visita. Solo crea la tarjeta de seguimiento.</p>
+      </header>
+
+      @if (availablePrograms().length === 0) {
+        <p class="desk-muted">
+          No hay programas activos disponibles para afiliar (o ya está en todos).
+        </p>
+      } @else {
+        <form class="desk-form" [formGroup]="enrollForm" (ngSubmit)="enroll()" novalidate>
+          <div class="form-field form-field--wide">
+            <label class="fleet-field-label" for="desk-program">Programa activo</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <mat-select
+                id="desk-program"
+                formControlName="programId"
+                panelClass="fleet-select-panel"
+              >
+                @for (p of availablePrograms(); track p.id) {
+                  <mat-option [value]="p.id">
+                    {{ p.name }} ({{ p.visitsRequired }} visitas)
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <button mat-stroked-button type="submit" [disabled]="busy()">Afiliar</button>
+        </form>
+      }
+    </section>
+
+    <section class="card desk-card desk-card--wide" aria-labelledby="desk-visit-title">
+      <header class="desk-card-header">
+        <h2 id="desk-visit-title" class="desk-card-title">3. Registrar visita</h2>
+        <p class="desk-card-desc">Operación explícita del empleado. Actualiza el progreso.</p>
+      </header>
+
+      @if (enrollments().length === 0) {
+        <p class="desk-muted">Afila al cliente a un programa activo para registrar visitas.</p>
+      } @else {
+        <ul class="progress-list">
+          @for (row of enrollments(); track row.enrollment.id) {
+            <li class="progress-item">
+              <div>
+                <strong>{{ row.programName }}</strong>
+                @if (row.card) {
+                  <span class="progress-meta">
+                    Ciclo {{ row.card.currentCycle }} · {{ row.card.visitsInCycle }}/{{
+                      row.card.visitsRequired
+                    }}
+                    · Total
+                    {{ row.card.totalVisits }}
+                  </span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        <form class="desk-form" [formGroup]="visitForm" (ngSubmit)="recordVisit()" novalidate>
+          <div class="form-field form-field--wide">
+            <label class="fleet-field-label" for="desk-card">Tarjeta / programa</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <mat-select id="desk-card" formControlName="cardId" panelClass="fleet-select-panel">
+                @for (row of enrollments(); track row.enrollment.cardId) {
+                  <mat-option [value]="row.enrollment.cardId">
+                    {{ row.programName }}
+                    @if (row.card) {
+                      ({{ row.card.visitsInCycle }}/{{ row.card.visitsRequired }})
+                    }
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <button
+            mat-flat-button
+            type="submit"
+            [disabled]="busy()"
+            [attr.aria-busy]="busy() ? 'true' : null"
+          >
+            @if (busy()) {
+              <mat-spinner diameter="16" aria-hidden="true" />
+              Guardando…
+            } @else {
+              Registrar visita
+            }
+          </button>
+        </form>
+      }
+    </section>
+  }
+</div>

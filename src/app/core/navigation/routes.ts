@@ -31,6 +31,9 @@ export const APP_PATHS = {
   inventory: 'app/inventory',
   suppliers: 'app/suppliers',
   suppliersNew: 'app/suppliers/new',
+  loyalty: 'app/loyalty',
+  loyaltyProgramsNew: 'app/loyalty/programs/new',
+  loyaltyDesk: 'app/loyalty/desk',
   inventoryNew: 'app/inventory/new',
   inventoryEntry: 'app/inventory/entry',
   inventoryExit: 'app/inventory/exit',
@@ -81,6 +84,9 @@ export const APP_ROUTES = {
   inventory: `/${APP_PATHS.inventory}`,
   suppliers: `/${APP_PATHS.suppliers}`,
   suppliersNew: `/${APP_PATHS.suppliersNew}`,
+  loyalty: `/${APP_PATHS.loyalty}`,
+  loyaltyProgramsNew: `/${APP_PATHS.loyaltyProgramsNew}`,
+  loyaltyDesk: `/${APP_PATHS.loyaltyDesk}`,
   inventoryNew: `/${APP_PATHS.inventoryNew}`,
   inventoryEntry: `/${APP_PATHS.inventoryEntry}`,
   inventoryExit: `/${APP_PATHS.inventoryExit}`,
@@ -134,6 +140,10 @@ export function vehicleEditPath(id: string): string {
 
 export function supplierEditPath(id: string): string {
   return `/${APP_PATHS.suppliers}/${id}/edit`;
+}
+
+export function loyaltyProgramEditPath(id: string): string {
+  return `/${APP_PATHS.loyalty}/programs/${id}/edit`;
 }
 
 export function productDetailPath(id: string): string {

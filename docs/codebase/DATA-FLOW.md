@@ -10,7 +10,7 @@ Route (app.routes.ts)
   → UI shared (table/filters/states)
 ```
 
-## Rutas inventariadas (66)
+## Rutas inventariadas (70)
 
 - `/` · redirect→app/dashboard · guards: —
 - `/portal` · — · guards: —
@@ -57,6 +57,10 @@ Route (app.routes.ts)
 - `/app/sales` · lazy:src/app/features/sales/sales.page.ts#SalesPage · guards: permissionGuard
 - `/app/sales/new` · lazy:src/app/features/sales/sale-form.page.ts#SaleFormPage · guards: permissionGuard
 - `/app/sales/:id` · lazy:src/app/features/sales/sale-detail.page.ts#SaleDetailPage · guards: permissionGuard
+- `/app/loyalty` · lazy:src/app/features/loyalty/loyalty-programs.page.ts#LoyaltyProgramsPage · guards: permissionGuard
+- `/app/loyalty/desk` · lazy:src/app/features/loyalty/loyalty-desk.page.ts#LoyaltyDeskPage · guards: permissionGuard
+- `/app/loyalty/programs/new` · lazy:src/app/features/loyalty/loyalty-program-form.page.ts#LoyaltyProgramFormPage · guards: permissionGuard|unsavedChangesGuard
+- `/app/loyalty/programs/:id/edit` · lazy:src/app/features/loyalty/loyalty-program-form.page.ts#LoyaltyProgramFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/suppliers` · lazy:src/app/features/suppliers/suppliers.page.ts#SuppliersPage · guards: permissionGuard
 - `/app/suppliers/new` · lazy:src/app/features/suppliers/supplier-form.page.ts#SupplierFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/suppliers/:id/edit` · lazy:src/app/features/suppliers/supplier-form.page.ts#SupplierFormPage · guards: permissionGuard|unsavedChangesGuard

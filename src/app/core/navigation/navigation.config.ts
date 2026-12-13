@@ -98,6 +98,15 @@ export const NAVIGATION_CONFIG: readonly NavigationItem[] = [
     permissions: [FleetPermission.NavMaintenance],
   },
   {
+    id: 'loyalty',
+    label: 'Fidelización',
+    route: APP_ROUTES.loyalty,
+    group: 'primary',
+    section: 'operation',
+    icon: 'loyalty',
+    permissions: [FleetPermission.NavLoyalty],
+  },
+  {
     id: 'inventory',
     label: 'Inventario',
     route: APP_ROUTES.inventory,

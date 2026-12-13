@@ -16,6 +16,7 @@ import {
   PORTAL_REPOSITORY,
   PRODUCT_CATALOG_REPOSITORY,
   SUPPLIER_REPOSITORY,
+  LOYALTY_REPOSITORY,
   ROLE_REPOSITORY,
   SALE_REPOSITORY,
   SERVICE_CATALOG_REPOSITORY,
@@ -30,6 +31,7 @@ import { InventoryHttpRepository } from './http/inventory-http.repository';
 import { PlatformBusinessHttpRepository } from './http/platform-business-http.repository';
 import { ProductCatalogHttpRepository } from './http/product-catalog-http.repository';
 import { SupplierHttpRepository } from './http/supplier-http.repository';
+import { LoyaltyHttpRepository } from './http/loyalty-http.repository';
 import { RoleHttpRepository } from './http/role-http.repository';
 import { ServiceCatalogHttpRepository } from './http/service-catalog-http.repository';
 import { ServiceOrderHttpRepository } from './http/service-order-http.repository';
@@ -57,6 +59,7 @@ export function provideDataAccess(): Provider[] {
     { provide: INVENTORY_REPOSITORY, useClass: InventoryHttpRepository },
     { provide: PRODUCT_CATALOG_REPOSITORY, useClass: ProductCatalogHttpRepository },
     { provide: SUPPLIER_REPOSITORY, useClass: SupplierHttpRepository },
+    { provide: LOYALTY_REPOSITORY, useClass: LoyaltyHttpRepository },
     { provide: ATTACHMENT_REPOSITORY, useClass: AttachmentUnavailableRepository },
     { provide: MAINTENANCE_REPOSITORY, useClass: MaintenanceHttpRepository },
     // Capturas locales: si useMocks, portal mock. Runtime normal = HTTP.

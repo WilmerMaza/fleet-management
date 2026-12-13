@@ -1,6 +1,6 @@
 # Modules
 
-Features detectadas bajo `src/app/features/` (22):
+Features detectadas bajo `src/app/features/` (23):
 
 - `account` → `src/app/features/account/`
 - `admin/dashboard` → `src/app/features/admin/dashboard/`
@@ -11,6 +11,7 @@ Features detectadas bajo `src/app/features/` (22):
 - `documents` → `src/app/features/documents/`
 - `fleets` → `src/app/features/fleets/`
 - `inventory` → `src/app/features/inventory/`
+- `loyalty` → `src/app/features/loyalty/`
 - `maintenance` → `src/app/features/maintenance/`
 - `notifications` → `src/app/features/notifications/`
 - `plan` → `src/app/features/plan/`

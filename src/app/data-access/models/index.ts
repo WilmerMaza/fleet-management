@@ -11,6 +11,7 @@ export * from './service-suggestion.model';
 export * from './inventory.model';
 export * from './product-catalog.model';
 export * from './supplier.model';
+export * from './loyalty.model';
 export * from './sale.model';
 export * from './attachment.model';
 export * from './maintenance.model';

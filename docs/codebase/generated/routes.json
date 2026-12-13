@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T20:03:00.394Z",
+  "generatedAt": "2026-12-13T06:16:15.444Z",
   "routes": [
     {
       "path": "/",
@@ -1036,6 +1036,102 @@
       "canDeactivate": [],
       "canMatch": [],
       "title": "Venta · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/loyalty",
+      "pathSegment": "loyalty",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/loyalty/loyalty-programs.page",
+        "resolved": "src/app/features/loyalty/loyalty-programs.page.ts",
+        "symbol": "LoyaltyProgramsPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Fidelización · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/loyalty/desk",
+      "pathSegment": "loyalty/desk",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/loyalty/loyalty-desk.page",
+        "resolved": "src/app/features/loyalty/loyalty-desk.page.ts",
+        "symbol": "LoyaltyDeskPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [],
+      "canMatch": [],
+      "title": "Registrar visita · Fidelización · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/loyalty/programs/new",
+      "pathSegment": "loyalty/programs/new",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/loyalty/loyalty-program-form.page",
+        "resolved": "src/app/features/loyalty/loyalty-program-form.page.ts",
+        "symbol": "LoyaltyProgramFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Nuevo programa · Fidelización · KONTI",
+      "evidence": "Routes array object literal",
+      "confidence": "high"
+    },
+    {
+      "path": "/app/loyalty/programs/:id/edit",
+      "pathSegment": "loyalty/programs/:id/edit",
+      "file": "src/app/app.routes.ts",
+      "redirectTo": null,
+      "component": null,
+      "lazy": true,
+      "loadComponent": {
+        "moduleSpecifier": "./features/loyalty/loyalty-program-form.page",
+        "resolved": "src/app/features/loyalty/loyalty-program-form.page.ts",
+        "symbol": "LoyaltyProgramFormPage",
+        "loaderKind": "dynamic-import",
+        "note": null
+      },
+      "canActivate": [
+        "permissionGuard"
+      ],
+      "canDeactivate": [
+        "unsavedChangesGuard"
+      ],
+      "canMatch": [],
+      "title": "Editar programa · Fidelización · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },

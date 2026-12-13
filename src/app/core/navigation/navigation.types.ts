@@ -41,7 +41,8 @@ export type NavigationIcon =
   | 'account_tree'
   | 'settings'
   | 'category'
-  | 'sell';
+  | 'sell'
+  | 'loyalty';
 
 export interface NavigationItem {
   readonly id: string;

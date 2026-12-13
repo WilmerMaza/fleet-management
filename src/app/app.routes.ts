@@ -480,6 +480,56 @@ export const routes: Routes = [
           import('./features/sales/sale-detail.page').then((m) => m.SaleDetailPage),
       },
       {
+        path: 'loyalty',
+        title: 'Fidelización · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.NavLoyalty],
+          ...breadcrumbData(navCrumb('loyalty')),
+        },
+        loadComponent: () =>
+          import('./features/loyalty/loyalty-programs.page').then((m) => m.LoyaltyProgramsPage),
+      },
+      {
+        path: 'loyalty/desk',
+        title: 'Registrar visita · Fidelización · KONTI',
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [FleetPermission.LoyaltyWrite],
+          ...breadcrumbData(navCrumb('loyalty'), { label: 'Registrar visita' }),
+        },
+        loadComponent: () =>
+          import('./features/loyalty/loyalty-desk.page').then((m) => m.LoyaltyDeskPage),
+      },
+      {
+        path: 'loyalty/programs/new',
+        title: 'Nuevo programa · Fidelización · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.LoyaltyWrite],
+          ...breadcrumbData(navCrumb('loyalty'), { label: 'Nuevo programa' }),
+        },
+        loadComponent: () =>
+          import('./features/loyalty/loyalty-program-form.page').then(
+            (m) => m.LoyaltyProgramFormPage,
+          ),
+      },
+      {
+        path: 'loyalty/programs/:id/edit',
+        title: 'Editar programa · Fidelización · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.LoyaltyWrite],
+          ...breadcrumbData(navCrumb('loyalty'), { label: 'Editar programa' }),
+        },
+        loadComponent: () =>
+          import('./features/loyalty/loyalty-program-form.page').then(
+            (m) => m.LoyaltyProgramFormPage,
+          ),
+      },
+      {
         path: 'suppliers',
         title: 'Proveedores · KONTI',
         canActivate: [permissionGuard],

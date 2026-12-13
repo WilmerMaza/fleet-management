@@ -1,0 +1,141 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+  <p class="back-link">
+    <a mat-stroked-button [routerLink]="listPath">Volver a fidelización</a>
+  </p>
+} @else {
+  <fleet-page-header [title]="title()" [description]="description()" />
+
+  <div class="card loyalty-card">
+    <form class="loyalty-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (serverError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+
+      <section class="form-section" aria-labelledby="loyalty-section-title">
+        <header class="form-section-header">
+          <h2 id="loyalty-section-title" class="form-section-title">Programa de campaña</h2>
+          <p class="form-section-description">
+            Un negocio puede tener varios programas activos (por producto o temporada).
+          </p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="loyalty-name">
+                Nombre
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input matInput id="loyalty-name" formControlName="name" autocomplete="off" />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="loyalty-description">Descripción</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <textarea
+                  matInput
+                  id="loyalty-description"
+                  formControlName="description"
+                  rows="2"
+                ></textarea>
+              </mat-form-field>
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="loyalty-visits">
+                Visitas requeridas
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="loyalty-visits"
+                  type="number"
+                  min="1"
+                  inputmode="numeric"
+                  formControlName="visitsRequired"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="loyalty-repeatable">Ciclo repetible</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <mat-select
+                  id="loyalty-repeatable"
+                  formControlName="repeatable"
+                  panelClass="fleet-select-panel"
+                >
+                  <mat-option value="true">Sí (reinicia tras recompensa)</mat-option>
+                  <mat-option value="false">No (un solo ciclo)</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="loyalty-reward-title">
+                Recompensa
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="loyalty-reward-title"
+                  formControlName="rewardTitle"
+                  placeholder="Ej. Cambio de aceite gratis"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="loyalty-reward-desc"
+                >Detalle de recompensa</label
+              >
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <textarea
+                  matInput
+                  id="loyalty-reward-desc"
+                  formControlName="rewardDescription"
+                  rows="2"
+                ></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [attr.aria-disabled]="saving() ? 'true' : null"
+          (click)="cancel()"
+        >
+          Cancelar
+        </button>
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="submit"
+          [class.is-saving]="saving()"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            {{ submitLabel() }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+}

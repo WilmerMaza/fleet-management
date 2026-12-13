@@ -1,0 +1,136 @@
+/**
+ * Fidelización contra Nest (contrato 26).
+ */
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, catchError, map, throwError } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { toApiError } from '../../core/http/api-error';
+import {
+  CreateLoyaltyProgramPayload,
+  ListLoyaltyProgramsQuery,
+  LoyaltyCard,
+  LoyaltyEnrollment,
+  LoyaltyProgram,
+  LoyaltyProgramStatus,
+  LoyaltyReward,
+  RecordLoyaltyVisitResult,
+  UpdateLoyaltyProgramPayload,
+} from '../models/loyalty.model';
+import { LoyaltyRepository } from '../repositories/loyalty.repository';
+
+@Injectable()
+export class LoyaltyHttpRepository extends LoyaltyRepository {
+  private readonly http = inject(HttpClient);
+  private readonly base = environment.apiBaseUrl;
+
+  private root(businessId: string): string {
+    return `${this.base}/businesses/${businessId}/loyalty`;
+  }
+
+  listPrograms(
+    businessId: string,
+    query: ListLoyaltyProgramsQuery = {},
+  ): Observable<LoyaltyProgram[]> {
+    let params = new HttpParams();
+    if (query.status) params = params.set('status', query.status);
+    if (query.search) params = params.set('search', query.search);
+    return this.http
+      .get<{ data: LoyaltyProgram[] }>(`${this.root(businessId)}/programs`, { params })
+      .pipe(
+        map((res) => res.data),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  getProgram(businessId: string, programId: string): Observable<LoyaltyProgram> {
+    return this.http
+      .get<LoyaltyProgram>(`${this.root(businessId)}/programs/${programId}`)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  createProgram(
+    businessId: string,
+    payload: CreateLoyaltyProgramPayload,
+  ): Observable<LoyaltyProgram> {
+    return this.http
+      .post<LoyaltyProgram>(`${this.root(businessId)}/programs`, payload)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  updateProgram(
+    businessId: string,
+    programId: string,
+    payload: UpdateLoyaltyProgramPayload,
+  ): Observable<LoyaltyProgram> {
+    return this.http
+      .patch<LoyaltyProgram>(`${this.root(businessId)}/programs/${programId}`, payload)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  changeProgramStatus(
+    businessId: string,
+    programId: string,
+    status: LoyaltyProgramStatus,
+  ): Observable<LoyaltyProgram> {
+    return this.http
+      .post<LoyaltyProgram>(`${this.root(businessId)}/programs/${programId}/status`, {
+        status,
+      })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  enroll(
+    businessId: string,
+    programId: string,
+    customerId: string,
+    source = 'CABIN',
+  ): Observable<LoyaltyEnrollment> {
+    return this.http
+      .post<LoyaltyEnrollment>(`${this.root(businessId)}/programs/${programId}/enrollments`, {
+        customerId,
+        source,
+      })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  listCustomerEnrollments(businessId: string, customerId: string): Observable<LoyaltyEnrollment[]> {
+    return this.http
+      .get<{ data: LoyaltyEnrollment[] }>(
+        `${this.root(businessId)}/customers/${customerId}/enrollments`,
+      )
+      .pipe(
+        map((res) => res.data),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  getCard(businessId: string, cardId: string): Observable<LoyaltyCard> {
+    return this.http
+      .get<LoyaltyCard>(`${this.root(businessId)}/cards/${cardId}`)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  listRewards(businessId: string, cardId: string): Observable<LoyaltyReward[]> {
+    return this.http
+      .get<{ data: LoyaltyReward[] }>(`${this.root(businessId)}/cards/${cardId}/rewards`)
+      .pipe(
+        map((res) => res.data),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  recordVisit(
+    businessId: string,
+    cardId: string,
+    idempotencyKey: string,
+    source = 'CABIN',
+  ): Observable<RecordLoyaltyVisitResult> {
+    return this.http
+      .post<RecordLoyaltyVisitResult>(`${this.root(businessId)}/cards/${cardId}/visits`, {
+        idempotencyKey,
+        source,
+      })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+}

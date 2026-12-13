@@ -3,6 +3,7 @@ import { AuthRepository } from '../repositories/auth.repository';
 import { RoleRepository } from '../repositories/role.repository';
 import { CustomerRepository } from '../repositories/customer.repository';
 import { SupplierRepository } from '../repositories/supplier.repository';
+import { LoyaltyRepository } from '../repositories/loyalty.repository';
 import { VehicleRepository } from '../repositories/vehicle.repository';
 import { FleetRepository } from '../repositories/fleet.repository';
 import { ServiceCatalogRepository } from '../repositories/service-catalog.repository';
@@ -20,6 +21,7 @@ export const AUTH_REPOSITORY = new InjectionToken<AuthRepository>('AUTH_REPOSITO
 export const ROLE_REPOSITORY = new InjectionToken<RoleRepository>('ROLE_REPOSITORY');
 export const CUSTOMER_REPOSITORY = new InjectionToken<CustomerRepository>('CUSTOMER_REPOSITORY');
 export const SUPPLIER_REPOSITORY = new InjectionToken<SupplierRepository>('SUPPLIER_REPOSITORY');
+export const LOYALTY_REPOSITORY = new InjectionToken<LoyaltyRepository>('LOYALTY_REPOSITORY');
 export const VEHICLE_REPOSITORY = new InjectionToken<VehicleRepository>('VEHICLE_REPOSITORY');
 export const FLEET_REPOSITORY = new InjectionToken<FleetRepository>('FLEET_REPOSITORY');
 export const SERVICE_CATALOG_REPOSITORY = new InjectionToken<ServiceCatalogRepository>(

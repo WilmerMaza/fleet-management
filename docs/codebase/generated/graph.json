@@ -2098,6 +2098,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/data-access/http/loyalty-http.repository.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/data-access/http/maintenance-http.repository.ts",
       "kind": "typescript"
     },
@@ -2186,6 +2190,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/data-access/models/loyalty.model.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/data-access/models/maintenance.model.ts",
       "kind": "typescript"
     },
@@ -2247,6 +2255,10 @@
     },
     {
       "id": "src/app/data-access/repositories/inventory.repository.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/data-access/repositories/loyalty.repository.ts",
       "kind": "typescript"
     },
     {
@@ -3019,6 +3031,50 @@
     },
     {
       "id": "src/app/features/inventory/utils/stock-ops-payload.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-desk.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-desk.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-program-form.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-program-form.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-programs.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-programs.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
       "kind": "typescript"
     },
     {
@@ -4336,6 +4392,30 @@
       "evidence": "loadComponent import('./features/sales/sale-detail.page')"
     },
     {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/loyalty/loyalty-programs.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/loyalty/loyalty-programs.page')"
+    },
+    {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/loyalty/loyalty-desk.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/loyalty/loyalty-desk.page')"
+    },
+    {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/loyalty/loyalty-program-form.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/loyalty/loyalty-program-form.page')"
+    },
+    {
       "id": "routes_to:src/app/app.routes.ts->src/app/features/suppliers/suppliers.page.ts",
       "type": "routes_to",
       "from": "src/app/app.routes.ts",
@@ -4624,6 +4704,14 @@
       "evidence": "export … from './supplier.model'"
     },
     {
+      "id": "reexports:src/app/data-access/models/index.ts->src/app/data-access/models/loyalty.model.ts",
+      "type": "reexports",
+      "from": "src/app/data-access/models/index.ts",
+      "to": "src/app/data-access/models/loyalty.model.ts",
+      "confidence": "high",
+      "evidence": "export … from './loyalty.model'"
+    },
+    {
       "id": "reexports:src/app/data-access/models/index.ts->src/app/data-access/models/sale.model.ts",
       "type": "reexports",
       "from": "src/app/data-access/models/index.ts",
@@ -4718,6 +4806,14 @@
       "to": "src/app/data-access/models/supplier.model.ts",
       "confidence": "high",
       "evidence": "import '../models/supplier.model'"
+    },
+    {
+      "id": "imports:src/app/data-access/repositories/loyalty.repository.ts->src/app/data-access/models/loyalty.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/repositories/loyalty.repository.ts",
+      "to": "src/app/data-access/models/loyalty.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/loyalty.model'"
     },
     {
       "id": "imports:src/app/data-access/repositories/vehicle.repository.ts->src/app/data-access/models/index.ts",
@@ -4846,6 +4942,14 @@
       "to": "src/app/data-access/repositories/supplier.repository.ts",
       "confidence": "high",
       "evidence": "import '../repositories/supplier.repository'"
+    },
+    {
+      "id": "imports:src/app/data-access/tokens/repositories.tokens.ts->src/app/data-access/repositories/loyalty.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/tokens/repositories.tokens.ts",
+      "to": "src/app/data-access/repositories/loyalty.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/loyalty.repository'"
     },
     {
       "id": "imports:src/app/data-access/tokens/repositories.tokens.ts->src/app/data-access/repositories/vehicle.repository.ts",
@@ -11312,6 +11416,374 @@
       "evidence": "styleUrl(s): './sale-detail.page.scss'"
     },
     {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/core/navigation/routes.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/core/navigation/routes.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/navigation/routes'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/core/permissions/permissions.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/core/permissions/permissions.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/permissions/permissions'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/empty-state/fleet-empty-state.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/empty-state/fleet-empty-state.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/empty-state/fleet-empty-state'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/error-state/fleet-error-state.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/error-state/fleet-error-state.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/error-state/fleet-error-state'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/filters/fleet-filters.models.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/filters/fleet-filters.models.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/filters/fleet-filters.models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/filters/fleet-filters.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/filters/fleet-filters.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/filters/fleet-filters'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/page-header/fleet-page-header.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/page-header/fleet-page-header.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/page-header/fleet-page-header'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/skeleton/fleet-skeleton.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/skeleton/fleet-skeleton'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/table/fleet-table.models.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/table/fleet-table.models.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/table/fleet-table.models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/table/fleet-table.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/table/fleet-table.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/table/fleet-table'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/toast/fleet-toast.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-programs.page.ts->src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import './constants/loyalty-form.constants'"
+    },
+    {
+      "id": "uses_template:src/app/features/loyalty/loyalty-programs.page.ts->src/app/features/loyalty/loyalty-programs.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/features/loyalty/loyalty-programs.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './loyalty-programs.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/loyalty/loyalty-programs.page.ts->src/app/features/loyalty/loyalty-programs.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "to": "src/app/features/loyalty/loyalty-programs.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './loyalty-programs.page.scss'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/core/navigation/routes.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/core/navigation/routes.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/navigation/routes'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/shared/page-header/fleet-page-header.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/shared/page-header/fleet-page-header.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/page-header/fleet-page-header'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/toast/fleet-toast.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import './constants/loyalty-form.constants'"
+    },
+    {
+      "id": "uses_template:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/loyalty-desk.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './loyalty-desk.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/loyalty-desk.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './loyalty-desk.page.scss'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/utils/loyalty-program-form-payload.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/utils/loyalty-program-form-payload.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-form-normalize'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/utils/loyalty-program-form-payload.ts->src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "to": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import '../constants/loyalty-form.constants'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/core/guards/unsaved-changes.guard.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/core/guards/unsaved-changes.guard.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/guards/unsaved-changes.guard'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/core/navigation/breadcrumb.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/core/navigation/breadcrumb.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/navigation/breadcrumb.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/core/navigation/routes.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/core/navigation/routes.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/navigation/routes'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/shared/error-state/fleet-error-state.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/shared/error-state/fleet-error-state.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/error-state/fleet-error-state'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/shared/page-header/fleet-page-header.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/shared/page-header/fleet-page-header.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/page-header/fleet-page-header'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/shared/skeleton/fleet-skeleton.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/skeleton/fleet-skeleton'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import './constants/loyalty-form.constants'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "confidence": "high",
+      "evidence": "import './utils/loyalty-program-form-payload'"
+    },
+    {
+      "id": "uses_template:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/features/loyalty/loyalty-program-form.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/features/loyalty/loyalty-program-form.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './loyalty-program-form.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/loyalty/loyalty-program-form.page.ts->src/app/features/loyalty/loyalty-program-form.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "to": "src/app/features/loyalty/loyalty-program-form.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './loyalty-program-form.page.scss'"
+    },
+    {
       "id": "imports:src/app/features/suppliers/suppliers.page.ts->src/app/core/auth/auth.service.ts",
       "type": "imports",
       "from": "src/app/features/suppliers/suppliers.page.ts",
@@ -13392,6 +13864,38 @@
       "evidence": "import '../repositories/supplier.repository'"
     },
     {
+      "id": "imports:src/app/data-access/http/loyalty-http.repository.ts->src/environments/environment.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/loyalty-http.repository.ts",
+      "to": "src/environments/environment.ts",
+      "confidence": "high",
+      "evidence": "import '../../../environments/environment'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/loyalty-http.repository.ts->src/app/core/http/api-error.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/loyalty-http.repository.ts",
+      "to": "src/app/core/http/api-error.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/http/api-error'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/loyalty-http.repository.ts->src/app/data-access/models/loyalty.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/loyalty-http.repository.ts",
+      "to": "src/app/data-access/models/loyalty.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/loyalty.model'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/loyalty-http.repository.ts->src/app/data-access/repositories/loyalty.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/loyalty-http.repository.ts",
+      "to": "src/app/data-access/repositories/loyalty.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/loyalty.repository'"
+    },
+    {
       "id": "imports:src/app/data-access/http/role-http.repository.ts->src/environments/environment.ts",
       "type": "imports",
       "from": "src/app/data-access/http/role-http.repository.ts",
@@ -13702,6 +14206,14 @@
       "to": "src/app/data-access/http/supplier-http.repository.ts",
       "confidence": "high",
       "evidence": "import './http/supplier-http.repository'"
+    },
+    {
+      "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/http/loyalty-http.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/provide-data-access.ts",
+      "to": "src/app/data-access/http/loyalty-http.repository.ts",
+      "confidence": "high",
+      "evidence": "import './http/loyalty-http.repository'"
     },
     {
       "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/http/role-http.repository.ts",

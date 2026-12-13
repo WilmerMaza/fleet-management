@@ -1,0 +1,54 @@
+<fleet-page-header [title]="copy.listTitle" [description]="copy.listDescription">
+  @if (canWrite()) {
+    <a mat-stroked-button [routerLink]="deskPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">how_to_reg</mat-icon>
+      Registrar visita
+    </a>
+    <a mat-flat-button [routerLink]="newPath">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+      Nuevo programa
+    </a>
+  }
+</fleet-page-header>
+
+<fleet-filters
+  [controls]="filterControls"
+  [values]="filterValues()"
+  (valuesChange)="onFiltersChange($event)"
+/>
+
+<div class="list-results" [attr.aria-busy]="loading()">
+  @if (reloading() && !loadError()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Actualizando programas" />
+  }
+
+  @if (loadError(); as message) {
+    <fleet-error-state [message]="message" (retry)="reload()" />
+  } @else if (!loaded()) {
+    <fleet-skeleton variant="table" [rows]="8" />
+  } @else if (empty()) {
+    <fleet-empty-state
+      [title]="filtersActive() ? 'Sin resultados' : 'Sin programas'"
+      [description]="
+        filtersActive()
+          ? 'Prueba con otros filtros.'
+          : 'Crea un programa de campaña (p. ej. 5 visitas = recompensa) y luego registra visitas desde el escritorio.'
+      "
+      [actionLabel]="!filtersActive() && canWrite() ? 'Nuevo programa' : null"
+      (action)="goNew()"
+    />
+  } @else {
+    <fleet-table
+      [columns]="columns"
+      [data]="filtered()"
+      [actions]="actions"
+      [showPaginator]="filtered().length > 10"
+      [total]="filtered().length"
+      [hidePageSize]="true"
+      [clickableRows]="canWrite()"
+      [rowLabel]="rowLabel"
+      (actionClick)="onAction($event)"
+      (rowClick)="onRowActivate($event)"
+    />
+  }
+</div>
