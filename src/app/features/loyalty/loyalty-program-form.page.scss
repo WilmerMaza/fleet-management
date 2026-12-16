@@ -95,6 +95,43 @@ $section-header-width: 16rem;
   margin-bottom: 0;
 }
 
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.preset-hint {
+  margin: 0 0 $spacing-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.card-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  min-height: 7.5rem;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-lg;
+  border-radius: $radius-md;
+}
+
+.preview-dot {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid;
+  border-radius: 50%;
+}
+
+.preview-drop {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;

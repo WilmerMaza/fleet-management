@@ -1,5 +1,8 @@
 /**
- * Alta y edición de programas de fidelización / campañas.
+ * Alta y edición de programas de fidelización.
+ *
+ * Guarda el programa y, en el mismo envío, el diseño de la tarjeta
+ * (plantilla, colores e icono de sello) para que Wallet use esa marca.
  */
 import {
   Component,
@@ -20,7 +23,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize, map, shareReplay } from 'rxjs/operators';
+import { finalize, map, shareReplay, switchMap } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { UnsavedChangesAware } from '../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
@@ -31,9 +34,10 @@ import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
-import { LOYALTY_PAGE_COPY } from './constants/loyalty-form.constants';
+import { LOYALTY_CARD_PRESETS, LOYALTY_PAGE_COPY } from './constants/loyalty-form.constants';
 import {
   LoyaltyProgramFormValue,
+  buildLoyaltyPassDesignPayload,
   buildLoyaltyProgramFieldsPayload,
   buildLoyaltyProgramUpdatePayload,
   hasLoyaltyProgramFormChanges,
@@ -76,6 +80,7 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
   readonly editing = this.programId !== null;
   readonly copy = LOYALTY_PAGE_COPY;
   readonly listPath = APP_ROUTES.loyalty;
+  readonly presets = LOYALTY_CARD_PRESETS;
 
   readonly program = signal<LoyaltyProgram | null>(null);
   readonly loading = signal(this.editing);
@@ -98,6 +103,10 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     repeatable: ['true', Validators.required],
     rewardTitle: ['', Validators.required],
     rewardDescription: [''],
+    stampIcon: ['check', Validators.required],
+    backgroundColor: ['#0F5B5B', [Validators.required, Validators.pattern(/^#[0-9A-Fa-f]{6}$/)]],
+    labelColor: ['#19C3B1', [Validators.required, Validators.pattern(/^#[0-9A-Fa-f]{6}$/)]],
+    foregroundColor: ['#FFFFFF', [Validators.required, Validators.pattern(/^#[0-9A-Fa-f]{6}$/)]],
   });
 
   ngOnInit(): void {
@@ -152,6 +161,34 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     void this.router.navigateByUrl(this.listPath);
   }
 
+  applyPreset(presetId: string): void {
+    const preset = this.presets.find((item) => item.id === presetId);
+    if (!preset) {
+      return;
+    }
+    this.form.patchValue({
+      stampIcon: preset.stampIcon,
+      backgroundColor: preset.backgroundColor,
+      labelColor: preset.labelColor,
+      foregroundColor: preset.foregroundColor,
+    });
+    this.form.markAsDirty();
+  }
+
+  previewSlots(): number[] {
+    const visits = Number.parseInt(this.form.controls.visitsRequired.value, 10);
+    const count = Math.min(8, Math.max(1, Number.isFinite(visits) ? visits : 5));
+    return Array.from({ length: count }, (_, index) => index);
+  }
+
+  previewFilledCount(): number {
+    const slots = this.previewSlots().length;
+    if (slots <= 1) {
+      return 1;
+    }
+    return Math.max(1, Math.min(slots - 1, Math.ceil(slots / 2)));
+  }
+
   submit(): void {
     if (this.saving()) {
       return;
@@ -175,10 +212,16 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     this.saving.set(true);
     this.serverError.set(null);
     const businessId = this.auth.businessId();
-    const req$ =
+    const design = buildLoyaltyPassDesignPayload(raw);
+    const program$ =
       this.editing && this.programId
         ? this.repo.updateProgram(businessId, this.programId, buildLoyaltyProgramUpdatePayload(raw))
         : this.repo.createProgram(businessId, payload);
+    const req$ = program$.pipe(
+      switchMap((program) =>
+        this.repo.savePassDesign(businessId, program.id, design).pipe(map(() => program)),
+      ),
+    );
 
     req$
       .pipe(

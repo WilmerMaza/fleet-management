@@ -8,6 +8,32 @@ export const LOYALTY_PROGRAM_FORM_FIELDS = [
   'repeatable',
   'rewardTitle',
   'rewardDescription',
+  'stampIcon',
+  'backgroundColor',
+  'labelColor',
+  'foregroundColor',
+] as const;
+
+/** Plantillas de marca blanca. El negocio puede ajustar colores e icono después. */
+export const LOYALTY_CARD_PRESETS = [
+  {
+    id: 'konti',
+    label: 'KONTI',
+    hint: 'Círculo con check. Verde petróleo y acento.',
+    stampIcon: 'check',
+    backgroundColor: '#0F5B5B',
+    labelColor: '#19C3B1',
+    foregroundColor: '#FFFFFF',
+  },
+  {
+    id: 'lubricantes',
+    label: 'Lubricantes',
+    hint: 'Gota de aceite. Negro y oro de Lubricantes KSC.',
+    stampIcon: 'oil_drop',
+    backgroundColor: '#0F1115',
+    labelColor: '#F5CE68',
+    foregroundColor: '#0F1115',
+  },
 ] as const;
 
 export type LoyaltyProgramFormFieldName = (typeof LOYALTY_PROGRAM_FORM_FIELDS)[number];

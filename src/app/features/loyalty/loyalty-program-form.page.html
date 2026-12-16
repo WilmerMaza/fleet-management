@@ -111,6 +111,112 @@
         </div>
       </section>
 
+      <section class="form-section" aria-labelledby="loyalty-card-title">
+        <header class="form-section-header">
+          <h2 id="loyalty-card-title" class="form-section-title">Tarjeta</h2>
+          <p class="form-section-description">
+            Marca blanca del pase. Elige una plantilla y ajusta colores e icono. Cada negocio ve
+            solo su diseño.
+          </p>
+        </header>
+        <div class="form-section-body">
+          <div class="preset-row">
+            @for (preset of presets; track preset.id) {
+              <button mat-stroked-button type="button" (click)="applyPreset(preset.id)">
+                {{ preset.label }}
+              </button>
+            }
+          </div>
+          <p class="preset-hint">
+            Lubricantes usa gota de aceite, negro y oro de la marca KSC. KONTI usa círculo con
+            check.
+          </p>
+
+          <div
+            class="card-preview"
+            [style.background]="form.controls.backgroundColor.value"
+            aria-hidden="true"
+          >
+            @for (slot of previewSlots(); track slot) {
+              @if (form.controls.stampIcon.value === 'oil_drop') {
+                <svg class="preview-drop" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2z"
+                    [attr.fill]="
+                      slot < previewFilledCount() ? form.controls.labelColor.value : 'none'
+                    "
+                    [attr.stroke]="
+                      slot < previewFilledCount() ? form.controls.labelColor.value : '#9AA3B2'
+                    "
+                    stroke-width="1.4"
+                  />
+                </svg>
+              } @else {
+                <span
+                  class="preview-dot"
+                  [class.is-filled]="slot < previewFilledCount()"
+                  [style.background]="
+                    slot < previewFilledCount() ? form.controls.labelColor.value : 'transparent'
+                  "
+                  [style.border-color]="
+                    slot < previewFilledCount() ? form.controls.labelColor.value : '#9AA3B2'
+                  "
+                ></span>
+              }
+            }
+          </div>
+
+          <div class="form-fields">
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="loyalty-stamp-icon">Icono del sello</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <mat-select
+                  id="loyalty-stamp-icon"
+                  formControlName="stampIcon"
+                  panelClass="fleet-select-panel"
+                >
+                  <mat-option value="check">Círculo con check</mat-option>
+                  <mat-option value="oil_drop">Gota de aceite</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="form-field">
+              <label class="fleet-field-label" for="loyalty-bg">Fondo</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="loyalty-bg"
+                  formControlName="backgroundColor"
+                  autocomplete="off"
+                />
+              </mat-form-field>
+            </div>
+            <div class="form-field">
+              <label class="fleet-field-label" for="loyalty-stamp-color">Color del sello</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="loyalty-stamp-color"
+                  formControlName="labelColor"
+                  autocomplete="off"
+                />
+              </mat-form-field>
+            </div>
+            <div class="form-field">
+              <label class="fleet-field-label" for="loyalty-mark">Color del check</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="loyalty-mark"
+                  formControlName="foregroundColor"
+                  autocomplete="off"
+                />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="form-actions">
         <button
           mat-stroked-button

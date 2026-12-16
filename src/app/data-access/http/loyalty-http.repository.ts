@@ -11,6 +11,8 @@ import {
   ListLoyaltyProgramsQuery,
   LoyaltyCard,
   LoyaltyEnrollment,
+  LoyaltyPassDesign,
+  LoyaltyPassDesignPayload,
   LoyaltyProgram,
   LoyaltyProgramStatus,
   LoyaltyReward,
@@ -68,6 +70,16 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
   ): Observable<LoyaltyProgram> {
     return this.http
       .patch<LoyaltyProgram>(`${this.root(businessId)}/programs/${programId}`, payload)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  savePassDesign(
+    businessId: string,
+    programId: string,
+    payload: LoyaltyPassDesignPayload,
+  ): Observable<LoyaltyPassDesign> {
+    return this.http
+      .put<LoyaltyPassDesign>(`${this.root(businessId)}/programs/${programId}/pass-design`, payload)
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 

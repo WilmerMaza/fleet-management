@@ -7,6 +7,8 @@ import {
   ListLoyaltyProgramsQuery,
   LoyaltyCard,
   LoyaltyEnrollment,
+  LoyaltyPassDesign,
+  LoyaltyPassDesignPayload,
   LoyaltyProgram,
   LoyaltyProgramStatus,
   LoyaltyReward,
@@ -32,6 +34,11 @@ export abstract class LoyaltyRepository {
     programId: string,
     payload: UpdateLoyaltyProgramPayload,
   ): Observable<LoyaltyProgram>;
+  abstract savePassDesign(
+    businessId: string,
+    programId: string,
+    payload: LoyaltyPassDesignPayload,
+  ): Observable<LoyaltyPassDesign>;
   abstract changeProgramStatus(
     businessId: string,
     programId: string,

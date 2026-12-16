@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T14:37:04.391Z",
+  "generatedAt": "2026-12-16T05:08:05.202Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -522,6 +522,16 @@
           "name": "LoyaltyEnrollment",
           "kind": "named",
           "original": "LoyaltyEnrollment"
+        },
+        {
+          "name": "LoyaltyPassDesign",
+          "kind": "named",
+          "original": "LoyaltyPassDesign"
+        },
+        {
+          "name": "LoyaltyPassDesignPayload",
+          "kind": "named",
+          "original": "LoyaltyPassDesignPayload"
         },
         {
           "name": "LoyaltyProgram",
@@ -26629,6 +26639,11 @@
           "original": "CreateLoyaltyProgramPayload"
         },
         {
+          "name": "LoyaltyPassDesignPayload",
+          "kind": "named",
+          "original": "LoyaltyPassDesignPayload"
+        },
+        {
           "name": "LoyaltyProgram",
           "kind": "named",
           "original": "LoyaltyProgram"
@@ -26672,6 +26687,11 @@
       "status": "resolved",
       "external": null,
       "imported": [
+        {
+          "name": "LOYALTY_CARD_PRESETS",
+          "kind": "named",
+          "original": "LOYALTY_CARD_PRESETS"
+        },
         {
           "name": "LOYALTY_PROGRAM_FORM_FIELDS",
           "kind": "named",
@@ -26945,6 +26965,11 @@
           "name": "shareReplay",
           "kind": "named",
           "original": "shareReplay"
+        },
+        {
+          "name": "switchMap",
+          "kind": "named",
+          "original": "switchMap"
         }
       ],
       "typeOnly": false,
@@ -27129,6 +27154,11 @@
       "external": null,
       "imported": [
         {
+          "name": "LOYALTY_CARD_PRESETS",
+          "kind": "named",
+          "original": "LOYALTY_CARD_PRESETS"
+        },
+        {
           "name": "LOYALTY_PAGE_COPY",
           "kind": "named",
           "original": "LOYALTY_PAGE_COPY"
@@ -27149,6 +27179,11 @@
           "name": "LoyaltyProgramFormValue",
           "kind": "named",
           "original": "LoyaltyProgramFormValue"
+        },
+        {
+          "name": "buildLoyaltyPassDesignPayload",
+          "kind": "named",
+          "original": "buildLoyaltyPassDesignPayload"
         },
         {
           "name": "buildLoyaltyProgramFieldsPayload",
@@ -35061,6 +35096,16 @@
           "name": "LoyaltyEnrollment",
           "kind": "named",
           "original": "LoyaltyEnrollment"
+        },
+        {
+          "name": "LoyaltyPassDesign",
+          "kind": "named",
+          "original": "LoyaltyPassDesign"
+        },
+        {
+          "name": "LoyaltyPassDesignPayload",
+          "kind": "named",
+          "original": "LoyaltyPassDesignPayload"
         },
         {
           "name": "LoyaltyProgram",

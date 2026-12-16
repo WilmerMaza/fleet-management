@@ -3,6 +3,7 @@
  */
 import {
   CreateLoyaltyProgramPayload,
+  LoyaltyPassDesignPayload,
   LoyaltyProgram,
   UpdateLoyaltyProgramPayload,
 } from '../../../data-access/models';
@@ -11,9 +12,17 @@ import {
   normalizeRequiredText,
 } from '../../../shared/forms/fleet-form-normalize';
 import {
+  LOYALTY_CARD_PRESETS,
   LOYALTY_PROGRAM_FORM_FIELDS,
   LoyaltyProgramFormFieldName,
 } from '../constants/loyalty-form.constants';
+
+const KONTI_PRESET = LOYALTY_CARD_PRESETS[0];
+
+function normalizeHex(value: string, fallback: string): string {
+  const raw = value.trim();
+  return /^#[0-9A-Fa-f]{6}$/.test(raw) ? raw.toUpperCase() : fallback;
+}
 
 export type LoyaltyProgramFormValue = Record<LoyaltyProgramFormFieldName, string>;
 
@@ -27,6 +36,27 @@ export function loyaltyProgramFormInitialValue(
     repeatable: program ? (program.repeatable ? 'true' : 'false') : 'true',
     rewardTitle: program?.rewardTitle ?? '',
     rewardDescription: program?.rewardDescription ?? '',
+    stampIcon: program?.passDesign?.stampIcon === 'oil_drop' ? 'oil_drop' : 'check',
+    backgroundColor: normalizeHex(
+      program?.passDesign?.backgroundColor ?? '',
+      KONTI_PRESET.backgroundColor,
+    ),
+    labelColor: normalizeHex(program?.passDesign?.labelColor ?? '', KONTI_PRESET.labelColor),
+    foregroundColor: normalizeHex(
+      program?.passDesign?.foregroundColor ?? '',
+      KONTI_PRESET.foregroundColor,
+    ),
+  };
+}
+
+export function buildLoyaltyPassDesignPayload(
+  value: LoyaltyProgramFormValue,
+): LoyaltyPassDesignPayload {
+  return {
+    stampIcon: value.stampIcon === 'oil_drop' ? 'oil_drop' : 'check',
+    backgroundColor: normalizeHex(value.backgroundColor, KONTI_PRESET.backgroundColor),
+    labelColor: normalizeHex(value.labelColor, KONTI_PRESET.labelColor),
+    foregroundColor: normalizeHex(value.foregroundColor, KONTI_PRESET.foregroundColor),
   };
 }
 
@@ -64,6 +94,16 @@ export function hasLoyaltyProgramFormChanges(
 ): boolean {
   const a = buildLoyaltyProgramFieldsPayload(initial);
   const b = buildLoyaltyProgramFieldsPayload(current);
+  const designA = buildLoyaltyPassDesignPayload(initial);
+  const designB = buildLoyaltyPassDesignPayload(current);
+  if (
+    designA.stampIcon !== designB.stampIcon ||
+    designA.backgroundColor !== designB.backgroundColor ||
+    designA.labelColor !== designB.labelColor ||
+    designA.foregroundColor !== designB.foregroundColor
+  ) {
+    return true;
+  }
   return LOYALTY_PROGRAM_FORM_FIELDS.some((key) => {
     if (key === 'visitsRequired') {
       return a.visitsRequired !== b.visitsRequired;

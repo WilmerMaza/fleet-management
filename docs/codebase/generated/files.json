@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T14:37:04.391Z",
+  "generatedAt": "2026-12-16T05:08:05.202Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -5780,8 +5780,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 5449,
-      "contentHash": "0cbb2e18efb5b7cca3af360b3a3d2dc07b327ba6e32d1e46172938e508d10ab4",
+      "size": 5839,
+      "contentHash": "6b674c0d1dc759b4333b60505708c02bd7a449393d4c18b3edbbcc17d5fec6e0",
       "analysisStatus": "analyzed",
       "symbolCount": 3,
       "hints": {
@@ -6332,10 +6332,10 @@
       "layer": "data-access",
       "feature": null,
       "classification": "model",
-      "size": 3181,
-      "contentHash": "99ff2430a3635095ca18aa7a3f2062997a8f9823f93725086e6fa0dbaf3dcd29",
+      "size": 3374,
+      "contentHash": "27371c8b7420196001503dc5a215c355cf2ee3eeff5e470c1138d73676c0bfc0",
       "analysisStatus": "analyzed",
-      "symbolCount": 14,
+      "symbolCount": 15,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -6740,8 +6740,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 2059,
-      "contentHash": "7735ef7a8850482f84b346408db65c55a13d2294772da4594753e687335717de",
+      "size": 2257,
+      "contentHash": "1c16d5aadaa24741690088af41a685e3326a7d1a969b9c76480a0e76a9446235",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
@@ -10192,10 +10192,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "constants",
-      "size": 1529,
-      "contentHash": "849b9d10b740863fb2577a8a5fb952f61076f6c1eee457f7fbb09915345a6c12",
+      "size": 2196,
+      "contentHash": "c3af93ce3b206dd182d7bf7c72457f357d925d11acb4ef1e1d128a178827740a",
       "analysisStatus": "analyzed",
-      "symbolCount": 4,
+      "symbolCount": 5,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -10304,8 +10304,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 5304,
-      "contentHash": "bb134eca4a442790e717eda6f318fe8f15a73048ec300e28bebc37bbef602e78",
+      "size": 9701,
+      "contentHash": "4845f0a4f2ec60491d87d5c5bbf3196013e71e78c0e35c5df2215a2e0da58569",
       "analysisStatus": "skipped"
     },
     {
@@ -10314,8 +10314,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 1987,
-      "contentHash": "13af707e6b2101832e154987f78431f01ea730c62b06fd31209adeef9cc5756a",
+      "size": 2577,
+      "contentHash": "2bdb774f780371cf3b6005ab8a72e0deb8ddbcca031fdd814ea52ec6c9f72f0f",
       "analysisStatus": "skipped"
     },
     {
@@ -10324,10 +10324,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "page",
-      "size": 8149,
-      "contentHash": "ce005f0bbc04ac0f1db642910abe50ce64cc3b2b4722c4560c9d490d01ed3317",
+      "size": 9793,
+      "contentHash": "dcba666d857caa3a4efa64120b6e35e9435ddda84093cb0ecec77032dcc18242",
       "analysisStatus": "analyzed",
-      "symbolCount": 5,
+      "symbolCount": 11,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -10392,10 +10392,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "util",
-      "size": 2587,
-      "contentHash": "15b887aefdc7d602c4c66a9985e58f1430d74f0845d7e4d8b543b0c4b6c083ff",
+      "size": 4098,
+      "contentHash": "7a8a416ce0f6968232b55f30767ec3df3e33b5cab9ee28d5776c55f59208f2f7",
       "analysisStatus": "analyzed",
-      "symbolCount": 9,
+      "symbolCount": 15,
       "hints": {
         "isComponent": false,
         "isInjectable": false,

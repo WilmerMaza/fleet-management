@@ -9,6 +9,7 @@ export interface LoyaltyPassDesign {
   backgroundColor: string;
   foregroundColor: string;
   labelColor: string;
+  stampIcon: 'check' | 'oil_drop';
   logoUrl: string | null;
   stripUrl: string | null;
   headerText: string | null;
@@ -44,6 +45,13 @@ export interface CreateLoyaltyProgramPayload {
   endsAt?: string;
   rewardTitle: string;
   rewardDescription?: string;
+}
+
+export interface LoyaltyPassDesignPayload {
+  backgroundColor: string;
+  foregroundColor: string;
+  labelColor: string;
+  stampIcon: 'check' | 'oil_drop';
 }
 
 export interface UpdateLoyaltyProgramPayload {
