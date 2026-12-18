@@ -69,6 +69,7 @@ import {
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
+import { BrandThemeService } from '../branding/brand-theme.service';
 import { ROLE_LABEL_SEPARATOR, ROLE_LABELS } from '../auth/role-labels.constants';
 import { BreadcrumbService } from '../navigation/breadcrumb.service';
 import { NAVIGATION_CONFIG, NAVIGATION_SECTIONS } from '../navigation/navigation.config';
@@ -127,6 +128,8 @@ type SidebarState = 'expanded' | 'collapsed';
 export class AdminShell implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
   readonly breadcrumbs = inject(BreadcrumbService);
+  /** Marca blanca activa (`null` = KONTI) para la cabecera del sidebar. */
+  readonly brand = inject(BrandThemeService).identity;
   private readonly permissions = inject(PermissionService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);

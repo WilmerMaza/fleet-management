@@ -12,6 +12,30 @@
     ></button>
   }
 
+  <!-- Toggle de escritorio contraer/expandir (solo !isMobile): pestaña
+       circular sobre el borde derecho del sidebar, centrada en la banda de
+       cabecera. Vive fuera del aside (su overflow-x lo recortaría) pero va
+       antes en el DOM para que el orden de tab lo alcance antes que la nav.
+       En móvil se oculta: allá manda el botón del topbar (drawer). -->
+  @if (!isMobile()) {
+    <button
+      mat-icon-button
+      type="button"
+      class="sidebar-toggle sidebar-toggle-edge"
+      aria-controls="app-nav"
+      [attr.aria-expanded]="!railCollapsed()"
+      [attr.aria-label]="railCollapsed() ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+      [matTooltip]="railCollapsed() ? 'Expandir menú' : 'Contraer menú'"
+      matTooltipPosition="right"
+      matTooltipClass="fleet-nav-tooltip"
+      (click)="toggleSidebar()"
+    >
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
+        railCollapsed() ? 'chevron_right' : 'chevron_left'
+      }}</mat-icon>
+    </button>
+  }
+
   <!-- Sidebar: marca + navegación filtrada por permisos (drawer modal en móvil,
        rail de iconos contraíble en escritorio) -->
   <aside
@@ -24,45 +48,46 @@
     [attr.aria-modal]="drawerOpen() ? 'true' : null"
     [attr.aria-label]="drawerOpen() ? 'Menú principal' : null"
   >
-    <!-- Cabecera del sidebar (patrón Gmail): el control de escritorio es lo
-         primero y no cambia de sitio entre estados; queda centrado sobre el eje
-         de los iconos (x = 36). Expandido: control · símbolo · KONTI y negocio
-         en una fila de 64 px. Colapsado: control arriba y símbolo debajo, ambos
-         dentro de la cabecera y separados de la navegación por el divisor.
+    <!-- Cabecera del sidebar: solo la marca. El control de escritorio ya no
+         vive aquí (es la pestaña del borde, fuera del aside), así el símbolo
+         abre la cabecera en x = 16, alineado con el borde de las píldoras.
          Punto de integración: el selector de sede iría bajo la marca cuando
          exista la entidad Sede (APP_SHELL_SPEC.md → "Capacidades futuras"). -->
     <div class="sidebar-header">
-      @if (!isMobile()) {
-        <button
-          mat-icon-button
-          type="button"
-          class="sidebar-toggle"
-          aria-controls="app-nav"
-          [attr.aria-expanded]="!railCollapsed()"
-          [attr.aria-label]="railCollapsed() ? 'Expandir menú lateral' : 'Contraer menú lateral'"
-          [matTooltip]="railCollapsed() ? 'Expandir menú' : 'Contraer menú'"
-          matTooltipPosition="right"
-          matTooltipClass="fleet-nav-tooltip"
-          (click)="toggleSidebar()"
-        >
-          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
-            railCollapsed() ? 'left_panel_open' : 'left_panel_close'
-          }}</mat-icon>
-        </button>
-      }
-
+      <!-- Marca blanca: isotipo y nombre del negocio; «Con tecnología de
+           KONTI» como atribución discreta. Sin marca propia: símbolo KONTI. -->
       <div class="brand">
-        <img
-          class="brand-mark"
-          src="/brand/konti-symbol-on-dark.svg"
-          width="32"
-          height="32"
-          alt="KONTI"
-        />
-        <div class="brand-text">
-          <strong aria-hidden="true">KONTI</strong>
-          <small>{{ auth.business()?.name }}</small>
-        </div>
+        @if (brand(); as custom) {
+          @if (custom.symbolUrl) {
+            <img
+              class="brand-mark brand-mark--custom"
+              [src]="custom.symbolUrl"
+              width="32"
+              height="32"
+              [alt]="custom.name"
+            />
+          } @else {
+            <span class="brand-mark brand-mark--initial" aria-hidden="true">{{
+              custom.name.charAt(0)
+            }}</span>
+          }
+          <div class="brand-text">
+            <strong [title]="custom.name">{{ custom.name }}</strong>
+            <small class="brand-powered">Con tecnología de KONTI</small>
+          </div>
+        } @else {
+          <img
+            class="brand-mark"
+            src="/brand/konti-symbol-on-dark.svg"
+            width="32"
+            height="32"
+            alt="KONTI"
+          />
+          <div class="brand-text">
+            <strong aria-hidden="true">KONTI</strong>
+            <small>{{ auth.business()?.name }}</small>
+          </div>
+        }
       </div>
     </div>
 
@@ -149,7 +174,7 @@
     <!-- Topbar sticky a todo el ancho; su contenido comparte contenedor con main (D10, SH-1) -->
     <header class="topbar">
       <div class="shell-container topbar-inner">
-        <!-- 1. Control del sidebar en móvil (en escritorio vive en la cabecera del sidebar) -->
+        <!-- 1. Control del sidebar en móvil (en escritorio la pestaña del borde del sidebar) -->
         <div class="topbar-start">
           @if (isMobile()) {
             <button

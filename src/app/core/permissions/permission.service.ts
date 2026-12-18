@@ -28,17 +28,68 @@ const DOMAIN_TO_NAV: ReadonlyArray<{ prefix: string; nav: FleetPermission }> = [
   { prefix: 'roles.', nav: FleetPermission.NavRoles },
 ];
 
+/** Permiso (nav o dominio) → módulo de negocio KONTI. */
+const PERMISSION_TO_MODULE: ReadonlyArray<{ prefix: string; module: string }> = [
+  { prefix: 'nav.customers', module: 'customers' },
+  { prefix: 'customers.', module: 'customers' },
+  { prefix: 'nav.vehicles', module: 'vehicles' },
+  { prefix: 'vehicles.', module: 'vehicles' },
+  { prefix: 'nav.fleets', module: 'fleets' },
+  { prefix: 'fleets.', module: 'fleets' },
+  { prefix: 'nav.orders', module: 'orders' },
+  { prefix: 'orders.', module: 'orders' },
+  { prefix: 'nav.service-catalog', module: 'service_catalog' },
+  { prefix: 'service_catalog.', module: 'service_catalog' },
+  { prefix: 'nav.maintenance', module: 'maintenance' },
+  { prefix: 'maintenance.', module: 'maintenance' },
+  { prefix: 'nav.inventory', module: 'inventory' },
+  { prefix: 'inventory.', module: 'inventory' },
+  { prefix: 'nav.suppliers', module: 'suppliers' },
+  { prefix: 'suppliers.', module: 'suppliers' },
+  { prefix: 'nav.sales', module: 'sales' },
+  { prefix: 'sales.', module: 'sales' },
+  { prefix: 'nav.loyalty', module: 'loyalty' },
+  { prefix: 'loyalty.', module: 'loyalty' },
+  { prefix: 'nav.branding', module: 'branding' },
+  { prefix: 'settings.branding', module: 'branding' },
+  { prefix: 'nav.users', module: 'users_roles' },
+  { prefix: 'users.', module: 'users_roles' },
+  { prefix: 'nav.roles', module: 'users_roles' },
+  { prefix: 'roles.', module: 'users_roles' },
+];
+
+function moduleForPermission(code: string): string | null {
+  for (const entry of PERMISSION_TO_MODULE) {
+    if (code === entry.prefix || code.startsWith(entry.prefix)) {
+      return entry.module;
+    }
+  }
+  return null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PermissionService {
   private readonly auth = inject(AuthService);
   private readonly roleRepo = inject(ROLE_REPOSITORY, { optional: true });
   private readonly catalog = signal<readonly Role[]>([]);
 
+  readonly enabledModules = computed<readonly string[] | null>(
+    () => this.auth.business()?.enabledModules ?? null,
+  );
+
   readonly permissions = computed<readonly FleetPermission[]>(() => {
     const user = this.auth.user();
+    const enabled = this.enabledModules();
+    const enabledSet = enabled ? new Set(enabled) : null;
     const set = new Set<FleetPermission>();
     for (const role of user?.roleCodes ?? []) {
       for (const permission of this.codesFor(role)) {
+        if (enabledSet) {
+          const mod = moduleForPermission(permission);
+          if (mod !== null && !enabledSet.has(mod)) {
+            continue;
+          }
+        }
         set.add(permission);
       }
     }
@@ -52,6 +103,14 @@ export class PermissionService {
     }
     return [...set];
   });
+
+  isModuleEnabled(moduleCode: string): boolean {
+    const enabled = this.enabledModules();
+    if (!enabled) {
+      return true;
+    }
+    return enabled.includes(moduleCode);
+  }
 
   constructor() {
     effect(() => {

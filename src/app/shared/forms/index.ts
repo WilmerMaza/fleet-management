@@ -18,3 +18,4 @@ export * from './fleet-money';
 export * from './fleet-money.directive';
 export * from './fleet-integer';
 export * from './fleet-integer.directive';
+export * from './fleet-color-field';

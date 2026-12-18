@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { BrandThemeService } from '../../core/branding/brand-theme.service';
 import { PortalSessionService } from '../../core/portal/portal-session.service';
 import { isPortalSession } from '../../data-access/models/portal.model';
 import { FleetPlateDirective } from '../../shared/forms/fleet-plate.directive';
@@ -35,6 +36,11 @@ export class PortalLoginPage {
   private readonly fb = inject(FormBuilder);
   private readonly portal = inject(PortalSessionService);
   private readonly router = inject(Router);
+
+  constructor() {
+    // Antes de identificar el vehículo no se conoce el taller: marca KONTI.
+    inject(BrandThemeService).reset();
+  }
 
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);

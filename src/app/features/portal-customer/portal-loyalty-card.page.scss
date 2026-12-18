@@ -7,7 +7,11 @@
   min-height: 100dvh;
   padding: $spacing-2xl $spacing-md $spacing-4xl;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba($color-accent, 0.18), transparent),
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in srgb, $color-accent 18%, transparent),
+      transparent
+    ),
     $color-canvas;
   color: $color-ink;
   font-family: $font-family-sans;

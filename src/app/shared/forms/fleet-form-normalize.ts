@@ -7,6 +7,7 @@
  *
  * Relacionados: fleet-plate.ts, DESIGN_PLAYBOOK §5.
  */
+import { normalizeHexColor } from '../../core/branding/brand-palette';
 
 /** Recorta y colapsa espacios internos. */
 export function collapseWhitespace(value: string): string {
@@ -111,4 +112,9 @@ export function matchCatalogOption(
     (opt) => opt.value.toLocaleLowerCase('es') === q || opt.label.toLocaleLowerCase('es') === q,
   );
   return found?.value ?? cleaned;
+}
+
+/** Color hex → `#RRGGBB` en mayúsculas; inválido → `''`. */
+export function normalizeHexColorInput(value: string): string {
+  return normalizeHexColor(value) ?? '';
 }

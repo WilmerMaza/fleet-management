@@ -62,6 +62,8 @@ export const FleetPermission = {
   UsersDelete: 'users.delete',
   RolesWrite: 'roles.write',
   RolesDelete: 'roles.delete',
+  /** Marca blanca: logo y colores del negocio (contrato 27). */
+  SettingsBranding: 'settings.branding',
   /** Consola plataforma (SUPER_ADMIN). */
   NavPlatformBusinesses: 'nav.platform.businesses',
   PlatformBusinessesRead: 'platform.businesses.read',

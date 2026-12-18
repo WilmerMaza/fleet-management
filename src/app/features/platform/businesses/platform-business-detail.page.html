@@ -63,6 +63,80 @@
     </footer>
   </section>
 
+  <section class="section" aria-labelledby="plan-modules-title">
+    <div class="section-head">
+      <h2 id="plan-modules-title">Plan y módulos</h2>
+    </div>
+
+    <div class="card plan-card">
+      <div class="plan-selector-row">
+        <div class="plan-field">
+          <label class="fleet-field-label" for="business-plan-select">Plan comercial KONTI</label>
+          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+            <mat-select
+              id="business-plan-select"
+              panelClass="fleet-select-panel"
+              [value]="selectedPlanCode()"
+              [disabled]="!canWrite() || planPending()"
+              (selectionChange)="selectedPlanCode.set($event.value)"
+            >
+              @for (plan of plans(); track plan.code) {
+                <mat-option [value]="plan.code">{{ plan.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        @if (canWrite()) {
+          <button
+            mat-flat-button
+            type="button"
+            [disabled]="!planChanged() || planPending()"
+            (click)="savePlan()"
+          >
+            {{ planPending() ? 'Guardando…' : 'Guardar plan' }}
+          </button>
+        }
+      </div>
+
+      @for (group of moduleGroups(); track group.lineId) {
+        <div class="module-line-group">
+          <h3 class="module-line-title">{{ group.lineLabel }}</h3>
+          <div class="modules-grid">
+            @for (mod of group.modules; track mod.code) {
+              <div class="module-item" [class.is-disabled]="!mod.enabled">
+                <div class="module-info">
+                  <div class="module-header">
+                    <span class="module-name">{{ mod.name }}</span>
+                    <fleet-badge [label]="mod.sourceLabel" [tone]="mod.sourceTone" />
+                  </div>
+                  <p class="module-description">{{ mod.description }}</p>
+                  @if (canWrite() && mod.hasOverride && !mod.isCore) {
+                    <button
+                      mat-button
+                      type="button"
+                      class="module-reset-btn"
+                      [disabled]="modulePending() === mod.code"
+                      (click)="resetModuleOverride(mod.code)"
+                    >
+                      Restablecer al plan
+                    </button>
+                  }
+                </div>
+                <mat-slide-toggle
+                  [checked]="mod.enabled"
+                  [disabled]="!canWrite() || mod.isCore || modulePending() === mod.code"
+                  [attr.aria-label]="'Habilitar módulo ' + mod.name"
+                  (change)="toggleModule(mod.code, $event.checked)"
+                />
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="members-title">
     <h2 id="members-title">Usuarios</h2>
     @if (members().length === 0) {

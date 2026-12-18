@@ -16,11 +16,13 @@ import { ServiceSuggestionRepository } from '../repositories/service-suggestion.
 import { SaleRepository } from '../repositories/sale.repository';
 import { PlatformBusinessRepository } from '../repositories/platform-business.repository';
 import { PortalRepository } from '../repositories/portal.repository';
+import { BrandingRepository } from '../repositories/branding.repository';
 
 export const AUTH_REPOSITORY = new InjectionToken<AuthRepository>('AUTH_REPOSITORY');
 export const ROLE_REPOSITORY = new InjectionToken<RoleRepository>('ROLE_REPOSITORY');
 export const CUSTOMER_REPOSITORY = new InjectionToken<CustomerRepository>('CUSTOMER_REPOSITORY');
 export const SUPPLIER_REPOSITORY = new InjectionToken<SupplierRepository>('SUPPLIER_REPOSITORY');
+export const BRANDING_REPOSITORY = new InjectionToken<BrandingRepository>('BRANDING_REPOSITORY');
 export const LOYALTY_REPOSITORY = new InjectionToken<LoyaltyRepository>('LOYALTY_REPOSITORY');
 export const VEHICLE_REPOSITORY = new InjectionToken<VehicleRepository>('VEHICLE_REPOSITORY');
 export const FLEET_REPOSITORY = new InjectionToken<FleetRepository>('FLEET_REPOSITORY');

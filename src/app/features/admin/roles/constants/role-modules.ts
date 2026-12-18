@@ -115,6 +115,13 @@ export const ROLE_MODULE_DEFINITIONS: readonly RoleModuleDefinition[] = [
     lockForAdmin: true,
   },
   {
+    id: 'branding',
+    label: 'Marca',
+    section: 'Configuración',
+    view: FleetPermission.SettingsBranding,
+    lockForAdmin: true,
+  },
+  {
     id: 'roles',
     label: 'Roles y permisos',
     section: 'Configuración',

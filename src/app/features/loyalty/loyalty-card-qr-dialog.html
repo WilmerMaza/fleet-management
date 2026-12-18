@@ -1,32 +1,78 @@
-<div class="fleet-result-dialog" role="dialog" aria-labelledby="loyalty-qr-title">
-  <header class="fleet-result-header">
-    <mat-icon class="fleet-result-icon" fontSet="material-symbols-outlined" aria-hidden="true"
-      >qr_code_2</mat-icon
-    >
-    <h2 id="loyalty-qr-title" class="fleet-result-title">Agregar a Wallet</h2>
-    <p class="fleet-result-message">
-      {{ data.customerName }} · {{ data.programName }}
-      @if (data.providerLabel) {
-        · {{ data.providerLabel }}
-      }
+<div class="loyalty-qr-dialog">
+  <header class="loyalty-qr-header">
+    <div class="loyalty-qr-icon" aria-hidden="true">
+      <mat-icon fontSet="material-symbols-outlined">qr_code_2</mat-icon>
+    </div>
+
+    <h2 mat-dialog-title class="loyalty-qr-title">Agregar a Wallet</h2>
+
+    <p class="loyalty-qr-subtitle">
+      <span class="loyalty-qr-customer">{{ data.customerName }}</span>
+      <span class="loyalty-qr-sep" aria-hidden="true">·</span>
+      <span>{{ data.programName }}</span>
     </p>
+
+    @if (data.providerLabel) {
+      <span class="loyalty-qr-provider">{{ data.providerLabel }}</span>
+    }
   </header>
 
-  <div class="loyalty-qr-body">
-    <img
-      class="loyalty-qr-image"
-      [src]="data.qrObjectUrl"
-      width="280"
-      height="280"
-      alt="Código QR para agregar la tarjeta a Apple Wallet o Google Wallet"
-    />
-    <p class="loyalty-qr-hint">
-      El cliente escanea con el teléfono para agregar el pase a Wallet. No registra visitas.
-    </p>
-  </div>
+  <mat-dialog-content class="loyalty-qr-body">
+    <div class="loyalty-qr-frame">
+      <img
+        class="loyalty-qr-image"
+        [src]="data.qrObjectUrl"
+        width="232"
+        height="232"
+        alt="Código QR para agregar la tarjeta a Apple Wallet o Google Wallet"
+      />
+      <div class="loyalty-qr-logo-badge" aria-hidden="true">
+        <img class="loyalty-qr-logo-img" [src]="brandSymbolUrl()" alt="" />
+      </div>
+    </div>
 
-  <footer class="fleet-result-actions">
-    <button mat-stroked-button type="button" (click)="copyLink()">Copiar enlace</button>
-    <button mat-flat-button type="button" mat-dialog-close>Cerrar</button>
-  </footer>
+    <p class="loyalty-qr-hint">
+      El cliente escanea con el teléfono para guardar el pase en Wallet. No registra visitas.
+    </p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="loyalty-qr-actions" align="end">
+    <button
+      mat-stroked-button
+      type="button"
+      class="loyalty-qr-btn"
+      [class.is-copied]="copyState() === 'copied'"
+      [class.is-error]="copyState() === 'error'"
+      (click)="copyLink()"
+    >
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+        @switch (copyState()) {
+          @case ('copied') {
+            check
+          }
+          @case ('error') {
+            error_outline
+          }
+          @default {
+            content_copy
+          }
+        }
+      </mat-icon>
+      <span aria-live="polite">
+        @switch (copyState()) {
+          @case ('copied') {
+            Enlace copiado
+          }
+          @case ('error') {
+            No se pudo copiar
+          }
+          @default {
+            Copiar enlace
+          }
+        }
+      </span>
+    </button>
+
+    <button mat-flat-button type="button" class="loyalty-qr-btn" mat-dialog-close>Cerrar</button>
+  </mat-dialog-actions>
 </div>

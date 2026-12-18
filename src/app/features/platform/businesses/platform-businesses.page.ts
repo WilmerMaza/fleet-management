@@ -75,6 +75,11 @@ export class PlatformBusinessesPage implements OnInit {
       value: (row) => STATUS_LABEL[row.status] ?? row.status,
     },
     {
+      key: 'planName',
+      header: 'Plan',
+      value: (row) => row.planName || '—',
+    },
+    {
       key: 'activeMembers',
       header: 'Miembros activos',
       type: 'number',

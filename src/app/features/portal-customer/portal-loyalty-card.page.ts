@@ -6,10 +6,21 @@ import { ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { catchError, finalize, of } from 'rxjs';
+import { BrandThemeService } from '../../core/branding/brand-theme.service';
+import { BusinessBranding } from '../../data-access/models';
 import { environment } from '../../../environments/environment';
+
+interface PublicLoyaltyCardDesign {
+  backgroundColor: string;
+  foregroundColor: string;
+  labelColor: string;
+  logoUrl: string | null;
+}
 
 interface PublicLoyaltyCard {
   businessName: string;
+  branding?: BusinessBranding | null;
+  cardDesign?: PublicLoyaltyCardDesign | null;
   programName: string;
   rewardTitle: string | null;
   rewardDescription: string | null;
@@ -31,6 +42,7 @@ interface PublicLoyaltyCard {
 export class PortalLoyaltyCardPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly http = inject(HttpClient);
+  private readonly brandTheme = inject(BrandThemeService);
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
@@ -62,6 +74,7 @@ export class PortalLoyaltyCardPage implements OnInit {
       .subscribe((data) => {
         if (data) {
           this.card.set(data);
+          this.brandTheme.applyBranding(data.branding ?? null, data.businessName);
         }
       });
   }

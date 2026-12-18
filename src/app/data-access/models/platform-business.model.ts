@@ -3,6 +3,45 @@
  */
 export type PlatformBusinessStatus = 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'REJECTED';
 
+export type BusinessLineId = 'gestion' | 'comercio' | 'conecta' | 'inteligencia';
+
+export interface PlatformPlan {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  modules: string[];
+  isActive: boolean;
+  isDefault: boolean;
+  sortOrder: number;
+}
+
+export interface PlatformModuleCatalogItem {
+  code: string;
+  name: string;
+  description: string;
+  lineId: BusinessLineId;
+  isCore: boolean;
+}
+
+export interface PlatformPlansCatalogResponse {
+  data: PlatformPlan[];
+  catalog: PlatformModuleCatalogItem[];
+}
+
+export interface BusinessModuleOverride {
+  moduleCode: string;
+  enabled: boolean;
+  reason: string | null;
+}
+
+export interface BusinessModuleOverrideChange {
+  moduleCode: string;
+  /** `true` activa, `false` desactiva, `null` elimina override (hereda del plan). */
+  enabled: boolean | null;
+  reason?: string | null;
+}
+
 export interface PlatformBusiness {
   id: string;
   name: string;
@@ -12,6 +51,8 @@ export interface PlatformBusiness {
   phone: string | null;
   address: string | null;
   status: PlatformBusinessStatus;
+  planCode?: string | null;
+  planName?: string | null;
   activeMembers: number;
   createdAt: string;
   updatedAt: string;
@@ -30,6 +71,14 @@ export interface PlatformBusinessDetail {
   updatedAt: string;
   memberCount: number;
   pendingInvitationCount: number;
+  plan?: {
+    id: string;
+    code: string;
+    name: string;
+    modules: string[];
+  } | null;
+  moduleOverrides?: BusinessModuleOverride[];
+  effectiveModules?: string[];
 }
 
 export interface PlatformBusinessMember {
@@ -69,6 +118,7 @@ export interface CreatePlatformBusinessPayload {
   email?: string;
   phone?: string;
   address?: string;
+  planCode?: string;
   adminEmail: string;
 }
 

@@ -150,9 +150,9 @@ export class AccountSecurityPage implements OnInit {
           },
         });
       },
-      () => {
+      (err: Error) => {
         this.linkingGoogle.set(false);
-        this.toast.error('No se obtuvo el token de Google.');
+        this.toast.error(err?.message || 'No se obtuvo el token de Google.');
       },
     );
   }

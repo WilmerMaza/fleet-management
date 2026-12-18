@@ -1,7 +1,24 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-16T05:08:05.202Z",
+  "generatedAt": "2026-12-18T07:50:19.081Z",
   "imports": [
+    {
+      "from": "src/app/data-access/models/auth.model.ts",
+      "moduleSpecifier": "./branding.model",
+      "resolved": "src/app/data-access/models/branding.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
     {
       "from": "src/app/data-access/models/auth.model.ts",
       "moduleSpecifier": "./common.model",
@@ -250,6 +267,23 @@
           "name": "Auditable",
           "kind": "named",
           "original": "Auditable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/models/portal.model.ts",
+      "moduleSpecifier": "./branding.model",
+      "resolved": "src/app/data-access/models/branding.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
         }
       ],
       "typeOnly": false,
@@ -1118,6 +1152,11 @@
       "external": null,
       "imported": [
         {
+          "name": "BusinessModuleOverrideChange",
+          "kind": "named",
+          "original": "BusinessModuleOverrideChange"
+        },
+        {
           "name": "CreatePlatformBusinessPayload",
           "kind": "named",
           "original": "CreatePlatformBusinessPayload"
@@ -1151,6 +1190,11 @@
           "name": "PlatformInvitationCreated",
           "kind": "named",
           "original": "PlatformInvitationCreated"
+        },
+        {
+          "name": "PlatformPlansCatalogResponse",
+          "kind": "named",
+          "original": "PlatformPlansCatalogResponse"
         },
         {
           "name": "UpdatePlatformBusinessPayload",
@@ -1225,6 +1269,50 @@
           "name": "PortalVehicleView",
           "kind": "named",
           "original": "PortalVehicleView"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/repositories/branding.repository.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/repositories/branding.repository.ts",
+      "moduleSpecifier": "../models/branding.model",
+      "resolved": "src/app/data-access/models/branding.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAssetKind",
+          "kind": "named",
+          "original": "BrandAssetKind"
+        },
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
+          "name": "UpdateBusinessBrandingPayload",
+          "kind": "named",
+          "original": "UpdateBusinessBrandingPayload"
         }
       ],
       "typeOnly": false,
@@ -1538,6 +1626,119 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/data-access/tokens/repositories.tokens.ts",
+      "moduleSpecifier": "../repositories/branding.repository",
+      "resolved": "src/app/data-access/repositories/branding.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandingRepository",
+          "kind": "named",
+          "original": "BrandingRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        },
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.ts",
+      "moduleSpecifier": "../../data-access/models/branding.model",
+      "resolved": "src/app/data-access/models/branding.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.ts",
+      "moduleSpecifier": "./brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BRAND_CSS_VARIABLES",
+          "kind": "named",
+          "original": "BRAND_CSS_VARIABLES"
+        },
+        {
+          "name": "BrandColors",
+          "kind": "named",
+          "original": "BrandColors"
+        },
+        {
+          "name": "KONTI_BRAND_COLORS",
+          "kind": "named",
+          "original": "KONTI_BRAND_COLORS"
+        },
+        {
+          "name": "deriveBrandPalette",
+          "kind": "named",
+          "original": "deriveBrandPalette"
+        },
+        {
+          "name": "isKontiBrand",
+          "kind": "named",
+          "original": "isKontiBrand"
+        },
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/core/auth/google-identity.service.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -1578,6 +1779,11 @@
       "status": "external",
       "external": "@angular/core",
       "imported": [
+        {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        },
         {
           "name": "Injectable",
           "kind": "named",
@@ -1729,6 +1935,11 @@
           "original": "AuthSession"
         },
         {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
           "name": "GoogleLoginRequest",
           "kind": "named",
           "original": "GoogleLoginRequest"
@@ -1764,6 +1975,23 @@
           "name": "RegisterBusinessPayload",
           "kind": "named",
           "original": "RegisterBusinessPayload"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/auth/auth.service.ts",
+      "moduleSpecifier": "../branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
         }
       ],
       "typeOnly": false,
@@ -2056,6 +2284,72 @@
           "name": "CSRF_STORAGE_KEY",
           "kind": "named",
           "original": "CSRF_STORAGE_KEY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-aware-title.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        },
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-aware-title.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-aware-title.ts",
+      "moduleSpecifier": "./brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
         }
       ],
       "typeOnly": false,
@@ -2574,6 +2868,11 @@
       "external": "@angular/core",
       "imported": [
         {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        },
+        {
           "name": "Injectable",
           "kind": "named",
           "original": "Injectable"
@@ -2663,6 +2962,23 @@
           "name": "PORTAL_REPOSITORY",
           "kind": "named",
           "original": "PORTAL_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "moduleSpecifier": "../branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
         }
       ],
       "typeOnly": false,
@@ -4291,6 +4607,23 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/shared/forms/fleet-form-normalize.ts",
+      "moduleSpecifier": "../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/portal-customer/portal-login.page.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -4428,6 +4761,23 @@
           "name": "MatProgressSpinnerModule",
           "kind": "named",
           "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "moduleSpecifier": "../../core/branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
         }
       ],
       "typeOnly": false,
@@ -4783,6 +5133,23 @@
     },
     {
       "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../core/branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
       "moduleSpecifier": "../../core/portal/portal-session.service",
       "resolved": "src/app/core/portal/portal-session.service.ts",
       "status": "resolved",
@@ -5064,6 +5431,40 @@
           "name": "of",
           "kind": "named",
           "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "../../core/branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
         }
       ],
       "typeOnly": false,
@@ -7277,6 +7678,23 @@
     },
     {
       "from": "src/app/core/layout/admin-shell.ts",
+      "moduleSpecifier": "../branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.ts",
       "moduleSpecifier": "../auth/role-labels.constants",
       "resolved": "src/app/core/auth/role-labels.constants.ts",
       "status": "resolved",
@@ -8887,9 +9305,19 @@
           "original": "Component"
         },
         {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
           "name": "HostListener",
           "kind": "named",
           "original": "HostListener"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
         },
         {
           "name": "inject",
@@ -8900,6 +9328,23 @@
           "name": "signal",
           "kind": "named",
           "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-business-create.page.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
         }
       ],
       "typeOnly": false,
@@ -9017,6 +9462,23 @@
           "name": "MatProgressSpinnerModule",
           "kind": "named",
           "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-business-create.page.ts",
+      "moduleSpecifier": "@angular/material/select",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/select",
+      "imported": [
+        {
+          "name": "MatSelectModule",
+          "kind": "named",
+          "original": "MatSelectModule"
         }
       ],
       "typeOnly": false,
@@ -9151,6 +9613,11 @@
           "name": "CreatePlatformBusinessResult",
           "kind": "named",
           "original": "CreatePlatformBusinessResult"
+        },
+        {
+          "name": "PlatformPlan",
+          "kind": "named",
+          "original": "PlatformPlan"
         }
       ],
       "typeOnly": false,
@@ -9379,6 +9846,23 @@
     },
     {
       "from": "src/app/features/platform/businesses/platform-business-detail.page.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-business-detail.page.ts",
       "moduleSpecifier": "@angular/material/icon",
       "resolved": null,
       "status": "external",
@@ -9405,6 +9889,40 @@
           "name": "MatProgressBarModule",
           "kind": "named",
           "original": "MatProgressBarModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-business-detail.page.ts",
+      "moduleSpecifier": "@angular/material/select",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/select",
+      "imported": [
+        {
+          "name": "MatSelectModule",
+          "kind": "named",
+          "original": "MatSelectModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-business-detail.page.ts",
+      "moduleSpecifier": "@angular/material/slide-toggle",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/slide-toggle",
+      "imported": [
+        {
+          "name": "MatSlideToggleModule",
+          "kind": "named",
+          "original": "MatSlideToggleModule"
         }
       ],
       "typeOnly": false,
@@ -9536,6 +10054,11 @@
       "external": null,
       "imported": [
         {
+          "name": "BusinessLineId",
+          "kind": "named",
+          "original": "BusinessLineId"
+        },
+        {
           "name": "PlatformBusinessDetail",
           "kind": "named",
           "original": "PlatformBusinessDetail"
@@ -9549,6 +10072,16 @@
           "name": "PlatformInvitation",
           "kind": "named",
           "original": "PlatformInvitation"
+        },
+        {
+          "name": "PlatformModuleCatalogItem",
+          "kind": "named",
+          "original": "PlatformModuleCatalogItem"
+        },
+        {
+          "name": "PlatformPlan",
+          "kind": "named",
+          "original": "PlatformPlan"
         }
       ],
       "typeOnly": false,
@@ -12186,6 +12719,957 @@
           "name": "FleetToastService",
           "kind": "named",
           "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormControl",
+          "kind": "named",
+          "original": "FormControl"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "moduleSpecifier": "../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "moduleSpecifier": "../../../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandContrastIssue",
+          "kind": "named",
+          "original": "BrandContrastIssue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAssetKind",
+          "kind": "named",
+          "original": "BrandAssetKind"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "output",
+          "kind": "named",
+          "original": "output"
+        },
+        {
+          "name": "viewChild",
+          "kind": "named",
+          "original": "viewChild"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "moduleSpecifier": "../../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAssetKind",
+          "kind": "named",
+          "original": "BrandAssetKind"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "moduleSpecifier": "../../constants/branding-form.constants",
+      "resolved": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BRAND_ASSET_ACCEPT",
+          "kind": "named",
+          "original": "BRAND_ASSET_ACCEPT"
+        },
+        {
+          "name": "BRAND_ASSET_COPY",
+          "kind": "named",
+          "original": "BRAND_ASSET_COPY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "moduleSpecifier": "../../../../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "KONTI_BRAND_COLORS",
+          "kind": "named",
+          "original": "KONTI_BRAND_COLORS"
+        },
+        {
+          "name": "deriveBrandPalette",
+          "kind": "named",
+          "original": "deriveBrandPalette"
+        },
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "moduleSpecifier": "../../../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandContrastIssue",
+          "kind": "named",
+          "original": "BrandContrastIssue"
+        },
+        {
+          "name": "KONTI_BRAND_COLORS",
+          "kind": "named",
+          "original": "KONTI_BRAND_COLORS"
+        },
+        {
+          "name": "brandContrastIssues",
+          "kind": "named",
+          "original": "brandContrastIssues"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
+          "name": "UpdateBusinessBrandingPayload",
+          "kind": "named",
+          "original": "UpdateBusinessBrandingPayload"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "moduleSpecifier": "../constants/branding-form.constants",
+      "resolved": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BRAND_ASSET_ACCEPT",
+          "kind": "named",
+          "original": "BRAND_ASSET_ACCEPT"
+        },
+        {
+          "name": "BRAND_ASSET_FILE_ERRORS",
+          "kind": "named",
+          "original": "BRAND_ASSET_FILE_ERRORS"
+        },
+        {
+          "name": "BRAND_ASSET_MAX_BYTES",
+          "kind": "named",
+          "original": "BRAND_ASSET_MAX_BYTES"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "moduleSpecifier": "../../../../shared/forms/fleet-form-normalize",
+      "resolved": "src/app/shared/forms/fleet-form-normalize.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeHexColorInput",
+          "kind": "named",
+          "original": "normalizeHexColorInput"
+        },
+        {
+          "name": "normalizeOptionalText",
+          "kind": "named",
+          "original": "normalizeOptionalText"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "HostListener",
+          "kind": "named",
+          "original": "HostListener"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        },
+        {
+          "name": "toSignal",
+          "kind": "named",
+          "original": "toSignal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "AbstractControl",
+          "kind": "named",
+          "original": "AbstractControl"
+        },
+        {
+          "name": "FormBuilder",
+          "kind": "named",
+          "original": "FormBuilder"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        },
+        {
+          "name": "ValidationErrors",
+          "kind": "named",
+          "original": "ValidationErrors"
+        },
+        {
+          "name": "Validators",
+          "kind": "named",
+          "original": "Validators"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "rxjs/operators",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs/operators",
+      "imported": [
+        {
+          "name": "finalize",
+          "kind": "named",
+          "original": "finalize"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
+        },
+        {
+          "name": "shareReplay",
+          "kind": "named",
+          "original": "shareReplay"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../core/guards/unsaved-changes.guard",
+      "resolved": "src/app/core/guards/unsaved-changes.guard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "UnsavedChangesAware",
+          "kind": "named",
+          "original": "UnsavedChangesAware"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAssetKind",
+          "kind": "named",
+          "original": "BrandAssetKind"
+        },
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BRANDING_REPOSITORY",
+          "kind": "named",
+          "original": "BRANDING_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../shared/error-state/fleet-error-state",
+      "resolved": "src/app/shared/error-state/fleet-error-state.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetErrorStateComponent",
+          "kind": "named",
+          "original": "FleetErrorStateComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../shared/forms/fleet-color-field",
+      "resolved": "src/app/shared/forms/fleet-color-field.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetColorFieldComponent",
+          "kind": "named",
+          "original": "FleetColorFieldComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../shared/page-header/fleet-page-header",
+      "resolved": "src/app/shared/page-header/fleet-page-header.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPageHeaderComponent",
+          "kind": "named",
+          "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "../../../shared/skeleton/fleet-skeleton",
+      "resolved": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetSkeletonComponent",
+          "kind": "named",
+          "original": "FleetSkeletonComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "./components/brand-asset-field/brand-asset-field",
+      "resolved": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAssetFieldComponent",
+          "kind": "named",
+          "original": "BrandAssetFieldComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "./components/brand-preview/brand-preview",
+      "resolved": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandPreviewComponent",
+          "kind": "named",
+          "original": "BrandPreviewComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "./constants/branding-form.constants",
+      "resolved": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BRAND_ASSET_COPY",
+          "kind": "named",
+          "original": "BRAND_ASSET_COPY"
+        },
+        {
+          "name": "BRANDING_CONTRAST_MESSAGES",
+          "kind": "named",
+          "original": "BRANDING_CONTRAST_MESSAGES"
+        },
+        {
+          "name": "BRANDING_DISPLAY_NAME_MAX",
+          "kind": "named",
+          "original": "BRANDING_DISPLAY_NAME_MAX"
+        },
+        {
+          "name": "BRANDING_INVALID_HEX",
+          "kind": "named",
+          "original": "BRANDING_INVALID_HEX"
+        },
+        {
+          "name": "BRANDING_PAGE_COPY",
+          "kind": "named",
+          "original": "BRANDING_PAGE_COPY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "moduleSpecifier": "./utils/branding-form-payload",
+      "resolved": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandingFormValue",
+          "kind": "named",
+          "original": "BrandingFormValue"
+        },
+        {
+          "name": "brandAssetFileError",
+          "kind": "named",
+          "original": "brandAssetFileError"
+        },
+        {
+          "name": "brandingFormContrastIssues",
+          "kind": "named",
+          "original": "brandingFormContrastIssues"
+        },
+        {
+          "name": "brandingFormInitialValue",
+          "kind": "named",
+          "original": "brandingFormInitialValue"
+        },
+        {
+          "name": "buildBrandingFieldsPayload",
+          "kind": "named",
+          "original": "buildBrandingFieldsPayload"
+        },
+        {
+          "name": "hasBrandingFormChanges",
+          "kind": "named",
+          "original": "hasBrandingFormChanges"
         }
       ],
       "typeOnly": false,
@@ -26085,9 +27569,19 @@
           "original": "OnDestroy"
         },
         {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
           "name": "inject",
           "kind": "named",
           "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
         }
       ],
       "typeOnly": false,
@@ -26152,15 +27646,15 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
-      "moduleSpecifier": "@angular/material/progress-spinner",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/progress-spinner",
+      "moduleSpecifier": "../../core/branding/brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
       "imported": [
         {
-          "name": "MatProgressSpinnerModule",
+          "name": "BrandThemeService",
           "kind": "named",
-          "original": "MatProgressSpinnerModule"
+          "original": "BrandThemeService"
         }
       ],
       "typeOnly": false,
@@ -26633,6 +28127,11 @@
       "status": "resolved",
       "external": null,
       "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
         {
           "name": "CreateLoyaltyProgramPayload",
           "kind": "named",
@@ -33893,6 +35392,11 @@
           "original": "AuthSession"
         },
         {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
           "name": "EntityStatus",
           "kind": "named",
           "original": "EntityStatus"
@@ -33965,6 +35469,150 @@
           "name": "toApiError",
           "kind": "named",
           "original": "toApiError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "@angular/common/http",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common/http",
+      "imported": [
+        {
+          "name": "HttpClient",
+          "kind": "named",
+          "original": "HttpClient"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "catchError",
+          "kind": "named",
+          "original": "catchError"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "../../../environments/environment",
+      "resolved": "src/environments/environment.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "environment",
+          "kind": "named",
+          "original": "environment"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "../../core/http/api-error",
+      "resolved": "src/app/core/http/api-error.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "toApiError",
+          "kind": "named",
+          "original": "toApiError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "../models/branding.model",
+      "resolved": "src/app/data-access/models/branding.model.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAssetKind",
+          "kind": "named",
+          "original": "BrandAssetKind"
+        },
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
+          "name": "UpdateBusinessBrandingPayload",
+          "kind": "named",
+          "original": "UpdateBusinessBrandingPayload"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "moduleSpecifier": "../repositories/branding.repository",
+      "resolved": "src/app/data-access/repositories/branding.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandingRepository",
+          "kind": "named",
+          "original": "BrandingRepository"
         }
       ],
       "typeOnly": false,
@@ -34571,6 +36219,11 @@
       "external": null,
       "imported": [
         {
+          "name": "BusinessModuleOverrideChange",
+          "kind": "named",
+          "original": "BusinessModuleOverrideChange"
+        },
+        {
           "name": "CreatePlatformBusinessPayload",
           "kind": "named",
           "original": "CreatePlatformBusinessPayload"
@@ -34604,6 +36257,11 @@
           "name": "PlatformInvitationCreated",
           "kind": "named",
           "original": "PlatformInvitationCreated"
+        },
+        {
+          "name": "PlatformPlansCatalogResponse",
+          "kind": "named",
+          "original": "PlatformPlansCatalogResponse"
         },
         {
           "name": "UpdatePlatformBusinessPayload",
@@ -36515,6 +38173,11 @@
           "original": "AUTH_REPOSITORY"
         },
         {
+          "name": "BRANDING_REPOSITORY",
+          "kind": "named",
+          "original": "BRANDING_REPOSITORY"
+        },
+        {
           "name": "CUSTOMER_REPOSITORY",
           "kind": "named",
           "original": "CUSTOMER_REPOSITORY"
@@ -36605,6 +38268,23 @@
           "name": "AuthHttpRepository",
           "kind": "named",
           "original": "AuthHttpRepository"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/data-access/provide-data-access.ts",
+      "moduleSpecifier": "./http/branding-http.repository",
+      "resolved": "src/app/data-access/http/branding-http.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandingHttpRepository",
+          "kind": "named",
+          "original": "BrandingHttpRepository"
         }
       ],
       "typeOnly": false,
@@ -36982,6 +38662,23 @@
     },
     {
       "from": "src/app/app.config.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.config.ts",
       "moduleSpecifier": "@angular/platform-browser/animations/async",
       "resolved": null,
       "status": "external",
@@ -37142,6 +38839,23 @@
           "name": "AuthService",
           "kind": "named",
           "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.config.ts",
+      "moduleSpecifier": "./core/branding/brand-aware-title",
+      "resolved": "src/app/core/branding/brand-aware-title.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAwareTitle",
+          "kind": "named",
+          "original": "BrandAwareTitle"
         }
       ],
       "typeOnly": false,
@@ -40515,220 +42229,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "@angular/cdk/overlay",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/cdk/overlay",
-      "imported": [
-        {
-          "name": "OverlayContainer",
-          "kind": "named",
-          "original": "OverlayContainer"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "@angular/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core",
-      "imported": [
-        {
-          "name": "Component",
-          "kind": "named",
-          "original": "Component"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "@angular/core/testing",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/testing",
-      "imported": [
-        {
-          "name": "ComponentFixture",
-          "kind": "named",
-          "original": "ComponentFixture"
-        },
-        {
-          "name": "TestBed",
-          "kind": "named",
-          "original": "TestBed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "@angular/material/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/core",
-      "imported": [
-        {
-          "name": "MATERIAL_ANIMATIONS",
-          "kind": "named",
-          "original": "MATERIAL_ANIMATIONS"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "@angular/material/tooltip",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/tooltip",
-      "imported": [
-        {
-          "name": "MatTooltip",
-          "kind": "named",
-          "original": "MatTooltip"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "@angular/router",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/router",
-      "imported": [
-        {
-          "name": "provideRouter",
-          "kind": "named",
-          "original": "provideRouter"
-        },
-        {
-          "name": "Router",
-          "kind": "named",
-          "original": "Router"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "../../data-access/models",
-      "resolved": "src/app/data-access/models/index.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "RoleCode",
-          "kind": "named",
-          "original": "RoleCode"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
-      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastService",
-          "kind": "named",
-          "original": "FleetToastService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "../auth/auth.service",
-      "resolved": "src/app/core/auth/auth.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "AuthService",
-          "kind": "named",
-          "original": "AuthService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "../permissions/permission.service",
-      "resolved": "src/app/core/permissions/permission.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "PermissionService",
-          "kind": "named",
-          "original": "PermissionService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "../permissions/role-permissions.map",
-      "resolved": "src/app/core/permissions/role-permissions.map.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "ROLE_PERMISSIONS",
-          "kind": "named",
-          "original": "ROLE_PERMISSIONS"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "moduleSpecifier": "./admin-shell",
-      "resolved": "src/app/core/layout/admin-shell.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "AdminShell",
-          "kind": "named",
-          "original": "AdminShell"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/features/fleets/fleets.page.spec.ts",
       "moduleSpecifier": "@angular/core/testing",
       "resolved": null,
@@ -42944,6 +44444,416 @@
           "name": "serviceCatalogFormInitialValue",
           "kind": "named",
           "original": "serviceCatalogFormInitialValue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-palette.spec.ts",
+      "moduleSpecifier": "./brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "brandContrastIssues",
+          "kind": "named",
+          "original": "brandContrastIssues"
+        },
+        {
+          "name": "contrastRatio",
+          "kind": "named",
+          "original": "contrastRatio"
+        },
+        {
+          "name": "deriveBrandPalette",
+          "kind": "named",
+          "original": "deriveBrandPalette"
+        },
+        {
+          "name": "isKontiBrand",
+          "kind": "named",
+          "original": "isKontiBrand"
+        },
+        {
+          "name": "KONTI_BRAND_COLORS",
+          "kind": "named",
+          "original": "KONTI_BRAND_COLORS"
+        },
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/cdk/overlay",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/overlay",
+      "imported": [
+        {
+          "name": "OverlayContainer",
+          "kind": "named",
+          "original": "OverlayContainer"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/material/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/core",
+      "imported": [
+        {
+          "name": "MATERIAL_ANIMATIONS",
+          "kind": "named",
+          "original": "MATERIAL_ANIMATIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/material/tooltip",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/tooltip",
+      "imported": [
+        {
+          "name": "MatTooltip",
+          "kind": "named",
+          "original": "MatTooltip"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "RoleCode",
+          "kind": "named",
+          "original": "RoleCode"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../permissions/role-permissions.map",
+      "resolved": "src/app/core/permissions/role-permissions.map.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ROLE_PERMISSIONS",
+          "kind": "named",
+          "original": "ROLE_PERMISSIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "./admin-shell",
+      "resolved": "src/app/core/layout/admin-shell.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AdminShell",
+          "kind": "named",
+          "original": "AdminShell"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "moduleSpecifier": "./brand-aware-title",
+      "resolved": "src/app/core/branding/brand-aware-title.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandAwareTitle",
+          "kind": "named",
+          "original": "BrandAwareTitle"
+        },
+        {
+          "name": "withBrand",
+          "kind": "named",
+          "original": "withBrand"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "moduleSpecifier": "./brand-theme.service",
+      "resolved": "src/app/core/branding/brand-theme.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BrandThemeService",
+          "kind": "named",
+          "original": "BrandThemeService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
+      "moduleSpecifier": "vitest",
+      "resolved": null,
+      "status": "external",
+      "external": "vitest",
+      "imported": [
+        {
+          "name": "describe",
+          "kind": "named",
+          "original": "describe"
+        },
+        {
+          "name": "expect",
+          "kind": "named",
+          "original": "expect"
+        },
+        {
+          "name": "it",
+          "kind": "named",
+          "original": "it"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
+      "moduleSpecifier": "./branding-form-payload",
+      "resolved": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "brandAssetFileError",
+          "kind": "named",
+          "original": "brandAssetFileError"
+        },
+        {
+          "name": "brandingFormContrastIssues",
+          "kind": "named",
+          "original": "brandingFormContrastIssues"
+        },
+        {
+          "name": "brandingFormInitialValue",
+          "kind": "named",
+          "original": "brandingFormInitialValue"
+        },
+        {
+          "name": "buildBrandingFieldsPayload",
+          "kind": "named",
+          "original": "buildBrandingFieldsPayload"
+        },
+        {
+          "name": "hasBrandingFormChanges",
+          "kind": "named",
+          "original": "hasBrandingFormChanges"
         }
       ],
       "typeOnly": false,

@@ -10,6 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { forkJoin } from 'rxjs';
+import { BrandThemeService } from '../../core/branding/brand-theme.service';
 import { PortalSessionService } from '../../core/portal/portal-session.service';
 import {
   PortalCompletedService,
@@ -55,6 +56,8 @@ export class PortalHomePage implements OnInit {
   private readonly repo = inject(PORTAL_REPOSITORY);
   private readonly router = inject(Router);
 
+  /** Marca del taller del vehículo (`null` = KONTI). */
+  readonly brand = inject(BrandThemeService).identity;
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly vehicle = signal<PortalVehicleView | null>(null);

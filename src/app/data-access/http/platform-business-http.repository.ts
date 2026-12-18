@@ -7,6 +7,7 @@ import { Observable, catchError, map, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { toApiError } from '../../core/http/api-error';
 import {
+  BusinessModuleOverrideChange,
   CreatePlatformBusinessPayload,
   CreatePlatformBusinessResult,
   PlatformBusiness,
@@ -14,6 +15,7 @@ import {
   PlatformBusinessMember,
   PlatformInvitation,
   PlatformInvitationCreated,
+  PlatformPlansCatalogResponse,
   UpdatePlatformBusinessPayload,
 } from '../models';
 import { PlatformBusinessRepository } from '../repositories/platform-business.repository';
@@ -28,6 +30,12 @@ export class PlatformBusinessHttpRepository extends PlatformBusinessRepository {
       map((body) => body.data ?? []),
       catchError((error) => throwError(() => toApiError(error))),
     );
+  }
+
+  listPlans(): Observable<PlatformPlansCatalogResponse> {
+    return this.http
+      .get<PlatformPlansCatalogResponse>(`${this.base}/admin/plans`)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 
   getById(id: string): Observable<PlatformBusinessDetail> {
@@ -45,6 +53,21 @@ export class PlatformBusinessHttpRepository extends PlatformBusinessRepository {
   update(id: string, payload: UpdatePlatformBusinessPayload): Observable<PlatformBusinessDetail> {
     return this.http
       .patch<PlatformBusinessDetail>(`${this.base}/admin/businesses/${id}`, payload)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  updatePlan(id: string, planCode: string): Observable<PlatformBusinessDetail> {
+    return this.http
+      .patch<PlatformBusinessDetail>(`${this.base}/admin/businesses/${id}/plan`, { planCode })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  updateModules(
+    id: string,
+    overrides: BusinessModuleOverrideChange[],
+  ): Observable<PlatformBusinessDetail> {
+    return this.http
+      .put<PlatformBusinessDetail>(`${this.base}/admin/businesses/${id}/modules`, { overrides })
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 

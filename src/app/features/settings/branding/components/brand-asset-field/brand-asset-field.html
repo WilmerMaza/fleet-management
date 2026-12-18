@@ -1,0 +1,54 @@
+<div class="asset" role="group" [attr.aria-labelledby]="titleId()">
+  <div class="asset__preview" [class.asset__preview--symbol]="kind() === 'symbol'">
+    @if (url(); as src) {
+      <img class="asset__image" [src]="src" [alt]="copy().label + ' actual'" />
+    } @else {
+      <mat-icon class="asset__placeholder" aria-hidden="true">image</mat-icon>
+    }
+  </div>
+
+  <div class="asset__body">
+    <span class="asset__title" [id]="titleId()">{{ copy().label }}</span>
+    <p class="asset__hint" [id]="hintId()">{{ copy().hint }} PNG, JPG, WebP o SVG · máx. 512 KB.</p>
+    @if (error(); as message) {
+      <p class="asset__error" role="alert" [id]="errorId()">{{ message }}</p>
+    }
+
+    <div class="asset__actions">
+      <input
+        #picker
+        class="asset__picker"
+        type="file"
+        tabindex="-1"
+        aria-hidden="true"
+        [accept]="accept"
+        (change)="onPick($event)"
+      />
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="busy() || disabled()"
+        [attr.aria-busy]="busy() ? 'true' : null"
+        [attr.aria-describedby]="error() ? errorId() : hintId()"
+        (click)="openPicker()"
+      >
+        @if (busy()) {
+          <mat-spinner diameter="16" aria-hidden="true" />
+          <span>Subiendo…</span>
+        } @else {
+          {{ url() ? 'Cambiar' : 'Subir' }} {{ copy().label.toLowerCase() }}
+        }
+      </button>
+      @if (url() && !busy()) {
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="disabled()"
+          (click)="removeRequested.emit()"
+        >
+          Quitar
+        </button>
+      }
+    </div>
+  </div>
+</div>

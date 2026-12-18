@@ -42,7 +42,8 @@ export type NavigationIcon =
   | 'settings'
   | 'category'
   | 'sell'
-  | 'loyalty';
+  | 'loyalty'
+  | 'palette';
 
 export interface NavigationItem {
   readonly id: string;

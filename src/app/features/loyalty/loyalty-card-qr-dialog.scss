@@ -1,35 +1,217 @@
+/**
+ * Diálogo QR de tarjeta de fidelidad (Add-to-Wallet).
+ *
+ * Alinea el modal al shell de diálogos KONTI (`styles/_dialogs.scss`):
+ * cabecera centrada con icono de marca, zona silenciosa blanca para escaneo
+ * fiable del QR y footer con tokens canónicos (restaurados en `styles.scss`).
+ */
 @use 'styles/colors' as *;
+@use 'styles/dialogs' as dialog;
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
+@use 'styles/motion' as *;
+
+:host {
+  display: block;
+}
+
+.loyalty-qr-dialog {
+  --ease-out: #{$easing-emphasized};
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: $color-surface;
+  animation: loyalty-qr-in $motion-slow var(--ease-out) both;
+}
+
+.loyalty-qr-header {
+  display: grid;
+  justify-items: center;
+  gap: $spacing-xs;
+  padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x dialog.$dialog-pad-y-header-bottom;
+  text-align: center;
+}
+
+.loyalty-qr-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary;
+  margin-bottom: $spacing-2xs;
+
+  mat-icon {
+    font-size: 1.625rem;
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+}
+
+.loyalty-qr-title {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-brand;
+  font-size: dialog.$dialog-title-size;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+  text-align: center;
+}
+
+.loyalty-qr-subtitle {
+  margin: 0;
+  max-width: 20rem;
+  font-size: dialog.$dialog-body-size;
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.loyalty-qr-customer {
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.loyalty-qr-sep {
+  margin: 0 $spacing-2xs;
+  color: $color-border-strong;
+}
+
+.loyalty-qr-provider {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-2xs $spacing-sm;
+  margin-top: $spacing-2xs;
+  border-radius: $radius-pill;
+  background: $color-surface-muted;
+  color: $color-neutral-text;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: 1.2;
+}
 
 .loyalty-qr-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $spacing-sm;
-  padding: 0 $spacing-lg $spacing-md;
+  gap: $spacing-md;
+  padding: 0 dialog.$dialog-pad-x dialog.$dialog-pad-y-header-bottom;
+  margin: 0;
+  overflow: visible;
+}
+
+.loyalty-qr-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(15.5rem, 100%);
+  padding: $spacing-sm;
+  border-radius: $radius-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  box-sizing: border-box;
 }
 
 .loyalty-qr-image {
-  width: 280px;
-  height: 280px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: $radius-sm;
+  image-rendering: pixelated;
+}
+
+.loyalty-qr-logo-badge {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 21%;
+  height: 21%;
+  display: grid;
+  place-items: center;
+  padding: $spacing-2xs;
   border-radius: $radius-md;
-  background: $color-canvas;
+  background: $color-surface;
   border: 1px solid $color-border;
+  box-shadow: 0 0 0 3px $color-surface;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.loyalty-qr-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .loyalty-qr-hint {
   margin: 0;
+  max-width: 20rem;
   text-align: center;
-  font-size: $font-size-sm;
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
   color: $color-text-secondary;
-  max-width: 22rem;
 }
 
-.fleet-result-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: $spacing-sm;
+.loyalty-qr-actions {
+  @include dialog.dialog-actions-end;
+}
+
+.loyalty-qr-btn {
+  transition:
+    transform $motion-fast $easing-standard,
+    color $motion-fast $easing-standard,
+    border-color $motion-fast $easing-standard,
+    background-color $motion-fast $easing-standard;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible:not(:disabled) {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &.is-copied {
+    color: $color-success-text;
+    border-color: $color-success;
+    background: $color-success-soft;
+  }
+
+  &.is-error {
+    color: $color-danger-text;
+    border-color: $color-danger;
+    background: $color-danger-soft;
+  }
+}
+
+@keyframes loyalty-qr-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loyalty-qr-dialog {
+    animation: none;
+  }
+
+  .loyalty-qr-btn {
+    transition: none;
+
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
 }

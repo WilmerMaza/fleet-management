@@ -322,6 +322,7 @@ describe('AdminShell (navegación e identidad)', () => {
       'Inventario',
       'Usuarios',
       'Roles y permisos',
+      'Marca',
     ]);
     const titles = host.querySelectorAll(
       '.sidebar-nav > .nav-section:not(.nav-section-secondary) .nav-section-title',

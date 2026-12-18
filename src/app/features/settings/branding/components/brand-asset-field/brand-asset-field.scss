@@ -1,0 +1,95 @@
+/**
+ * Casilla de archivo de marca: vista previa sobre fondo neutro + acciones.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+
+:host {
+  display: block;
+}
+
+.asset {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.asset__preview {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 10rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border: 1px dashed $color-border-strong;
+  border-radius: $radius-sm;
+  background: $color-canvas;
+}
+
+.asset__preview--symbol {
+  width: 3.5rem;
+}
+
+.asset__image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.asset__placeholder {
+  color: $color-text-secondary;
+}
+
+.asset__body {
+  display: grid;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.asset__title {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.asset__hint,
+.asset__error {
+  margin: 0;
+  font-size: $font-size-xs;
+}
+
+.asset__hint {
+  color: $color-text-secondary;
+}
+
+.asset__error {
+  color: $color-field-error-text;
+}
+
+.asset__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-top: $spacing-2xs;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.asset__picker {
+  display: none;
+}
+
+@media (max-width: 30rem) {
+  .asset {
+    flex-direction: column;
+  }
+}

@@ -13,6 +13,7 @@ import {
 } from '../models';
 import {
   AuthSession,
+  BusinessBranding,
   EntityStatus,
   GoogleLoginRequest,
   InvitationPreview,
@@ -42,7 +43,13 @@ interface AuthSessionDto {
     platformRole?: User['platformRole'];
     hasPassword?: boolean;
   };
-  business: { id: string; name: string; status?: string } | null;
+  business: {
+    id: string;
+    name: string;
+    status?: string;
+    branding?: BusinessBranding;
+    enabledModules?: string[];
+  } | null;
   availableBusinesses: { id: string; name: string }[];
   onboarding?: {
     businessId: string;
@@ -365,6 +372,8 @@ function toSession(dto: AuthSessionDto): AuthSession {
           id: dto.business.id,
           name: dto.business.name,
           status: (dto.business.status as 'ACTIVE' | 'INACTIVE') ?? 'ACTIVE',
+          branding: dto.business.branding ?? null,
+          enabledModules: dto.business.enabledModules,
           createdAt: now,
           updatedAt: now,
         }

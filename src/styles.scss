@@ -52,6 +52,11 @@ html:has(app-admin-shell) {
 }
 
 :root {
+  /* Marca blanca: valores KONTI; BrandThemeService los sobrescribe inline */
+  @each $name, $value in $brand-theme-defaults {
+    --brand-#{$name}: #{$value};
+  }
+
   /* Bridge legacy utilities → Design tokens */
   --bg: #{$color-canvas};
   --surface: #{$color-surface};
@@ -637,6 +642,7 @@ label {
 /* Reset MDC: tipografía/ejes los controla el componente; title/content sin pad. */
 .mat-mdc-dialog-container:has(fleet-confirm-dialog),
 .mat-mdc-dialog-container:has(fleet-result-dialog),
+.mat-mdc-dialog-container:has(app-loyalty-card-qr-dialog),
 .mat-mdc-dialog-container:has(app-order-complete-dialog),
 .mat-mdc-dialog-container:has(app-order-camera-dialog) {
   .mat-mdc-dialog-title,
@@ -671,6 +677,7 @@ label {
  */
 .mat-mdc-dialog-container:has(fleet-confirm-dialog) .fleet-confirm-actions,
 .mat-mdc-dialog-container:has(fleet-result-dialog) .fleet-result-actions,
+.mat-mdc-dialog-container:has(app-loyalty-card-qr-dialog) .loyalty-qr-actions,
 .mat-mdc-dialog-container:has(app-order-complete-dialog) .fleet-complete-actions,
 .mat-mdc-dialog-container:has(app-order-camera-dialog) .camera-actions {
   padding: dialog.$dialog-pad-y-footer dialog.$dialog-pad-x;
@@ -678,6 +685,7 @@ label {
 
 @include bp.down(dialog.$dialog-mobile-max) {
   .mat-mdc-dialog-container:has(fleet-confirm-dialog) .fleet-confirm-actions,
+  .mat-mdc-dialog-container:has(app-loyalty-card-qr-dialog) .loyalty-qr-actions,
   .mat-mdc-dialog-container:has(app-order-complete-dialog) .fleet-complete-actions,
   .mat-mdc-dialog-container:has(app-order-camera-dialog) .camera-actions {
     flex-direction: column-reverse;

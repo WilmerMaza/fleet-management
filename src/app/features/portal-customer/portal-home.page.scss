@@ -29,6 +29,24 @@
   margin-bottom: $spacing-lg;
 }
 
+.portal-life__logo {
+  display: block;
+  max-width: 10rem;
+  max-height: 2.5rem;
+  object-fit: contain;
+}
+
+.portal-life__brand.portal-life__brand--custom {
+  letter-spacing: normal;
+}
+
+.portal-life__powered {
+  margin: $spacing-xl 0 0;
+  text-align: center;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
 .portal-life__brand {
   margin: 0;
   font-family: Manrope, $font-family-sans;

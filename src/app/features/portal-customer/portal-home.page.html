@@ -1,7 +1,15 @@
 <div class="portal-life">
   <header class="portal-life__top">
     <div class="portal-life__brand-block">
-      <p class="portal-life__brand">KONTI</p>
+      @if (brand(); as custom) {
+        @if (custom.logoUrl) {
+          <img class="portal-life__logo" [src]="custom.logoUrl" [alt]="custom.name" />
+        } @else {
+          <p class="portal-life__brand portal-life__brand--custom">{{ custom.name }}</p>
+        }
+      } @else {
+        <p class="portal-life__brand">KONTI</p>
+      }
       <p class="portal-life__eyebrow">Hoja de vida del vehículo</p>
     </div>
     <button type="button" mat-stroked-button (click)="logout()">Salir</button>
@@ -460,5 +468,8 @@
         </div>
       }
     </div>
+  }
+  @if (brand()) {
+    <p class="portal-life__powered">Con tecnología de KONTI</p>
   }
 </div>

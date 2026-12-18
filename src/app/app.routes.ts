@@ -243,6 +243,18 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/roles/roles.page').then((m) => m.RolesPage),
       },
       {
+        path: 'settings/branding',
+        title: 'Marca · KONTI',
+        canActivate: [permissionGuard],
+        canDeactivate: [unsavedChangesGuard],
+        data: {
+          permissions: [FleetPermission.SettingsBranding],
+          ...breadcrumbData(navCrumb('branding')),
+        },
+        loadComponent: () =>
+          import('./features/settings/branding/branding-form.page').then((m) => m.BrandingFormPage),
+      },
+      {
         path: 'roles/new',
         title: 'Nuevo rol · KONTI',
         canActivate: [permissionGuard],

@@ -7,9 +7,9 @@
  * primary sobre fondos claros (APP_SHELL_SPEC.md, sección States).
  *
  * El sidebar sigue una sola retícula horizontal: cada región (marca, nav)
- * aporta su propio padding lateral, de modo que las píldoras y el toggle
- * empiezan en x = 16 y la tinta del símbolo, los títulos, los ítems y el
- * texto del toggle comparten la columna x = 28. Los iconos de los ítems
+ * aporta su propio padding lateral, de modo que las píldoras empiezan en
+ * x = 16 y la tinta del símbolo, los títulos y los ítems comparten la
+ * columna x = 28. Los iconos de los ítems
  * (20 px) ocupan esa columna y su etiqueta empieza en x = 60. La nav ocupa
  * todo el ancho del aside para que su barra de scroll quede en el borde.
  *
@@ -23,14 +23,16 @@
  * inicio de `main`, antes del título de página. La nav se agrupa en secciones
  * con sobrelínea.
  *
- * Cabecera con patrón Gmail: en escritorio el control de contraer/expandir es
- * lo primero, centrado en el eje de los iconos (x = 36), y no cambia de sitio
- * entre estados; el símbolo (32 px) empieza en la columna de etiquetas
- * (x = 60). En el drawer móvil no hay control y el símbolo vuelve a x = 28.
+ * Cabecera: solo la marca (el símbolo abre en x = 16, alineado con el borde
+ * de las píldoras de la nav). El control de contraer/expandir de escritorio
+ * no vive en la cabecera: es una pestaña circular sobre el borde derecho del
+ * sidebar, centrada en la banda de cabecera, que no cambia de alto entre
+ * estados y viaja con la retícula al colapsar. En el drawer móvil no hay
+ * pestaña (el topbar tiene su propio botón) y el símbolo vuelve a x = 28.
  *
- * Rail contraído (`.shell.is-collapsed`, solo escritorio): 72 px, control
- * arriba y símbolo debajo en el eje x = 36, ítems de 40 px solo icono (nombre
- * por `aria-label`), sin elementos absolutos ni hover que expanda, y
+ * Rail contraído (`.shell.is-collapsed`, solo escritorio): 72 px, marca
+ * centrada en el eje x = 36 dentro de la misma banda de 64 px, ítems de
+ * 40 px solo icono (nombre por `aria-label`), sin hover que expanda, y
  * secciones separadas por un hairline. La columna anima en
  * `grid-template-columns` salvo con reduced-motion.
  *
@@ -127,7 +129,8 @@ $bp-compact-max: 639.98px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shell {
+  .shell,
+  .sidebar-toggle-edge {
     transition: none;
   }
 }
@@ -171,10 +174,8 @@ $bp-compact-max: 639.98px;
   color-scheme: dark;
 }
 
-// Cabecera (patrón Gmail): fila de 64 px con el control primero, en flujo y
-// sin posicionamiento absoluto. El control (40 px) empieza en x = 16, así su
-// centro cae en el eje de los iconos (x = 36) y no se mueve al colapsar; el
-// símbolo empieza en la columna de etiquetas de la nav (x = 60).
+// Cabecera de 64 px solo con la marca: el símbolo abre en x = 16 (borde de
+// las píldoras). El divisor comparte fila con el borde del topbar (n.º 31).
 .sidebar-header {
   box-sizing: border-box;
   display: flex;
@@ -211,6 +212,22 @@ $bp-compact-max: 639.98px;
   flex-shrink: 0;
   display: block;
   object-fit: contain;
+}
+
+.brand-mark--custom {
+  border-radius: $radius-sm;
+}
+
+.brand-mark--initial {
+  display: grid;
+  place-items: center;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: $color-text-on-primary;
+  font-family: $font-family-brand;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-md;
+  text-transform: uppercase;
 }
 
 .brand strong {
@@ -358,16 +375,35 @@ $bp-compact-max: 639.98px;
   border-color: color-mix(in srgb, $color-accent 50%, transparent);
 }
 
-// Contraer/expandir (solo escritorio). Material aporta estados y ripple; el
-// color sale de los tokens del chrome oscuro.
-.sidebar-toggle {
-  flex-shrink: 0;
+// Contraer/expandir (solo escritorio): pestaña circular sobre el borde
+// derecho del sidebar, centrada en la banda de cabecera (64 px). Es fija
+// porque el aside es sticky (su cabecera no se desplaza al hacer scroll) y
+// viaja con la retícula: el mismo `transform` que anima
+// `grid-template-columns` la pega al borde en ambos estados sin saltar de
+// sitio. Vive fuera del aside porque su `overflow-x: clip` recortaría la
+// mitad exterior; en el DOM va antes del aside para conservar el orden de
+// tab. En móvil no se muestra (el drawer se abre desde el topbar).
+.sidebar-toggle-edge {
+  position: fixed;
+  top: calc((#{$topbar-height} - #{$control-min-height}) / 2);
+  left: 0;
+  z-index: $z-dropdown;
+  width: $control-min-height;
+  height: $control-min-height;
+  transform: translateX(calc(#{$sidebar-width} - #{$control-min-height} / 2));
+  transition:
+    transform $motion-base $easing-standard,
+    background-color $motion-fast $easing-standard;
   --mat-icon-button-state-layer-size: #{$control-min-height};
   --mat-icon-button-icon-color: #{$color-nav-muted};
   --mat-icon-button-state-layer-color: #{$color-text-on-primary};
+  background: $color-nav;
+  border: $hairline solid $chrome-divider-color;
+  border-radius: $radius-pill;
 
   &:hover {
     --mat-icon-button-icon-color: #{$color-text-on-primary};
+    background: color-mix(in srgb, $color-nav 88%, $color-text-on-primary);
   }
 
   &:focus-visible {
@@ -379,26 +415,23 @@ $bp-compact-max: 639.98px;
 
 // Ítems de 40 px centrados en x = 36: (72 − 40) / 2 = 16 = $sidebar-gutter.
 // Los textos se retiran con display: none (los enlaces llevan aria-label y
-// los grupos conservan su aria-labelledby): ningún elemento absoluto queda
-// dentro del rail. Cabecera: el control conserva exactamente su posición del
-// estado expandido (x = 16, y = 12, centro en el eje x = 36) y el símbolo de
-// 32 px queda debajo, centrado en el mismo eje; el divisor los separa de la nav.
+// los grupos conservan su aria-labelledby). Cabecera: sin pestaña dentro,
+// la marca se centra en el eje x = 36 dentro de la misma banda de 64 px y
+// el divisor no cambia de fila; la pestaña del borde baja a la retícula del
+// rail conservando su alto.
 .shell.is-collapsed {
   .sidebar-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    padding: 0 0 $spacing-sm $sidebar-gutter;
+    padding: 0 0 $spacing-sm;
   }
 
-  .sidebar-toggle {
-    margin-block: calc((#{$topbar-height} - #{$control-min-height}) / 2);
+  .sidebar-toggle-edge {
+    transform: translateX(calc(#{$sidebar-rail-width} - #{$control-min-height} / 2));
   }
 
   .brand {
     flex: none;
     justify-content: center;
-    width: $control-min-height;
+    width: 100%;
   }
 
   .brand-text,
@@ -573,6 +606,12 @@ $bp-compact-max: 639.98px;
 @media (max-width: $bp-drawer-max) {
   .shell {
     grid-template-columns: 1fr;
+  }
+
+  // La pestaña del borde es solo de escritorio; en móvil el drawer se
+  // controla desde el topbar.
+  .sidebar-toggle-edge {
+    display: none;
   }
 
   // Drawer sin control de escritorio: la tinta del símbolo cae en la columna

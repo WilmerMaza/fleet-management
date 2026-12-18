@@ -7,8 +7,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { forkJoin, of } from 'rxjs';
 import { catchError, finalize, switchMap } from 'rxjs/operators';
 import { BreadcrumbService } from '../../../core/navigation/breadcrumb.service';
@@ -16,9 +19,12 @@ import { APP_ROUTES } from '../../../core/navigation/routes';
 import { PermissionService } from '../../../core/permissions/permission.service';
 import { FleetPermission } from '../../../core/permissions/permissions';
 import {
+  BusinessLineId,
   PlatformBusinessDetail,
   PlatformBusinessMember,
   PlatformInvitation,
+  PlatformModuleCatalogItem,
+  PlatformPlan,
 } from '../../../data-access/models';
 import { PLATFORM_BUSINESS_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
 import { FleetBadgeComponent } from '../../../shared/badge/fleet-badge';
@@ -45,6 +51,31 @@ const INVITE_STATUS: Record<string, string> = {
   REVOKED: 'Revocada',
 };
 
+const LINE_LABEL: Record<BusinessLineId, string> = {
+  gestion: 'KONTI Gestión',
+  comercio: 'KONTI Comercio',
+  conecta: 'KONTI Conecta',
+  inteligencia: 'KONTI Inteligencia',
+};
+
+interface ModuleRowView {
+  code: string;
+  name: string;
+  description: string;
+  lineId: BusinessLineId;
+  isCore: boolean;
+  enabled: boolean;
+  sourceLabel: string;
+  sourceTone: 'ok' | 'info' | 'warn' | 'danger' | 'neutral';
+  hasOverride: boolean;
+}
+
+interface ModuleLineGroupView {
+  lineId: BusinessLineId;
+  lineLabel: string;
+  modules: ModuleRowView[];
+}
+
 @Component({
   selector: 'app-platform-business-detail-page',
   imports: [
@@ -52,8 +83,11 @@ const INVITE_STATUS: Record<string, string> = {
     RouterLink,
     ReactiveFormsModule,
     MatButtonModule,
+    MatFormFieldModule,
     MatIconModule,
     MatProgressBarModule,
+    MatSelectModule,
+    MatSlideToggleModule,
     FleetPageHeaderComponent,
     FleetBadgeComponent,
     FleetSkeletonComponent,
@@ -78,11 +112,67 @@ export class PlatformBusinessDetailPage {
   readonly loadError = signal<string | null>(null);
   readonly statusPending = signal(false);
   readonly invitePending = signal(false);
+  readonly planPending = signal(false);
+  readonly modulePending = signal<string | null>(null);
   readonly business = signal<PlatformBusinessDetail | null>(null);
   readonly members = signal<PlatformBusinessMember[]>([]);
   readonly invitations = signal<PlatformInvitation[]>([]);
+  readonly plans = signal<PlatformPlan[]>([]);
+  readonly moduleCatalog = signal<PlatformModuleCatalogItem[]>([]);
+  readonly selectedPlanCode = signal('');
 
   readonly canWrite = computed(() => this.permissions.can(FleetPermission.PlatformBusinessesWrite));
+  readonly planChanged = computed(() => {
+    const currentCode = this.business()?.plan?.code ?? '';
+    return Boolean(this.selectedPlanCode()) && this.selectedPlanCode() !== currentCode;
+  });
+  readonly moduleGroups = computed<ModuleLineGroupView[]>(() => {
+    const detail = this.business();
+    const catalog = this.moduleCatalog();
+    if (!detail || catalog.length === 0) return [];
+    const effective = new Set(detail.effectiveModules ?? []);
+    const overrides = new Map(
+      (detail.moduleOverrides ?? []).map((ov) => [ov.moduleCode, ov.enabled]),
+    );
+    const groups = new Map<BusinessLineId, ModuleRowView[]>();
+    for (const item of catalog) {
+      const enabled = effective.has(item.code);
+      const override = overrides.get(item.code);
+      let sourceLabel = 'No incluido';
+      let sourceTone: ModuleRowView['sourceTone'] = 'neutral';
+      if (item.isCore) {
+        sourceLabel = 'Core';
+        sourceTone = 'info';
+      } else if (override === true) {
+        sourceLabel = 'Override activo';
+        sourceTone = 'ok';
+      } else if (override === false) {
+        sourceLabel = 'Override inactivo';
+        sourceTone = 'warn';
+      } else if (enabled) {
+        sourceLabel = 'Plan';
+        sourceTone = 'ok';
+      }
+      const list = groups.get(item.lineId) ?? [];
+      list.push({
+        code: item.code,
+        name: item.name,
+        description: item.description,
+        lineId: item.lineId,
+        isCore: item.isCore,
+        enabled,
+        sourceLabel,
+        sourceTone,
+        hasOverride: override !== undefined,
+      });
+      groups.set(item.lineId, list);
+    }
+    return [...groups.entries()].map(([lineId, modules]) => ({
+      lineId,
+      lineLabel: LINE_LABEL[lineId] ?? lineId,
+      modules,
+    }));
+  });
   readonly statusLabel = computed(() => {
     const status = this.business()?.status;
     return status ? (STATUS_LABEL[status] ?? status) : '';
@@ -165,6 +255,9 @@ export class PlatformBusinessDetailPage {
             business: this.repo.getById(id),
             members: this.repo.listMembers(id).pipe(catchError(() => of([]))),
             invitations: this.repo.listInvitations(id).pipe(catchError(() => of([]))),
+            plansCatalog: this.repo
+              .listPlans()
+              .pipe(catchError(() => of({ data: [], catalog: [] }))),
           }).pipe(
             catchError((err: Error) => {
               this.loadError.set(err.message || 'No se pudo cargar la empresa.');
@@ -180,6 +273,9 @@ export class PlatformBusinessDetailPage {
         this.business.set(bundle.business);
         this.members.set(bundle.members);
         this.invitations.set(bundle.invitations);
+        this.plans.set(bundle.plansCatalog.data);
+        this.moduleCatalog.set(bundle.plansCatalog.catalog);
+        this.selectedPlanCode.set(bundle.business.plan?.code ?? '');
         this.loading.set(false);
         this.documentTitle.setTitle(`${bundle.business.name} · Plataforma KONTI`);
         this.breadcrumbs.setCurrentLabel(bundle.business.name);
@@ -262,6 +358,58 @@ export class PlatformBusinessDetailPage {
         this.toast.error(err.message || 'No se pudo crear la invitación');
       },
     });
+  }
+
+  savePlan(): void {
+    const current = this.business();
+    const planCode = this.selectedPlanCode();
+    if (!current || !planCode || this.planPending()) return;
+    this.planPending.set(true);
+    this.repo
+      .updatePlan(current.id, planCode)
+      .pipe(finalize(() => this.planPending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.business.set(updated);
+          this.selectedPlanCode.set(updated.plan?.code ?? '');
+          this.toast.success(`Plan actualizado a ${updated.plan?.name ?? planCode}.`);
+        },
+        error: (err: Error) => this.toast.error(err.message || 'No se pudo actualizar el plan'),
+      });
+  }
+
+  toggleModule(moduleCode: string, enabled: boolean): void {
+    const current = this.business();
+    if (!current || this.modulePending()) return;
+    const planModules = new Set(current.plan?.modules ?? []);
+    const matchesPlan = planModules.has(moduleCode) === enabled;
+    this.modulePending.set(moduleCode);
+    this.repo
+      .updateModules(current.id, [{ moduleCode, enabled: matchesPlan ? null : enabled }])
+      .pipe(finalize(() => this.modulePending.set(null)))
+      .subscribe({
+        next: (updated) => {
+          this.business.set(updated);
+          this.toast.success(enabled ? 'Módulo habilitado.' : 'Módulo deshabilitado.');
+        },
+        error: (err: Error) => this.toast.error(err.message || 'No se pudo actualizar el módulo'),
+      });
+  }
+
+  resetModuleOverride(moduleCode: string): void {
+    const current = this.business();
+    if (!current || this.modulePending()) return;
+    this.modulePending.set(moduleCode);
+    this.repo
+      .updateModules(current.id, [{ moduleCode, enabled: null }])
+      .pipe(finalize(() => this.modulePending.set(null)))
+      .subscribe({
+        next: (updated) => {
+          this.business.set(updated);
+          this.toast.success('Módulo restablecido al plan.');
+        },
+        error: (err: Error) => this.toast.error(err.message || 'No se pudo restablecer el módulo'),
+      });
   }
 
   memberRowLabel = (row: PlatformBusinessMember) => row.fullName;

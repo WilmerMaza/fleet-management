@@ -14,7 +14,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border: 1px solid rgba($color-primary, 0.18);
+  border: 1px solid color-mix(in srgb, $color-primary 18%, transparent);
   background: rgba($color-surface, 0.92);
   color: $color-text-secondary;
   border-radius: $radius-pill;

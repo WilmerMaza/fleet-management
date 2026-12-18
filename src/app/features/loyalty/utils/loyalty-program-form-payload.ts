@@ -2,6 +2,7 @@
  * Normalización del formulario de programas de fidelización.
  */
 import {
+  BusinessBranding,
   CreateLoyaltyProgramPayload,
   LoyaltyPassDesignPayload,
   LoyaltyProgram,
@@ -28,7 +29,10 @@ export type LoyaltyProgramFormValue = Record<LoyaltyProgramFormFieldName, string
 
 export function loyaltyProgramFormInitialValue(
   program: LoyaltyProgram | null,
+  branding?: BusinessBranding | null,
 ): LoyaltyProgramFormValue {
+  const defaultBg = normalizeHex(branding?.primaryColor ?? '', KONTI_PRESET.backgroundColor);
+  const defaultLabel = normalizeHex(branding?.accentColor ?? '', KONTI_PRESET.labelColor);
   return {
     name: program?.name ?? '',
     description: program?.description ?? '',
@@ -37,11 +41,8 @@ export function loyaltyProgramFormInitialValue(
     rewardTitle: program?.rewardTitle ?? '',
     rewardDescription: program?.rewardDescription ?? '',
     stampIcon: program?.passDesign?.stampIcon === 'oil_drop' ? 'oil_drop' : 'check',
-    backgroundColor: normalizeHex(
-      program?.passDesign?.backgroundColor ?? '',
-      KONTI_PRESET.backgroundColor,
-    ),
-    labelColor: normalizeHex(program?.passDesign?.labelColor ?? '', KONTI_PRESET.labelColor),
+    backgroundColor: normalizeHex(program?.passDesign?.backgroundColor ?? '', defaultBg),
+    labelColor: normalizeHex(program?.passDesign?.labelColor ?? '', defaultLabel),
     foregroundColor: normalizeHex(
       program?.passDesign?.foregroundColor ?? '',
       KONTI_PRESET.foregroundColor,

@@ -121,6 +121,11 @@
         </header>
         <div class="form-section-body">
           <div class="preset-row">
+            @if (hasCustomBrand()) {
+              <button mat-stroked-button type="button" (click)="applyBusinessBrand()">
+                Usar mi marca
+              </button>
+            }
             @for (preset of presets; track preset.id) {
               <button mat-stroked-button type="button" (click)="applyPreset(preset.id)">
                 {{ preset.label }}

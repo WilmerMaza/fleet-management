@@ -1,6 +1,15 @@
 <main class="portal-loyalty">
   <header class="portal-loyalty-brand">
-    <p class="portal-loyalty-eyebrow">KONTI</p>
+    @if (card()?.cardDesign?.logoUrl || card()?.branding?.logoUrl; as logoUrl) {
+      <img
+        class="portal-loyalty-logo"
+        [src]="logoUrl"
+        [alt]="card()?.businessName ?? 'Logo'"
+        style="max-height: 36px; max-width: 180px; object-fit: contain; margin-bottom: 6px"
+      />
+    } @else {
+      <p class="portal-loyalty-eyebrow">{{ card()?.businessName || 'KONTI' }}</p>
+    }
     <h1 class="portal-loyalty-title">Tu tarjeta de fidelización</h1>
   </header>
 
@@ -14,8 +23,14 @@
       <p>{{ message }}</p>
     </div>
   } @else if (card(); as c) {
-    <article class="portal-loyalty-card">
-      <p class="portal-loyalty-biz">{{ c.businessName }}</p>
+    <article
+      class="portal-loyalty-card"
+      [style.background]="c.cardDesign?.backgroundColor || null"
+      [style.color]="c.cardDesign?.foregroundColor || null"
+    >
+      <p class="portal-loyalty-biz" [style.color]="c.cardDesign?.labelColor || null">
+        {{ c.businessName }}
+      </p>
       <h2 class="portal-loyalty-program">{{ c.programName }}</h2>
       <p class="portal-loyalty-progress">
         <strong>{{ c.visitsInCycle }}</strong> / {{ c.visitsRequired }} visitas en este ciclo
@@ -36,5 +51,10 @@
         Guarda este enlace. Próximamente podrás agregarlo a Apple Wallet / Google Wallet.
       </p>
     </article>
+    @if (c.branding && !c.branding.isDefault) {
+      <p class="portal-loyalty-note" style="text-align: center; margin-top: 12px">
+        Con tecnología de KONTI
+      </p>
+    }
   }
 </main>

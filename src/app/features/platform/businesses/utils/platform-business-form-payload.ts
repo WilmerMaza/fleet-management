@@ -20,6 +20,7 @@ export interface PlatformBusinessFormInitialValue {
   email: string;
   phone: string;
   address: string;
+  planCode: string;
   adminEmail: string;
 }
 
@@ -31,6 +32,7 @@ export const PLATFORM_BUSINESS_FORM_EMPTY: PlatformBusinessFormInitialValue = {
   email: '',
   phone: '',
   address: '',
+  planCode: '',
   adminEmail: '',
 };
 
@@ -58,6 +60,9 @@ export function buildPlatformBusinessFieldsPayload(
     email: normalizeOptionalText(value.email) ? normalizeEmail(value.email) : undefined,
     phone: phone || undefined,
     address: normalizeOptionalText(value.address),
+    planCode: normalizeOptionalText(value.planCode)
+      ? normalizeUpperCode(value.planCode)
+      : undefined,
     adminEmail: normalizeEmail(value.adminEmail),
   };
 }

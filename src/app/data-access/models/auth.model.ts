@@ -1,3 +1,4 @@
+import { BusinessBranding } from './branding.model';
 import { Auditable, EntityStatus } from './common.model';
 
 /** Roles de negocio (tenant). El superadmin de plataforma usa `PlatformRole`. */
@@ -12,6 +13,10 @@ export interface Business extends Auditable {
   nit?: string;
   logoUrl?: string;
   status: EntityStatus;
+  /** Marca blanca (contrato 27); ausente en sesiones de plataforma u onboarding. */
+  branding?: BusinessBranding | null;
+  /** Módulos habilitados para el negocio (Plan KONTI + overrides de plataforma). */
+  enabledModules?: readonly string[];
 }
 
 export interface Permission {

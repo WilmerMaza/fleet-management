@@ -1,6 +1,7 @@
 /**
  * Modelos del portal cliente (contrato 13: placa + documento).
  */
+import { BusinessBranding } from './branding.model';
 
 export interface PortalSessionVehicleSummary {
   id: string;
@@ -24,6 +25,8 @@ export interface PortalSession {
   accessToken: string;
   expiresIn: number;
   vehicle: PortalSessionVehicleSummary;
+  /** Marca del taller (contrato 27). Opcional: sesiones guardadas antes del cambio. */
+  branding?: BusinessBranding | null;
 }
 
 export type PortalSessionResponse = PortalSession | { matches: PortalMatchOption[] };

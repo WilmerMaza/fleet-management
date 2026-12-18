@@ -75,12 +75,13 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
   private readonly programId = this.route.snapshot.paramMap.get('id');
   private leaveAllowed = false;
   private leavePrompt$: Observable<boolean> | null = null;
-  private initialValue = loyaltyProgramFormInitialValue(null);
+  private initialValue = loyaltyProgramFormInitialValue(null, this.auth.business()?.branding);
 
   readonly editing = this.programId !== null;
   readonly copy = LOYALTY_PAGE_COPY;
   readonly listPath = APP_ROUTES.loyalty;
   readonly presets = LOYALTY_CARD_PRESETS;
+  readonly hasCustomBrand = computed(() => this.auth.business()?.branding?.isDefault === false);
 
   readonly program = signal<LoyaltyProgram | null>(null);
   readonly loading = signal(this.editing);
@@ -114,6 +115,8 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     this.documentTitle.setTitle(`${this.title()} · Fidelización · KONTI`);
     if (this.programId) {
       this.load(this.programId);
+    } else {
+      this.form.reset(this.initialValue);
     }
   }
 
@@ -159,6 +162,19 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
 
   cancel(): void {
     void this.router.navigateByUrl(this.listPath);
+  }
+
+  applyBusinessBrand(): void {
+    const branding = this.auth.business()?.branding;
+    if (!branding) {
+      return;
+    }
+    this.form.patchValue({
+      backgroundColor: branding.primaryColor,
+      labelColor: branding.accentColor,
+      foregroundColor: '#FFFFFF',
+    });
+    this.form.markAsDirty();
   }
 
   applyPreset(presetId: string): void {

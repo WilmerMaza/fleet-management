@@ -14,6 +14,9 @@
  *
  * `KontiTitleStrategy`: usa `Route.title` cuando existe y restaura el título
  * de marca si la ruta no declara uno (AU-N3).
+ *
+ * La marca blanca se aplica al restaurar la sesión (antes del primer render);
+ * `BrandAwareTitle` cambia «KONTI» por el nombre de esa marca en el título.
  */
 import { registerLocaleData } from '@angular/common';
 import localeEsCO from '@angular/common/locales/es-CO';
@@ -25,6 +28,7 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
+import { Title } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, TitleStrategy, withRouterConfig } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -34,6 +38,7 @@ import { apiAuthRefreshInterceptor } from './core/http/api-auth-refresh.intercep
 import { apiCredentialsInterceptor } from './core/http/api-credentials.interceptor';
 import { apiCsrfInterceptor } from './core/http/api-csrf.interceptor';
 import { AuthService } from './core/auth/auth.service';
+import { BrandAwareTitle } from './core/branding/brand-aware-title';
 import { routes } from './app.routes';
 import { KontiTitleStrategy } from './core/navigation/konti-title.strategy';
 import { provideDataAccess } from './data-access/provide-data-access';
@@ -50,6 +55,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideRouter(routes, withRouterConfig({ canceledNavigationResolution: 'computed' })),
     { provide: TitleStrategy, useClass: KontiTitleStrategy },
+    { provide: Title, useClass: BrandAwareTitle },
     provideHttpClient(
       withInterceptors([
         apiCredentialsInterceptor,

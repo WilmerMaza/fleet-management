@@ -143,6 +143,15 @@ export const NAVIGATION_CONFIG: readonly NavigationItem[] = [
     permissions: [FleetPermission.NavRoles],
   },
   {
+    id: 'branding',
+    label: 'Marca',
+    route: APP_ROUTES.settingsBranding,
+    group: 'primary',
+    section: 'settings',
+    icon: 'palette',
+    permissions: [FleetPermission.SettingsBranding],
+  },
+  {
     id: 'documents',
     label: 'Documentos',
     route: APP_ROUTES.documents,

@@ -10,7 +10,7 @@ Route (app.routes.ts)
   → UI shared (table/filters/states)
 ```
 
-## Rutas inventariadas (71)
+## Rutas inventariadas (72)
 
 - `/` · redirect→app/dashboard · guards: —
 - `/portal` · — · guards: —
@@ -36,6 +36,7 @@ Route (app.routes.ts)
 - `/app/users/new` · lazy:src/app/features/admin/users/user-form.page.ts#UserFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/users/:id` · lazy:src/app/features/admin/users/user-form.page.ts#UserFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/roles` · lazy:src/app/features/admin/roles/roles.page.ts#RolesPage · guards: permissionGuard
+- `/app/settings/branding` · lazy:src/app/features/settings/branding/branding-form.page.ts#BrandingFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/roles/new` · lazy:src/app/features/admin/roles/role-form.page.ts#RoleFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/roles/:id` · lazy:src/app/features/admin/roles/role-form.page.ts#RoleFormPage · guards: permissionGuard|unsavedChangesGuard
 - `/app/customers` · lazy:src/app/features/customers/customers.page.ts#CustomersPage · guards: permissionGuard|customerListContextGuard

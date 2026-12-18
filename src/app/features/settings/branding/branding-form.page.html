@@ -1,0 +1,194 @@
+@if (loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="retry()" />
+} @else {
+  <fleet-page-header [title]="copy.title" [description]="copy.description" />
+
+  <div class="card branding-card">
+    <form class="branding-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (serverError(); as message) {
+        <div class="form-alert" role="alert">
+          <p>{{ message }}</p>
+        </div>
+      }
+
+      <section class="form-section" aria-labelledby="branding-identity-title">
+        <header class="form-section-header">
+          <h2 id="branding-identity-title" class="form-section-title">Identidad</h2>
+          <p class="form-section-description">
+            Nombre, logotipo e isotipo que verán tu equipo y tus clientes. Las imágenes se guardan
+            al subirlas; sin isotipo se usa la inicial del nombre.
+          </p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field form-field--wide">
+              <label class="fleet-field-label" for="branding-display-name">Nombre visible</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="branding-display-name"
+                  formControlName="displayName"
+                  autocomplete="organization"
+                  [maxlength]="displayNameMax"
+                  [placeholder]="businessName()"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="form-field form-field--wide asset-fields">
+              @for (kind of assetKinds; track kind) {
+                <app-brand-asset-field
+                  [kind]="kind"
+                  [url]="
+                    kind === 'logo'
+                      ? (branding()?.logoUrl ?? null)
+                      : (branding()?.symbolUrl ?? null)
+                  "
+                  [busy]="assetBusy() === kind"
+                  [disabled]="busy() || (assetBusy() !== null && assetBusy() !== kind)"
+                  [error]="assetErrors()[kind] ?? null"
+                  (fileSelected)="uploadAsset(kind, $event)"
+                  (removeRequested)="removeAsset(kind)"
+                />
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="branding-colors-title">
+        <header class="form-section-header">
+          <h2 id="branding-colors-title" class="form-section-title">Colores</h2>
+          <p class="form-section-description">
+            El primario va en botones, menú activo y enlaces; el acento, en progreso y acciones
+            secundarias. Los demás tonos se calculan solos.
+          </p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field">
+              <label class="fleet-field-label" for="branding-primary">
+                Color primario
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <fleet-color-field
+                inputId="branding-primary"
+                describedBy="branding-primary-error"
+                [control]="form.controls.primaryColor"
+              />
+              @if (form.controls.primaryColor.touched && form.controls.primaryColor.invalid) {
+                <p class="field-error" id="branding-primary-error">{{ invalidHexMessage }}</p>
+              }
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="branding-accent">
+                Color de acento
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <fleet-color-field
+                inputId="branding-accent"
+                describedBy="branding-accent-error"
+                [control]="form.controls.accentColor"
+              />
+              @if (form.controls.accentColor.touched && form.controls.accentColor.invalid) {
+                <p class="field-error" id="branding-accent-error">{{ invalidHexMessage }}</p>
+              }
+            </div>
+
+            <div class="form-field">
+              <label class="fleet-field-label" for="branding-sidebar">
+                Color de barra lateral
+                <span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+              <fleet-color-field
+                inputId="branding-sidebar"
+                describedBy="branding-sidebar-error"
+                [control]="form.controls.sidebarColor"
+              />
+              @if (form.controls.sidebarColor.touched && form.controls.sidebarColor.invalid) {
+                <p class="field-error" id="branding-sidebar-error">{{ invalidHexMessage }}</p>
+              }
+            </div>
+
+            @if (contrastMessages().length > 0) {
+              <div class="form-field form-field--wide contrast-alert" role="status">
+                <mat-icon aria-hidden="true">contrast</mat-icon>
+                <ul>
+                  @for (message of contrastMessages(); track message) {
+                    <li>{{ message }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="branding-preview-title">
+        <header class="form-section-header">
+          <h2 id="branding-preview-title" class="form-section-title">Vista previa</h2>
+          <p class="form-section-description">
+            Así se verá la aplicación. El cambio se aplica a todos al guardar.
+          </p>
+        </header>
+
+        <div class="form-section-body">
+          <app-brand-preview
+            [name]="previewName()"
+            [primaryColor]="preview().primaryColor"
+            [accentColor]="preview().accentColor"
+            [sidebarColor]="preview().sidebarColor"
+            [symbolUrl]="branding()?.symbolUrl ?? null"
+          />
+        </div>
+      </section>
+
+      <div class="form-actions">
+        @if (isCustom()) {
+          <button
+            mat-stroked-button
+            class="form-actions__reset"
+            type="button"
+            [disabled]="busy()"
+            (click)="restoreKonti()"
+          >
+            @if (resetting()) {
+              <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+              <span>Restaurando…</span>
+            } @else {
+              {{ copy.resetKonti }}
+            }
+          </button>
+        }
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="busy() || !hasUnsavedChanges()"
+          (click)="discardChanges()"
+        >
+          {{ copy.discardChanges }}
+        </button>
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="submit"
+          [class.is-saving]="saving()"
+          [disabled]="busy() || !hasUnsavedChanges() || contrastMessages().length > 0"
+          [attr.aria-busy]="saving() ? 'true' : null"
+        >
+          @if (saving()) {
+            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+            <span>Guardando…</span>
+          } @else {
+            {{ copy.submit }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+}

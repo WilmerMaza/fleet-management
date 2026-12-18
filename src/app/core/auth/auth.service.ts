@@ -5,8 +5,11 @@
  * memoria. F5 → `restoreSession()` (A3 `/auth/restore`) sin rotar refresh;
  * CSRF se rehidrata desde JSON. Access expirado → `refreshSession()` rota.
  * Mocks siguen con refresh en memoria.
+ *
+ * Cada sesión aplica la marca blanca de su negocio (`BrandThemeService`);
+ * al cerrar sesión vuelve KONTI. En `/portal` manda la marca del portal.
  */
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   Observable,
@@ -24,12 +27,14 @@ import { environment } from '../../../environments/environment';
 import { AUTH_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
 import {
   AuthSession,
+  BusinessBranding,
   GoogleLoginRequest,
   LoginRequest,
   RoleCode,
   User,
 } from '../../data-access/models';
 import { RegisterBusinessPayload } from '../../data-access/repositories/auth.repository';
+import { BrandThemeService } from '../branding/brand-theme.service';
 import { clearCsrfToken, persistCsrfToken } from './auth-csrf';
 import { GoogleIdentityService } from './google-identity.service';
 
@@ -40,6 +45,8 @@ export class AuthService {
   private readonly authRepo = inject(AUTH_REPOSITORY);
   private readonly router = inject(Router);
   private readonly googleIdentity = inject(GoogleIdentityService);
+  private readonly brandTheme = inject(BrandThemeService);
+  private readonly document = inject(DOCUMENT);
 
   private readonly sessionSignal = signal<AuthSession | null>(null);
   private refreshInFlight: Observable<AuthSession> | null = null;
@@ -196,6 +203,9 @@ export class AuthService {
   clearSession(returnUrl?: string): void {
     this.sessionSignal.set(null);
     clearCsrfToken();
+    if (!this.onPortal()) {
+      this.brandTheme.reset();
+    }
     try {
       localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
@@ -232,6 +242,15 @@ export class AuthService {
     this.setSession(next);
   }
 
+  /** Tras guardar o restaurar la marca en Configuración. */
+  replaceBusinessBranding(branding: BusinessBranding): void {
+    const session = this.sessionSignal();
+    if (!session) {
+      return;
+    }
+    this.setSession({ ...session, business: { ...session.business, branding } });
+  }
+
   hasRole(...roles: RoleCode[]): boolean {
     const user = this.user();
     if (!user) {
@@ -251,5 +270,14 @@ export class AuthService {
   private setSession(session: AuthSession): void {
     persistCsrfToken(session.csrfToken);
     this.sessionSignal.set(session);
+    if (!this.onPortal()) {
+      this.brandTheme.applyBranding(session.business?.branding, session.business?.name);
+    }
+  }
+
+  /** `location` y no el router: en el arranque el router aún no navegó. */
+  private onPortal(): boolean {
+    const path = this.document.location?.pathname ?? '';
+    return path === '/portal' || path.startsWith('/portal/');
   }
 }

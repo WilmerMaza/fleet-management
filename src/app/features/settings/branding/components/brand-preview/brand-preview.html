@@ -1,0 +1,32 @@
+<div class="preview" aria-hidden="true">
+  <aside class="preview-nav">
+    <div class="preview-brand">
+      @if (symbolUrl(); as src) {
+        <img class="preview-mark preview-mark--image" [src]="src" alt="" />
+      } @else {
+        <span class="preview-mark">{{ initial() }}</span>
+      }
+      <span class="preview-brand-text">
+        <strong>{{ displayName() }}</strong>
+        @if (!isKonti()) {
+          <small>Con tecnología de KONTI</small>
+        }
+      </span>
+    </div>
+    <span class="preview-nav-item preview-nav-item--active">Órdenes</span>
+    <span class="preview-nav-item preview-nav-item--hover">Clientes</span>
+    <span class="preview-nav-item">Inventario</span>
+  </aside>
+
+  <div class="preview-body">
+    <span class="preview-title">Orden OT-1042</span>
+    <span class="preview-chip">En proceso</span>
+    <span class="preview-progress"><span></span></span>
+    <span class="preview-link">Ver hoja de vida</span>
+    <span class="preview-actions">
+      <span class="preview-button preview-button--stroked">Cancelar</span>
+      <span class="preview-button preview-button--primary">Guardar</span>
+      <span class="preview-button preview-button--accent">Nuevo</span>
+    </span>
+  </div>
+</div>

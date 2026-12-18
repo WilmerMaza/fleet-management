@@ -3,6 +3,9 @@
 //   design-system/assets/KONTI Brand Identity Styleguide.png
 //   design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
 //   design-system/screens/DECISIONS.md D3 (tokens accesibles de estado, foco y controles)
+//   docs/white-label/01-analisis-marca-blanca.md (tokens de marca en ejecución)
+
+@use 'sass:map';
 
 // Neutros
 $color-canvas: #f7f9fa;
@@ -17,13 +20,41 @@ $color-text-primary: #0f172a;
 $color-text-secondary: #64748b;
 $color-text-on-primary: #ffffff;
 
+// Marca blanca: valores KONTI por defecto de las variables `--brand-*`.
+// `styles.scss` los publica en `:root` y `BrandThemeService` los sobrescribe
+// en ejecución con la marca del negocio. Las claves deben coincidir con
+// `BRAND_CSS_VARIABLES` (core/branding/brand-palette.ts).
+$brand-theme-defaults: (
+  primary: #0f5b5b,
+  primary-pressed: #0a4545,
+  primary-bright: #168080,
+  primary-soft: #d1fae5,
+  primary-overlay: rgba(15, 91, 91, 0.1),
+  accent: #19c3b1,
+  accent-pressed: #14a899,
+  accent-soft: rgba(25, 195, 177, 0.14),
+  nav: #0f172a,
+  nav-hover: rgba(25, 195, 177, 0.12),
+);
+
+@function brand-var($name) {
+  @if not map.has-key($brand-theme-defaults, $name) {
+    @error 'Token de marca desconocido: #{$name}';
+  }
+  @return var(--brand-#{$name});
+}
+
+// Los tokens de marca son `var()`: no admiten funciones de color Sass
+// (`rgba()`, `color.adjust()`…). Para transparencias usar
+// `color-mix(in srgb, $color-accent 28%, transparent)`.
+
 // Marca KONTI (styleguide)
 $color-ink: #0f172a; // Primary — confianza, solidez
-$color-primary: #0f5b5b; // Secondary — movilidad, tecnología (CTA)
-$color-primary-pressed: #0a4545;
-$color-primary-bright: #168080; // Highlight del degradado CTA (mock login)
-$color-primary-soft: #d1fae5;
-$color-primary-overlay: rgba(15, 91, 91, 0.1);
+$color-primary: brand-var(primary); // Secondary — movilidad, tecnología (CTA)
+$color-primary-pressed: brand-var(primary-pressed);
+$color-primary-bright: brand-var(primary-bright); // Highlight del degradado CTA (mock login)
+$color-primary-soft: brand-var(primary-soft);
+$color-primary-overlay: brand-var(primary-overlay);
 
 // CTA primario canónico: cuadro redondeado (`$radius-md`) + degradado petrol.
 // Usar en `.btn`, `mat-flat-button` y cualquier acción primaria de producto.
@@ -34,21 +65,21 @@ $gradient-primary: linear-gradient(
   $color-primary-pressed 100%
 );
 
-$color-accent: #19c3b1; // Acción, progreso
-$color-accent-pressed: #14a899;
-$color-accent-soft: rgba(25, 195, 177, 0.14);
+$color-accent: brand-var(accent); // Acción, progreso
+$color-accent-pressed: brand-var(accent-pressed);
+$color-accent-soft: brand-var(accent-soft);
 
 // Texto sobre accent: blanco da 2,21; ink da 8,06 (D3).
 $color-text-on-accent: $color-ink;
 
 $color-brand-spot: #52b021; // Punto del símbolo (isologo)
-$color-brand-soft: #d1fae5; // Fondos / resaltes
+$color-brand-soft: $color-primary-soft; // Fondos / resaltes
 
-// Navegación / chrome oscuro
-$color-nav: #0f172a;
+// Navegación / barra lateral (derivada del color primario; KONTI usa #0f172a)
+$color-nav: brand-var(nav);
 $color-nav-muted: #94a3b8;
-$color-nav-hover: rgba(25, 195, 177, 0.12);
-$color-nav-active: #0f5b5b;
+$color-nav-hover: brand-var(nav-hover);
+$color-nav-active: $color-primary;
 
 // Semánticos de relleno (estados funcionales — no identidad).
 // Para puntos, iconos grandes, barras y bordes; no para texto pequeño.

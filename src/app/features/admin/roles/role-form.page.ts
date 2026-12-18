@@ -43,6 +43,13 @@ const DISCARD = {
   tone: 'danger' as const,
 };
 
+function roleModuleIdToBusinessModule(id: string): string | null {
+  if (id === 'dashboard') return null;
+  if (id === 'service-catalog') return 'service_catalog';
+  if (id === 'users' || id === 'roles') return 'users_roles';
+  return id;
+}
+
 @Component({
   selector: 'app-role-form-page',
   imports: [
@@ -73,8 +80,11 @@ export class RoleFormPage implements UnsavedChangesAware {
   private savedSnapshot = '';
 
   readonly editing = this.roleId !== null;
-  readonly modules = ROLE_MODULE_DEFINITIONS;
-  readonly sections = [...new Set(ROLE_MODULE_DEFINITIONS.map((item) => item.section))];
+  readonly modules = ROLE_MODULE_DEFINITIONS.filter((item) => {
+    const moduleCode = roleModuleIdToBusinessModule(item.id);
+    return moduleCode === null || this.permissions.isModuleEnabled(moduleCode);
+  });
+  readonly sections = [...new Set(this.modules.map((item) => item.section))];
 
   readonly role = signal<Role | null>(null);
   readonly loading = signal(this.editing);

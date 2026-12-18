@@ -58,6 +58,7 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly FleetPermission[]> = {
     FleetPermission.LoyaltyWrite,
     FleetPermission.LoyaltyRedeem,
     FleetPermission.LoyaltyVoidVisit,
+    FleetPermission.SettingsBranding,
     FleetPermission.InventoryCategoriesRead,
     FleetPermission.InventoryCategoriesWrite,
     FleetPermission.InventoryBrandsRead,

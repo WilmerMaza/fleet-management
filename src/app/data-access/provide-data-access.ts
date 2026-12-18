@@ -8,6 +8,7 @@ import { Provider } from '@angular/core';
 import {
   ATTACHMENT_REPOSITORY,
   AUTH_REPOSITORY,
+  BRANDING_REPOSITORY,
   CUSTOMER_REPOSITORY,
   FLEET_REPOSITORY,
   INVENTORY_REPOSITORY,
@@ -25,6 +26,7 @@ import {
   VEHICLE_REPOSITORY,
 } from './tokens/repositories.tokens';
 import { AuthHttpRepository } from './http/auth-http.repository';
+import { BrandingHttpRepository } from './http/branding-http.repository';
 import { CustomerHttpRepository } from './http/customer-http.repository';
 import { FleetHttpRepository } from './http/fleet-http.repository';
 import { InventoryHttpRepository } from './http/inventory-http.repository';
@@ -51,6 +53,7 @@ export function provideDataAccess(): Provider[] {
     { provide: AUTH_REPOSITORY, useClass: AuthHttpRepository },
     { provide: PLATFORM_BUSINESS_REPOSITORY, useClass: PlatformBusinessHttpRepository },
     { provide: ROLE_REPOSITORY, useClass: RoleHttpRepository },
+    { provide: BRANDING_REPOSITORY, useClass: BrandingHttpRepository },
     { provide: CUSTOMER_REPOSITORY, useClass: CustomerHttpRepository },
     { provide: VEHICLE_REPOSITORY, useClass: VehicleHttpRepository },
     { provide: FLEET_REPOSITORY, useClass: FleetHttpRepository },

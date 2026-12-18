@@ -7,20 +7,22 @@
  * Protección de datos: `unsavedChangesGuard` → `canLeave()` + confirmación
  * `PLATFORM_BUSINESS_DISCARD_CONFIRM`; `beforeunload` cubre cierre de pestaña.
  */
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
 import { Observable } from 'rxjs';
 import { finalize, map, shareReplay } from 'rxjs/operators';
 import { AuthService } from '../../../core/auth/auth.service';
 import { UnsavedChangesAware } from '../../../core/guards/unsaved-changes.guard';
 import { adminBusinessDetailPath, APP_ROUTES } from '../../../core/navigation/routes';
 import { PLATFORM_BUSINESS_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
-import { CreatePlatformBusinessResult } from '../../../data-access/models';
+import { CreatePlatformBusinessResult, PlatformPlan } from '../../../data-access/models';
 import { FleetDialogService } from '../../../shared/dialogs/fleet-dialog.service';
 import { FleetPageHeaderComponent } from '../../../shared/page-header/fleet-page-header';
 import { PLATFORM_BUSINESS_DISCARD_CONFIRM } from './constants/platform-business-form.constants';
@@ -31,7 +33,7 @@ import {
 } from './utils/platform-business-form-payload';
 
 type BusinessCreateField =
-  'name' | 'legalName' | 'taxId' | 'email' | 'phone' | 'address' | 'adminEmail';
+  'name' | 'legalName' | 'taxId' | 'email' | 'phone' | 'address' | 'planCode' | 'adminEmail';
 
 @Component({
   selector: 'app-platform-business-create-page',
@@ -41,23 +43,27 @@ type BusinessCreateField =
     MatFormFieldModule,
     MatInputModule,
     MatProgressSpinnerModule,
+    MatSelectModule,
     FleetPageHeaderComponent,
   ],
   templateUrl: './platform-business-create.page.html',
   styleUrl: './platform-business-create.page.scss',
 })
-export class PlatformBusinessCreatePage implements UnsavedChangesAware {
+export class PlatformBusinessCreatePage implements OnInit, UnsavedChangesAware {
   private readonly repo = inject(PLATFORM_BUSINESS_REPOSITORY);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   private readonly dialogs = inject(FleetDialogService);
 
   private leavePrompt$: Observable<boolean> | null = null;
   private leaveAllowed = false;
+  private initialFormValue = { ...PLATFORM_BUSINESS_FORM_EMPTY };
 
   readonly saving = signal(false);
   readonly serverError = signal<string | null>(null);
   readonly created = signal<CreatePlatformBusinessResult | null>(null);
+  readonly plans = signal<PlatformPlan[]>([]);
   readonly listPath = APP_ROUTES.adminBusinesses;
 
   readonly form = new FormGroup({
@@ -85,11 +91,32 @@ export class PlatformBusinessCreatePage implements UnsavedChangesAware {
       nonNullable: true,
       validators: [Validators.maxLength(255)],
     }),
+    planCode: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(40)],
+    }),
     adminEmail: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.email, Validators.maxLength(255)],
     }),
   });
+
+  ngOnInit(): void {
+    this.repo
+      .listPlans()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          this.plans.set(res.data);
+          const defaultPlan = res.data.find((p) => p.isDefault) ?? res.data[0];
+          if (defaultPlan && !this.form.controls.planCode.value) {
+            this.form.controls.planCode.setValue(defaultPlan.code, { emitEvent: false });
+            this.initialFormValue = { ...this.initialFormValue, planCode: defaultPlan.code };
+          }
+        },
+        error: () => undefined,
+      });
+  }
 
   @HostListener('window:beforeunload', ['$event'])
   onBeforeUnload(event: BeforeUnloadEvent): void {
@@ -172,6 +199,6 @@ export class PlatformBusinessCreatePage implements UnsavedChangesAware {
     if (this.leaveAllowed || this.created()) {
       return false;
     }
-    return hasPlatformBusinessFormChanges(PLATFORM_BUSINESS_FORM_EMPTY, this.form.getRawValue());
+    return hasPlatformBusinessFormChanges(this.initialFormValue, this.form.getRawValue());
   }
 }

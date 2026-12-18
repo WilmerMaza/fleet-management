@@ -1242,6 +1242,10 @@
       "kind": "node"
     },
     {
+      "id": "docs/api-contracts/27-branding.md",
+      "kind": "node"
+    },
+    {
       "id": "docs/api-contracts/README.md",
       "kind": "node"
     },
@@ -1766,6 +1770,10 @@
       "kind": "node"
     },
     {
+      "id": "docs/white-label/01-analisis-marca-blanca.md",
+      "kind": "node"
+    },
+    {
       "id": "eslint.config.js",
       "kind": "node"
     },
@@ -1958,6 +1966,26 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/core/branding/brand-aware-title.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/core/branding/brand-palette.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/core/branding/brand-palette.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/core/branding/brand-theme.service.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/core/branding/brand-theme.service.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/core/guards/auth.guard.ts",
       "kind": "typescript"
     },
@@ -2086,6 +2114,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/data-access/http/branding-http.repository.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/data-access/http/customer-http.repository.ts",
       "kind": "typescript"
     },
@@ -2166,6 +2198,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/data-access/models/branding.model.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/data-access/models/common.model.ts",
       "kind": "typescript"
     },
@@ -2243,6 +2279,10 @@
     },
     {
       "id": "src/app/data-access/repositories/auth.repository.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/data-access/repositories/branding.repository.ts",
       "kind": "typescript"
     },
     {
@@ -3462,6 +3502,54 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/features/settings/branding/branding-form.page.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/settings/branding/branding-form.page.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/settings/branding/branding-form.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/settings/branding/components/brand-preview/brand-preview.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/settings/branding/components/brand-preview/brand-preview.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/features/settings/settings-sections.ts",
       "kind": "typescript"
     },
@@ -3727,6 +3815,14 @@
     },
     {
       "id": "src/app/shared/forms/document-types.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/shared/forms/fleet-color-field.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/shared/forms/fleet-color-field.ts",
       "kind": "typescript"
     },
     {
@@ -4280,6 +4376,14 @@
       "evidence": "loadComponent import('./features/admin/roles/roles.page')"
     },
     {
+      "id": "routes_to:src/app/app.routes.ts->src/app/features/settings/branding/branding-form.page.ts",
+      "type": "routes_to",
+      "from": "src/app/app.routes.ts",
+      "to": "src/app/features/settings/branding/branding-form.page.ts",
+      "confidence": "high",
+      "evidence": "loadComponent import('./features/settings/branding/branding-form.page')"
+    },
+    {
       "id": "routes_to:src/app/app.routes.ts->src/app/features/admin/roles/role-form.page.ts",
       "type": "routes_to",
       "from": "src/app/app.routes.ts",
@@ -4536,6 +4640,14 @@
       "evidence": "loadComponent import('./features/maintenance/maintenance.page')"
     },
     {
+      "id": "imports:src/app/data-access/models/auth.model.ts->src/app/data-access/models/branding.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/models/auth.model.ts",
+      "to": "src/app/data-access/models/branding.model.ts",
+      "confidence": "high",
+      "evidence": "import './branding.model'"
+    },
+    {
       "id": "imports:src/app/data-access/models/auth.model.ts->src/app/data-access/models/common.model.ts",
       "type": "imports",
       "from": "src/app/data-access/models/auth.model.ts",
@@ -4632,6 +4744,14 @@
       "evidence": "import './common.model'"
     },
     {
+      "id": "imports:src/app/data-access/models/portal.model.ts->src/app/data-access/models/branding.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/models/portal.model.ts",
+      "to": "src/app/data-access/models/branding.model.ts",
+      "confidence": "high",
+      "evidence": "import './branding.model'"
+    },
+    {
       "id": "reexports:src/app/data-access/models/index.ts->src/app/data-access/models/common.model.ts",
       "type": "reexports",
       "from": "src/app/data-access/models/index.ts",
@@ -4646,6 +4766,14 @@
       "to": "src/app/data-access/models/auth.model.ts",
       "confidence": "high",
       "evidence": "export … from './auth.model'"
+    },
+    {
+      "id": "reexports:src/app/data-access/models/index.ts->src/app/data-access/models/branding.model.ts",
+      "type": "reexports",
+      "from": "src/app/data-access/models/index.ts",
+      "to": "src/app/data-access/models/branding.model.ts",
+      "confidence": "high",
+      "evidence": "export … from './branding.model'"
     },
     {
       "id": "reexports:src/app/data-access/models/index.ts->src/app/data-access/models/account.model.ts",
@@ -4944,6 +5072,14 @@
       "evidence": "import '../models/portal.model'"
     },
     {
+      "id": "imports:src/app/data-access/repositories/branding.repository.ts->src/app/data-access/models/branding.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/repositories/branding.repository.ts",
+      "to": "src/app/data-access/models/branding.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/branding.model'"
+    },
+    {
       "id": "imports:src/app/data-access/tokens/repositories.tokens.ts->src/app/data-access/repositories/auth.repository.ts",
       "type": "imports",
       "from": "src/app/data-access/tokens/repositories.tokens.ts",
@@ -5080,6 +5216,30 @@
       "evidence": "import '../repositories/portal.repository'"
     },
     {
+      "id": "imports:src/app/data-access/tokens/repositories.tokens.ts->src/app/data-access/repositories/branding.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/tokens/repositories.tokens.ts",
+      "to": "src/app/data-access/repositories/branding.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/branding.repository'"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-theme.service.ts->src/app/data-access/models/branding.model.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-theme.service.ts",
+      "to": "src/app/data-access/models/branding.model.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models/branding.model'"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-theme.service.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-theme.service.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import './brand-palette'"
+    },
+    {
       "id": "imports:src/app/core/auth/google-identity.service.ts->src/environments/environment.ts",
       "type": "imports",
       "from": "src/app/core/auth/google-identity.service.ts",
@@ -5118,6 +5278,14 @@
       "to": "src/app/data-access/repositories/auth.repository.ts",
       "confidence": "high",
       "evidence": "import '../../data-access/repositories/auth.repository'"
+    },
+    {
+      "id": "imports:src/app/core/auth/auth.service.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/core/auth/auth.service.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../branding/brand-theme.service'"
     },
     {
       "id": "imports:src/app/core/auth/auth.service.ts->src/app/core/auth/auth-csrf.ts",
@@ -5190,6 +5358,14 @@
       "to": "src/app/core/auth/auth-csrf.ts",
       "confidence": "high",
       "evidence": "import '../auth/auth-csrf'"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-aware-title.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-aware-title.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import './brand-theme.service'"
     },
     {
       "id": "imports:src/app/core/navigation/navigation.types.ts->src/app/core/permissions/permissions.ts",
@@ -5382,6 +5558,14 @@
       "to": "src/app/data-access/tokens/repositories.tokens.ts",
       "confidence": "high",
       "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/core/portal/portal-session.service.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/core/portal/portal-session.service.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../branding/brand-theme.service'"
     },
     {
       "id": "imports:src/app/core/guards/portal-session.guard.ts->src/app/core/portal/portal-session.service.ts",
@@ -5824,6 +6008,22 @@
       "evidence": "import './fleet-plate'"
     },
     {
+      "id": "imports:src/app/shared/forms/fleet-form-normalize.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/shared/forms/fleet-form-normalize.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/branding/brand-palette'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-login.page.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/branding/brand-theme.service'"
+    },
+    {
       "id": "imports:src/app/features/portal-customer/portal-login.page.ts->src/app/core/portal/portal-session.service.ts",
       "type": "imports",
       "from": "src/app/features/portal-customer/portal-login.page.ts",
@@ -5920,6 +6120,14 @@
       "evidence": "import '../constants/portal-life.constants'"
     },
     {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/branding/brand-theme.service'"
+    },
+    {
       "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/core/portal/portal-session.service.ts",
       "type": "imports",
       "from": "src/app/features/portal-customer/portal-home.page.ts",
@@ -5990,6 +6198,22 @@
       "to": "src/app/features/portal-customer/portal-home.page.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './portal-home.page.scss'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-loyalty-card.page.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/branding/brand-theme.service'"
+    },
+    {
+      "id": "imports:src/app/features/portal-customer/portal-loyalty-card.page.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-loyalty-card.page.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
     },
     {
       "id": "imports:src/app/features/portal-customer/portal-loyalty-card.page.ts->src/environments/environment.ts",
@@ -6630,6 +6854,14 @@
       "to": "src/app/core/auth/auth.service.ts",
       "confidence": "high",
       "evidence": "import '../auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../branding/brand-theme.service'"
     },
     {
       "id": "imports:src/app/core/layout/admin-shell.ts->src/app/core/auth/role-labels.constants.ts",
@@ -7966,6 +8198,254 @@
       "to": "src/app/features/admin/roles/roles.page.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './roles.page.scss'"
+    },
+    {
+      "id": "imports:src/app/shared/forms/fleet-color-field.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/branding/brand-palette'"
+    },
+    {
+      "id": "uses_style:src/app/shared/forms/fleet-color-field.ts->src/app/shared/forms/fleet-color-field.scss",
+      "type": "uses_style",
+      "from": "src/app/shared/forms/fleet-color-field.ts",
+      "to": "src/app/shared/forms/fleet-color-field.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './fleet-color-field.scss'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/constants/branding-form.constants.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../core/branding/brand-palette'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/constants/branding-form.constants.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts->src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "to": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import '../../constants/branding-form.constants'"
+    },
+    {
+      "id": "uses_template:src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts->src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.html",
+      "type": "uses_template",
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "to": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './brand-asset-field.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts->src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.scss",
+      "type": "uses_style",
+      "from": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "to": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './brand-asset-field.scss'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/components/brand-preview/brand-preview.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../../core/branding/brand-palette'"
+    },
+    {
+      "id": "uses_template:src/app/features/settings/branding/components/brand-preview/brand-preview.ts->src/app/features/settings/branding/components/brand-preview/brand-preview.html",
+      "type": "uses_template",
+      "from": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "to": "src/app/features/settings/branding/components/brand-preview/brand-preview.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './brand-preview.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/settings/branding/components/brand-preview/brand-preview.ts->src/app/features/settings/branding/components/brand-preview/brand-preview.scss",
+      "type": "uses_style",
+      "from": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "to": "src/app/features/settings/branding/components/brand-preview/brand-preview.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './brand-preview.scss'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/utils/branding-form-payload.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../core/branding/brand-palette'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/utils/branding-form-payload.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/utils/branding-form-payload.ts->src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "to": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import '../constants/branding-form.constants'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/utils/branding-form-payload.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../shared/forms/fleet-form-normalize'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/branding/brand-palette'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/core/guards/unsaved-changes.guard.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/core/guards/unsaved-changes.guard.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/guards/unsaved-changes.guard'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/shared/error-state/fleet-error-state.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/shared/error-state/fleet-error-state.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/error-state/fleet-error-state'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/shared/forms/fleet-color-field.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/shared/forms/fleet-color-field.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-color-field'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/shared/page-header/fleet-page-header.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/shared/page-header/fleet-page-header.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/page-header/fleet-page-header'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/shared/skeleton/fleet-skeleton.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/skeleton/fleet-skeleton'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/features/settings/branding/components/brand-asset-field/brand-asset-field.ts",
+      "confidence": "high",
+      "evidence": "import './components/brand-asset-field/brand-asset-field'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/features/settings/branding/components/brand-preview/brand-preview.ts",
+      "confidence": "high",
+      "evidence": "import './components/brand-preview/brand-preview'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/features/settings/branding/constants/branding-form.constants.ts",
+      "confidence": "high",
+      "evidence": "import './constants/branding-form.constants'"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/branding-form.page.ts->src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "confidence": "high",
+      "evidence": "import './utils/branding-form-payload'"
+    },
+    {
+      "id": "uses_template:src/app/features/settings/branding/branding-form.page.ts->src/app/features/settings/branding/branding-form.page.html",
+      "type": "uses_template",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/features/settings/branding/branding-form.page.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './branding-form.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/settings/branding/branding-form.page.ts->src/app/features/settings/branding/branding-form.page.scss",
+      "type": "uses_style",
+      "from": "src/app/features/settings/branding/branding-form.page.ts",
+      "to": "src/app/features/settings/branding/branding-form.page.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './branding-form.page.scss'"
     },
     {
       "id": "imports:src/app/features/admin/roles/constants/role-modules.ts->src/app/core/permissions/permissions.ts",
@@ -11624,6 +12104,14 @@
       "evidence": "styleUrl(s): './loyalty-programs.page.scss'"
     },
     {
+      "id": "imports:src/app/features/loyalty/loyalty-card-qr-dialog.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/branding/brand-theme.service'"
+    },
+    {
       "id": "uses_template:src/app/features/loyalty/loyalty-card-qr-dialog.ts->src/app/features/loyalty/loyalty-card-qr-dialog.html",
       "type": "uses_template",
       "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
@@ -13752,6 +14240,38 @@
       "evidence": "import '../../core/http/api-error'"
     },
     {
+      "id": "imports:src/app/data-access/http/branding-http.repository.ts->src/environments/environment.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "to": "src/environments/environment.ts",
+      "confidence": "high",
+      "evidence": "import '../../../environments/environment'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/branding-http.repository.ts->src/app/core/http/api-error.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "to": "src/app/core/http/api-error.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/http/api-error'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/branding-http.repository.ts->src/app/data-access/models/branding.model.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "to": "src/app/data-access/models/branding.model.ts",
+      "confidence": "high",
+      "evidence": "import '../models/branding.model'"
+    },
+    {
+      "id": "imports:src/app/data-access/http/branding-http.repository.ts->src/app/data-access/repositories/branding.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/http/branding-http.repository.ts",
+      "to": "src/app/data-access/repositories/branding.repository.ts",
+      "confidence": "high",
+      "evidence": "import '../repositories/branding.repository'"
+    },
+    {
       "id": "imports:src/app/data-access/http/customer-http.repository.ts->src/environments/environment.ts",
       "type": "imports",
       "from": "src/app/data-access/http/customer-http.repository.ts",
@@ -14240,6 +14760,14 @@
       "evidence": "import './http/auth-http.repository'"
     },
     {
+      "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/http/branding-http.repository.ts",
+      "type": "imports",
+      "from": "src/app/data-access/provide-data-access.ts",
+      "to": "src/app/data-access/http/branding-http.repository.ts",
+      "confidence": "high",
+      "evidence": "import './http/branding-http.repository'"
+    },
+    {
       "id": "imports:src/app/data-access/provide-data-access.ts->src/app/data-access/http/customer-http.repository.ts",
       "type": "imports",
       "from": "src/app/data-access/provide-data-access.ts",
@@ -14406,6 +14934,14 @@
       "to": "src/app/core/auth/auth.service.ts",
       "confidence": "high",
       "evidence": "import './core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/app.config.ts->src/app/core/branding/brand-aware-title.ts",
+      "type": "imports",
+      "from": "src/app/app.config.ts",
+      "to": "src/app/core/branding/brand-aware-title.ts",
+      "confidence": "high",
+      "evidence": "import './core/branding/brand-aware-title'"
     },
     {
       "id": "imports:src/app/app.config.ts->src/app/app.routes.ts",
@@ -14662,6 +15198,14 @@
       "to": "src/app/shared/forms/fleet-integer.directive.ts",
       "confidence": "high",
       "evidence": "export … from './fleet-integer.directive'"
+    },
+    {
+      "id": "reexports:src/app/shared/forms/index.ts->src/app/shared/forms/fleet-color-field.ts",
+      "type": "reexports",
+      "from": "src/app/shared/forms/index.ts",
+      "to": "src/app/shared/forms/fleet-color-field.ts",
+      "confidence": "high",
+      "evidence": "export … from './fleet-color-field'"
     },
     {
       "id": "reexports:src/app/shared/index.ts->src/app/shared/table/fleet-table.ts",
@@ -15608,62 +16152,6 @@
       "evidence": "co-located .spec.ts naming"
     },
     {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/role-permissions.map.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/permissions/role-permissions.map.ts",
-      "confidence": "high",
-      "evidence": "import '../permissions/role-permissions.map'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/layout/admin-shell.ts",
-      "confidence": "high",
-      "evidence": "import './admin-shell'"
-    },
-    {
-      "id": "tests:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
-      "type": "tests",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/layout/admin-shell.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
       "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/core/auth/auth.service.ts",
       "type": "imports",
       "from": "src/app/features/fleets/fleets.page.spec.ts",
@@ -16260,6 +16748,126 @@
       "type": "tests",
       "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
       "to": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-palette.spec.ts->src/app/core/branding/brand-palette.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-palette.spec.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "import './brand-palette'"
+    },
+    {
+      "id": "tests:src/app/core/branding/brand-palette.spec.ts->src/app/core/branding/brand-palette.ts",
+      "type": "tests",
+      "from": "src/app/core/branding/brand-palette.spec.ts",
+      "to": "src/app/core/branding/brand-palette.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/toast/fleet-toast.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/role-permissions.map.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/permissions/role-permissions.map.ts",
+      "confidence": "high",
+      "evidence": "import '../permissions/role-permissions.map'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/layout/admin-shell.ts",
+      "confidence": "high",
+      "evidence": "import './admin-shell'"
+    },
+    {
+      "id": "tests:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
+      "type": "tests",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/layout/admin-shell.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-theme.service.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-theme.service.spec.ts->src/app/core/branding/brand-aware-title.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "to": "src/app/core/branding/brand-aware-title.ts",
+      "confidence": "high",
+      "evidence": "import './brand-aware-title'"
+    },
+    {
+      "id": "imports:src/app/core/branding/brand-theme.service.spec.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "imports",
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "import './brand-theme.service'"
+    },
+    {
+      "id": "tests:src/app/core/branding/brand-theme.service.spec.ts->src/app/core/branding/brand-theme.service.ts",
+      "type": "tests",
+      "from": "src/app/core/branding/brand-theme.service.spec.ts",
+      "to": "src/app/core/branding/brand-theme.service.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/settings/branding/utils/branding-form-payload.spec.ts->src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "type": "imports",
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
+      "to": "src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "confidence": "high",
+      "evidence": "import './branding-form-payload'"
+    },
+    {
+      "id": "tests:src/app/features/settings/branding/utils/branding-form-payload.spec.ts->src/app/features/settings/branding/utils/branding-form-payload.ts",
+      "type": "tests",
+      "from": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
+      "to": "src/app/features/settings/branding/utils/branding-form-payload.ts",
       "confidence": "high",
       "evidence": "co-located .spec.ts naming"
     },
