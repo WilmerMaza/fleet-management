@@ -83,6 +83,29 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 
+  uploadStampBackground(
+    businessId: string,
+    programId: string,
+    file: File,
+  ): Observable<LoyaltyPassDesign> {
+    const body = new FormData();
+    body.append('file', file);
+    return this.http
+      .put<LoyaltyPassDesign>(
+        `${this.root(businessId)}/programs/${programId}/pass-design/stamp-background`,
+        body,
+      )
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  removeStampBackground(businessId: string, programId: string): Observable<LoyaltyPassDesign> {
+    return this.http
+      .delete<LoyaltyPassDesign>(
+        `${this.root(businessId)}/programs/${programId}/pass-design/stamp-background`,
+      )
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
   changeProgramStatus(
     businessId: string,
     programId: string,

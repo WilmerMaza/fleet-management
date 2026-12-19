@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-18T07:50:19.081Z",
+  "generatedAt": "2026-12-19T00:00:50.720Z",
   "files": [
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
@@ -5944,10 +5944,10 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 5839,
-      "contentHash": "6b674c0d1dc759b4333b60505708c02bd7a449393d4c18b3edbbcc17d5fec6e0",
+      "size": 6591,
+      "contentHash": "b07b562df6ffb469d388e060563c21d5115ab251f7819f5b9c896a35aa76cbfc",
       "analysisStatus": "analyzed",
-      "symbolCount": 3,
+      "symbolCount": 4,
       "hints": {
         "isComponent": false,
         "isInjectable": true,
@@ -6952,8 +6952,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 2257,
-      "contentHash": "1c16d5aadaa24741690088af41a685e3326a7d1a969b9c76480a0e76a9446235",
+      "size": 2582,
+      "contentHash": "6521739c91b84792467e26942ae7deb370532194179e29b2723369c571956611",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
@@ -10404,10 +10404,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "constants",
-      "size": 2196,
-      "contentHash": "c3af93ce3b206dd182d7bf7c72457f357d925d11acb4ef1e1d128a178827740a",
+      "size": 2769,
+      "contentHash": "ae85585b99e05a4f3b1ad352f4e1eefd97cf60c482c7df8f0dac5749a0083e3d",
       "analysisStatus": "analyzed",
-      "symbolCount": 5,
+      "symbolCount": 6,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -10516,8 +10516,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 9893,
-      "contentHash": "156a7977c2a8fa41d4a3dfd72f731d607ecb47c85f2d677145be7d236b93c516",
+      "size": 12601,
+      "contentHash": "114e5a8b6cf6f08b323234857d20309d0ed8c9c62cf8473a6bbf0d2c885d6912",
       "analysisStatus": "skipped"
     },
     {
@@ -10526,8 +10526,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 2577,
-      "contentHash": "2bdb774f780371cf3b6005ab8a72e0deb8ddbcca031fdd814ea52ec6c9f72f0f",
+      "size": 4143,
+      "contentHash": "0824d34624c71c81f0d8f1bad3d629665e0443faeca8eaf885bec3dcab90ff5a",
       "analysisStatus": "skipped"
     },
     {
@@ -10536,10 +10536,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "page",
-      "size": 10291,
-      "contentHash": "17c10ddccf2879a93daa23265b5041bcb02a4e9a6f84308294bdd70e905c8848",
+      "size": 14151,
+      "contentHash": "bbd5f8e8ccb53035633567535d1aeece5177946c017846aa2624dd74cf9d68b0",
       "analysisStatus": "analyzed",
-      "symbolCount": 12,
+      "symbolCount": 17,
       "hints": {
         "isComponent": true,
         "isInjectable": false,

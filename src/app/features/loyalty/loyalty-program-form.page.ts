@@ -3,15 +3,22 @@
  *
  * Guarda el programa y, en el mismo envío, el diseño de la tarjeta
  * (plantilla, colores e icono de sello) para que Wallet use esa marca.
+ *
+ * Foto de fondo de los sellos: en edición se sube al elegirla (como el logo
+ * en Marca); en alta no hay programa todavía, así que queda pendiente con
+ * vista previa local y se sube justo después de crear el programa. Un fallo
+ * de esa subida no deshace el programa creado: se avisa en el diálogo.
  */
 import {
   Component,
   DestroyRef,
+  ElementRef,
   HostListener,
   OnInit,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -22,8 +29,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Observable } from 'rxjs';
-import { finalize, map, shareReplay, switchMap } from 'rxjs/operators';
+import { Observable, of } from 'rxjs';
+import { catchError, finalize, map, shareReplay, switchMap } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { UnsavedChangesAware } from '../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
@@ -34,7 +41,11 @@ import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
-import { LOYALTY_CARD_PRESETS, LOYALTY_PAGE_COPY } from './constants/loyalty-form.constants';
+import {
+  LOYALTY_CARD_PRESETS,
+  LOYALTY_PAGE_COPY,
+  LOYALTY_STAMP_BACKGROUND,
+} from './constants/loyalty-form.constants';
 import {
   LoyaltyProgramFormValue,
   buildLoyaltyPassDesignPayload,
@@ -89,6 +100,18 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
   readonly saving = signal(false);
   readonly serverError = signal<string | null>(null);
 
+  readonly stampBackground = LOYALTY_STAMP_BACKGROUND;
+  /** Foto ya guardada en el API (`passDesign.stripUrl`). */
+  readonly savedBackgroundUrl = signal<string | null>(null);
+  /** Alta: foto elegida que se sube al crear el programa. */
+  readonly pendingBackground = signal<{ file: File; previewUrl: string } | null>(null);
+  readonly backgroundBusy = signal(false);
+  readonly backgroundError = signal<string | null>(null);
+  readonly backgroundPreviewUrl = computed(
+    () => this.pendingBackground()?.previewUrl ?? this.savedBackgroundUrl(),
+  );
+  private readonly backgroundPicker = viewChild<ElementRef<HTMLInputElement>>('backgroundPicker');
+
   readonly title = computed(() => (this.editing ? this.copy.editTitle : this.copy.createTitle));
   readonly description = computed(() =>
     this.editing ? this.copy.editDescription : this.copy.createDescription,
@@ -111,6 +134,7 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
   });
 
   ngOnInit(): void {
+    this.destroyRef.onDestroy(() => this.clearPendingBackground());
     this.breadcrumbs.setCurrentLabel(this.title());
     this.documentTitle.setTitle(`${this.title()} · Fidelización · KONTI`);
     if (this.programId) {
@@ -191,6 +215,70 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     this.form.markAsDirty();
   }
 
+  openBackgroundPicker(): void {
+    this.backgroundPicker()?.nativeElement.click();
+  }
+
+  onBackgroundPicked(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    const file = target.files?.[0];
+    target.value = '';
+    if (!file) {
+      return;
+    }
+    const rules = this.stampBackground;
+    if (!(rules.types as readonly string[]).includes(file.type)) {
+      this.backgroundError.set(rules.invalidType);
+      return;
+    }
+    if (file.size > rules.maxBytes) {
+      this.backgroundError.set(rules.tooLarge);
+      return;
+    }
+    this.backgroundError.set(null);
+
+    if (!this.programId) {
+      this.clearPendingBackground();
+      this.pendingBackground.set({ file, previewUrl: URL.createObjectURL(file) });
+      return;
+    }
+    this.backgroundBusy.set(true);
+    this.repo
+      .uploadStampBackground(this.auth.businessId(), this.programId, file)
+      .pipe(
+        finalize(() => this.backgroundBusy.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (design) => this.savedBackgroundUrl.set(design.stripUrl),
+        error: (err: Error) =>
+          this.backgroundError.set(err.message || 'No se pudo subir la imagen.'),
+      });
+  }
+
+  removeBackground(): void {
+    this.backgroundError.set(null);
+    if (this.pendingBackground()) {
+      this.clearPendingBackground();
+      return;
+    }
+    if (!this.programId || !this.savedBackgroundUrl()) {
+      return;
+    }
+    this.backgroundBusy.set(true);
+    this.repo
+      .removeStampBackground(this.auth.businessId(), this.programId)
+      .pipe(
+        finalize(() => this.backgroundBusy.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: () => this.savedBackgroundUrl.set(null),
+        error: (err: Error) =>
+          this.backgroundError.set(err.message || 'No se pudo quitar la imagen.'),
+      });
+  }
+
   previewSlots(): number[] {
     const visits = Number.parseInt(this.form.controls.visitsRequired.value, 10);
     const count = Math.min(8, Math.max(1, Number.isFinite(visits) ? visits : 5));
@@ -233,9 +321,16 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
       this.editing && this.programId
         ? this.repo.updateProgram(businessId, this.programId, buildLoyaltyProgramUpdatePayload(raw))
         : this.repo.createProgram(businessId, payload);
+    const pending = this.editing ? null : this.pendingBackground();
     const req$ = program$.pipe(
-      switchMap((program) =>
-        this.repo.savePassDesign(businessId, program.id, design).pipe(map(() => program)),
+      switchMap((program) => this.repo.savePassDesign(businessId, program.id, design)),
+      switchMap((saved) =>
+        pending
+          ? this.repo.uploadStampBackground(businessId, saved.programId, pending.file).pipe(
+              map(() => true),
+              catchError(() => of(false)),
+            )
+          : of(true),
       ),
     );
 
@@ -245,15 +340,18 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: () => {
+        next: (backgroundSaved) => {
           this.leaveAllowed = true;
           this.initialValue = raw;
+          this.clearPendingBackground();
           this.dialogs
             .result({
               title: this.editing ? this.copy.successEdit : this.copy.successCreate,
               message: this.editing
                 ? 'Los cambios quedaron guardados.'
-                : 'Activa el programa desde el listado para empezar a afiliar clientes.',
+                : backgroundSaved
+                  ? 'Activa el programa desde el listado para empezar a afiliar clientes.'
+                  : 'El programa quedó creado, pero la imagen de fondo no se pudo subir. Súbela de nuevo desde Editar.',
               confirmLabel: 'Ir al listado',
             })
             .subscribe(() => {
@@ -270,10 +368,21 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     if (this.loading() || this.loadError()) {
       return false;
     }
+    if (this.pendingBackground()) {
+      return true;
+    }
     return hasLoyaltyProgramFormChanges(
       this.initialValue,
       this.form.getRawValue() as LoyaltyProgramFormValue,
     );
+  }
+
+  private clearPendingBackground(): void {
+    const pending = this.pendingBackground();
+    if (pending) {
+      URL.revokeObjectURL(pending.previewUrl);
+      this.pendingBackground.set(null);
+    }
   }
 
   private load(id: string): void {
@@ -285,6 +394,7 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
       .subscribe({
         next: (program) => {
           this.program.set(program);
+          this.savedBackgroundUrl.set(program.passDesign?.stripUrl ?? null);
           this.initialValue = loyaltyProgramFormInitialValue(program);
           this.form.reset(this.initialValue);
           this.loading.set(false);

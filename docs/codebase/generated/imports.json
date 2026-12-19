@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-18T07:50:19.081Z",
+  "generatedAt": "2026-12-19T00:00:50.720Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -28224,6 +28224,11 @@
           "original": "DestroyRef"
         },
         {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
           "name": "HostListener",
           "kind": "named",
           "original": "HostListener"
@@ -28247,6 +28252,11 @@
           "name": "signal",
           "kind": "named",
           "original": "signal"
+        },
+        {
+          "name": "viewChild",
+          "kind": "named",
+          "original": "viewChild"
         }
       ],
       "typeOnly": false,
@@ -28437,6 +28447,11 @@
           "name": "Observable",
           "kind": "named",
           "original": "Observable"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
         }
       ],
       "typeOnly": false,
@@ -28450,6 +28465,11 @@
       "status": "external",
       "external": "rxjs/operators",
       "imported": [
+        {
+          "name": "catchError",
+          "kind": "named",
+          "original": "catchError"
+        },
         {
           "name": "finalize",
           "kind": "named",
@@ -28661,6 +28681,11 @@
           "name": "LOYALTY_PAGE_COPY",
           "kind": "named",
           "original": "LOYALTY_PAGE_COPY"
+        },
+        {
+          "name": "LOYALTY_STAMP_BACKGROUND",
+          "kind": "named",
+          "original": "LOYALTY_STAMP_BACKGROUND"
         }
       ],
       "typeOnly": false,

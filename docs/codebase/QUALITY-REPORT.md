@@ -8,18 +8,18 @@
 
 ## Tiempos (ms)
 
-- Inventario: 69
-- Program TS: 1016
-- Análisis: 117
-- Rutas: 6
-- Docs/artefactos: 40
-- Total: 1277
+- Inventario: 83
+- Program TS: 1549
+- Análisis: 138
+- Rutas: 9
+- Docs/artefactos: 48
+- Total: 1868
 
 ## Cobertura
 
 - Archivos en inventario: 1053
 - Archivos con análisis TS (bajo program `src/`): 325
-- Símbolos: 2573
+- Símbolos: 2580
 - Componentes Angular detectados: 105
 - Injectables: 39
 - Rutas: 72

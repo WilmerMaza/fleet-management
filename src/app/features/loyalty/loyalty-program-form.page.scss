@@ -6,6 +6,7 @@
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
 @use 'styles/breakpoints' as bp;
+@use 'styles/motion' as *;
 
 $section-header-width: 16rem;
 
@@ -108,16 +109,107 @@ $section-header-width: 16rem;
   color: $color-text-secondary;
 }
 
+/* Misma proporción que el hero de Google Wallet (1032×812): lo que se ve es lo que sale. */
 .card-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1032 / 812;
+  margin-bottom: $spacing-md;
+  overflow: hidden;
+  border-radius: $radius-md;
+  transition: background-color $motion-base $easing-standard;
+}
+
+.card-preview__photo,
+.card-preview__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-preview__photo {
+  object-fit: cover;
+  animation: card-preview-photo-in $motion-base $easing-emphasized both;
+}
+
+.card-preview__stamps {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: $spacing-sm;
-  min-height: 7.5rem;
-  margin-bottom: $spacing-lg;
   padding: $spacing-lg;
-  border-radius: $radius-md;
+}
+
+@keyframes card-preview-photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.background-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm $spacing-md;
+  max-width: 26rem;
+  margin-bottom: $spacing-lg;
+}
+
+.background-field__body {
+  display: grid;
+  gap: $spacing-2xs;
+  min-width: 0;
+
+  .fleet-field-label {
+    margin: 0;
+  }
+}
+
+.background-field__hint,
+.background-field__error {
+  margin: 0;
+  font-size: $font-size-xs;
+}
+
+.background-field__hint {
+  color: $color-text-secondary;
+}
+
+.background-field__error {
+  color: $color-field-error-text;
+}
+
+.background-field__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.background-field__picker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-preview {
+    transition: none;
+  }
+
+  .card-preview__photo {
+    animation: none;
+  }
 }
 
 .preview-dot {

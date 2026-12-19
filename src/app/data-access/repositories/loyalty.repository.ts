@@ -39,6 +39,16 @@ export abstract class LoyaltyRepository {
     programId: string,
     payload: LoyaltyPassDesignPayload,
   ): Observable<LoyaltyPassDesign>;
+  /** Foto de fondo del hero de sellos; queda en `passDesign.stripUrl`. */
+  abstract uploadStampBackground(
+    businessId: string,
+    programId: string,
+    file: File,
+  ): Observable<LoyaltyPassDesign>;
+  abstract removeStampBackground(
+    businessId: string,
+    programId: string,
+  ): Observable<LoyaltyPassDesign>;
   abstract changeProgramStatus(
     businessId: string,
     programId: string,

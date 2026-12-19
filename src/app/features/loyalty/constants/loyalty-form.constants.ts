@@ -38,6 +38,18 @@ export const LOYALTY_CARD_PRESETS = [
 
 export type LoyaltyProgramFormFieldName = (typeof LOYALTY_PROGRAM_FORM_FIELDS)[number];
 
+/** Foto de fondo del hero de sellos: mismas reglas que valida el API (contrato 26). */
+export const LOYALTY_STAMP_BACKGROUND = {
+  accept: 'image/png,image/jpeg,image/webp',
+  types: ['image/png', 'image/jpeg', 'image/webp'],
+  maxBytes: 2 * 1024 * 1024,
+  /** Opacidad del velo del color de fondo sobre la foto (igual que el hero de Wallet). */
+  scrimOpacity: 0.45,
+  hint: 'Se recorta a lo ancho de la tarjeta. PNG, JPG o WebP · máx. 2 MB.',
+  invalidType: 'Formato no admitido. Usa PNG, JPG o WebP.',
+  tooLarge: 'La imagen supera el máximo de 2 MB.',
+} as const;
+
 export const LOYALTY_PAGE_COPY = {
   listTitle: 'Fidelización',
   listDescription:
