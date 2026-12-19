@@ -13,8 +13,12 @@ import {
   LoyaltyEnrollment,
   LoyaltyPassDesign,
   LoyaltyPassDesignPayload,
+  LoyaltyPassPreviewRequest,
   LoyaltyProgram,
+  LoyaltyProgramPublication,
   LoyaltyProgramStatus,
+  LoyaltyPublicationSyncResult,
+  LoyaltyPublishResult,
   LoyaltyReward,
   LoyaltyWalletPass,
   LoyaltyWalletProvider,
@@ -80,6 +84,49 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
   ): Observable<LoyaltyPassDesign> {
     return this.http
       .put<LoyaltyPassDesign>(`${this.root(businessId)}/programs/${programId}/pass-design`, payload)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  previewPassDesign(
+    businessId: string,
+    programId: string,
+    request: LoyaltyPassPreviewRequest,
+  ): Observable<string> {
+    return this.http
+      .post(`${this.root(businessId)}/programs/${programId}/pass-design/preview`, request, {
+        responseType: 'text',
+      })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  getPublication(businessId: string, programId: string): Observable<LoyaltyProgramPublication> {
+    return this.http
+      .get<LoyaltyProgramPublication>(`${this.root(businessId)}/programs/${programId}/publication`)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  publishPassDesign(
+    businessId: string,
+    programId: string,
+    revision: number,
+  ): Observable<LoyaltyPublishResult> {
+    return this.http
+      .post<LoyaltyPublishResult>(`${this.root(businessId)}/programs/${programId}/publication`, {
+        revision,
+      })
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  syncPublication(
+    businessId: string,
+    programId: string,
+    includeFailed = false,
+  ): Observable<LoyaltyPublicationSyncResult> {
+    return this.http
+      .post<LoyaltyPublicationSyncResult>(
+        `${this.root(businessId)}/programs/${programId}/publication/sync`,
+        { includeFailed },
+      )
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 

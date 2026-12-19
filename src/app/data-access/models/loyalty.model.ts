@@ -3,19 +3,39 @@
  */
 export type LoyaltyProgramStatus = 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ARCHIVED';
 
+/** Icono vectorial del sello; el API lo dibuja una vez por visita requerida. */
+export type LoyaltyStampIcon = 'circle' | 'drop' | 'star' | 'heart' | 'cup' | 'gift';
+
+/**
+ * Borrador del diseño de tarjeta. Wallet usa la versión publicada
+ * (`publishedRevision`); guardar no cambia las tarjetas emitidas.
+ */
 export interface LoyaltyPassDesign {
   id: string;
   programId: string;
   backgroundColor: string;
+  /** Texto (valores) del pase. */
   foregroundColor: string;
+  /** Etiquetas del pase Apple. */
   labelColor: string;
-  stampIcon: 'check' | 'oil_drop';
+  /** Sello completado; null = acento de la marca. */
+  stampColor: string | null;
+  /** Sello pendiente; null = derivado del fondo. */
+  stampPendingColor: string | null;
+  stampIcon: LoyaltyStampIcon;
   logoUrl: string | null;
   stripUrl: string | null;
+  /** Nombre visible en la tarjeta (si falta, el del programa). */
   headerText: string | null;
+  /** Texto complementario. */
   secondaryText: string | null;
+  /** Nombre del negocio en la tarjeta. */
   organizationName: string | null;
   rewardDescriptionTemplate: string | null;
+  revision: number;
+  publishedRevision: number | null;
+  publishedAt: string | null;
+  hasUnpublishedChanges: boolean;
   updatedAt: string;
 }
 
@@ -50,8 +70,71 @@ export interface CreateLoyaltyProgramPayload {
 export interface LoyaltyPassDesignPayload {
   backgroundColor: string;
   foregroundColor: string;
-  labelColor: string;
-  stampIcon: 'check' | 'oil_drop';
+  labelColor?: string | null;
+  stampColor: string | null;
+  stampPendingColor: string | null;
+  stampIcon: LoyaltyStampIcon;
+  headerText: string | null;
+  secondaryText: string | null;
+  organizationName: string | null;
+}
+
+export type LoyaltyPreviewCanvas = 'googleHero' | 'appleStrip';
+
+export interface LoyaltyPassPreviewRequest {
+  backgroundColor: string;
+  foregroundColor: string;
+  stampColor: string | null;
+  stampPendingColor: string | null;
+  stampIcon: LoyaltyStampIcon;
+  visitsInCycle: number;
+  visitsRequired?: number;
+  canvas: LoyaltyPreviewCanvas;
+  withBackground: boolean;
+}
+
+export interface LoyaltyProviderPublication {
+  provider: LoyaltyWalletProvider;
+  total: number;
+  synced: number;
+  pending: number;
+  failed: number;
+  lastSyncedAt: string | null;
+}
+
+export interface LoyaltyProgramPublication {
+  revision: number;
+  publishedRevision: number | null;
+  publishedAt: string | null;
+  hasUnpublishedChanges: boolean;
+  activeEnrollments: number;
+  activeCards: number;
+  providers: LoyaltyProviderPublication[];
+  recentErrors: Array<{
+    passId: string;
+    provider: LoyaltyWalletProvider;
+    syncError: string | null;
+    updatedAt: string;
+  }>;
+}
+
+export interface LoyaltyWalletSyncRun {
+  processed: number;
+  synced: number;
+  failed: number;
+  /** Pases que siguen pendientes; el cliente repite la sync mientras sea > 0. */
+  remaining: number;
+}
+
+export interface LoyaltyPublishResult {
+  affectedPasses: number;
+  sync: LoyaltyWalletSyncRun;
+  publication: LoyaltyProgramPublication;
+}
+
+export interface LoyaltyPublicationSyncResult {
+  sync: LoyaltyWalletSyncRun;
+  publication: LoyaltyProgramPublication;
 }
 
 export interface UpdateLoyaltyProgramPayload {

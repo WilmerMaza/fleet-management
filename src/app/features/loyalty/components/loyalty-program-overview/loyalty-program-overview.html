@@ -1,0 +1,101 @@
+@let program = store.program();
+@let publication = store.publication();
+@if (program) {
+  <div class="overview">
+    <dl class="kpis">
+      <div class="kpi">
+        <dt>Estado</dt>
+        <dd>
+          <fleet-badge [label]="statusLabel[program.status]" [tone]="statusTone[program.status]" />
+        </dd>
+      </div>
+      <div class="kpi">
+        <dt>Visitas para la recompensa</dt>
+        <dd class="kpi__value">{{ program.visitsRequired }}</dd>
+      </div>
+      <div class="kpi">
+        <dt>Clientes afiliados</dt>
+        <dd class="kpi__value">{{ publication ? publication.activeEnrollments : '—' }}</dd>
+      </div>
+      <div class="kpi">
+        <dt>Tarjetas en Wallet</dt>
+        <dd class="kpi__value">{{ publication ? sync().total : '—' }}</dd>
+      </div>
+    </dl>
+
+    <div class="cards">
+      <section class="card-block">
+        <header class="card-block__head">
+          <h2>Programa</h2>
+          <button mat-button type="button" (click)="goTo.emit('rules')">Editar reglas</button>
+        </header>
+        <dl class="facts">
+          <div>
+            <dt>Nombre</dt>
+            <dd>{{ program.name }}</dd>
+          </div>
+          <div>
+            <dt>Descripción</dt>
+            <dd>{{ program.description || 'Sin descripción' }}</dd>
+          </div>
+          <div>
+            <dt>Al completar</dt>
+            <dd>{{ program.repeatable ? 'Reinicia el ciclo' : 'Termina (un solo ciclo)' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card-block">
+        <header class="card-block__head">
+          <h2>Recompensa</h2>
+          <button mat-button type="button" (click)="goTo.emit('reward')">Editar recompensa</button>
+        </header>
+        <dl class="facts">
+          <div>
+            <dt>Premio</dt>
+            <dd>{{ program.rewardTitle || 'Sin definir' }}</dd>
+          </div>
+          @if (program.rewardDescription) {
+            <div>
+              <dt>Detalle</dt>
+              <dd>{{ program.rewardDescription }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card-block">
+        <header class="card-block__head">
+          <h2>Tarjeta</h2>
+          <button mat-button type="button" (click)="goTo.emit('design')">Editar diseño</button>
+        </header>
+        <div class="card-chip" [style.background-color]="program.passDesign?.backgroundColor">
+          <span [style.color]="program.passDesign?.foregroundColor">{{ cardTitle() }}</span>
+        </div>
+        @if (program.passDesign?.hasUnpublishedChanges) {
+          <p class="hint hint--warn">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">edit_note</mat-icon>
+            Hay cambios de diseño sin publicar.
+          </p>
+        }
+      </section>
+
+      <section class="card-block">
+        <header class="card-block__head">
+          <h2>Sincronización</h2>
+          <button mat-button type="button" (click)="goTo.emit('publication')">
+            Ver publicación
+          </button>
+        </header>
+        @if (store.publicationError(); as message) {
+          <p class="hint hint--danger" role="alert">{{ message }}</p>
+        } @else {
+          <p class="sync">
+            <fleet-badge [label]="sync().label" [tone]="sync().tone" />
+            <span>{{ sync().detail }}</span>
+          </p>
+        }
+      </section>
+    </div>
+  </div>
+}

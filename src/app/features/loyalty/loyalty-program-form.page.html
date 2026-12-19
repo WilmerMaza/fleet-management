@@ -1,317 +1,56 @@
-@if (loading()) {
-  <fleet-skeleton variant="detail" />
-} @else if (loadError(); as message) {
-  <fleet-error-state [message]="message" (retry)="retry()" />
-  <p class="back-link">
-    <a mat-stroked-button [routerLink]="listPath">Volver a fidelización</a>
-  </p>
-} @else {
-  <fleet-page-header [title]="title()" [description]="description()" />
+<fleet-page-header [title]="copy.createTitle" [description]="copy.createDescription" />
 
-  <div class="card loyalty-card">
-    <form class="loyalty-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      @if (serverError(); as message) {
-        <div class="form-alert" role="alert">
-          <p>{{ message }}</p>
-        </div>
-      }
-
-      <section class="form-section" aria-labelledby="loyalty-section-title">
-        <header class="form-section-header">
-          <h2 id="loyalty-section-title" class="form-section-title">Programa de campaña</h2>
-          <p class="form-section-description">
-            Un negocio puede tener varios programas activos (por producto o temporada).
-          </p>
-        </header>
-
-        <div class="form-section-body">
-          <div class="form-fields">
-            <div class="form-field form-field--wide">
-              <label class="fleet-field-label" for="loyalty-name">
-                Nombre
-                <span class="required-mark" aria-hidden="true"> *</span>
-              </label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <input matInput id="loyalty-name" formControlName="name" autocomplete="off" />
-              </mat-form-field>
-            </div>
-
-            <div class="form-field form-field--wide">
-              <label class="fleet-field-label" for="loyalty-description">Descripción</label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <textarea
-                  matInput
-                  id="loyalty-description"
-                  formControlName="description"
-                  rows="2"
-                ></textarea>
-              </mat-form-field>
-            </div>
-
-            <div class="form-field">
-              <label class="fleet-field-label" for="loyalty-visits">
-                Visitas requeridas
-                <span class="required-mark" aria-hidden="true"> *</span>
-              </label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <input
-                  matInput
-                  id="loyalty-visits"
-                  type="number"
-                  min="1"
-                  inputmode="numeric"
-                  formControlName="visitsRequired"
-                />
-              </mat-form-field>
-            </div>
-
-            <div class="form-field">
-              <label class="fleet-field-label" for="loyalty-repeatable">Ciclo repetible</label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <mat-select
-                  id="loyalty-repeatable"
-                  formControlName="repeatable"
-                  panelClass="fleet-select-panel"
-                >
-                  <mat-option value="true">Sí (reinicia tras recompensa)</mat-option>
-                  <mat-option value="false">No (un solo ciclo)</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-
-            <div class="form-field form-field--wide">
-              <label class="fleet-field-label" for="loyalty-reward-title">
-                Recompensa
-                <span class="required-mark" aria-hidden="true"> *</span>
-              </label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <input
-                  matInput
-                  id="loyalty-reward-title"
-                  formControlName="rewardTitle"
-                  placeholder="Ej. Cambio de aceite gratis"
-                />
-              </mat-form-field>
-            </div>
-
-            <div class="form-field form-field--wide">
-              <label class="fleet-field-label" for="loyalty-reward-desc"
-                >Detalle de recompensa</label
-              >
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <textarea
-                  matInput
-                  id="loyalty-reward-desc"
-                  formControlName="rewardDescription"
-                  rows="2"
-                ></textarea>
-              </mat-form-field>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="form-section" aria-labelledby="loyalty-card-title">
-        <header class="form-section-header">
-          <h2 id="loyalty-card-title" class="form-section-title">Tarjeta</h2>
-          <p class="form-section-description">
-            Marca blanca del pase. Elige una plantilla y ajusta colores, icono e imagen de fondo.
-            Cada negocio ve solo su diseño.
-          </p>
-        </header>
-        <div class="form-section-body">
-          <div class="preset-row">
-            @if (hasCustomBrand()) {
-              <button mat-stroked-button type="button" (click)="applyBusinessBrand()">
-                Usar mi marca
-              </button>
-            }
-            @for (preset of presets; track preset.id) {
-              <button mat-stroked-button type="button" (click)="applyPreset(preset.id)">
-                {{ preset.label }}
-              </button>
-            }
-          </div>
-          <p class="preset-hint">
-            Lubricantes usa gota de aceite, negro y oro de la marca KSC. KONTI usa círculo con
-            check.
-          </p>
-
-          <div
-            class="card-preview"
-            [style.background-color]="form.controls.backgroundColor.value"
-            aria-hidden="true"
-          >
-            @if (backgroundPreviewUrl(); as src) {
-              <img class="card-preview__photo" [src]="src" alt="" />
-              <span
-                class="card-preview__scrim"
-                [style.background-color]="form.controls.backgroundColor.value"
-                [style.opacity]="stampBackground.scrimOpacity"
-              ></span>
-            }
-            <div class="card-preview__stamps">
-              @for (slot of previewSlots(); track slot) {
-                @if (form.controls.stampIcon.value === 'oil_drop') {
-                  <svg class="preview-drop" viewBox="0 0 24 24">
-                    <path
-                      d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2z"
-                      [attr.fill]="
-                        slot < previewFilledCount() ? form.controls.labelColor.value : 'none'
-                      "
-                      [attr.stroke]="
-                        slot < previewFilledCount() ? form.controls.labelColor.value : '#9AA3B2'
-                      "
-                      stroke-width="1.4"
-                    />
-                  </svg>
-                } @else {
-                  <span
-                    class="preview-dot"
-                    [class.is-filled]="slot < previewFilledCount()"
-                    [style.background]="
-                      slot < previewFilledCount() ? form.controls.labelColor.value : 'transparent'
-                    "
-                    [style.border-color]="
-                      slot < previewFilledCount() ? form.controls.labelColor.value : '#9AA3B2'
-                    "
-                  ></span>
-                }
-              }
-            </div>
-          </div>
-
-          <div class="background-field" role="group" aria-labelledby="loyalty-bg-image-title">
-            <div class="background-field__body">
-              <span id="loyalty-bg-image-title" class="fleet-field-label">Imagen de fondo</span>
-              <p id="loyalty-bg-image-hint" class="background-field__hint">
-                {{ stampBackground.hint }}
-                @if (!editing && pendingBackground()) {
-                  Se sube al crear el programa.
-                }
-              </p>
-              @if (backgroundError(); as message) {
-                <p id="loyalty-bg-image-error" class="background-field__error" role="alert">
-                  {{ message }}
-                </p>
-              }
-            </div>
-            <div class="background-field__actions">
-              <input
-                #backgroundPicker
-                class="background-field__picker"
-                type="file"
-                tabindex="-1"
-                aria-hidden="true"
-                [accept]="stampBackground.accept"
-                (change)="onBackgroundPicked($event)"
-              />
-              <button
-                mat-stroked-button
-                type="button"
-                [disabled]="backgroundBusy() || saving()"
-                [attr.aria-busy]="backgroundBusy() ? 'true' : null"
-                [attr.aria-describedby]="
-                  backgroundError() ? 'loyalty-bg-image-error' : 'loyalty-bg-image-hint'
-                "
-                (click)="openBackgroundPicker()"
-              >
-                @if (backgroundBusy()) {
-                  <mat-spinner diameter="16" aria-hidden="true" />
-                  <span>Guardando…</span>
-                } @else {
-                  {{ backgroundPreviewUrl() ? 'Cambiar imagen' : 'Subir imagen' }}
-                }
-              </button>
-              @if (backgroundPreviewUrl() && !backgroundBusy()) {
-                <button
-                  mat-stroked-button
-                  type="button"
-                  [disabled]="saving()"
-                  (click)="removeBackground()"
-                >
-                  Quitar
-                </button>
-              }
-            </div>
-          </div>
-
-          <div class="form-fields">
-            <div class="form-field form-field--wide">
-              <label class="fleet-field-label" for="loyalty-stamp-icon">Icono del sello</label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <mat-select
-                  id="loyalty-stamp-icon"
-                  formControlName="stampIcon"
-                  panelClass="fleet-select-panel"
-                >
-                  <mat-option value="check">Círculo con check</mat-option>
-                  <mat-option value="oil_drop">Gota de aceite</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-            <div class="form-field">
-              <label class="fleet-field-label" for="loyalty-bg">Fondo</label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <input
-                  matInput
-                  id="loyalty-bg"
-                  formControlName="backgroundColor"
-                  autocomplete="off"
-                />
-              </mat-form-field>
-            </div>
-            <div class="form-field">
-              <label class="fleet-field-label" for="loyalty-stamp-color">Color del sello</label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <input
-                  matInput
-                  id="loyalty-stamp-color"
-                  formControlName="labelColor"
-                  autocomplete="off"
-                />
-              </mat-form-field>
-            </div>
-            <div class="form-field">
-              <label class="fleet-field-label" for="loyalty-mark">Color del check</label>
-              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-                <input
-                  matInput
-                  id="loyalty-mark"
-                  formControlName="foregroundColor"
-                  autocomplete="off"
-                />
-              </mat-form-field>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="form-actions">
-        <button
-          mat-stroked-button
-          type="button"
-          [attr.aria-disabled]="saving() ? 'true' : null"
-          (click)="cancel()"
-        >
-          Cancelar
-        </button>
-        <button
-          mat-flat-button
-          class="fleet-press"
-          type="submit"
-          [class.is-saving]="saving()"
-          [disabled]="saving()"
-          [attr.aria-busy]="saving() ? 'true' : null"
-        >
-          @if (saving()) {
-            <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
-            <span>Guardando…</span>
-          } @else {
-            {{ submitLabel() }}
-          }
-        </button>
+<div class="card loyalty-card">
+  <form class="loyalty-form" (submit)="$event.preventDefault(); submit()" novalidate>
+    @if (serverError(); as message) {
+      <div class="form-alert" role="alert">
+        <p>{{ message }}</p>
       </div>
-    </form>
-  </div>
-}
+    }
+
+    <section class="form-section" aria-labelledby="loyalty-section-rules">
+      <header class="form-section-header">
+        <h2 id="loyalty-section-rules" class="form-section-title">Reglas</h2>
+        <p class="form-section-description">
+          Cada visita registrada en el escritorio suma un sello. Un negocio puede tener varios
+          programas activos.
+        </p>
+      </header>
+      <app-loyalty-rules-fields class="form-section-body" [form]="rulesForm" />
+    </section>
+
+    <section class="form-section" aria-labelledby="loyalty-section-reward">
+      <header class="form-section-header">
+        <h2 id="loyalty-section-reward" class="form-section-title">Recompensa</h2>
+        <p class="form-section-description">Lo que recibe el cliente al completar las visitas.</p>
+      </header>
+      <app-loyalty-reward-fields class="form-section-body" [form]="rewardForm" />
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [attr.aria-disabled]="saving() ? 'true' : null"
+        (click)="cancel()"
+      >
+        Cancelar
+      </button>
+      <button
+        mat-flat-button
+        class="fleet-press"
+        type="submit"
+        [class.is-saving]="saving()"
+        [disabled]="saving()"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner diameter="16" aria-hidden="true" />
+          <span>Guardando…</span>
+        } @else {
+          {{ copy.submitCreate }}
+        }
+      </button>
+    </div>
+  </form>
+</div>

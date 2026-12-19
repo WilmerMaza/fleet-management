@@ -2,10 +2,10 @@
 
 ## Resumen
 
-- Imports analizados: 2092
-- Externos (Angular/rxjs/…): 827
+- Imports analizados: 2246
+- Externos (Angular/rxjs/…): 898
 - Sin resolver: 0
-- Aristas en grafo: 1585
+- Aristas en grafo: 1696
 - Ciclos de `imports` detectados: 0
 
 ## Ciclos
@@ -18,16 +18,16 @@ _Ninguno._
 
 ## Puntos de acoplamiento (archivos con más aristas entrantes)
 
-- `src/app/data-access/models/index.ts` ← 137
-- `src/app/core/auth/auth.service.ts` ← 74
-- `src/app/data-access/tokens/repositories.tokens.ts` ← 68
-- `src/app/core/navigation/routes.ts` ← 65
-- `src/app/shared/page-header/fleet-page-header.ts` ← 48
+- `src/app/data-access/models/index.ts` ← 151
+- `src/app/core/auth/auth.service.ts` ← 79
+- `src/app/data-access/tokens/repositories.tokens.ts` ← 73
+- `src/app/core/navigation/routes.ts` ← 67
+- `src/app/shared/page-header/fleet-page-header.ts` ← 49
 - `src/app/shared/skeleton/fleet-skeleton.ts` ← 44
-- `src/app/core/permissions/permission.service.ts` ← 40
+- `src/app/core/permissions/permission.service.ts` ← 41
 - `src/app/shared/error-state/fleet-error-state.ts` ← 39
-- `src/app/core/permissions/permissions.ts` ← 36
-- `src/app/shared/dialogs/fleet-dialog.service.ts` ← 34
+- `src/app/core/permissions/permissions.ts` ← 37
+- `src/app/shared/dialogs/fleet-dialog.service.ts` ← 36
 - `src/app/shared/toast/fleet-toast.service.ts` ← 30
 - `src/environments/environment.ts` ← 27
 - `src/app/core/navigation/breadcrumb.service.ts` ← 26

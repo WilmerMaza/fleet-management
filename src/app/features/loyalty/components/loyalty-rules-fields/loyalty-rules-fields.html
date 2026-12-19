@@ -1,0 +1,80 @@
+<div class="form-fields" [formGroup]="form()">
+  <div class="form-field form-field--wide">
+    <label class="fleet-field-label" for="loyalty-name">
+      Nombre del programa
+      <span class="required-mark" aria-hidden="true"> *</span>
+    </label>
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="loyalty-name"
+        formControlName="name"
+        autocomplete="off"
+        required
+        [maxlength]="limits.name"
+      />
+      @if (form().controls.name.hasError('required')) {
+        <mat-error>Escribe el nombre del programa.</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="form-field form-field--wide">
+    <label class="fleet-field-label" for="loyalty-description">Descripción</label>
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <textarea
+        matInput
+        id="loyalty-description"
+        formControlName="description"
+        rows="2"
+        [maxlength]="limits.description"
+      ></textarea>
+      <mat-hint>Uso interno; no aparece en la tarjeta.</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div class="form-field">
+    <label class="fleet-field-label" for="loyalty-visits">
+      Visitas requeridas
+      <span class="required-mark" aria-hidden="true"> *</span>
+    </label>
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <input
+        matInput
+        id="loyalty-visits"
+        formControlName="visitsRequired"
+        fleetInteger
+        inputmode="numeric"
+        autocomplete="off"
+        required
+      />
+      <span matTextSuffix>visitas</span>
+      @if (form().controls.visitsRequired.hasError('required')) {
+        <mat-error>Indica cuántas visitas se necesitan.</mat-error>
+      } @else if (form().controls.visitsRequired.hasError('min')) {
+        <mat-error>Debe ser al menos {{ limits.minVisits }} visita.</mat-error>
+      } @else if (hasIssuedCards()) {
+        <mat-hint>Las tarjetas en Wallet lo reflejan en la próxima visita registrada.</mat-hint>
+      } @else {
+        <mat-hint>Un sello por visita en la tarjeta.</mat-hint>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="form-field">
+    <label id="loyalty-repeatable-label" class="fleet-field-label" for="loyalty-repeatable"
+      >Al completar el ciclo</label
+    >
+    <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+      <mat-select
+        id="loyalty-repeatable"
+        formControlName="repeatable"
+        panelClass="fleet-select-panel"
+        aria-labelledby="loyalty-repeatable-label"
+      >
+        <mat-option [value]="true">Reiniciar y acumular de nuevo</mat-option>
+        <mat-option [value]="false">Terminar (un solo ciclo)</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</div>

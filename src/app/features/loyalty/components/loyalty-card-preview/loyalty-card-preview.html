@@ -1,0 +1,128 @@
+@let m = model();
+<section class="preview" aria-labelledby="loyalty-preview-title">
+  <h2 id="loyalty-preview-title" class="cdk-visually-hidden">Vista previa de la tarjeta</h2>
+
+  <div class="segmented" role="group" aria-label="Modo de vista previa">
+    @for (item of modes; track item.id) {
+      <button
+        type="button"
+        class="segmented__option"
+        [class.is-active]="mode() === item.id"
+        [attr.aria-pressed]="mode() === item.id"
+        (click)="setMode(item.id)"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="stage" [attr.aria-busy]="stamps().loading ? 'true' : null">
+    @if (mode() === 'CONCEPT') {
+      <figure
+        class="concept-card"
+        [style.background-color]="m.backgroundColor"
+        [style.color]="m.foregroundColor"
+        aria-label="Vista previa conceptual de la tarjeta"
+      >
+        <div class="concept-card__head">
+          <span class="concept-card__logo">
+            @if (m.logoUrl) {
+              <img [src]="m.logoUrl" alt="" />
+            } @else {
+              <span class="concept-card__initial" aria-hidden="true">{{
+                m.businessName.charAt(0)
+              }}</span>
+            }
+          </span>
+          <span class="concept-card__brand">
+            <strong>{{ m.businessName }}</strong>
+            <span>{{ m.cardTitle }}</span>
+          </span>
+        </div>
+        <div class="concept-card__art">
+          @if (m.photoUrl) {
+            <img class="concept-card__photo" [src]="m.photoUrl" alt="" />
+          }
+          @if (m.stampsUrl) {
+            <img
+              class="concept-card__stamps"
+              [src]="m.stampsUrl"
+              [alt]="'Sellos ' + m.visits + ' de ' + m.visitsRequired"
+            />
+          }
+        </div>
+        @if (m.secondaryText) {
+          <p class="concept-card__secondary">{{ m.secondaryText }}</p>
+        }
+        <div class="concept-card__foot">
+          <span class="concept-card__progress"
+            >{{ m.visits }} de {{ m.visitsRequired }} visitas</span
+          >
+          <span class="concept-card__reward">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">redeem</mat-icon>
+            <span>{{ m.rewardTitle || 'Recompensa' }}</span>
+          </span>
+        </div>
+      </figure>
+    } @else {
+      <app-wallet-provider-preview
+        [provider]="mode() === 'APPLE' ? 'APPLE' : 'GOOGLE'"
+        [model]="m"
+      />
+    }
+
+    @if (stamps().error; as message) {
+      <p class="stage__error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="samples">
+    <span id="loyalty-preview-samples" class="samples__label">Visitas de muestra</span>
+    <div class="samples__options" role="group" aria-labelledby="loyalty-preview-samples">
+      @for (n of samples(); track n) {
+        <button
+          type="button"
+          class="samples__chip"
+          [class.is-active]="isSampleActive(n)"
+          [attr.aria-pressed]="isSampleActive(n)"
+          (click)="pickSample(n)"
+        >
+          {{ n }}
+        </button>
+      }
+      <mat-form-field
+        appearance="outline"
+        class="fleet-field samples__custom"
+        subscriptSizing="dynamic"
+      >
+        <input
+          matInput
+          [formControl]="customVisits"
+          fleetInteger
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Otra"
+          aria-label="Número de visitas de muestra"
+          aria-describedby="loyalty-preview-samples-hint"
+        />
+      </mat-form-field>
+    </div>
+    <p
+      id="loyalty-preview-samples-hint"
+      class="samples__hint"
+      [class.is-warning]="customOutOfRange()"
+    >
+      @if (customOutOfRange()) {
+        Máximo {{ visitsRequired() }}: se muestra la tarjeta completa.
+      } @else {
+        Solo cambia la vista previa; no registra visitas.
+      }
+    </p>
+  </div>
+
+  <aside class="callout" role="note">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">info</mat-icon>
+    <p>{{ modeNote() }}</p>
+  </aside>
+</section>

@@ -1,0 +1,162 @@
+/**
+ * Resumen: franja de KPIs + bloques por tema (densidad cabina).
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.overview {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-border;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  display: grid;
+  align-content: start;
+  gap: $spacing-2xs;
+  padding: $spacing-md;
+  background: $color-surface;
+
+  dt {
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.kpi__value {
+  color: $color-text-primary;
+  font-family: $font-family-brand;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card-block {
+  display: grid;
+  align-content: start;
+  gap: $spacing-sm;
+  min-width: 0;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+}
+
+.card-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+
+  h2 {
+    @include fleet-section-title;
+    margin: 0;
+    color: $color-text-primary;
+  }
+}
+
+.facts {
+  display: grid;
+  gap: $spacing-xs;
+  margin: 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: $spacing-sm;
+  }
+
+  dt {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+    overflow-wrap: anywhere;
+  }
+}
+
+.card-chip {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 $spacing-md;
+  border-radius: $radius-md;
+
+  span {
+    overflow: hidden;
+    font-weight: $font-weight-semibold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  margin: 0;
+  font-size: $font-size-sm;
+
+  mat-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    font-size: 1.125rem;
+  }
+
+  &--warn {
+    color: $color-warning-text;
+  }
+
+  &--danger {
+    color: $color-danger-text;
+  }
+}
+
+.sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs;
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}

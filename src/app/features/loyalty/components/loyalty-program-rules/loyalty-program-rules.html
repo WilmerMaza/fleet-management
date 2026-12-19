@@ -1,0 +1,66 @@
+<form class="panel" novalidate (submit)="$event.preventDefault(); save()">
+  @if (section() === 'rules') {
+    <header class="panel__header">
+      <h2 class="panel__title">Reglas del programa</h2>
+      <p class="panel__description">
+        Cuántas visitas necesita el cliente y qué pasa al completarlas.
+      </p>
+    </header>
+  } @else {
+    <header class="panel__header">
+      <h2 class="panel__title">Recompensa</h2>
+      <p class="panel__description">Lo que recibe el cliente al completar las visitas.</p>
+    </header>
+  }
+
+  @if (serverError(); as message) {
+    <div class="inline-alert" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error</mat-icon>
+      <p>{{ message }}</p>
+    </div>
+  }
+
+  @if (section() === 'rules') {
+    <app-loyalty-rules-fields [form]="rulesForm" [hasIssuedCards]="hasIssuedCards()" />
+    <aside class="note" role="note">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">info</mat-icon>
+      <div>
+        <strong>Cómo se acumulan las visitas</strong>
+        <p>
+          Cada visita la registra tu equipo desde “Registrar visita” buscando al cliente por
+          documento; se suma un sello por registro. Al llegar al total se emite la recompensa.
+        </p>
+      </div>
+    </aside>
+  } @else {
+    <app-loyalty-reward-fields [form]="rewardForm" />
+  }
+
+  @if (canWrite()) {
+    <div class="panel__actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="saving() || !dirty()"
+        (click)="discard()"
+      >
+        Descartar
+      </button>
+      <button
+        mat-flat-button
+        class="fleet-press"
+        type="button"
+        [disabled]="saving() || !dirty()"
+        [attr.aria-busy]="saving() ? 'true' : null"
+        (click)="save()"
+      >
+        @if (saving()) {
+          <mat-spinner diameter="16" aria-hidden="true" />
+          <span>Guardando…</span>
+        } @else {
+          Guardar cambios
+        }
+      </button>
+    </div>
+  }
+</form>

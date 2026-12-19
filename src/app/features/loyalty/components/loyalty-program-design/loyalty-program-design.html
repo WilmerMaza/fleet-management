@@ -1,0 +1,89 @@
+@let program = store.program();
+@if (program) {
+  <div class="design-layout">
+    <section class="panel panel--editor" aria-labelledby="design-title">
+      <header class="panel__header">
+        <h2 id="design-title" class="panel__title">Diseño de la tarjeta</h2>
+        <p class="panel__description">
+          Personaliza lo que tus clientes verán en Google Wallet y Apple Wallet.
+        </p>
+      </header>
+      @if (saveError(); as message) {
+        <div class="inline-alert" role="alert">
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error</mat-icon>
+          <p>{{ message }}</p>
+        </div>
+      }
+      <app-loyalty-card-design-editor
+        [form]="form"
+        [branding]="branding()"
+        [businessName]="businessName()"
+        [programName]="program.name"
+        [photoUrl]="photoUrl()"
+        [backgroundBusy]="backgroundBusy()"
+        [backgroundError]="backgroundError()"
+        [contrastIssues]="contrastIssues()"
+        [disabled]="!canWrite() || busy()"
+        (backgroundPicked)="uploadBackground($event)"
+        (backgroundRemoved)="removeBackground()"
+        (pendingReset)="resetPending()"
+      />
+    </section>
+
+    <section class="panel panel--preview">
+      <app-loyalty-card-preview
+        [programId]="program.id"
+        [design]="value()"
+        [programName]="program.name"
+        [rewardTitle]="program.rewardTitle ?? ''"
+        [visitsRequired]="program.visitsRequired"
+        [businessName]="businessName()"
+        [logoUrl]="branding()?.logoUrl ?? null"
+        [symbolUrl]="branding()?.symbolUrl ?? null"
+        [photoUrl]="photoUrl()"
+      />
+    </section>
+  </div>
+
+  @if (canWrite()) {
+    <div class="action-bar">
+      <p class="action-bar__status" [attr.data-tone]="status().tone" aria-live="polite">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
+          status().icon
+        }}</mat-icon>
+        <span>{{ status().text }}</span>
+      </p>
+      <div class="action-bar__buttons">
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="busy() || !dirty()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+          (click)="saveDraft()"
+        >
+          @if (saving()) {
+            <mat-spinner diameter="16" aria-hidden="true" />
+          } @else {
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">save</mat-icon>
+          }
+          <span>{{ saving() ? 'Guardando…' : 'Guardar borrador' }}</span>
+        </button>
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="button"
+          [disabled]="busy() || !canPublish()"
+          [attr.aria-busy]="store.publishing() ? 'true' : null"
+          (click)="publish()"
+        >
+          @if (store.publishing()) {
+            <mat-spinner diameter="16" aria-hidden="true" />
+          } @else {
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cloud_upload</mat-icon>
+          }
+          <span>{{ store.publishing() ? 'Publicando…' : 'Publicar cambios' }}</span>
+        </button>
+      </div>
+    </div>
+  }
+}

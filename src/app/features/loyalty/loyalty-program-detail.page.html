@@ -1,0 +1,112 @@
+@if (store.loading()) {
+  <fleet-skeleton variant="detail" />
+} @else if (store.loadError(); as message) {
+  <fleet-error-state [message]="message" (retry)="load()" />
+  <p class="back-link">
+    <a mat-stroked-button [routerLink]="listPath">Volver a fidelización</a>
+  </p>
+} @else if (store.program(); as program) {
+  <fleet-page-header [title]="program.name" [description]="copy.detailDescription">
+    <fleet-badge
+      fleetHeaderMeta
+      [label]="statusLabel[program.status]"
+      [tone]="statusTone[program.status]"
+    />
+    <button
+      mat-stroked-button
+      type="button"
+      class="actions-trigger"
+      [matMenuTriggerFor]="actionsMenu"
+      [disabled]="statusBusy()"
+      [attr.aria-busy]="statusBusy() ? 'true' : null"
+    >
+      <span>Acciones</span>
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">expand_more</mat-icon>
+    </button>
+    <mat-menu #actionsMenu="matMenu" xPosition="before">
+      <a mat-menu-item [routerLink]="deskPath">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">how_to_reg</mat-icon>
+        <span>Registrar visita</span>
+      </a>
+      @if (canWrite()) {
+        @for (action of statusActions(); track action.to) {
+          <button
+            mat-menu-item
+            type="button"
+            [class.menu-danger]="action.danger"
+            (click)="changeStatus(action)"
+          >
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{
+              action.icon
+            }}</mat-icon>
+            <span>{{ action.label }}</span>
+          </button>
+        }
+      }
+    </mat-menu>
+  </fleet-page-header>
+
+  @if (pageError(); as message) {
+    <div class="page-alert" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error</mat-icon>
+      <p>{{ message }}</p>
+    </div>
+  }
+
+  <div class="tabs" role="tablist" aria-label="Secciones del programa">
+    @for (tab of tabs; track tab.id; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [id]="'loyalty-tab-' + tab.id"
+        [class.is-active]="activeTab() === tab.id"
+        [attr.aria-selected]="activeTab() === tab.id"
+        [attr.aria-controls]="'loyalty-panel-' + tab.id"
+        [attr.tabindex]="activeTab() === tab.id ? 0 : -1"
+        (click)="selectTab(tab.id)"
+        (keydown)="onTabKeydown($event, i)"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{ tab.icon }}</mat-icon>
+        <span>{{ tab.label }}</span>
+        @if (tab.id === 'design' && store.hasUnpublishedChanges()) {
+          <span class="tab__dot" aria-hidden="true"></span>
+          <span class="cdk-visually-hidden">(cambios sin publicar)</span>
+        }
+      </button>
+    }
+  </div>
+
+  @for (tab of tabs; track tab.id) {
+    <div
+      class="tab-panel"
+      role="tabpanel"
+      [id]="'loyalty-panel-' + tab.id"
+      [attr.aria-labelledby]="'loyalty-tab-' + tab.id"
+      [hidden]="activeTab() !== tab.id"
+    >
+      @if (isVisited(tab.id)) {
+        @switch (tab.id) {
+          @case ('overview') {
+            <app-loyalty-program-overview (goTo)="selectTab($event)" />
+          }
+          @case ('rules') {
+            <app-loyalty-program-rules #rulesTab section="rules" [canWrite]="canWrite()" />
+          }
+          @case ('reward') {
+            <app-loyalty-program-rules #rewardTab section="reward" [canWrite]="canWrite()" />
+          }
+          @case ('design') {
+            <app-loyalty-program-design [canWrite]="canWrite()" (publishRequested)="publish()" />
+          }
+          @case ('publication') {
+            <app-loyalty-program-publication
+              [canWrite]="canWrite()"
+              (publishRequested)="publish()"
+            />
+          }
+        }
+      }
+    </div>
+  }
+}

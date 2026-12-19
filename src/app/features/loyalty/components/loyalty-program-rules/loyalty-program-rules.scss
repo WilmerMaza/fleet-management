@@ -1,0 +1,100 @@
+/**
+ * Tarjeta blanca de las pestañas Reglas / Recompensa.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.panel {
+  display: grid;
+  gap: $spacing-md;
+  max-width: 52rem;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+
+  @include bp.up(bp.$bp-tablet) {
+    padding: $spacing-lg;
+  }
+}
+
+.panel__title {
+  @include fleet-section-title;
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
+}
+
+.panel__description {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.inline-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+  font-size: $font-size-sm;
+
+  mat-icon {
+    flex: 0 0 auto;
+    color: $color-primary;
+  }
+
+  strong {
+    color: $color-text-primary;
+  }
+
+  p {
+    margin: $spacing-2xs 0 0;
+    color: $color-text-secondary;
+    line-height: $line-height-normal;
+  }
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  @include bp.down(bp.$bp-tablet) {
+    button {
+      flex: 1 1 8rem;
+      justify-content: center;
+    }
+  }
+}

@@ -9,8 +9,12 @@ import {
   LoyaltyEnrollment,
   LoyaltyPassDesign,
   LoyaltyPassDesignPayload,
+  LoyaltyPassPreviewRequest,
   LoyaltyProgram,
+  LoyaltyProgramPublication,
   LoyaltyProgramStatus,
+  LoyaltyPublicationSyncResult,
+  LoyaltyPublishResult,
   LoyaltyReward,
   LoyaltyWalletPass,
   LoyaltyWalletProvider,
@@ -34,12 +38,35 @@ export abstract class LoyaltyRepository {
     programId: string,
     payload: UpdateLoyaltyProgramPayload,
   ): Observable<LoyaltyProgram>;
+  /** Guarda el borrador del diseño; no cambia las tarjetas emitidas. */
   abstract savePassDesign(
     businessId: string,
     programId: string,
     payload: LoyaltyPassDesignPayload,
   ): Observable<LoyaltyPassDesign>;
-  /** Foto de fondo del hero de sellos; queda en `passDesign.stripUrl`. */
+  /** SVG de los sellos con el renderizador de Wallet (no guarda nada). */
+  abstract previewPassDesign(
+    businessId: string,
+    programId: string,
+    request: LoyaltyPassPreviewRequest,
+  ): Observable<string>;
+  abstract getPublication(
+    businessId: string,
+    programId: string,
+  ): Observable<LoyaltyProgramPublication>;
+  /** Publica la revisión `revision` del borrador y actualiza los pases emitidos. */
+  abstract publishPassDesign(
+    businessId: string,
+    programId: string,
+    revision: number,
+  ): Observable<LoyaltyPublishResult>;
+  /** Continúa con los pases pendientes; `includeFailed` reintenta los fallidos. */
+  abstract syncPublication(
+    businessId: string,
+    programId: string,
+    includeFailed?: boolean,
+  ): Observable<LoyaltyPublicationSyncResult>;
+  /** Foto de fondo del borrador; queda en `passDesign.stripUrl`. */
   abstract uploadStampBackground(
     businessId: string,
     programId: string,

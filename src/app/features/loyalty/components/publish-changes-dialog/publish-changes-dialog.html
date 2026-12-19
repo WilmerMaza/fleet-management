@@ -1,0 +1,50 @@
+<div class="publish-dialog">
+  <header class="publish-dialog__copy">
+    <div class="publish-dialog__icon" aria-hidden="true">
+      <mat-icon fontSet="material-symbols-outlined">cloud_upload</mat-icon>
+    </div>
+    <div class="publish-dialog__text">
+      <h2 mat-dialog-title class="publish-dialog__title">¿Publicar el diseño?</h2>
+      <mat-dialog-content class="publish-dialog__body">
+        @if (total() > 0) {
+          <p>
+            Se actualizarán <strong>{{ total() }}</strong>
+            {{ total() === 1 ? 'tarjeta' : 'tarjetas' }} de “{{ data.programName }}” que tus
+            clientes ya tienen en Wallet.
+          </p>
+          <ul class="publish-dialog__impact">
+            @for (provider of providers(); track provider.provider) {
+              <li>
+                <span>{{ provider.label }}</span>
+                <strong>{{ provider.total }}</strong>
+              </li>
+            }
+          </ul>
+          @if (hasApple()) {
+            <p class="publish-dialog__note">
+              Apple Wallet: el iPhone muestra el cambio cuando el cliente actualiza el pase
+              (deslizando hacia abajo en el reverso). El aviso automático aún no está activo.
+            </p>
+          }
+        } @else {
+          <p>
+            Aún no hay tarjetas en Wallet para “{{ data.programName }}”. Las próximas que emitas
+            usarán este diseño.
+          </p>
+        }
+        @if (!firstPublish()) {
+          <p class="publish-dialog__note">
+            El diseño anterior deja de usarse. Las visitas y recompensas no cambian.
+          </p>
+        }
+      </mat-dialog-content>
+    </div>
+  </header>
+
+  <mat-dialog-actions class="publish-dialog__actions" align="end">
+    <button mat-stroked-button type="button" [mat-dialog-close]="false">Cancelar</button>
+    <button mat-flat-button type="button" [mat-dialog-close]="true">
+      {{ total() > 0 ? 'Publicar y actualizar' : 'Publicar' }}
+    </button>
+  </mat-dialog-actions>
+</div>

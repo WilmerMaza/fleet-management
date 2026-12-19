@@ -1,12 +1,11 @@
 /**
- * Formulario de programa: misma composición de sección que proveedores.
+ * Alta de programa: misma composición de sección que proveedores.
  */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
 @use 'styles/breakpoints' as bp;
-@use 'styles/motion' as *;
 
 $section-header-width: 16rem;
 
@@ -40,14 +39,14 @@ $section-header-width: 16rem;
   }
 }
 
-.required-mark {
-  color: $color-field-error-text;
-}
-
 .form-section {
   display: grid;
   gap: $spacing-md;
   padding: $spacing-xl;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
 
   @include bp.up(bp.$bp-desktop) {
     grid-template-columns: $section-header-width minmax(0, 1fr);
@@ -69,159 +68,7 @@ $section-header-width: 16rem;
 }
 
 .form-section-body {
-  display: grid;
-  align-content: start;
   min-width: 0;
-  width: 100%;
-}
-
-.form-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: $spacing-md $spacing-lg;
-
-  @include bp.up(bp.$bp-desktop) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.form-field--wide {
-  @include bp.up(bp.$bp-desktop) {
-    grid-column: 1 / -1;
-  }
-}
-
-.form-field .fleet-field {
-  width: 100%;
-  margin-bottom: 0;
-}
-
-.preset-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-sm;
-  margin-bottom: $spacing-xs;
-}
-
-.preset-hint {
-  margin: 0 0 $spacing-md;
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-}
-
-/* Misma proporción que el hero de Google Wallet (1032×812): lo que se ve es lo que sale. */
-.card-preview {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 26rem;
-  aspect-ratio: 1032 / 812;
-  margin-bottom: $spacing-md;
-  overflow: hidden;
-  border-radius: $radius-md;
-  transition: background-color $motion-base $easing-standard;
-}
-
-.card-preview__photo,
-.card-preview__scrim {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.card-preview__photo {
-  object-fit: cover;
-  animation: card-preview-photo-in $motion-base $easing-emphasized both;
-}
-
-.card-preview__stamps {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-sm;
-  padding: $spacing-lg;
-}
-
-@keyframes card-preview-photo-in {
-  from {
-    opacity: 0;
-  }
-}
-
-.background-field {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-sm $spacing-md;
-  max-width: 26rem;
-  margin-bottom: $spacing-lg;
-}
-
-.background-field__body {
-  display: grid;
-  gap: $spacing-2xs;
-  min-width: 0;
-
-  .fleet-field-label {
-    margin: 0;
-  }
-}
-
-.background-field__hint,
-.background-field__error {
-  margin: 0;
-  font-size: $font-size-xs;
-}
-
-.background-field__hint {
-  color: $color-text-secondary;
-}
-
-.background-field__error {
-  color: $color-field-error-text;
-}
-
-.background-field__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-xs;
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: $spacing-xs;
-  }
-}
-
-.background-field__picker {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-preview {
-    transition: none;
-  }
-
-  .card-preview__photo {
-    animation: none;
-  }
-}
-
-.preview-dot {
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 3px solid;
-  border-radius: 50%;
-}
-
-.preview-drop {
-  width: 2.4rem;
-  height: 2.4rem;
 }
 
 .form-actions {
@@ -237,8 +84,4 @@ $section-header-width: 16rem;
     align-items: center;
     gap: $spacing-xs;
   }
-}
-
-.back-link {
-  margin-top: $spacing-md;
 }

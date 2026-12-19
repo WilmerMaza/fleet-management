@@ -144,8 +144,10 @@ export function supplierEditPath(id: string): string {
   return `/${APP_PATHS.suppliers}/${id}/edit`;
 }
 
-export function loyaltyProgramEditPath(id: string): string {
-  return `/${APP_PATHS.loyalty}/programs/${id}/edit`;
+/** Detalle del programa; `tab` abre una pestaña (`rules`, `design`…). */
+export function loyaltyProgramDetailPath(id: string, tab?: string): string {
+  const path = `/${APP_PATHS.loyalty}/programs/${id}`;
+  return tab ? `${path}?tab=${encodeURIComponent(tab)}` : path;
 }
 
 export function productDetailPath(id: string): string {

@@ -14,14 +14,15 @@
  *
  * Relacionados: core/navigation/breadcrumbs.ts, core/navigation/navigation.config.ts.
  */
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/guards/auth.guard';
 import { operationalTenantGuard } from './core/guards/operational-tenant.guard';
 import { portalGuestGuard, portalSessionGuard } from './core/guards/portal-session.guard';
 import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 import { breadcrumbData, navCrumb } from './core/navigation/breadcrumbs';
 import { loadModulePlaceholder } from './core/navigation/placeholder-loader';
-import { APP_ROUTES } from './core/navigation/routes';
+import { APP_ROUTES, loyaltyProgramDetailPath } from './core/navigation/routes';
 import { permissionGuard } from './core/permissions/permission.guard';
 import { FleetPermission } from './core/permissions/permissions';
 
@@ -537,16 +538,21 @@ export const routes: Routes = [
       },
       {
         path: 'loyalty/programs/:id/edit',
-        title: 'Editar programa · Fidelización · KONTI',
+        redirectTo: ({ params }) =>
+          inject(Router).parseUrl(loyaltyProgramDetailPath(params['id'], 'rules')),
+      },
+      {
+        path: 'loyalty/programs/:id',
+        title: 'Programa · Fidelización · KONTI',
         canActivate: [permissionGuard],
         canDeactivate: [unsavedChangesGuard],
         data: {
           permissions: [FleetPermission.LoyaltyWrite],
-          ...breadcrumbData(navCrumb('loyalty'), { label: 'Editar programa' }),
+          ...breadcrumbData(navCrumb('loyalty'), { label: 'Programa' }),
         },
         loadComponent: () =>
-          import('./features/loyalty/loyalty-program-form.page').then(
-            (m) => m.LoyaltyProgramFormPage,
+          import('./features/loyalty/loyalty-program-detail.page').then(
+            (m) => m.LoyaltyProgramDetailPage,
           ),
       },
       {

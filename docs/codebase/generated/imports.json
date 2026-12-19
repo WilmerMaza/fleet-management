@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-19T00:00:50.720Z",
+  "generatedAt": "2026-12-19T23:12:39.469Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -568,14 +568,34 @@
           "original": "LoyaltyPassDesignPayload"
         },
         {
+          "name": "LoyaltyPassPreviewRequest",
+          "kind": "named",
+          "original": "LoyaltyPassPreviewRequest"
+        },
+        {
           "name": "LoyaltyProgram",
           "kind": "named",
           "original": "LoyaltyProgram"
         },
         {
+          "name": "LoyaltyProgramPublication",
+          "kind": "named",
+          "original": "LoyaltyProgramPublication"
+        },
+        {
           "name": "LoyaltyProgramStatus",
           "kind": "named",
           "original": "LoyaltyProgramStatus"
+        },
+        {
+          "name": "LoyaltyPublicationSyncResult",
+          "kind": "named",
+          "original": "LoyaltyPublicationSyncResult"
+        },
+        {
+          "name": "LoyaltyPublishResult",
+          "kind": "named",
+          "original": "LoyaltyPublishResult"
         },
         {
           "name": "LoyaltyReward",
@@ -27101,6 +27121,23 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyStampIcon",
+          "kind": "named",
+          "original": "LoyaltyStampIcon"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/loyalty/loyalty-programs.page.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -27262,9 +27299,9 @@
           "original": "APP_ROUTES"
         },
         {
-          "name": "loyaltyProgramEditPath",
+          "name": "loyaltyProgramDetailPath",
           "kind": "named",
-          "original": "loyaltyProgramEditPath"
+          "original": "loyaltyProgramDetailPath"
         }
       ],
       "typeOnly": false,
@@ -28128,19 +28165,9 @@
       "external": null,
       "imported": [
         {
-          "name": "BusinessBranding",
-          "kind": "named",
-          "original": "BusinessBranding"
-        },
-        {
           "name": "CreateLoyaltyProgramPayload",
           "kind": "named",
           "original": "CreateLoyaltyProgramPayload"
-        },
-        {
-          "name": "LoyaltyPassDesignPayload",
-          "kind": "named",
-          "original": "LoyaltyPassDesignPayload"
         },
         {
           "name": "LoyaltyProgram",
@@ -28165,6 +28192,11 @@
       "external": null,
       "imported": [
         {
+          "name": "normalizeNonNegativeInt",
+          "kind": "named",
+          "original": "normalizeNonNegativeInt"
+        },
+        {
           "name": "normalizeOptionalText",
           "kind": "named",
           "original": "normalizeOptionalText"
@@ -28180,26 +28212,287 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
-      "moduleSpecifier": "../constants/loyalty-form.constants",
+      "from": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormControl",
+          "kind": "named",
+          "original": "FormControl"
+        },
+        {
+          "name": "FormGroup",
+          "kind": "named",
+          "original": "FormGroup"
+        },
+        {
+          "name": "NonNullableFormBuilder",
+          "kind": "named",
+          "original": "NonNullableFormBuilder"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        },
+        {
+          "name": "Validators",
+          "kind": "named",
+          "original": "Validators"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
       "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
       "status": "resolved",
       "external": null,
       "imported": [
         {
-          "name": "LOYALTY_CARD_PRESETS",
+          "name": "LOYALTY_FIELD_LIMITS",
           "kind": "named",
-          "original": "LOYALTY_CARD_PRESETS"
+          "original": "LOYALTY_FIELD_LIMITS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "moduleSpecifier": "../../utils/loyalty-program-form-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyRewardFormValue",
+          "kind": "named",
+          "original": "LoyaltyRewardFormValue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
         },
         {
-          "name": "LOYALTY_PROGRAM_FORM_FIELDS",
+          "name": "input",
           "kind": "named",
-          "original": "LOYALTY_PROGRAM_FORM_FIELDS"
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormControl",
+          "kind": "named",
+          "original": "FormControl"
         },
         {
-          "name": "LoyaltyProgramFormFieldName",
+          "name": "FormGroup",
           "kind": "named",
-          "original": "LoyaltyProgramFormFieldName"
+          "original": "FormGroup"
+        },
+        {
+          "name": "NonNullableFormBuilder",
+          "kind": "named",
+          "original": "NonNullableFormBuilder"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        },
+        {
+          "name": "Validators",
+          "kind": "named",
+          "original": "Validators"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "@angular/material/select",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/select",
+      "imported": [
+        {
+          "name": "MatSelectModule",
+          "kind": "named",
+          "original": "MatSelectModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "../../../../shared/forms/fleet-integer.directive",
+      "resolved": "src/app/shared/forms/fleet-integer.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetIntegerDirective",
+          "kind": "named",
+          "original": "FleetIntegerDirective"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_FIELD_LIMITS",
+          "kind": "named",
+          "original": "LOYALTY_FIELD_LIMITS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "moduleSpecifier": "../../utils/loyalty-program-form-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyRulesFormValue",
+          "kind": "named",
+          "original": "LoyaltyRulesFormValue"
         }
       ],
       "typeOnly": false,
@@ -28224,11 +28517,6 @@
           "original": "DestroyRef"
         },
         {
-          "name": "ElementRef",
-          "kind": "named",
-          "original": "ElementRef"
-        },
-        {
           "name": "HostListener",
           "kind": "named",
           "original": "HostListener"
@@ -28239,11 +28527,6 @@
           "original": "OnInit"
         },
         {
-          "name": "computed",
-          "kind": "named",
-          "original": "computed"
-        },
-        {
           "name": "inject",
           "kind": "named",
           "original": "inject"
@@ -28252,11 +28535,6 @@
           "name": "signal",
           "kind": "named",
           "original": "signal"
-        },
-        {
-          "name": "viewChild",
-          "kind": "named",
-          "original": "viewChild"
         }
       ],
       "typeOnly": false,
@@ -28288,19 +28566,14 @@
       "external": "@angular/forms",
       "imported": [
         {
-          "name": "FormBuilder",
+          "name": "NonNullableFormBuilder",
           "kind": "named",
-          "original": "FormBuilder"
+          "original": "NonNullableFormBuilder"
         },
         {
           "name": "ReactiveFormsModule",
           "kind": "named",
           "original": "ReactiveFormsModule"
-        },
-        {
-          "name": "Validators",
-          "kind": "named",
-          "original": "Validators"
         }
       ],
       "typeOnly": false,
@@ -28326,40 +28599,6 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "@angular/material/form-field",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/form-field",
-      "imported": [
-        {
-          "name": "MatFormFieldModule",
-          "kind": "named",
-          "original": "MatFormFieldModule"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "@angular/material/input",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/input",
-      "imported": [
-        {
-          "name": "MatInputModule",
-          "kind": "named",
-          "original": "MatInputModule"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
       "moduleSpecifier": "@angular/material/progress-spinner",
       "resolved": null,
       "status": "external",
@@ -28377,59 +28616,15 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "@angular/material/select",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/select",
-      "imported": [
-        {
-          "name": "MatSelectModule",
-          "kind": "named",
-          "original": "MatSelectModule"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "@angular/platform-browser",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/platform-browser",
-      "imported": [
-        {
-          "name": "Title",
-          "kind": "named",
-          "original": "Title"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
       "moduleSpecifier": "@angular/router",
       "resolved": null,
       "status": "external",
       "external": "@angular/router",
       "imported": [
         {
-          "name": "ActivatedRoute",
-          "kind": "named",
-          "original": "ActivatedRoute"
-        },
-        {
           "name": "Router",
           "kind": "named",
           "original": "Router"
-        },
-        {
-          "name": "RouterLink",
-          "kind": "named",
-          "original": "RouterLink"
         }
       ],
       "typeOnly": false,
@@ -28447,11 +28642,6 @@
           "name": "Observable",
           "kind": "named",
           "original": "Observable"
-        },
-        {
-          "name": "of",
-          "kind": "named",
-          "original": "of"
         }
       ],
       "typeOnly": false,
@@ -28466,11 +28656,6 @@
       "external": "rxjs/operators",
       "imported": [
         {
-          "name": "catchError",
-          "kind": "named",
-          "original": "catchError"
-        },
-        {
           "name": "finalize",
           "kind": "named",
           "original": "finalize"
@@ -28484,11 +28669,6 @@
           "name": "shareReplay",
           "kind": "named",
           "original": "shareReplay"
-        },
-        {
-          "name": "switchMap",
-          "kind": "named",
-          "original": "switchMap"
         }
       ],
       "typeOnly": false,
@@ -28531,23 +28711,6 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
-      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "BreadcrumbService",
-          "kind": "named",
-          "original": "BreadcrumbService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
       "moduleSpecifier": "../../core/navigation/routes",
       "resolved": "src/app/core/navigation/routes.ts",
       "status": "resolved",
@@ -28557,23 +28720,11 @@
           "name": "APP_ROUTES",
           "kind": "named",
           "original": "APP_ROUTES"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "../../data-access/models",
-      "resolved": "src/app/data-access/models/index.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
+        },
         {
-          "name": "LoyaltyProgram",
+          "name": "loyaltyProgramDetailPath",
           "kind": "named",
-          "original": "LoyaltyProgram"
+          "original": "loyaltyProgramDetailPath"
         }
       ],
       "typeOnly": false,
@@ -28616,23 +28767,6 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "../../shared/error-state/fleet-error-state",
-      "resolved": "src/app/shared/error-state/fleet-error-state.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetErrorStateComponent",
-          "kind": "named",
-          "original": "FleetErrorStateComponent"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -28650,15 +28784,42 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
-      "moduleSpecifier": "../../shared/skeleton/fleet-skeleton",
-      "resolved": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "moduleSpecifier": "./components/loyalty-reward-fields/loyalty-reward-fields",
+      "resolved": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
       "status": "resolved",
       "external": null,
       "imported": [
         {
-          "name": "FleetSkeletonComponent",
+          "name": "LoyaltyRewardFieldsComponent",
           "kind": "named",
-          "original": "FleetSkeletonComponent"
+          "original": "LoyaltyRewardFieldsComponent"
+        },
+        {
+          "name": "createLoyaltyRewardForm",
+          "kind": "named",
+          "original": "createLoyaltyRewardForm"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-form.page.ts",
+      "moduleSpecifier": "./components/loyalty-rules-fields/loyalty-rules-fields",
+      "resolved": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyRulesFieldsComponent",
+          "kind": "named",
+          "original": "LoyaltyRulesFieldsComponent"
+        },
+        {
+          "name": "createLoyaltyRulesForm",
+          "kind": "named",
+          "original": "createLoyaltyRulesForm"
         }
       ],
       "typeOnly": false,
@@ -28673,19 +28834,9 @@
       "external": null,
       "imported": [
         {
-          "name": "LOYALTY_CARD_PRESETS",
-          "kind": "named",
-          "original": "LOYALTY_CARD_PRESETS"
-        },
-        {
           "name": "LOYALTY_PAGE_COPY",
           "kind": "named",
           "original": "LOYALTY_PAGE_COPY"
-        },
-        {
-          "name": "LOYALTY_STAMP_BACKGROUND",
-          "kind": "named",
-          "original": "LOYALTY_STAMP_BACKGROUND"
         }
       ],
       "typeOnly": false,
@@ -28705,19 +28856,9 @@
           "original": "LoyaltyProgramFormValue"
         },
         {
-          "name": "buildLoyaltyPassDesignPayload",
-          "kind": "named",
-          "original": "buildLoyaltyPassDesignPayload"
-        },
-        {
           "name": "buildLoyaltyProgramFieldsPayload",
           "kind": "named",
           "original": "buildLoyaltyProgramFieldsPayload"
-        },
-        {
-          "name": "buildLoyaltyProgramUpdatePayload",
-          "kind": "named",
-          "original": "buildLoyaltyProgramUpdatePayload"
         },
         {
           "name": "hasLoyaltyProgramFormChanges",
@@ -28728,6 +28869,2888 @@
           "name": "loyaltyProgramFormInitialValue",
           "kind": "named",
           "original": "loyaltyProgramFormInitialValue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "EMPTY",
+          "kind": "named",
+          "original": "EMPTY"
+        },
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "expand",
+          "kind": "named",
+          "original": "expand"
+        },
+        {
+          "name": "finalize",
+          "kind": "named",
+          "original": "finalize"
+        },
+        {
+          "name": "last",
+          "kind": "named",
+          "original": "last"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
+        },
+        {
+          "name": "tap",
+          "kind": "named",
+          "original": "tap"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "moduleSpecifier": "../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyPassDesign",
+          "kind": "named",
+          "original": "LoyaltyPassDesign"
+        },
+        {
+          "name": "LoyaltyProgram",
+          "kind": "named",
+          "original": "LoyaltyProgram"
+        },
+        {
+          "name": "LoyaltyProgramPublication",
+          "kind": "named",
+          "original": "LoyaltyProgramPublication"
+        },
+        {
+          "name": "LoyaltyProgramStatus",
+          "kind": "named",
+          "original": "LoyaltyProgramStatus"
+        },
+        {
+          "name": "LoyaltyWalletSyncRun",
+          "kind": "named",
+          "original": "LoyaltyWalletSyncRun"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
+          "name": "LoyaltyPassDesign",
+          "kind": "named",
+          "original": "LoyaltyPassDesign"
+        },
+        {
+          "name": "LoyaltyPassDesignPayload",
+          "kind": "named",
+          "original": "LoyaltyPassDesignPayload"
+        },
+        {
+          "name": "LoyaltyStampIcon",
+          "kind": "named",
+          "original": "LoyaltyStampIcon"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "moduleSpecifier": "../../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "contrastRatio",
+          "kind": "named",
+          "original": "contrastRatio"
+        },
+        {
+          "name": "normalizeHexColor",
+          "kind": "named",
+          "original": "normalizeHexColor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "moduleSpecifier": "../../../shared/forms/fleet-form-normalize",
+      "resolved": "src/app/shared/forms/fleet-form-normalize.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "normalizeOptionalText",
+          "kind": "named",
+          "original": "normalizeOptionalText"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "moduleSpecifier": "../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_STAMP_ICONS",
+          "kind": "named",
+          "original": "LOYALTY_STAMP_ICONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/stamp-icon-path.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyStampIcon",
+          "kind": "named",
+          "original": "LoyaltyStampIcon"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
+          "name": "forwardRef",
+          "kind": "named",
+          "original": "forwardRef"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        },
+        {
+          "name": "viewChildren",
+          "kind": "named",
+          "original": "viewChildren"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "ControlValueAccessor",
+          "kind": "named",
+          "original": "ControlValueAccessor"
+        },
+        {
+          "name": "NG_VALUE_ACCESSOR",
+          "kind": "named",
+          "original": "NG_VALUE_ACCESSOR"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyStampIcon",
+          "kind": "named",
+          "original": "LoyaltyStampIcon"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_STAMP_ICONS",
+          "kind": "named",
+          "original": "LOYALTY_STAMP_ICONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "moduleSpecifier": "../../utils/stamp-icon-path",
+      "resolved": "src/app/features/loyalty/utils/stamp-icon-path.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "stampIconPath",
+          "kind": "named",
+          "original": "stampIconPath"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "output",
+          "kind": "named",
+          "original": "output"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormControl",
+          "kind": "named",
+          "original": "FormControl"
+        },
+        {
+          "name": "FormGroup",
+          "kind": "named",
+          "original": "FormGroup"
+        },
+        {
+          "name": "NonNullableFormBuilder",
+          "kind": "named",
+          "original": "NonNullableFormBuilder"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        },
+        {
+          "name": "Validators",
+          "kind": "named",
+          "original": "Validators"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "RouterLink",
+          "kind": "named",
+          "original": "RouterLink"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "../../../../core/navigation/routes",
+      "resolved": "src/app/core/navigation/routes.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "APP_ROUTES",
+          "kind": "named",
+          "original": "APP_ROUTES"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
+          "name": "LoyaltyStampIcon",
+          "kind": "named",
+          "original": "LoyaltyStampIcon"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "../../../../shared/forms/fleet-color-field",
+      "resolved": "src/app/shared/forms/fleet-color-field.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetColorFieldComponent",
+          "kind": "named",
+          "original": "FleetColorFieldComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_CARD_PRESETS",
+          "kind": "named",
+          "original": "LOYALTY_CARD_PRESETS"
+        },
+        {
+          "name": "LOYALTY_FIELD_LIMITS",
+          "kind": "named",
+          "original": "LOYALTY_FIELD_LIMITS"
+        },
+        {
+          "name": "LOYALTY_STAMP_BACKGROUND",
+          "kind": "named",
+          "original": "LOYALTY_STAMP_BACKGROUND"
+        },
+        {
+          "name": "LOYALTY_WALLET_LIMITS",
+          "kind": "named",
+          "original": "LOYALTY_WALLET_LIMITS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "../../utils/loyalty-card-design-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardDesignFormValue",
+          "kind": "named",
+          "original": "LoyaltyCardDesignFormValue"
+        },
+        {
+          "name": "LoyaltyDesignContrastIssue",
+          "kind": "named",
+          "original": "LoyaltyDesignContrastIssue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "moduleSpecifier": "../stamp-icon-selector/stamp-icon-selector",
+      "resolved": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "StampIconSelectorComponent",
+          "kind": "named",
+          "original": "StampIconSelectorComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "Injector",
+          "kind": "named",
+          "original": "Injector"
+        },
+        {
+          "name": "Signal",
+          "kind": "named",
+          "original": "Signal"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        },
+        {
+          "name": "toObservable",
+          "kind": "named",
+          "original": "toObservable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "catchError",
+          "kind": "named",
+          "original": "catchError"
+        },
+        {
+          "name": "debounceTime",
+          "kind": "named",
+          "original": "debounceTime"
+        },
+        {
+          "name": "distinctUntilChanged",
+          "kind": "named",
+          "original": "distinctUntilChanged"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "switchMap",
+          "kind": "named",
+          "original": "switchMap"
+        },
+        {
+          "name": "tap",
+          "kind": "named",
+          "original": "tap"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "moduleSpecifier": "../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyPassPreviewRequest",
+          "kind": "named",
+          "original": "LoyaltyPassPreviewRequest"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/wallet-provider-preview/wallet-provider-preview.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/wallet-provider-preview/wallet-provider-preview.ts",
+      "moduleSpecifier": "../../../../core/branding/brand-palette",
+      "resolved": "src/app/core/branding/brand-palette.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "contrastRatio",
+          "kind": "named",
+          "original": "contrastRatio"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "toSignal",
+          "kind": "named",
+          "original": "toSignal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormControl",
+          "kind": "named",
+          "original": "FormControl"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "@angular/material/form-field",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/form-field",
+      "imported": [
+        {
+          "name": "MatFormFieldModule",
+          "kind": "named",
+          "original": "MatFormFieldModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "@angular/material/input",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/input",
+      "imported": [
+        {
+          "name": "MatInputModule",
+          "kind": "named",
+          "original": "MatInputModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyPassPreviewRequest",
+          "kind": "named",
+          "original": "LoyaltyPassPreviewRequest"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "../../../../shared/forms/fleet-integer.directive",
+      "resolved": "src/app/shared/forms/fleet-integer.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetIntegerDirective",
+          "kind": "named",
+          "original": "FleetIntegerDirective"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_PREVIEW_SAMPLES",
+          "kind": "named",
+          "original": "LOYALTY_PREVIEW_SAMPLES"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "../../services/loyalty-preview.service",
+      "resolved": "src/app/features/loyalty/services/loyalty-preview.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyPreviewService",
+          "kind": "named",
+          "original": "LoyaltyPreviewService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "../../utils/loyalty-card-design-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardDesignFormValue",
+          "kind": "named",
+          "original": "LoyaltyCardDesignFormValue"
+        },
+        {
+          "name": "buildLoyaltyCardDesignPayload",
+          "kind": "named",
+          "original": "buildLoyaltyCardDesignPayload"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "moduleSpecifier": "../wallet-provider-preview/wallet-provider-preview",
+      "resolved": "src/app/features/loyalty/components/wallet-provider-preview/wallet-provider-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardPreviewModel",
+          "kind": "named",
+          "original": "LoyaltyCardPreviewModel"
+        },
+        {
+          "name": "WalletProviderPreviewComponent",
+          "kind": "named",
+          "original": "WalletProviderPreviewComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "output",
+          "kind": "named",
+          "original": "output"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        },
+        {
+          "name": "untracked",
+          "kind": "named",
+          "original": "untracked"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        },
+        {
+          "name": "toSignal",
+          "kind": "named",
+          "original": "toSignal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "NonNullableFormBuilder",
+          "kind": "named",
+          "original": "NonNullableFormBuilder"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "catchError",
+          "kind": "named",
+          "original": "catchError"
+        },
+        {
+          "name": "finalize",
+          "kind": "named",
+          "original": "finalize"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "pairwise",
+          "kind": "named",
+          "original": "pairwise"
+        },
+        {
+          "name": "startWith",
+          "kind": "named",
+          "original": "startWith"
+        },
+        {
+          "name": "tap",
+          "kind": "named",
+          "original": "tap"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyPassDesign",
+          "kind": "named",
+          "original": "LoyaltyPassDesign"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_STAMP_BACKGROUND",
+          "kind": "named",
+          "original": "LOYALTY_STAMP_BACKGROUND"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../../services/loyalty-program-detail.store",
+      "resolved": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDetailStore",
+          "kind": "named",
+          "original": "LoyaltyProgramDetailStore"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../../utils/loyalty-card-design-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardDesignFormValue",
+          "kind": "named",
+          "original": "LoyaltyCardDesignFormValue"
+        },
+        {
+          "name": "buildLoyaltyCardDesignPayload",
+          "kind": "named",
+          "original": "buildLoyaltyCardDesignPayload"
+        },
+        {
+          "name": "derivePendingColor",
+          "kind": "named",
+          "original": "derivePendingColor"
+        },
+        {
+          "name": "hasLoyaltyCardDesignChanges",
+          "kind": "named",
+          "original": "hasLoyaltyCardDesignChanges"
+        },
+        {
+          "name": "loyaltyCardDesignInitialValue",
+          "kind": "named",
+          "original": "loyaltyCardDesignInitialValue"
+        },
+        {
+          "name": "loyaltyDesignContrastIssues",
+          "kind": "named",
+          "original": "loyaltyDesignContrastIssues"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../loyalty-card-design-editor/loyalty-card-design-editor",
+      "resolved": "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardDesignEditorComponent",
+          "kind": "named",
+          "original": "LoyaltyCardDesignEditorComponent"
+        },
+        {
+          "name": "createLoyaltyCardDesignForm",
+          "kind": "named",
+          "original": "createLoyaltyCardDesignForm"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "moduleSpecifier": "../loyalty-card-preview/loyalty-card-preview",
+      "resolved": "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCardPreviewComponent",
+          "kind": "named",
+          "original": "LoyaltyCardPreviewComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-publication-summary.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramPublication",
+          "kind": "named",
+          "original": "LoyaltyProgramPublication"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "output",
+          "kind": "named",
+          "original": "output"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "../../../../shared/badge/fleet-badge",
+      "resolved": "src/app/shared/badge/fleet-badge.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetBadgeComponent",
+          "kind": "named",
+          "original": "FleetBadgeComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_STATUS_LABEL",
+          "kind": "named",
+          "original": "LOYALTY_STATUS_LABEL"
+        },
+        {
+          "name": "LOYALTY_STATUS_TONE",
+          "kind": "named",
+          "original": "LOYALTY_STATUS_TONE"
+        },
+        {
+          "name": "LoyaltyDetailTab",
+          "kind": "named",
+          "original": "LoyaltyDetailTab"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "../../services/loyalty-program-detail.store",
+      "resolved": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDetailStore",
+          "kind": "named",
+          "original": "LoyaltyProgramDetailStore"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "moduleSpecifier": "../../utils/loyalty-publication-summary",
+      "resolved": "src/app/features/loyalty/utils/loyalty-publication-summary.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "summarizeLoyaltySync",
+          "kind": "named",
+          "original": "summarizeLoyaltySync"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "output",
+          "kind": "named",
+          "original": "output"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "DatePipe",
+          "kind": "named",
+          "original": "DatePipe"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "../../../../shared/badge/fleet-badge",
+      "resolved": "src/app/shared/badge/fleet-badge.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetBadgeComponent",
+          "kind": "named",
+          "original": "FleetBadgeComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_PROVIDER_LABEL",
+          "kind": "named",
+          "original": "LOYALTY_PROVIDER_LABEL"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "../../services/loyalty-program-detail.store",
+      "resolved": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDetailStore",
+          "kind": "named",
+          "original": "LoyaltyProgramDetailStore"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "moduleSpecifier": "../../utils/loyalty-publication-summary",
+      "resolved": "src/app/features/loyalty/utils/loyalty-publication-summary.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "summarizeLoyaltySync",
+          "kind": "named",
+          "original": "summarizeLoyaltySync"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        },
+        {
+          "name": "untracked",
+          "kind": "named",
+          "original": "untracked"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        },
+        {
+          "name": "toSignal",
+          "kind": "named",
+          "original": "toSignal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "NonNullableFormBuilder",
+          "kind": "named",
+          "original": "NonNullableFormBuilder"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "@angular/material/progress-spinner",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/progress-spinner",
+      "imported": [
+        {
+          "name": "MatProgressSpinnerModule",
+          "kind": "named",
+          "original": "MatProgressSpinnerModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "finalize",
+          "kind": "named",
+          "original": "finalize"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../../../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../../services/loyalty-program-detail.store",
+      "resolved": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDetailStore",
+          "kind": "named",
+          "original": "LoyaltyProgramDetailStore"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../../utils/loyalty-program-form-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "buildLoyaltyRewardPayload",
+          "kind": "named",
+          "original": "buildLoyaltyRewardPayload"
+        },
+        {
+          "name": "buildLoyaltyRulesPayload",
+          "kind": "named",
+          "original": "buildLoyaltyRulesPayload"
+        },
+        {
+          "name": "hasLoyaltyRewardChanges",
+          "kind": "named",
+          "original": "hasLoyaltyRewardChanges"
+        },
+        {
+          "name": "hasLoyaltyRulesChanges",
+          "kind": "named",
+          "original": "hasLoyaltyRulesChanges"
+        },
+        {
+          "name": "loyaltyRewardFormInitialValue",
+          "kind": "named",
+          "original": "loyaltyRewardFormInitialValue"
+        },
+        {
+          "name": "loyaltyRulesFormInitialValue",
+          "kind": "named",
+          "original": "loyaltyRulesFormInitialValue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../loyalty-reward-fields/loyalty-reward-fields",
+      "resolved": "src/app/features/loyalty/components/loyalty-reward-fields/loyalty-reward-fields.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyRewardFieldsComponent",
+          "kind": "named",
+          "original": "LoyaltyRewardFieldsComponent"
+        },
+        {
+          "name": "createLoyaltyRewardForm",
+          "kind": "named",
+          "original": "createLoyaltyRewardForm"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "moduleSpecifier": "../loyalty-rules-fields/loyalty-rules-fields",
+      "resolved": "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyRulesFieldsComponent",
+          "kind": "named",
+          "original": "LoyaltyRulesFieldsComponent"
+        },
+        {
+          "name": "createLoyaltyRulesForm",
+          "kind": "named",
+          "original": "createLoyaltyRulesForm"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MAT_DIALOG_DATA",
+          "kind": "named",
+          "original": "MAT_DIALOG_DATA"
+        },
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
+        },
+        {
+          "name": "MatDialogModule",
+          "kind": "named",
+          "original": "MatDialogModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramPublication",
+          "kind": "named",
+          "original": "LoyaltyProgramPublication"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "moduleSpecifier": "../../constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_PROVIDER_LABEL",
+          "kind": "named",
+          "original": "LOYALTY_PROVIDER_LABEL"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "HostListener",
+          "kind": "named",
+          "original": "HostListener"
+        },
+        {
+          "name": "Injector",
+          "kind": "named",
+          "original": "Injector"
+        },
+        {
+          "name": "OnInit",
+          "kind": "named",
+          "original": "OnInit"
+        },
+        {
+          "name": "afterNextRender",
+          "kind": "named",
+          "original": "afterNextRender"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        },
+        {
+          "name": "viewChild",
+          "kind": "named",
+          "original": "viewChild"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/material/button",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/button",
+      "imported": [
+        {
+          "name": "MatButtonModule",
+          "kind": "named",
+          "original": "MatButtonModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/material/icon",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/icon",
+      "imported": [
+        {
+          "name": "MatIconModule",
+          "kind": "named",
+          "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/material/menu",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/menu",
+      "imported": [
+        {
+          "name": "MatMenuModule",
+          "kind": "named",
+          "original": "MatMenuModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "NavigationEnd",
+          "kind": "named",
+          "original": "NavigationEnd"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        },
+        {
+          "name": "RouterLink",
+          "kind": "named",
+          "original": "RouterLink"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "filter",
+          "kind": "named",
+          "original": "filter"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "shareReplay",
+          "kind": "named",
+          "original": "shareReplay"
+        },
+        {
+          "name": "switchMap",
+          "kind": "named",
+          "original": "switchMap"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../core/guards/unsaved-changes.guard",
+      "resolved": "src/app/core/guards/unsaved-changes.guard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "UnsavedChangesAware",
+          "kind": "named",
+          "original": "UnsavedChangesAware"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../core/navigation/routes",
+      "resolved": "src/app/core/navigation/routes.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "APP_ROUTES",
+          "kind": "named",
+          "original": "APP_ROUTES"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../core/permissions/permissions",
+      "resolved": "src/app/core/permissions/permissions.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPermission",
+          "kind": "named",
+          "original": "FleetPermission"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramStatus",
+          "kind": "named",
+          "original": "LoyaltyProgramStatus"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/badge/fleet-badge",
+      "resolved": "src/app/shared/badge/fleet-badge.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetBadgeComponent",
+          "kind": "named",
+          "original": "FleetBadgeComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/error-state/fleet-error-state",
+      "resolved": "src/app/shared/error-state/fleet-error-state.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetErrorStateComponent",
+          "kind": "named",
+          "original": "FleetErrorStateComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/page-header/fleet-page-header",
+      "resolved": "src/app/shared/page-header/fleet-page-header.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPageHeaderComponent",
+          "kind": "named",
+          "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/skeleton/fleet-skeleton",
+      "resolved": "src/app/shared/skeleton/fleet-skeleton.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetSkeletonComponent",
+          "kind": "named",
+          "original": "FleetSkeletonComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./components/loyalty-program-design/loyalty-program-design",
+      "resolved": "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDesignComponent",
+          "kind": "named",
+          "original": "LoyaltyProgramDesignComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./components/loyalty-program-overview/loyalty-program-overview",
+      "resolved": "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramOverviewComponent",
+          "kind": "named",
+          "original": "LoyaltyProgramOverviewComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./components/loyalty-program-publication/loyalty-program-publication",
+      "resolved": "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramPublicationComponent",
+          "kind": "named",
+          "original": "LoyaltyProgramPublicationComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./components/loyalty-program-rules/loyalty-program-rules",
+      "resolved": "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramRulesComponent",
+          "kind": "named",
+          "original": "LoyaltyProgramRulesComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./components/publish-changes-dialog/publish-changes-dialog",
+      "resolved": "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "openPublishChangesDialog",
+          "kind": "named",
+          "original": "openPublishChangesDialog"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./constants/loyalty-form.constants",
+      "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_DETAIL_TABS",
+          "kind": "named",
+          "original": "LOYALTY_DETAIL_TABS"
+        },
+        {
+          "name": "LOYALTY_PAGE_COPY",
+          "kind": "named",
+          "original": "LOYALTY_PAGE_COPY"
+        },
+        {
+          "name": "LOYALTY_STATUS_LABEL",
+          "kind": "named",
+          "original": "LOYALTY_STATUS_LABEL"
+        },
+        {
+          "name": "LOYALTY_STATUS_TONE",
+          "kind": "named",
+          "original": "LOYALTY_STATUS_TONE"
+        },
+        {
+          "name": "LoyaltyDetailTab",
+          "kind": "named",
+          "original": "LoyaltyDetailTab"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "./services/loyalty-program-detail.store",
+      "resolved": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDetailStore",
+          "kind": "named",
+          "original": "LoyaltyProgramDetailStore"
+        },
+        {
+          "name": "LoyaltyPublishOutcome",
+          "kind": "named",
+          "original": "LoyaltyPublishOutcome"
         }
       ],
       "typeOnly": false,
@@ -34950,11 +37973,33 @@
     },
     {
       "from": "src/app/app.routes.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.routes.ts",
       "moduleSpecifier": "@angular/router",
       "resolved": null,
       "status": "external",
       "external": "@angular/router",
       "imported": [
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        },
         {
           "name": "Routes",
           "kind": "named",
@@ -35093,6 +38138,11 @@
           "name": "APP_ROUTES",
           "kind": "named",
           "original": "APP_ROUTES"
+        },
+        {
+          "name": "loyaltyProgramDetailPath",
+          "kind": "named",
+          "original": "loyaltyProgramDetailPath"
         }
       ],
       "typeOnly": false,
@@ -36791,14 +39841,34 @@
           "original": "LoyaltyPassDesignPayload"
         },
         {
+          "name": "LoyaltyPassPreviewRequest",
+          "kind": "named",
+          "original": "LoyaltyPassPreviewRequest"
+        },
+        {
           "name": "LoyaltyProgram",
           "kind": "named",
           "original": "LoyaltyProgram"
         },
         {
+          "name": "LoyaltyProgramPublication",
+          "kind": "named",
+          "original": "LoyaltyProgramPublication"
+        },
+        {
           "name": "LoyaltyProgramStatus",
           "kind": "named",
           "original": "LoyaltyProgramStatus"
+        },
+        {
+          "name": "LoyaltyPublicationSyncResult",
+          "kind": "named",
+          "original": "LoyaltyPublicationSyncResult"
+        },
+        {
+          "name": "LoyaltyPublishResult",
+          "kind": "named",
+          "original": "LoyaltyPublishResult"
         },
         {
           "name": "LoyaltyReward",
@@ -44879,6 +47949,314 @@
           "name": "hasBrandingFormChanges",
           "kind": "named",
           "original": "hasBrandingFormChanges"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "firstValueFrom",
+          "kind": "named",
+          "original": "firstValueFrom"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
+      "moduleSpecifier": "../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgram",
+          "kind": "named",
+          "original": "LoyaltyProgram"
+        },
+        {
+          "name": "LoyaltyProgramPublication",
+          "kind": "named",
+          "original": "LoyaltyProgramPublication"
+        },
+        {
+          "name": "LoyaltyWalletSyncRun",
+          "kind": "named",
+          "original": "LoyaltyWalletSyncRun"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
+      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
+      "moduleSpecifier": "./loyalty-program-detail.store",
+      "resolved": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyProgramDetailStore",
+          "kind": "named",
+          "original": "LoyaltyProgramDetailStore"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BusinessBranding",
+          "kind": "named",
+          "original": "BusinessBranding"
+        },
+        {
+          "name": "LoyaltyPassDesign",
+          "kind": "named",
+          "original": "LoyaltyPassDesign"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts",
+      "moduleSpecifier": "./loyalty-card-design-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "buildLoyaltyCardDesignPayload",
+          "kind": "named",
+          "original": "buildLoyaltyCardDesignPayload"
+        },
+        {
+          "name": "derivePendingColor",
+          "kind": "named",
+          "original": "derivePendingColor"
+        },
+        {
+          "name": "hasLoyaltyCardDesignChanges",
+          "kind": "named",
+          "original": "hasLoyaltyCardDesignChanges"
+        },
+        {
+          "name": "loyaltyCardDesignInitialValue",
+          "kind": "named",
+          "original": "loyaltyCardDesignInitialValue"
+        },
+        {
+          "name": "loyaltyDesignContrastIssues",
+          "kind": "named",
+          "original": "loyaltyDesignContrastIssues"
+        },
+        {
+          "name": "normalizeStampIconValue",
+          "kind": "named",
+          "original": "normalizeStampIconValue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.spec.ts",
+      "moduleSpecifier": "./loyalty-program-form-payload",
+      "resolved": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "buildLoyaltyProgramFieldsPayload",
+          "kind": "named",
+          "original": "buildLoyaltyProgramFieldsPayload"
+        },
+        {
+          "name": "buildLoyaltyRewardPayload",
+          "kind": "named",
+          "original": "buildLoyaltyRewardPayload"
+        },
+        {
+          "name": "buildLoyaltyRulesPayload",
+          "kind": "named",
+          "original": "buildLoyaltyRulesPayload"
+        },
+        {
+          "name": "hasLoyaltyRulesChanges",
+          "kind": "named",
+          "original": "hasLoyaltyRulesChanges"
+        },
+        {
+          "name": "loyaltyProgramFormInitialValue",
+          "kind": "named",
+          "original": "loyaltyProgramFormInitialValue"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
+      "moduleSpecifier": "@angular/forms",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/forms",
+      "imported": [
+        {
+          "name": "FormControl",
+          "kind": "named",
+          "original": "FormControl"
+        },
+        {
+          "name": "ReactiveFormsModule",
+          "kind": "named",
+          "original": "ReactiveFormsModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
+      "moduleSpecifier": "../../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyStampIcon",
+          "kind": "named",
+          "original": "LoyaltyStampIcon"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
+      "moduleSpecifier": "./stamp-icon-selector",
+      "resolved": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "StampIconSelectorComponent",
+          "kind": "named",
+          "original": "StampIconSelectorComponent"
         }
       ],
       "typeOnly": false,

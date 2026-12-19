@@ -1,0 +1,91 @@
+@let m = model();
+@if (provider() === 'GOOGLE') {
+  <figure
+    class="wallet-card wallet-card--google"
+    [style.background-color]="m.backgroundColor"
+    [style.color]="googleTextColor()"
+    aria-label="Vista previa en Google Wallet"
+  >
+    <div class="google-head">
+      <span class="google-logo">
+        @if (googleLogo(); as src) {
+          <img [src]="src" alt="" />
+        } @else {
+          <span aria-hidden="true">{{ m.businessName.charAt(0) }}</span>
+        }
+      </span>
+      <span class="google-issuer">{{ m.businessName }}</span>
+    </div>
+    <p class="google-title" [class.is-cut]="googleTitleCut()">{{ m.cardTitle }}</p>
+    <dl class="google-fields">
+      <div>
+        <dt>Sellos</dt>
+        <dd>{{ m.visits }}/{{ m.visitsRequired }}</dd>
+      </div>
+      <div>
+        <dt>Premio</dt>
+        <dd>{{ rewardShort() }}</dd>
+      </div>
+    </dl>
+    <div class="google-hero">
+      @if (m.photoUrl) {
+        <img class="art-photo" [src]="m.photoUrl" alt="" />
+      }
+      @if (m.stampsUrl) {
+        <img
+          class="art-stamps"
+          [src]="m.stampsUrl"
+          [alt]="'Sellos ' + m.visits + ' de ' + m.visitsRequired"
+        />
+      }
+    </div>
+  </figure>
+} @else {
+  <figure
+    class="wallet-card wallet-card--apple"
+    [style.background-color]="m.backgroundColor"
+    [style.color]="m.foregroundColor"
+    aria-label="Vista previa en Apple Wallet"
+  >
+    <div class="apple-head">
+      <div class="apple-brand">
+        @if (m.logoUrl) {
+          <img class="apple-logo" [src]="m.logoUrl" alt="" />
+        }
+        <span class="apple-logo-text">{{ m.cardTitle }}</span>
+      </div>
+      <div class="apple-field apple-field--end">
+        <span class="apple-label">VISITAS</span>
+        <span class="apple-value">{{ m.visits }} / {{ m.visitsRequired }}</span>
+      </div>
+    </div>
+    <div class="apple-strip">
+      @if (m.photoUrl) {
+        <img class="art-photo" [src]="m.photoUrl" alt="" />
+      }
+      @if (m.stampsUrl) {
+        <img
+          class="art-stamps"
+          [src]="m.stampsUrl"
+          [alt]="'Sellos ' + m.visits + ' de ' + m.visitsRequired"
+        />
+      }
+    </div>
+    <div class="apple-row">
+      <div class="apple-field">
+        <span class="apple-label">RECOMPENSA</span>
+        <span class="apple-value">{{ m.rewardTitle || '—' }}</span>
+      </div>
+      <div class="apple-field apple-field--end">
+        <span class="apple-label">FALTAN</span>
+        <span class="apple-value">{{ visitsNeeded() }}</span>
+      </div>
+    </div>
+    <div class="apple-row">
+      <div class="apple-field">
+        <span class="apple-label">CLIENTE</span>
+        <span class="apple-value apple-value--placeholder">Nombre del cliente</span>
+      </div>
+    </div>
+  </figure>
+}

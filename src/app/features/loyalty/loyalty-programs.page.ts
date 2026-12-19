@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../core/auth/auth.service';
-import { APP_ROUTES, loyaltyProgramEditPath } from '../../core/navigation/routes';
+import { APP_ROUTES, loyaltyProgramDetailPath } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import { LoyaltyProgram, LoyaltyProgramStatus } from '../../data-access/models';
@@ -184,7 +184,7 @@ export class LoyaltyProgramsPage implements OnInit {
 
   onAction(event: { action: FleetTableAction<LoyaltyProgram>; row: LoyaltyProgram }): void {
     if (event.action.id === 'edit') {
-      void this.router.navigateByUrl(loyaltyProgramEditPath(event.row.id));
+      void this.router.navigateByUrl(loyaltyProgramDetailPath(event.row.id));
       return;
     }
     if (event.action.id === 'activate') {
@@ -198,7 +198,7 @@ export class LoyaltyProgramsPage implements OnInit {
 
   onRowActivate(row: LoyaltyProgram): void {
     if (this.canWrite()) {
-      void this.router.navigateByUrl(loyaltyProgramEditPath(row.id));
+      void this.router.navigateByUrl(loyaltyProgramDetailPath(row.id));
     }
   }
 

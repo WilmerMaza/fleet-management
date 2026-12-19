@@ -1,0 +1,152 @@
+/**
+ * Dos columnas desde escritorio (editor | vista previa); una en móvil con la
+ * vista previa como bloque propio. La barra de acciones es sticky desde
+ * tablet; en móvil queda en el flujo para no tapar campos ni el teclado.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.design-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md;
+  align-items: start;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.panel {
+  min-width: 0;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+
+  @include bp.up(bp.$bp-tablet) {
+    padding: $spacing-lg;
+  }
+}
+
+.panel--preview {
+  @include bp.up(bp.$bp-desktop) {
+    position: sticky;
+    top: $spacing-md;
+  }
+}
+
+.panel__header {
+  margin-bottom: $spacing-md;
+}
+
+.panel__title {
+  @include fleet-section-title;
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
+}
+
+.panel__description {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.inline-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+
+  mat-icon {
+    flex: 0 0 auto;
+  }
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm $spacing-md;
+  margin-top: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+
+  @include bp.up(bp.$bp-tablet) {
+    position: sticky;
+    bottom: $spacing-sm;
+    z-index: 2;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  }
+}
+
+.action-bar__status {
+  display: flex;
+  flex: 1 1 18rem;
+  align-items: center;
+  gap: $spacing-xs;
+  min-width: 0;
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+
+  mat-icon {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+  }
+
+  &[data-tone='success'] mat-icon {
+    color: $color-success-text;
+  }
+
+  &[data-tone='warning'] mat-icon {
+    color: $color-warning-text;
+  }
+
+  &[data-tone='info'] mat-icon {
+    color: $color-primary;
+  }
+}
+
+.action-bar__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  @include bp.down(bp.$bp-tablet) {
+    width: 100%;
+
+    button {
+      flex: 1 1 10rem;
+      justify-content: center;
+    }
+  }
+}

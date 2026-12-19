@@ -1,0 +1,308 @@
+/**
+ * Panel derecho del editor: control segmentado, escenario y aviso.
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.preview {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $spacing-2xs;
+  padding: $spacing-2xs;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.segmented__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2xs;
+  min-height: 2.5rem;
+  padding: $spacing-2xs $spacing-xs;
+  appearance: none;
+  border: 0;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-secondary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition:
+    background-color $motion-fast $easing-standard,
+    color $motion-fast $easing-standard;
+
+  mat-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    font-size: 1.125rem;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover:not(.is-active) {
+    background: $color-surface-muted;
+    color: $color-text-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    background: $color-primary;
+    color: $color-text-on-primary;
+  }
+}
+
+.stage {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-sm;
+  border-radius: $radius-md;
+  background: $color-canvas;
+}
+
+.stage__error {
+  margin: 0;
+  color: $color-field-error-text;
+  font-size: $font-size-sm;
+  text-align: center;
+}
+
+.concept-card {
+  display: grid;
+  gap: $spacing-sm;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: $spacing-md 0;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.12),
+    0 12px 32px rgba(15, 23, 42, 0.16);
+  transition:
+    background-color $motion-base $easing-standard,
+    color $motion-base $easing-standard;
+}
+
+.concept-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: 0 $spacing-md;
+}
+
+.concept-card__logo {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  max-width: 7rem;
+  height: 2.5rem;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.concept-card__initial {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: $font-weight-semibold;
+}
+
+.concept-card__brand {
+  display: grid;
+  min-width: 0;
+  text-align: right;
+
+  strong,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    font-size: $font-size-sm;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    opacity: 0.85;
+  }
+}
+
+.concept-card__art {
+  position: relative;
+  aspect-ratio: 1032 / 812;
+}
+
+.concept-card__photo,
+.concept-card__stamps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.concept-card__photo {
+  object-fit: cover;
+}
+
+.concept-card__secondary {
+  margin: 0;
+  padding: 0 $spacing-md;
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+.concept-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: 0 $spacing-md;
+  font-size: $font-size-sm;
+}
+
+.concept-card__progress {
+  flex: 0 0 auto;
+  font-weight: $font-weight-semibold;
+}
+
+.concept-card__reward {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  min-width: 0;
+  padding-left: $spacing-sm;
+  border-left: 1px solid currentColor;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.samples {
+  display: grid;
+  gap: $spacing-2xs;
+}
+
+.samples__label {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.samples__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.samples__chip {
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+  padding: 0 $spacing-sm;
+  appearance: none;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  background: $color-surface;
+  color: $color-text-primary;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    border-color: $color-primary;
+    background: $color-primary-soft;
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.samples__custom {
+  width: 5.5rem;
+  margin: 0;
+}
+
+.samples__hint {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+
+  &.is-warning {
+    color: $color-warning-text;
+  }
+}
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+
+  mat-icon {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+    color: $color-text-primary;
+  }
+
+  p {
+    margin: 0;
+    line-height: $line-height-normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented__option,
+  .concept-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,99 @@
+/**
+ * Mismo ritmo que `fleet-confirm-dialog` + lista de impacto por proveedor.
+ */
+@use 'styles/colors' as *;
+@use 'styles/dialogs' as dialog;
+@use 'styles/radius' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+
+:host {
+  display: block;
+}
+
+.publish-dialog__copy {
+  display: grid;
+  grid-template-columns: dialog.$dialog-confirm-icon-size 1fr;
+  align-items: start;
+  column-gap: dialog.$dialog-gap-header;
+  padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x dialog.$dialog-pad-y-header-bottom;
+}
+
+.publish-dialog__icon {
+  display: grid;
+  place-items: center;
+  width: dialog.$dialog-confirm-icon-size;
+  height: dialog.$dialog-confirm-icon-size;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary;
+
+  mat-icon {
+    font-size: 1.375rem;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+}
+
+.publish-dialog__text {
+  display: grid;
+  gap: dialog.$dialog-gap-header;
+  min-width: 0;
+}
+
+.publish-dialog__title {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-brand;
+  font-size: dialog.$dialog-title-size;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.publish-dialog__body {
+  display: grid;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  max-height: dialog.$dialog-content-max-h;
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: dialog.$dialog-body-size;
+    line-height: $line-height-normal;
+  }
+}
+
+.publish-dialog__impact {
+  display: grid;
+  gap: $spacing-2xs;
+  margin: 0;
+  padding: $spacing-xs $spacing-sm;
+  list-style: none;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface-muted;
+  font-size: $font-size-sm;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    color: $color-text-primary;
+  }
+
+  strong {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.publish-dialog__body .publish-dialog__note {
+  font-size: $font-size-xs;
+}
+
+.publish-dialog__actions {
+  @include dialog.dialog-actions-end;
+  @include dialog.dialog-actions-mobile-stack;
+}

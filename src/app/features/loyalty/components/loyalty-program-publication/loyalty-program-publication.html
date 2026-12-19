@@ -1,0 +1,184 @@
+@let publication = store.publication();
+@let design = store.design();
+<div class="publication">
+  <section class="block">
+    <header class="block__head">
+      <div>
+        <h2 class="block__title">Versión del diseño</h2>
+        <p class="block__description">
+          Guardar crea un borrador; tus clientes solo ven lo publicado.
+        </p>
+      </div>
+      @if (canWrite()) {
+        <button
+          mat-flat-button
+          class="fleet-press"
+          type="button"
+          [disabled]="store.publishing() || !store.hasUnpublishedChanges()"
+          (click)="publishRequested.emit()"
+        >
+          @if (store.publishing()) {
+            <mat-spinner diameter="16" aria-hidden="true" />
+          } @else {
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cloud_upload</mat-icon>
+          }
+          <span>{{ store.publishing() ? 'Publicando…' : 'Publicar cambios' }}</span>
+        </button>
+      }
+    </header>
+    <dl class="versions">
+      <div>
+        <dt>Borrador guardado</dt>
+        <dd>
+          @if (design) {
+            {{ design.updatedAt | date: 'd MMM y, h:mm a' }}
+          } @else {
+            —
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Publicado</dt>
+        <dd>
+          @if (publication?.publishedAt; as at) {
+            {{ at | date: 'd MMM y, h:mm a' }}
+          } @else {
+            Nunca
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Estado</dt>
+        <dd>
+          @if (store.hasUnpublishedChanges()) {
+            <fleet-badge label="Cambios sin publicar" tone="warn" />
+          } @else {
+            <fleet-badge label="Publicado al día" tone="ok" />
+          }
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="pub-sync-title">
+    <header class="block__head">
+      <div>
+        <h2 id="pub-sync-title" class="block__title">Tarjetas en Wallet</h2>
+        <p class="block__description">{{ sync().detail }}</p>
+      </div>
+      <div class="block__actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="store.publishing()"
+          (click)="refresh()"
+        >
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">refresh</mat-icon>
+          Actualizar
+        </button>
+        @if (canWrite() && sync().pending > 0) {
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="store.publishing()"
+            (click)="runSync(false)"
+          >
+            Continuar sincronización
+          </button>
+        }
+        @if (canWrite() && sync().failed > 0) {
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="store.publishing()"
+            (click)="runSync(true)"
+          >
+            Reintentar fallidas
+          </button>
+        }
+      </div>
+    </header>
+
+    @if (store.syncProgress(); as progress) {
+      @if (store.publishing()) {
+        <p class="progress" role="status">
+          <mat-spinner diameter="16" aria-hidden="true" />
+          Actualizando tarjetas… {{ progress.synced }} listas, {{ progress.remaining }} pendientes.
+        </p>
+      }
+    }
+    @if (syncMessage(); as message) {
+      <p class="progress" role="status">{{ message }}</p>
+    }
+    @if (syncError() ?? store.publicationError(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    @if (publication) {
+      <div class="table-wrap">
+        <table class="providers">
+          <caption class="cdk-visually-hidden">
+            Estado por proveedor
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Proveedor</th>
+              <th scope="col" class="num">Tarjetas</th>
+              <th scope="col" class="num">Al día</th>
+              <th scope="col" class="num">Pendientes</th>
+              <th scope="col" class="num">Con error</th>
+              <th scope="col">Última sincronización</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (provider of publication.providers; track provider.provider) {
+              <tr>
+                <th scope="row">{{ providerLabel[provider.provider] }}</th>
+                <td class="num">{{ provider.total }}</td>
+                <td class="num">{{ provider.synced }}</td>
+                <td class="num" [class.is-warn]="provider.pending > 0">{{ provider.pending }}</td>
+                <td class="num" [class.is-danger]="provider.failed > 0">{{ provider.failed }}</td>
+                <td>
+                  {{
+                    provider.lastSyncedAt ? (provider.lastSyncedAt | date: 'd MMM y, h:mm a') : '—'
+                  }}
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty">Ningún cliente ha agregado la tarjeta a Wallet.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (publication.recentErrors.length > 0) {
+        <div class="errors">
+          <h3>Últimos errores</h3>
+          <ul>
+            @for (item of publication.recentErrors; track item.passId) {
+              <li>
+                <span class="errors__meta"
+                  >{{ providerLabel[item.provider] }} ·
+                  {{ item.updatedAt | date: 'd MMM, h:mm a' }}</span
+                >
+                <span>{{ item.syncError || 'Error sin detalle del proveedor.' }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  </section>
+
+  @if (hasApple()) {
+    <aside class="note" role="note">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">info</mat-icon>
+      <p>
+        Apple Wallet: “Al día” significa que el pase nuevo ya está listo en KONTI. El iPhone lo
+        descarga cuando el cliente actualiza el pase; el aviso automático (push) aún no está activo.
+      </p>
+    </aside>
+  }
+</div>
