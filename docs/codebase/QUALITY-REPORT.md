@@ -8,12 +8,12 @@
 
 ## Tiempos (ms)
 
-- Inventario: 183
-- Program TS: 2964
-- Análisis: 371
-- Rutas: 22
-- Docs/artefactos: 65
-- Total: 3700
+- Inventario: 146
+- Program TS: 2184
+- Análisis: 216
+- Rutas: 16
+- Docs/artefactos: 60
+- Total: 2664
 
 ## Cobertura
 

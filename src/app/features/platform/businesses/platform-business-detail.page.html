@@ -111,7 +111,7 @@
                     <fleet-badge [label]="mod.sourceLabel" [tone]="mod.sourceTone" />
                   </div>
                   <p class="module-description">{{ mod.description }}</p>
-                  @if (canWrite() && mod.hasOverride && !mod.isCore) {
+                  @if (canWrite() && mod.hasOverride) {
                     <button
                       mat-button
                       type="button"
@@ -125,7 +125,7 @@
                 </div>
                 <mat-slide-toggle
                   [checked]="mod.enabled"
-                  [disabled]="!canWrite() || mod.isCore || modulePending() === mod.code"
+                  [disabled]="!canWrite() || modulePending() === mod.code"
                   [attr.aria-label]="'Habilitar módulo ' + mod.name"
                   (change)="toggleModule(mod.code, $event.checked)"
                 />

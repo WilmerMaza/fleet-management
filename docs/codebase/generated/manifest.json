@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "generatorVersion": "1.0.0",
-  "generatedAt": "2026-12-19T23:12:39.469Z",
+  "generatedAt": "2026-12-19T23:12:53.708Z",
   "mode": "incremental",
   "git": {
     "branch": "qa",
-    "commit": "c51d5d8829b68e9b67aa4e78792474558f1c36e8",
+    "commit": "986558f5d82c82dcbb737e4d3a00c642451c12fc",
     "hasUncommittedChanges": true
   },
   "configFingerprint": "bc1bb973f1ff8c606cf4ba7539d408d0b761aacce68752b055581ab111bc677d",
@@ -1127,31 +1127,10 @@
   },
   "diff": {
     "added": 0,
-    "modified": 20,
+    "modified": 0,
     "removed": 0,
     "addedFiles": [],
-    "modifiedFiles": [
-      "src/app/features/loyalty/components/loyalty-card-design-editor/loyalty-card-design-editor.html",
-      "src/app/features/loyalty/components/loyalty-card-preview/loyalty-card-preview.html",
-      "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.html",
-      "src/app/features/loyalty/components/loyalty-program-design/loyalty-program-design.ts",
-      "src/app/features/loyalty/components/loyalty-program-overview/loyalty-program-overview.html",
-      "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.html",
-      "src/app/features/loyalty/components/loyalty-program-publication/loyalty-program-publication.ts",
-      "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.html",
-      "src/app/features/loyalty/components/loyalty-program-rules/loyalty-program-rules.ts",
-      "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.html",
-      "src/app/features/loyalty/components/loyalty-rules-fields/loyalty-rules-fields.ts",
-      "src/app/features/loyalty/components/publish-changes-dialog/publish-changes-dialog.html",
-      "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
-      "src/app/features/loyalty/components/wallet-provider-preview/wallet-provider-preview.html",
-      "src/app/features/loyalty/loyalty-program-detail.page.html",
-      "src/app/features/loyalty/loyalty-program-detail.page.ts",
-      "src/app/features/loyalty/loyalty-program-form.page.html",
-      "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
-      "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
-      "src/app/features/loyalty/utils/loyalty-program-form-payload.ts"
-    ],
+    "modifiedFiles": [],
     "removedFiles": []
   },
   "programError": null

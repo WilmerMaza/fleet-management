@@ -140,15 +140,15 @@ export class PlatformBusinessDetailPage {
       const override = overrides.get(item.code);
       let sourceLabel = 'No incluido';
       let sourceTone: ModuleRowView['sourceTone'] = 'neutral';
-      if (item.isCore) {
-        sourceLabel = 'Core';
-        sourceTone = 'info';
-      } else if (override === true) {
+      if (override === true) {
         sourceLabel = 'Override activo';
         sourceTone = 'ok';
       } else if (override === false) {
         sourceLabel = 'Override inactivo';
         sourceTone = 'warn';
+      } else if (item.isCore) {
+        sourceLabel = 'Core';
+        sourceTone = 'info';
       } else if (enabled) {
         sourceLabel = 'Plan';
         sourceTone = 'ok';
@@ -381,8 +381,9 @@ export class PlatformBusinessDetailPage {
   toggleModule(moduleCode: string, enabled: boolean): void {
     const current = this.business();
     if (!current || this.modulePending()) return;
-    const planModules = new Set(current.plan?.modules ?? []);
-    const matchesPlan = planModules.has(moduleCode) === enabled;
+    const isCore = this.moduleCatalog().some((m) => m.code === moduleCode && m.isCore);
+    const defaultEnabled = isCore || (current.plan?.modules ?? []).includes(moduleCode);
+    const matchesPlan = defaultEnabled === enabled;
     this.modulePending.set(moduleCode);
     this.repo
       .updateModules(current.id, [{ moduleCode, enabled: matchesPlan ? null : enabled }])
