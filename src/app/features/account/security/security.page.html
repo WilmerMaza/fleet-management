@@ -8,85 +8,304 @@
 } @else if (loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="reload()" />
 } @else {
-  <section class="security-section">
-    <h2>Contraseña</h2>
-    @if (googleLinked() && !hasPassword()) {
-      <p class="hint">
-        Tu cuenta solo usa Google. Establece una contraseña local antes de poder desvincular Google.
-      </p>
-    }
-    <form class="account-form" [formGroup]="passwordForm" (ngSubmit)="savePassword()">
-      @if (hasPassword()) {
-        <mat-form-field appearance="outline">
-          <mat-label>Contraseña actual</mat-label>
-          <input
-            matInput
-            type="password"
-            formControlName="currentPassword"
-            autocomplete="current-password"
-          />
-        </mat-form-field>
-      }
-      <mat-form-field appearance="outline">
-        <mat-label>{{ hasPassword() ? 'Nueva contraseña' : 'Contraseña' }}</mat-label>
-        <input matInput type="password" formControlName="password" autocomplete="new-password" />
-        <mat-hint>Mínimo 8 caracteres.</mat-hint>
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>Confirmar contraseña</mat-label>
-        <input
-          matInput
-          type="password"
-          formControlName="confirmPassword"
-          autocomplete="new-password"
-        />
-      </mat-form-field>
-      @if (passwordForm.hasError('passwordMismatch') && passwordForm.touched) {
-        <p class="field-error" role="alert">Las contraseñas no coinciden.</p>
-      }
-      <div class="motion-actions">
-        <button mat-flat-button color="primary" type="submit" [disabled]="savingPassword()">
-          {{ hasPassword() ? 'Cambiar contraseña' : 'Establecer contraseña' }}
-        </button>
+  <div class="fleet-form-card">
+    <form
+      class="form-section"
+      [formGroup]="passwordForm"
+      (ngSubmit)="savePassword()"
+      novalidate
+      aria-labelledby="sec-password-title"
+    >
+      <header>
+        <h2 class="form-section-title" id="sec-password-title">Contraseña</h2>
+        <p class="form-section-description">
+          @if (hasPassword()) {
+            Cámbiala periódicamente. Debe tener al menos 8 caracteres.
+          } @else {
+            Tu cuenta solo usa Google. Define una contraseña local para entrar también con tu
+            correo.
+          }
+        </p>
+      </header>
+
+      <div class="form-section-body">
+        @if (passwordError(); as error) {
+          <div class="form-alert" role="alert">
+            <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+              >error</mat-icon
+            >
+            <p>{{ error }}</p>
+          </div>
+        }
+
+        <div class="form-fields">
+          @if (hasPassword()) {
+            <div class="form-field form-field-wide">
+              <label class="fleet-field-label" for="sec-current-password"
+                >Contraseña actual<span class="required-mark" aria-hidden="true"> *</span></label
+              >
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="sec-current-password"
+                  [type]="showCurrentPassword() ? 'text' : 'password'"
+                  formControlName="currentPassword"
+                  autocomplete="current-password"
+                  aria-required="true"
+                />
+                <button
+                  mat-icon-button
+                  matSuffix
+                  type="button"
+                  [attr.aria-label]="
+                    showCurrentPassword()
+                      ? 'Ocultar contraseña actual'
+                      : 'Mostrar contraseña actual'
+                  "
+                  (click)="showCurrentPassword.set(!showCurrentPassword())"
+                >
+                  <mat-icon fontSet="material-symbols-outlined">{{
+                    showCurrentPassword() ? 'visibility_off' : 'visibility'
+                  }}</mat-icon>
+                </button>
+                @if (
+                  passwordForm.controls.currentPassword.hasError('required') &&
+                  passwordForm.controls.currentPassword.touched
+                ) {
+                  <mat-error>Escribe tu contraseña actual.</mat-error>
+                }
+              </mat-form-field>
+            </div>
+          }
+
+          <div class="form-field">
+            <label class="fleet-field-label" for="sec-new-password"
+              >{{ hasPassword() ? 'Nueva contraseña' : 'Contraseña'
+              }}<span class="required-mark" aria-hidden="true"> *</span></label
+            >
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="sec-new-password"
+                [type]="showNewPassword() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="new-password"
+                aria-required="true"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                [attr.aria-label]="
+                  showNewPassword() ? 'Ocultar nueva contraseña' : 'Mostrar nueva contraseña'
+                "
+                (click)="showNewPassword.set(!showNewPassword())"
+              >
+                <mat-icon fontSet="material-symbols-outlined">{{
+                  showNewPassword() ? 'visibility_off' : 'visibility'
+                }}</mat-icon>
+              </button>
+              @if (
+                passwordForm.controls.password.hasError('required') &&
+                passwordForm.controls.password.touched
+              ) {
+                <mat-error>Escribe una contraseña.</mat-error>
+              } @else if (
+                passwordForm.controls.password.hasError('minlength') &&
+                passwordForm.controls.password.touched
+              ) {
+                <mat-error>Debe tener al menos 8 caracteres.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="form-field">
+            <label class="fleet-field-label" for="sec-confirm-password"
+              >Confirmar contraseña<span class="required-mark" aria-hidden="true"> *</span></label
+            >
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="sec-confirm-password"
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                autocomplete="new-password"
+                aria-required="true"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                [attr.aria-label]="
+                  showConfirmPassword()
+                    ? 'Ocultar confirmación de contraseña'
+                    : 'Mostrar confirmación de contraseña'
+                "
+                (click)="showConfirmPassword.set(!showConfirmPassword())"
+              >
+                <mat-icon fontSet="material-symbols-outlined">{{
+                  showConfirmPassword() ? 'visibility_off' : 'visibility'
+                }}</mat-icon>
+              </button>
+              @if (
+                passwordForm.controls.confirmPassword.hasError('required') &&
+                passwordForm.controls.confirmPassword.touched
+              ) {
+                <mat-error>Confirma la contraseña.</mat-error>
+              }
+            </mat-form-field>
+            @if (
+              passwordForm.hasError('passwordMismatch') &&
+              passwordForm.controls.confirmPassword.touched
+            ) {
+              <p class="field-error" role="alert">Las contraseñas no coinciden.</p>
+            }
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button
+            mat-flat-button
+            type="submit"
+            class="form-submit fleet-press"
+            [disabled]="savingPassword()"
+            [attr.aria-busy]="savingPassword() ? 'true' : null"
+          >
+            @if (savingPassword()) {
+              <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+              <span>Guardando…</span>
+            } @else {
+              {{ hasPassword() ? 'Cambiar contraseña' : 'Establecer contraseña' }}
+            }
+          </button>
+        </div>
       </div>
     </form>
-  </section>
 
-  <section class="security-section">
-    <h2>Google</h2>
-    @if (googleLinked()) {
-      <p class="status-ok">
-        Google vinculado
-        @if (googleLinkedAt(); as at) {
-          desde {{ at | date: 'mediumDate' }}
+    <section class="form-section" aria-labelledby="sec-google-title">
+      <header>
+        <h2 class="form-section-title" id="sec-google-title">Google</h2>
+        <p class="form-section-description">
+          Entra con el mismo correo verificado de tu cuenta KONTI usando Google.
+        </p>
+      </header>
+
+      <div class="form-section-body">
+        @if (googleError(); as error) {
+          <div class="form-alert" role="alert">
+            <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+              >error</mat-icon
+            >
+            <p>{{ error }}</p>
+          </div>
         }
-        .
-      </p>
-      @if (hasPassword()) {
-        <form class="account-form" [formGroup]="unlinkForm" (ngSubmit)="unlinkGoogle()">
-          <mat-form-field appearance="outline">
-            <mat-label>Contraseña actual para desvincular</mat-label>
-            <input
-              matInput
-              type="password"
-              formControlName="currentPassword"
-              autocomplete="current-password"
-            />
-          </mat-form-field>
-          <div class="motion-actions">
-            <button mat-stroked-button type="submit" [disabled]="unlinkingGoogle()">
-              Desvincular Google
+
+        @if (googleLinked()) {
+          <span class="status-badge">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">check_circle</mat-icon>
+            Vinculado
+            @if (googleLinkedAt(); as at) {
+              desde {{ at | date: 'mediumDate' }}
+            }
+          </span>
+
+          @if (hasPassword()) {
+            <form
+              class="section-subform"
+              [formGroup]="unlinkForm"
+              (ngSubmit)="unlinkGoogle()"
+              novalidate
+            >
+              <div class="form-fields">
+                <div class="form-field form-field-wide">
+                  <label class="fleet-field-label" for="sec-unlink-password"
+                    >Contraseña actual para desvincular<span
+                      class="required-mark"
+                      aria-hidden="true"
+                    >
+                      *</span
+                    ></label
+                  >
+                  <mat-form-field
+                    appearance="outline"
+                    class="fleet-field"
+                    subscriptSizing="dynamic"
+                  >
+                    <input
+                      matInput
+                      id="sec-unlink-password"
+                      [type]="showUnlinkPassword() ? 'text' : 'password'"
+                      formControlName="currentPassword"
+                      autocomplete="current-password"
+                      aria-required="true"
+                    />
+                    <button
+                      mat-icon-button
+                      matSuffix
+                      type="button"
+                      [attr.aria-label]="
+                        showUnlinkPassword()
+                          ? 'Ocultar contraseña actual'
+                          : 'Mostrar contraseña actual'
+                      "
+                      (click)="showUnlinkPassword.set(!showUnlinkPassword())"
+                    >
+                      <mat-icon fontSet="material-symbols-outlined">{{
+                        showUnlinkPassword() ? 'visibility_off' : 'visibility'
+                      }}</mat-icon>
+                    </button>
+                    @if (
+                      unlinkForm.controls.currentPassword.hasError('required') &&
+                      unlinkForm.controls.currentPassword.touched
+                    ) {
+                      <mat-error>Escribe tu contraseña actual para confirmar.</mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="section-actions">
+                <button
+                  mat-stroked-button
+                  type="submit"
+                  class="form-submit fleet-press"
+                  [disabled]="unlinkingGoogle()"
+                  [attr.aria-busy]="unlinkingGoogle() ? 'true' : null"
+                >
+                  @if (unlinkingGoogle()) {
+                    <mat-spinner class="saving-spinner-neutral" diameter="16" aria-hidden="true" />
+                    <span>Desvinculando…</span>
+                  } @else {
+                    Desvincular Google
+                  }
+                </button>
+              </div>
+            </form>
+          } @else {
+            <p class="field-hint">
+              Para desvincular Google primero define una contraseña local en la sección anterior.
+            </p>
+          }
+        } @else {
+          <p class="field-hint">Tu cuenta aún no está vinculada con Google.</p>
+          <div class="section-actions">
+            <button
+              mat-stroked-button
+              type="button"
+              class="form-submit fleet-press"
+              (click)="linkGoogle()"
+              [disabled]="linkingGoogle()"
+              [attr.aria-busy]="linkingGoogle() ? 'true' : null"
+            >
+              @if (linkingGoogle()) {
+                <mat-spinner class="saving-spinner-neutral" diameter="16" aria-hidden="true" />
+                <span>Vinculando…</span>
+              } @else {
+                Vincular Google
+              }
             </button>
           </div>
-        </form>
-      }
-    } @else {
-      <p class="hint">
-        Vincula Google para entrar con el mismo correo verificado de tu cuenta KONTI.
-      </p>
-      <button mat-flat-button type="button" (click)="linkGoogle()" [disabled]="linkingGoogle()">
-        Vincular Google
-      </button>
-    }
-  </section>
+        }
+      </div>
+    </section>
+  </div>
 }

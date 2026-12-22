@@ -1,7 +1,6 @@
 /**
- * Roles del negocio contra el API Nest (contrato 18 — listado y alta).
- *
- * Update/delete aún no están en el controller: fallan con mensaje claro.
+ * Roles del negocio contra el API Nest (contrato 18): listado, detalle, alta,
+ * edición (PATCH) y eliminación de roles personalizados.
  */
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
@@ -40,16 +39,12 @@ export class RoleHttpRepository extends RoleRepository {
   }
 
   getById(businessId: string, id: string): Observable<Role> {
-    return this.list(businessId).pipe(
-      map((roles) => {
-        const role = roles.find((item) => item.id === id);
-        if (!role) {
-          throw new Error('Rol no encontrado');
-        }
-        return role;
-      }),
-      catchError((error) => throwError(() => toApiError(error))),
-    );
+    return this.http
+      .get<{ data: RoleDto }>(`${this.base}/businesses/${businessId}/roles/${id}`)
+      .pipe(
+        map((body) => normalizeRole(body.data)),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
   }
 
   create(businessId: string, payload: RoleCreatePayload): Observable<Role> {
@@ -66,12 +61,29 @@ export class RoleHttpRepository extends RoleRepository {
       );
   }
 
-  update(_businessId: string, _id: string, _payload: RoleUpdatePayload): Observable<Role> {
-    return throwError(() => new Error('La edición de roles aún no está disponible en el API.'));
+  update(businessId: string, id: string, payload: RoleUpdatePayload): Observable<Role> {
+    const body: Record<string, unknown> = {};
+    if (payload.name !== undefined) {
+      body['name'] = payload.name;
+    }
+    if (payload.description !== undefined) {
+      body['description'] = payload.description;
+    }
+    if (payload.permissionCodes) {
+      body['permissionCodes'] = [...payload.permissionCodes];
+    }
+    return this.http
+      .patch<{ data: RoleDto }>(`${this.base}/businesses/${businessId}/roles/${id}`, body)
+      .pipe(
+        map((res) => normalizeRole(res.data)),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
   }
 
-  delete(_businessId: string, _id: string): Observable<void> {
-    return throwError(() => new Error('La eliminación de roles aún no está disponible en el API.'));
+  delete(businessId: string, id: string): Observable<void> {
+    return this.http
+      .delete<void>(`${this.base}/businesses/${businessId}/roles/${id}`)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 }
 

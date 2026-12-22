@@ -81,6 +81,7 @@ import { APP_ROUTES } from '../navigation/routes';
 import { PermissionService } from '../permissions/permission.service';
 import { FleetPermission } from '../permissions/permissions';
 import { FleetBreadcrumbsComponent } from '../../shared/breadcrumbs/fleet-breadcrumbs';
+import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetUserIdentityComponent } from '../../shared/user-identity/fleet-user-identity';
 
 const MOBILE_MQ = '(max-width: 900px)';
@@ -129,6 +130,7 @@ export class AdminShell implements OnInit, OnDestroy {
   /** Marca blanca activa (`null` = KONTI) para la cabecera del sidebar. */
   readonly brand = inject(BrandThemeService).identity;
   private readonly permissions = inject(PermissionService);
+  private readonly dialogs = inject(FleetDialogService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
@@ -313,7 +315,18 @@ export class AdminShell implements OnInit, OnDestroy {
   }
 
   logout(): void {
-    this.auth.logout();
+    this.dialogs
+      .confirm({
+        title: '¿Cerrar sesión?',
+        message: 'Tendrás que iniciar sesión de nuevo para acceder a tu cuenta.',
+        confirmLabel: 'Cerrar sesión',
+        tone: 'warning',
+      })
+      .subscribe((ok) => {
+        if (ok === true) {
+          this.auth.logout();
+        }
+      });
   }
 
   readonly otherBusinesses = computed(() => {

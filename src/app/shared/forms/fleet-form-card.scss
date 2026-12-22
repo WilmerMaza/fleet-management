@@ -1,0 +1,248 @@
+/**
+ * Composición compartida de formularios de página (Cuenta, Usuarios, Roles).
+ *
+ * Se usa como `styleUrl` / `styleUrls` del componente; las clases quedan
+ * encapsuladas en cada página.
+ *
+ * Replica el patrón de formulario KONTI de `customers` / `vehicles`: una
+ * tarjeta con secciones separadas por hairline; desde desktop cada sección es
+ * una fila con título y descripción a la izquierda y campos a la derecha en 2
+ * columnas. Las acciones van al pie de la tarjeta o de cada sección cuando la
+ * sección es un formulario independiente (Seguridad).
+ */
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/typography' as *;
+@use 'styles/radius' as *;
+@use 'styles/elevation' as *;
+@use 'styles/breakpoints' as bp;
+
+$section-header-width: 16rem;
+$section-body-max-width: 52rem;
+$section-body-stacked-max-width: 40rem;
+
+:host {
+  display: block;
+}
+
+.fleet-form-card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $elevation-1;
+}
+
+.form-intro {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-lg $spacing-xl 0;
+}
+
+.form-note {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.required-mark {
+  color: $color-field-error-text;
+}
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
+}
+
+.form-alert-icon {
+  flex-shrink: 0;
+  font-size: $spacing-lg;
+  width: $spacing-lg;
+  height: $spacing-lg;
+}
+
+.form-section {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: $section-header-width minmax(0, 1fr);
+    column-gap: $spacing-2xl;
+  }
+}
+
+.form-section-title {
+  @include fleet-section-title;
+  margin: 0 0 $spacing-2xs;
+  color: $color-text-primary;
+}
+
+.form-section-description {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.form-section-body {
+  display: grid;
+  gap: $spacing-lg;
+  align-content: start;
+  min-width: 0;
+  max-width: $section-body-stacked-max-width;
+
+  @include bp.up(bp.$bp-desktop) {
+    max-width: $section-body-max-width;
+  }
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md $spacing-lg;
+
+  @include bp.up(bp.$bp-desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-field {
+  display: grid;
+  gap: $spacing-2xs;
+  align-content: start;
+  min-width: 0;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-field .fleet-field {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.field-error {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-field-error-text;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  justify-self: start;
+  padding: $spacing-2xs $spacing-sm;
+  border-radius: $radius-pill;
+  background: $color-success-soft;
+  color: $color-success-text;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+
+  mat-icon {
+    font-size: 1rem;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.section-subform {
+  display: grid;
+  gap: $spacing-lg;
+}
+
+/* Preferencias con interruptor: control + descripción. */
+.pref-list {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.pref-item {
+  display: grid;
+  gap: $spacing-2xs;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.pref-desc {
+  margin: 0;
+  padding-left: 3.25rem;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+/* Acciones al pie de la tarjeta (formulario único). */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $color-border;
+  border-radius: 0 0 $radius-lg $radius-lg;
+  background: $color-surface;
+}
+
+/* Acciones dentro de una sección (formularios independientes por sección). */
+.section-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.form-submit {
+  min-width: 9rem;
+}
+
+.form-actions .mdc-button[disabled],
+.section-actions .mdc-button[disabled] {
+  cursor: progress;
+}
+
+.saving-spinner {
+  --mat-progress-spinner-active-indicator-color: #{$color-text-on-primary};
+}
+
+.saving-spinner-neutral {
+  --mat-progress-spinner-active-indicator-color: #{$color-primary};
+}
+
+@include bp.down(bp.$bp-tablet) {
+  .form-intro {
+    padding: $spacing-md $spacing-md 0;
+  }
+
+  .form-section {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .form-actions {
+    padding: $spacing-sm $spacing-md calc(#{$spacing-sm} + env(safe-area-inset-bottom, 0px));
+  }
+
+  .form-actions .form-submit,
+  .section-actions > * {
+    flex: 1;
+  }
+}

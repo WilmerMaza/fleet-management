@@ -33,13 +33,13 @@
 - **asset**: 255
 - **doc**: 192
 - **other**: 127
-- **style**: 116
-- **typescript**: 105
+- **style**: 114
+- **typescript**: 106
 - **template**: 102
 - **test**: 73
 - **component**: 60
 - **service**: 52
-- **util**: 32
+- **util**: 34
 - **config**: 28
 - **model**: 27
 - **constants**: 25

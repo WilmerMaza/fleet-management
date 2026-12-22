@@ -10,6 +10,7 @@
  */
 export * from './fleet-form-layout';
 export * from './fleet-form-normalize';
+export * from './fleet-form-validators';
 export * from './document-types';
 export * from './fleet-search-select';
 export * from './fleet-plate';

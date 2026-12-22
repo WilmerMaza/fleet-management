@@ -5,148 +5,213 @@
 } @else {
   <fleet-page-header [title]="title()" [description]="description()" />
 
-  <form class="role-form" (submit)="$event.preventDefault(); save()" novalidate>
-    @if (serverError(); as error) {
-      <p class="role-form-error" role="alert">{{ error }}</p>
-    }
-
-    <div class="form-grid">
-      <div class="form-field">
-        <label class="fleet-field-label" for="role-name">Nombre</label>
-        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-          <input
-            matInput
-            id="role-name"
-            type="text"
-            [formControl]="form.controls.name"
-            autocomplete="off"
-          />
-          @if (form.controls.name.invalid && form.controls.name.touched) {
-            <mat-error>Escribe un nombre para el rol.</mat-error>
-          }
-        </mat-form-field>
-      </div>
-      <div class="form-field">
-        <label class="fleet-field-label" for="role-code">Código</label>
-        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-          <input matInput id="role-code" type="text" [value]="generatedCode()" readonly />
-          <mat-hint>Se usa al asignar el rol a un usuario.</mat-hint>
-        </mat-form-field>
-      </div>
-      <div class="form-field span-full">
-        <label class="fleet-field-label" for="role-description">Descripción (opcional)</label>
-        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-          <input
-            matInput
-            id="role-description"
-            type="text"
-            [formControl]="form.controls.description"
-          />
-        </mat-form-field>
-      </div>
+  <form class="fleet-form-card" (submit)="$event.preventDefault(); save()" novalidate>
+    <div class="form-intro">
+      <p class="form-note">
+        Los campos con <span class="required-mark" aria-hidden="true">*</span> son obligatorios.
+      </p>
+      @if (serverError(); as error) {
+        <div class="form-alert" role="alert" tabindex="-1" #serverAlert>
+          <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+            >error</mat-icon
+          >
+          <p>{{ error }}</p>
+        </div>
+      }
     </div>
 
-    <h2 class="role-matrix-title fleet-section-title">Acceso por módulo</h2>
-    <p class="role-matrix-lead">
-      Ver muestra el módulo en el menú. Editar cubre altas y cambios. Eliminar cubre el borrado
-      cuando el módulo lo tenga.
-    </p>
+    <section class="form-section" aria-labelledby="role-sec-data">
+      <header>
+        <h2 class="form-section-title" id="role-sec-data">Datos del rol</h2>
+        <p class="form-section-description">
+          El nombre es lo que verá tu equipo al asignar el rol.
+        </p>
+      </header>
 
-    @for (section of sections; track section) {
-      <section class="role-section" [attr.aria-labelledby]="'role-sec-' + section">
-        <h3 [id]="'role-sec-' + section">{{ section }}</h3>
-        <table class="role-matrix">
-          <thead>
-            <tr>
-              <th scope="col">Módulo</th>
-              <th scope="col">Ver</th>
-              <th scope="col">Editar</th>
-              <th scope="col">Eliminar</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (module of modulesOf(section); track module.id) {
-              <tr>
-                <th scope="row">
-                  {{ module.label }}
-                  @if (isLocked(module)) {
-                    <span class="role-lock">Obligatorio en Administrador</span>
-                  }
-                </th>
-                <td>
-                  <label class="role-check">
-                    <input
-                      type="checkbox"
-                      [checked]="matrix()[module.id]?.view"
-                      [disabled]="isLocked(module)"
-                      (change)="toggle(module, 'view', $event)"
-                    />
-                    <span class="visually-hidden">Ver {{ module.label }}</span>
-                  </label>
-                </td>
-                <td>
-                  @if (module.edit) {
-                    <label class="role-check">
-                      <input
-                        type="checkbox"
-                        [checked]="matrix()[module.id]?.edit"
-                        [disabled]="isLocked(module)"
-                        (change)="toggle(module, 'edit', $event)"
-                      />
-                      <span class="visually-hidden">Editar {{ module.label }}</span>
-                    </label>
-                  } @else {
-                    <span class="role-na">—</span>
-                  }
-                </td>
-                <td>
-                  @if (module.delete) {
-                    <label class="role-check">
-                      <input
-                        type="checkbox"
-                        [checked]="matrix()[module.id]?.delete"
-                        (change)="toggle(module, 'delete', $event)"
-                      />
-                      <span class="visually-hidden">Eliminar {{ module.label }}</span>
-                    </label>
-                  } @else {
-                    <span class="role-na">—</span>
-                  }
-                </td>
-              </tr>
-              @if (module.extras?.length) {
-                <tr class="role-extras">
-                  <td colspan="4">
-                    <p class="role-extras-label">Acciones adicionales</p>
-                    <ul>
-                      @for (extra of module.extras; track extra.code) {
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              [checked]="matrix()[module.id]?.extras[extra.code]"
-                              (change)="toggle(module, extra.code, $event)"
-                            />
-                            {{ extra.label }}
-                          </label>
-                        </li>
-                      }
-                    </ul>
-                  </td>
-                </tr>
+      <div class="form-section-body">
+        <div class="form-fields">
+          <div class="form-field form-field-wide">
+            <label class="fleet-field-label" for="role-name"
+              >Nombre<span class="required-mark" aria-hidden="true"> *</span></label
+            >
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="role-name"
+                type="text"
+                [formControl]="form.controls.name"
+                [attr.maxlength]="nameMaxLength"
+                autocomplete="off"
+                placeholder="Ej. Jefe de taller"
+              />
+              @if (form.controls.name.hasError('required')) {
+                <mat-error>Escribe un nombre para el rol.</mat-error>
+              } @else if (form.controls.name.hasError('minlength')) {
+                <mat-error>Escribe al menos 2 caracteres.</mat-error>
+              } @else if (form.controls.name.hasError('maxlength')) {
+                <mat-error>Máximo {{ nameMaxLength }} caracteres.</mat-error>
+              } @else if (form.controls.name.hasError('roleCode')) {
+                <mat-error>El nombre debe empezar con una letra.</mat-error>
               }
+            </mat-form-field>
+            @if (generatedCode()) {
+              <p class="field-hint">
+                Código interno: <span class="role-code">{{ generatedCode() }}</span>
+                @if (editing) {
+                  · no cambia al renombrar.
+                }
+              </p>
             }
-          </tbody>
-        </table>
-      </section>
-    }
+          </div>
 
-    <div class="role-actions">
-      <button mat-stroked-button type="button" class="fleet-press" (click)="cancel()">
+          <div class="form-field form-field-wide">
+            <label class="fleet-field-label" for="role-description">Descripción</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <textarea
+                matInput
+                id="role-description"
+                rows="2"
+                [formControl]="form.controls.description"
+                [attr.maxlength]="descriptionMaxLength"
+                placeholder="Para qué sirve este rol (opcional)"
+              ></textarea>
+              @if (form.controls.description.hasError('maxlength')) {
+                <mat-error>Máximo {{ descriptionMaxLength }} caracteres.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </div>
+
+        @if (role()?.isSystem) {
+          <p class="field-hint role-system-note">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">lock</mat-icon>
+            Rol del sistema: puedes ajustar sus permisos, pero no eliminarlo.
+          </p>
+        }
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="role-sec-access">
+      <header>
+        <h2 class="form-section-title" id="role-sec-access">
+          Acceso por módulo<span class="required-mark" aria-hidden="true"> *</span>
+        </h2>
+        <p class="form-section-description">
+          Ver muestra el módulo en el menú y permite consultarlo. Editar permite crear y modificar
+          registros; activa Ver automáticamente.
+        </p>
+      </header>
+
+      <div class="form-section-body">
+        @if (matrixError(); as error) {
+          <p class="field-error" role="alert">{{ error }}</p>
+        }
+
+        @for (section of sections; track section) {
+          <div class="role-group" role="group" [attr.aria-labelledby]="'role-group-' + $index">
+            <h3 class="role-group-title" [id]="'role-group-' + $index">{{ section }}</h3>
+            <table class="role-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Módulo</th>
+                  <th scope="col">Ver</th>
+                  <th scope="col">Editar</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (module of modulesOf(section); track module.id) {
+                  <tr>
+                    <th scope="row">
+                      {{ module.label }}
+                      @if (isLocked(module)) {
+                        <span class="role-lock">Siempre activo para Administrador</span>
+                      }
+                    </th>
+                    <td>
+                      <label class="role-check">
+                        <input
+                          type="checkbox"
+                          [checked]="matrix()[module.id]?.view"
+                          [disabled]="isLocked(module) || saving()"
+                          (change)="toggle(module, 'view', $event)"
+                        />
+                        <span class="visually-hidden">Ver {{ module.label }}</span>
+                      </label>
+                    </td>
+                    <td>
+                      @if (module.edit) {
+                        <label class="role-check">
+                          <input
+                            type="checkbox"
+                            [checked]="matrix()[module.id]?.edit"
+                            [disabled]="isLocked(module) || saving()"
+                            (change)="toggle(module, 'edit', $event)"
+                          />
+                          <span class="visually-hidden">Editar {{ module.label }}</span>
+                        </label>
+                      } @else {
+                        <span class="role-na" aria-label="No aplica">—</span>
+                      }
+                    </td>
+                  </tr>
+                  @if (module.extras?.length) {
+                    <tr class="role-extras">
+                      <td colspan="3">
+                        <p class="role-extras-label">Acciones adicionales</p>
+                        <ul>
+                          @for (extra of module.extras; track extra.code) {
+                            <li>
+                              <label>
+                                <input
+                                  type="checkbox"
+                                  [checked]="matrix()[module.id]?.extras?.[extra.code]"
+                                  [disabled]="saving()"
+                                  (change)="toggle(module, extra.code, $event)"
+                                />
+                                {{ extra.label }}
+                              </label>
+                            </li>
+                          }
+                        </ul>
+                      </td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        class="fleet-press"
+        [disabled]="saving()"
+        (click)="cancel()"
+      >
         Cancelar
       </button>
-      <button mat-flat-button type="submit" class="fleet-press" [disabled]="saving()">
-        {{ editing ? 'Guardar cambios' : 'Crear rol' }}
+      <button
+        mat-flat-button
+        type="submit"
+        class="fleet-press form-submit"
+        [disabled]="saving() || (editing && !hasChanges())"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-progress-spinner
+            class="saving-spinner"
+            mode="indeterminate"
+            diameter="16"
+            aria-hidden="true"
+          />
+          <span>Guardando…</span>
+        } @else {
+          <span>{{ editing ? 'Guardar cambios' : 'Crear rol' }}</span>
+        }
       </button>
     </div>
   </form>

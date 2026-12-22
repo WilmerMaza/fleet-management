@@ -213,13 +213,13 @@ export const routes: Routes = [
       },
       {
         path: 'users/new',
-        title: 'Nuevo usuario · KONTI',
+        title: 'Invitar miembro · KONTI',
         // Formulario de alta.
         canActivate: [permissionGuard],
         canDeactivate: [unsavedChangesGuard],
         data: {
           permissions: [FleetPermission.UsersAdmin],
-          ...breadcrumbData(navCrumb('users'), { label: 'Nuevo usuario' }),
+          ...breadcrumbData(navCrumb('users'), { label: 'Invitar miembro' }),
         },
         loadComponent: () =>
           import('./features/admin/users/user-form.page').then((m) => m.UserFormPage),

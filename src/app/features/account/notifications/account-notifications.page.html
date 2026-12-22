@@ -8,20 +8,57 @@
 } @else if (loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="reload()" />
 } @else {
-  <form class="prefs-form" [formGroup]="form" (ngSubmit)="save()">
-    <mat-slide-toggle formControlName="inAppOperational">
-      Avisos operativos dentro de KONTI
-    </mat-slide-toggle>
-    <mat-slide-toggle formControlName="emailOperational">
-      Resúmenes y avisos operativos por correo
-    </mat-slide-toggle>
+  <form class="fleet-form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    @if (serverError(); as error) {
+      <div class="form-intro">
+        <div class="form-alert" role="alert">
+          <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+            >error</mat-icon
+          >
+          <p>{{ error }}</p>
+        </div>
+      </div>
+    }
 
-    <p class="locked-note">
-      Seguridad, autenticación e invitaciones a la cuenta no se pueden desactivar.
-    </p>
+    <section class="form-section" aria-labelledby="notif-sec-operational">
+      <header>
+        <h2 class="form-section-title" id="notif-sec-operational">Avisos operativos</h2>
+        <p class="form-section-description">
+          Seguridad, autenticación e invitaciones no se pueden desactivar.
+        </p>
+      </header>
 
-    <div class="motion-actions">
-      <button mat-flat-button color="primary" type="submit" [disabled]="saving()">Guardar</button>
+      <div class="form-section-body">
+        <div class="pref-list">
+          <div class="pref-item">
+            <mat-slide-toggle formControlName="inAppOperational">
+              Dentro de KONTI
+            </mat-slide-toggle>
+            <p class="pref-desc">Órdenes, mantenimientos y novedades en la aplicación.</p>
+          </div>
+          <div class="pref-item">
+            <mat-slide-toggle formControlName="emailOperational">Por correo</mat-slide-toggle>
+            <p class="pref-desc">Resúmenes y avisos operativos en tu correo registrado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-flat-button
+        type="submit"
+        class="form-submit fleet-press"
+        [disabled]="saving() || !hasChanges()"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+          <span>Guardando…</span>
+        } @else {
+          Guardar cambios
+        }
+      </button>
     </div>
   </form>
 }

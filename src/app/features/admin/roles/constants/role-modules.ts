@@ -1,15 +1,18 @@
 /**
- * Catálogo de módulos para la matriz Ver / Editar / Eliminar.
+ * Catálogo de módulos para la matriz Ver / Editar de Roles y permisos.
  *
- * Cada acción se traduce a uno o más `FleetPermission`. Códigos que no están
- * aquí (p. ej. `nav.plan`) se conservan al guardar para no perder claims.
+ * Cada acción se traduce a códigos del catálogo de permisos del API
+ * (`permissions` del backend, contrato 18): Ver = `<módulo>.read`, Editar =
+ * `<módulo>.write`. El menú (`nav.*`) lo deriva `PermissionService` a partir
+ * de esos códigos de dominio, así que la matriz no persiste `nav.*`.
+ *
+ * El primer código de `view` / `edit` es el que decide si la casilla aparece
+ * marcada; al guardar se emiten todos. Los códigos que no están aquí (p. ej.
+ * `sales.confirm`, sin módulo activo) se conservan al guardar.
  */
-import { FleetPermission } from '../../../../core/permissions/permissions';
-
-export type RoleMatrixAction = 'view' | 'edit' | 'delete';
 
 export interface RoleModuleExtra {
-  readonly code: FleetPermission;
+  readonly code: string;
   readonly label: string;
 }
 
@@ -17,9 +20,10 @@ export interface RoleModuleDefinition {
   readonly id: string;
   readonly label: string;
   readonly section: string;
-  readonly view: FleetPermission;
-  readonly edit?: readonly FleetPermission[];
-  readonly delete?: FleetPermission;
+  /** Módulo de negocio (`enabledModules`) que habilita la fila. */
+  readonly businessModule: string;
+  readonly view: readonly string[];
+  readonly edit?: readonly string[];
   readonly extras?: readonly RoleModuleExtra[];
   /** ADMIN no puede quitarse ver/editar (evita cerrarse la puerta). */
   readonly lockForAdmin?: boolean;
@@ -27,146 +31,114 @@ export interface RoleModuleDefinition {
 
 export const ROLE_MODULE_DEFINITIONS: readonly RoleModuleDefinition[] = [
   {
-    id: 'dashboard',
-    label: 'Inicio',
-    section: 'General',
-    view: FleetPermission.NavDashboard,
-  },
-  {
     id: 'customers',
     label: 'Clientes',
     section: 'Operación',
-    view: FleetPermission.NavCustomers,
-    edit: [FleetPermission.CustomersWrite],
-    delete: FleetPermission.CustomersDelete,
+    businessModule: 'customers',
+    view: ['customers.read'],
+    edit: ['customers.write'],
   },
   {
     id: 'vehicles',
     label: 'Vehículos',
     section: 'Operación',
-    view: FleetPermission.NavVehicles,
-    edit: [FleetPermission.VehiclesWrite],
-    delete: FleetPermission.VehiclesDelete,
+    businessModule: 'vehicles',
+    view: ['vehicles.read'],
+    edit: ['vehicles.write'],
   },
   {
     id: 'fleets',
     label: 'Flotas',
     section: 'Operación',
-    view: FleetPermission.NavFleets,
-    edit: [FleetPermission.FleetsWrite],
-    delete: FleetPermission.FleetsDelete,
+    businessModule: 'fleets',
+    view: ['fleets.read'],
+    edit: ['fleets.write'],
   },
   {
     id: 'orders',
     label: 'Órdenes',
     section: 'Operación',
-    view: FleetPermission.NavOrders,
-    edit: [FleetPermission.OrdersWrite],
-    delete: FleetPermission.OrdersDelete,
-    extras: [
-      { code: FleetPermission.OrdersComplete, label: 'Completar orden' },
-      { code: FleetPermission.OrdersAuthorize, label: 'Autorizar servicio' },
-    ],
-  },
-  {
-    id: 'sales',
-    label: 'Ventas',
-    section: 'Operación',
-    view: FleetPermission.NavSales,
-    edit: [FleetPermission.SalesCreate, FleetPermission.SalesDraftWrite],
-    delete: FleetPermission.SalesCancel,
-    extras: [
-      { code: FleetPermission.SalesConfirm, label: 'Confirmar venta' },
-      { code: FleetPermission.SalesPriceOverride, label: 'Sobrescribir precio' },
-      { code: FleetPermission.SalesDiscount, label: 'Aplicar descuento' },
-      { code: FleetPermission.SalesPayment, label: 'Registrar cobro' },
-      { code: FleetPermission.SalesSensitive, label: 'Ver datos sensibles' },
-    ],
+    businessModule: 'orders',
+    view: ['orders.read'],
+    edit: ['orders.write'],
+    extras: [{ code: 'orders.complete', label: 'Completar orden' }],
   },
   {
     id: 'service-catalog',
     label: 'Servicios',
     section: 'Operación',
-    view: FleetPermission.NavServiceCatalog,
-    edit: [FleetPermission.ServiceCatalogWrite],
-    delete: FleetPermission.ServiceCatalogDelete,
+    businessModule: 'service_catalog',
+    view: ['service_catalog.read'],
+    edit: ['service_catalog.write'],
+  },
+  {
+    id: 'maintenance',
+    label: 'Mantenimiento',
+    section: 'Operación',
+    businessModule: 'maintenance',
+    view: ['maintenance.read'],
+  },
+  {
+    id: 'loyalty',
+    label: 'Fidelización',
+    section: 'Operación',
+    businessModule: 'loyalty',
+    view: ['loyalty.read'],
+    edit: ['loyalty.write'],
+    extras: [
+      { code: 'loyalty.redeem', label: 'Redimir recompensas' },
+      { code: 'loyalty.void_visit', label: 'Anular visitas' },
+    ],
   },
   {
     id: 'inventory',
     label: 'Inventario',
     section: 'Inventario',
-    view: FleetPermission.NavInventory,
-    edit: [FleetPermission.InventoryWrite],
-    delete: FleetPermission.InventoryDelete,
+    businessModule: 'inventory',
+    view: ['inventory.read', 'inventory.categories.read', 'inventory.brands.read'],
+    edit: ['inventory.write', 'inventory.categories.write', 'inventory.brands.write'],
+    extras: [{ code: 'inventory.adjust', label: 'Ajustar stock' }],
   },
   {
-    id: 'maintenance',
-    label: 'Mantenimiento',
-    section: 'Mantenimiento',
-    view: FleetPermission.NavMaintenance,
+    id: 'suppliers',
+    label: 'Proveedores',
+    section: 'Inventario',
+    businessModule: 'suppliers',
+    view: ['suppliers.read'],
+    edit: ['suppliers.write'],
   },
   {
     id: 'users',
     label: 'Usuarios',
     section: 'Configuración',
-    view: FleetPermission.NavUsers,
-    edit: [FleetPermission.UsersAdmin],
-    delete: FleetPermission.UsersDelete,
-    lockForAdmin: true,
-  },
-  {
-    id: 'branding',
-    label: 'Marca',
-    section: 'Configuración',
-    view: FleetPermission.SettingsBranding,
+    businessModule: 'users_roles',
+    view: ['users.read'],
+    edit: ['users.admin'],
     lockForAdmin: true,
   },
   {
     id: 'roles',
     label: 'Roles y permisos',
     section: 'Configuración',
-    view: FleetPermission.NavRoles,
-    edit: [FleetPermission.RolesWrite],
-    delete: FleetPermission.RolesDelete,
+    businessModule: 'users_roles',
+    view: ['roles.read'],
+    edit: ['roles.write'],
     lockForAdmin: true,
   },
   {
-    id: 'documents',
-    label: 'Documentos',
-    section: 'Próximamente',
-    view: FleetPermission.NavDocuments,
-  },
-  {
-    id: 'notifications',
-    label: 'Notificaciones',
-    section: 'Próximamente',
-    view: FleetPermission.NavNotifications,
-  },
-  {
-    id: 'reports',
-    label: 'Reportes',
-    section: 'Próximamente',
-    view: FleetPermission.NavReports,
-  },
-  {
-    id: 'portal-customer',
-    label: 'Portal particular',
-    section: 'Próximamente',
-    view: FleetPermission.NavPortalCustomer,
-  },
-  {
-    id: 'portal-fleet',
-    label: 'Portal empresa',
-    section: 'Próximamente',
-    view: FleetPermission.NavPortalFleet,
+    id: 'branding',
+    label: 'Marca',
+    section: 'Configuración',
+    businessModule: 'branding',
+    view: ['settings.branding'],
+    lockForAdmin: true,
   },
 ];
 
 export const ROLE_MATRIX_CODES: ReadonlySet<string> = new Set(
   ROLE_MODULE_DEFINITIONS.flatMap((module) => [
-    module.view,
+    ...module.view,
     ...(module.edit ?? []),
-    module.delete,
     ...(module.extras?.map((extra) => extra.code) ?? []),
-  ]).filter((code): code is FleetPermission => !!code),
+  ]),
 );

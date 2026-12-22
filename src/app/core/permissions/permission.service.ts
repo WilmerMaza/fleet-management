@@ -20,6 +20,7 @@ const DOMAIN_TO_NAV: ReadonlyArray<{ prefix: string; nav: FleetPermission }> = [
   { prefix: 'fleets.', nav: FleetPermission.NavFleets },
   { prefix: 'orders.', nav: FleetPermission.NavOrders },
   { prefix: 'service_catalog.', nav: FleetPermission.NavServiceCatalog },
+  { prefix: 'maintenance.', nav: FleetPermission.NavMaintenance },
   { prefix: 'inventory.', nav: FleetPermission.NavInventory },
   { prefix: 'suppliers.', nav: FleetPermission.NavSuppliers },
   { prefix: 'loyalty.', nav: FleetPermission.NavLoyalty },

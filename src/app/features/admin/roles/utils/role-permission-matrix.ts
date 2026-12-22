@@ -1,8 +1,10 @@
 /**
- * Convierte permissionCodes ↔ estado de la matriz Ver / Editar / Eliminar.
+ * Convierte permissionCodes ↔ estado de la matriz Ver / Editar (+ extras).
  *
- * Al guardar se unen los códigos de la matriz con los que no están catalogados,
- * para no borrar claims como `nav.plan`.
+ * Una casilla aparece marcada si el rol tiene el código principal (el primero
+ * de `view` / `edit`); al guardar se emiten todos los códigos de la acción.
+ * Se unen con los códigos que no están en la matriz para no borrar permisos
+ * de módulos sin fila (p. ej. ventas).
  */
 import {
   ROLE_MATRIX_CODES,
@@ -13,18 +15,20 @@ import {
 export interface RoleModuleState {
   view: boolean;
   edit: boolean;
-  delete: boolean;
   extras: Record<string, boolean>;
 }
 
 export type RoleMatrixState = Record<string, RoleModuleState>;
+
+/** Mismo patrón que valida el API para códigos de rol personalizados. */
+export const ROLE_CODE_PATTERN = /^[A-Z][A-Z0-9_]{1,58}$/;
 
 export function emptyModuleState(module: RoleModuleDefinition): RoleModuleState {
   const extras: Record<string, boolean> = {};
   for (const extra of module.extras ?? []) {
     extras[extra.code] = false;
   }
-  return { view: false, edit: false, delete: false, extras };
+  return { view: false, edit: false, extras };
 }
 
 export function matrixFromCodes(codes: readonly string[]): RoleMatrixState {
@@ -35,11 +39,10 @@ export function matrixFromCodes(codes: readonly string[]): RoleMatrixState {
     for (const extra of module.extras ?? []) {
       extras[extra.code] = set.has(extra.code);
     }
-    const editCodes = module.edit ?? [];
+    const editPrimary = module.edit?.[0];
     state[module.id] = {
-      view: set.has(module.view),
-      edit: editCodes.length > 0 && editCodes.every((code) => set.has(code)),
-      delete: !!module.delete && set.has(module.delete),
+      view: set.has(module.view[0]!),
+      edit: !!editPrimary && set.has(editPrimary),
       extras,
     };
   }
@@ -54,15 +57,10 @@ export function codesFromMatrix(
   for (const module of ROLE_MODULE_DEFINITIONS) {
     const row = state[module.id] ?? emptyModuleState(module);
     if (row.view) {
-      next.add(module.view);
+      module.view.forEach((code) => next.add(code));
     }
     if (row.edit) {
-      for (const code of module.edit ?? []) {
-        next.add(code);
-      }
-    }
-    if (row.delete && module.delete) {
-      next.add(module.delete);
+      module.edit?.forEach((code) => next.add(code));
     }
     for (const extra of module.extras ?? []) {
       if (row.extras[extra.code]) {
@@ -78,10 +76,15 @@ export function codesFromMatrix(
   return [...next];
 }
 
+/** Cantidad de módulos con al menos Ver. */
+export function grantedModuleCount(state: RoleMatrixState): number {
+  return Object.values(state).filter((row) => row.view).length;
+}
+
 export function applyMatrixToggle(
   state: RoleMatrixState,
   module: RoleModuleDefinition,
-  action: 'view' | 'edit' | 'delete' | string,
+  action: 'view' | 'edit' | string,
   checked: boolean,
 ): RoleMatrixState {
   const row = {
@@ -92,18 +95,12 @@ export function applyMatrixToggle(
     row.view = checked;
     if (!checked) {
       row.edit = false;
-      row.delete = false;
       for (const key of Object.keys(row.extras)) {
         row.extras[key] = false;
       }
     }
   } else if (action === 'edit') {
     row.edit = checked;
-    if (checked) {
-      row.view = true;
-    }
-  } else if (action === 'delete') {
-    row.delete = checked;
     if (checked) {
       row.view = true;
     }

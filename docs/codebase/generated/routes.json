@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T16:51:31.723Z",
+  "generatedAt": "2026-12-22T17:58:23.508Z",
   "routes": [
     {
       "path": "/",
@@ -481,7 +481,7 @@
         "unsavedChangesGuard"
       ],
       "canMatch": [],
-      "title": "Nuevo usuario · KONTI",
+      "title": "Invitar miembro · KONTI",
       "evidence": "Routes array object literal",
       "confidence": "high"
     },

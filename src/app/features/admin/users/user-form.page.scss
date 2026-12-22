@@ -1,8 +1,8 @@
 /**
- * Formulario de usuario: datos en grilla y roles como lista de filas.
+ * Formulario de usuario: resumen del miembro y roles como lista de filas.
  *
- * El recuadro con códigos en mayúsculas competía con los campos. Las filas
- * muestran el nombre operativo y qué cubre el rol; el código queda fuera.
+ * La tarjeta y las secciones vienen de `shared/forms/fleet-form-card`. Las
+ * filas de rol muestran nombre operativo y alcance; el código queda fuera.
  */
 @use 'styles/colors' as *;
 @use 'styles/motion' as *;
@@ -10,61 +10,36 @@
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 
-.user-form {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xl;
-  width: 100%;
-  max-width: 44rem;
-}
-
-.user-form-error,
-.user-field-error {
+.user-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: $spacing-md $spacing-lg;
   margin: 0;
-  color: $color-danger-text;
-  font-size: $font-size-sm;
-}
 
-.user-hint {
-  margin: $spacing-2xs 0 0;
-  color: $color-text-secondary;
-  font-size: $font-size-sm;
-}
+  dt {
+    margin: 0 0 $spacing-2xs;
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+  }
 
-.user-roles {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-  max-width: 100%;
-  scroll-margin-top: 4.5rem;
-
-  legend {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: $spacing-xs $spacing-md;
-    float: none;
-    width: 100%;
+  dd {
     margin: 0;
-    padding: 0;
     color: $color-text-primary;
     font-size: $font-size-sm;
-    font-weight: $font-weight-medium;
+    overflow-wrap: anywhere;
   }
 }
 
-.user-roles-caption {
-  font-weight: $font-weight-regular;
-  color: $color-text-secondary;
-  text-align: right;
-}
-
-.user-roles .user-hint {
-  margin: $spacing-xs 0 $spacing-sm;
+.user-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .user-roles-list {
@@ -84,10 +59,12 @@
   min-height: 2.75rem;
   padding: $spacing-sm $spacing-md;
   cursor: pointer;
-  transition: background-color $motion-base $easing-standard;
+  @include motion-transition(background-color);
 
-  &:hover {
-    background: $color-surface-muted;
+  @include motion-hover {
+    &:hover {
+      background: $color-surface-muted;
+    }
   }
 
   &:has(input:focus-visible) {
@@ -123,9 +100,22 @@
 }
 
 .user-role-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs;
   color: $color-text-primary;
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
+}
+
+.user-role-tag {
+  padding: 0 $spacing-xs;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  color: $color-neutral-text;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
 }
 
 .user-role-desc,
@@ -138,8 +128,8 @@
   color: $color-neutral-text;
 }
 
-.user-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: $spacing-sm;
+@include motion-reduced {
+  .user-role {
+    transition: none;
+  }
 }

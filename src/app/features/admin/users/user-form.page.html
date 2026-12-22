@@ -5,171 +5,295 @@
 } @else {
   <fleet-page-header [title]="title()" [description]="description()" />
 
-  <form class="user-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
-    @if (serverError(); as error) {
-      <p class="user-form-error" role="alert">{{ error }}</p>
-    }
-
-    <div class="form-grid">
-      @if (editing) {
-        <div class="form-field">
-          <label class="fleet-field-label" for="user-name">Nombre completo</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <input
-              matInput
-              id="user-name"
-              type="text"
-              autocomplete="name"
-              [formControl]="form.controls.fullName"
-            />
-            @if (form.controls.fullName.invalid && form.controls.fullName.touched) {
-              <mat-error>Escribe el nombre.</mat-error>
-            }
-          </mat-form-field>
-        </div>
-      }
-      <div class="form-field">
-        <label class="fleet-field-label" for="user-email">Email</label>
-        <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-          <input
-            matInput
-            id="user-email"
-            type="email"
-            autocomplete="email"
-            [formControl]="form.controls.email"
-          />
-          @if (form.controls.email.invalid && form.controls.email.touched) {
-            <mat-error>Escribe un correo válido.</mat-error>
-          }
-        </mat-form-field>
-      </div>
-      @if (editing) {
-        <div class="form-field">
-          <label class="fleet-field-label" for="user-phone">Teléfono (opcional)</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <input
-              matInput
-              id="user-phone"
-              type="tel"
-              autocomplete="tel"
-              [formControl]="form.controls.phone"
-            />
-          </mat-form-field>
-        </div>
-      }
-      @if (editing) {
-        <div class="form-field">
-          <label class="fleet-field-label" for="user-status">Estado</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <mat-select
-              id="user-status"
-              [formControl]="form.controls.status"
-              panelClass="fleet-select-panel"
-            >
-              <mat-option value="ACTIVE">Activo</mat-option>
-              <mat-option value="INACTIVE">Inactivo</mat-option>
-            </mat-select>
-          </mat-form-field>
-          @if (isSelf()) {
-            <p class="user-hint">No puedes inactivar tu propia cuenta.</p>
-          }
-        </div>
-      }
-      @if (editing && !inviteMode()) {
-        <div class="form-field span-full">
-          <label class="fleet-field-label" for="user-password">Nueva contraseña (opcional)</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <input
-              matInput
-              id="user-password"
-              type="password"
-              autocomplete="new-password"
-              [formControl]="form.controls.password"
-            />
-            @if (form.controls.password.invalid && form.controls.password.touched) {
-              <mat-error>Mínimo 8 caracteres.</mat-error>
-            } @else {
-              <mat-hint>Déjala vacía si no quieres cambiarla.</mat-hint>
-            }
-          </mat-form-field>
+  <form class="fleet-form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="form-intro">
+      <p class="form-note">
+        Los campos con <span class="required-mark" aria-hidden="true">*</span> son obligatorios.
+      </p>
+      @if (serverError(); as error) {
+        <div class="form-alert" role="alert" tabindex="-1" #serverAlert>
+          <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+            >error</mat-icon
+          >
+          <p>{{ error }}</p>
         </div>
       }
     </div>
 
-    <fieldset class="user-roles" aria-describedby="user-roles-lead">
-      <legend>
-        <span>Roles</span>
-        <span class="user-roles-caption">{{ selectedRolesCaption() }}</span>
-      </legend>
-      <p id="user-roles-lead" class="user-hint">
-        {{
-          inviteMode()
-            ? 'Elige el rol con el que ingresará al aceptar la invitación.'
-            : 'Qué puede ver y hacer esta cuenta. Marca uno o más.'
-        }}
-      </p>
-      @if (!roles().length) {
-        <p class="user-hint">No hay roles cargados.</p>
-      } @else {
-        <ul class="user-roles-list">
-          @for (role of roles(); track role.id) {
-            <li>
-              <label
-                class="user-role"
-                [class.is-selected]="selectedRoles().includes(role.code)"
-                [class.is-locked]="roleLocked(role.code)"
-              >
-                <input
-                  [type]="inviteMode() ? 'radio' : 'checkbox'"
-                  name="invite-role"
-                  [value]="role.code"
-                  [checked]="selectedRoles().includes(role.code)"
-                  [disabled]="roleLocked(role.code)"
-                  [attr.aria-describedby]="
-                    roleLocked(role.code) ? 'user-role-lock-' + role.code : null
-                  "
-                  (change)="
-                    inviteMode() ? selectInviteRole(role.code) : toggleRole(role.code, $event)
-                  "
-                />
-                <span class="user-role-copy">
-                  <span class="user-role-name">{{ role.name }}</span>
-                  <span class="user-role-desc">{{
-                    role.description || 'Permisos definidos en Roles y permisos.'
-                  }}</span>
-                  @if (roleLocked(role.code)) {
-                    <span class="user-role-lock" [id]="'user-role-lock-' + role.code">
-                      Tu cuenta necesita este rol.
-                    </span>
-                  }
-                </span>
-              </label>
-            </li>
+    <section class="form-section" aria-labelledby="user-sec-data">
+      <header>
+        <h2 class="form-section-title" id="user-sec-data">
+          {{ inviting ? 'Invitación' : 'Datos del miembro' }}
+        </h2>
+        <p class="form-section-description">
+          @if (inviting) {
+            Le llegará un enlace para crear su acceso a este negocio.
+          } @else if (membershipOnly) {
+            Nombre y contacto los administra cada persona desde Mi perfil.
+          } @else {
+            Datos con los que la persona aparece en órdenes y registros.
           }
-        </ul>
-      }
-    </fieldset>
+        </p>
+      </header>
 
-    <div class="user-actions">
-      <button mat-stroked-button type="button" class="fleet-press" (click)="cancel()">
+      <div class="form-section-body">
+        @if (membershipOnly) {
+          <dl class="user-summary">
+            <div>
+              <dt>Nombre</dt>
+              <dd>{{ user()?.fullName }}</dd>
+            </div>
+            <div>
+              <dt>Correo</dt>
+              <dd>{{ user()?.email }}</dd>
+            </div>
+            @if (user()?.phone) {
+              <div>
+                <dt>Teléfono</dt>
+                <dd>{{ user()?.phone }}</dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          <div class="form-fields">
+            @if (editing) {
+              <div class="form-field form-field-wide">
+                <label class="fleet-field-label" for="user-name"
+                  >Nombre completo<span class="required-mark" aria-hidden="true"> *</span></label
+                >
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="user-name"
+                    type="text"
+                    autocomplete="name"
+                    [attr.maxlength]="nameMaxLength"
+                    [formControl]="form.controls.fullName"
+                  />
+                  @if (form.controls.fullName.hasError('required')) {
+                    <mat-error>Escribe el nombre.</mat-error>
+                  } @else if (form.controls.fullName.hasError('minlength')) {
+                    <mat-error>Escribe al menos 2 caracteres.</mat-error>
+                  } @else if (form.controls.fullName.hasError('maxlength')) {
+                    <mat-error>Máximo {{ nameMaxLength }} caracteres.</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+            }
+
+            <div class="form-field" [class.form-field-wide]="inviting">
+              <label class="fleet-field-label" for="user-email"
+                >Correo<span class="required-mark" aria-hidden="true"> *</span></label
+              >
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="user-email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="nombre@empresa.com"
+                  [attr.maxlength]="emailMaxLength"
+                  [formControl]="form.controls.email"
+                />
+                @if (form.controls.email.hasError('required')) {
+                  <mat-error>Escribe el correo.</mat-error>
+                } @else if (form.controls.email.hasError('maxlength')) {
+                  <mat-error>Máximo {{ emailMaxLength }} caracteres.</mat-error>
+                } @else if (form.controls.email.invalid) {
+                  <mat-error
+                    >Escribe un correo válido, por ejemplo nombre&#64;empresa.com.</mat-error
+                  >
+                }
+              </mat-form-field>
+            </div>
+
+            @if (editing) {
+              <div class="form-field">
+                <label class="fleet-field-label" for="user-phone">Teléfono</label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="user-phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    maxlength="20"
+                    [formControl]="form.controls.phone"
+                  />
+                </mat-form-field>
+              </div>
+
+              <div class="form-field form-field-wide">
+                <label class="fleet-field-label" for="user-password">Nueva contraseña</label>
+                <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="user-password"
+                    type="password"
+                    autocomplete="new-password"
+                    [formControl]="form.controls.password"
+                  />
+                  @if (form.controls.password.invalid) {
+                    <mat-error>Mínimo {{ passwordMinLength }} caracteres.</mat-error>
+                  } @else {
+                    <mat-hint>Déjala vacía si no quieres cambiarla.</mat-hint>
+                  }
+                </mat-form-field>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (editing) {
+      <section class="form-section" aria-labelledby="user-sec-access">
+        <header>
+          <h2 class="form-section-title" id="user-sec-access">Acceso</h2>
+          <p class="form-section-description">
+            Un miembro inactivo no puede iniciar sesión en este negocio. Su historial se conserva.
+          </p>
+        </header>
+
+        <div class="form-section-body">
+          <div class="form-fields">
+            <div class="form-field">
+              <label class="fleet-field-label" for="user-status">Estado</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <mat-select
+                  id="user-status"
+                  [formControl]="form.controls.status"
+                  panelClass="fleet-select-panel"
+                >
+                  <mat-option value="ACTIVE">Activo</mat-option>
+                  <mat-option value="INACTIVE">Inactivo</mat-option>
+                </mat-select>
+              </mat-form-field>
+              @if (isSelf()) {
+                <p class="field-hint">No puedes inactivar tu propia cuenta.</p>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    <section class="form-section" aria-labelledby="user-sec-roles">
+      <header>
+        <h2 class="form-section-title" id="user-sec-roles">
+          {{ inviting ? 'Rol' : 'Roles' }}<span class="required-mark" aria-hidden="true"> *</span>
+        </h2>
+        <p class="form-section-description">
+          @if (inviting) {
+            Con qué rol ingresará al aceptar. Luego puedes sumarle roles personalizados.
+          } @else {
+            Qué puede ver y hacer esta cuenta. Marca uno o más.
+          }
+        </p>
+      </header>
+
+      <div class="form-section-body">
+        @if (rolesError(); as error) {
+          <p class="field-error" role="alert">{{ error }}</p>
+        }
+
+        @if (rolesLoading()) {
+          <p class="field-hint">Cargando roles…</p>
+        } @else if (rolesLoadError()) {
+          <div class="form-alert" role="alert">
+            <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+              >error</mat-icon
+            >
+            <p>
+              No se pudieron cargar los roles.
+              <button type="button" class="user-inline-link" (click)="reloadRoles()">
+                Reintentar
+              </button>
+            </p>
+          </div>
+        } @else if (!roles().length) {
+          <p class="field-hint">No hay roles disponibles.</p>
+        } @else {
+          <ul
+            class="user-roles-list"
+            [attr.role]="inviting ? 'radiogroup' : 'group'"
+            aria-labelledby="user-sec-roles"
+          >
+            @for (role of roles(); track role.id) {
+              <li>
+                <label
+                  class="user-role"
+                  [class.is-selected]="selectedRoles().includes(role.code)"
+                  [class.is-locked]="roleLocked(role.code)"
+                >
+                  <input
+                    [type]="inviting ? 'radio' : 'checkbox'"
+                    name="user-role"
+                    [value]="role.code"
+                    [checked]="selectedRoles().includes(role.code)"
+                    [disabled]="roleLocked(role.code) || saving()"
+                    [attr.aria-describedby]="
+                      roleLocked(role.code) ? 'user-role-lock-' + role.code : null
+                    "
+                    (change)="
+                      inviting ? selectInviteRole(role.code) : toggleRole(role.code, $event)
+                    "
+                  />
+                  <span class="user-role-copy">
+                    <span class="user-role-name">
+                      {{ role.name }}
+                      @if (!role.isSystem) {
+                        <span class="user-role-tag">Personalizado</span>
+                      }
+                    </span>
+                    <span class="user-role-desc">{{
+                      role.description || 'Permisos definidos en Roles y permisos.'
+                    }}</span>
+                    @if (roleLocked(role.code)) {
+                      <span class="user-role-lock" [id]="'user-role-lock-' + role.code">
+                        Tu cuenta necesita este rol.
+                      </span>
+                    }
+                  </span>
+                </label>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        class="fleet-press"
+        [disabled]="saving()"
+        (click)="cancel()"
+      >
         Cancelar
       </button>
       <button
         mat-flat-button
         type="submit"
-        class="fleet-press"
-        [disabled]="saving()"
+        class="fleet-press form-submit"
+        [disabled]="saving() || (editing && !hasChanges())"
         [attr.aria-busy]="saving() ? 'true' : null"
       >
-        {{
-          saving()
-            ? editing
-              ? 'Guardando…'
-              : 'Enviando…'
-            : editing
-              ? 'Guardar cambios'
-              : 'Enviar invitación'
-        }}
+        @if (saving()) {
+          <mat-progress-spinner
+            class="saving-spinner"
+            mode="indeterminate"
+            diameter="16"
+            aria-hidden="true"
+          />
+          <span>{{ editing ? 'Guardando…' : 'Enviando…' }}</span>
+        } @else {
+          <span>{{ editing ? 'Guardar cambios' : 'Enviar invitación' }}</span>
+        }
       </button>
     </div>
   </form>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T16:51:31.723Z",
+  "generatedAt": "2026-12-22T17:58:23.508Z",
   "files": [
     {
       "path": ".agents/skills/angular-developer/references/angular-animations.md",
@@ -3968,8 +3968,8 @@
       "layer": "docs",
       "feature": null,
       "classification": "markdown",
-      "size": 1415,
-      "contentHash": "3081f756aca5f3c1bf3b52c1e01d47b12b9b5dd38a8e00c2bd8b29e3cd5f80c9",
+      "size": 4458,
+      "contentHash": "1a6038b859746e405e60ec7a6f769bf2a231625c5c7ff8bd828b54661a81beb4",
       "analysisStatus": "skipped"
     },
     {
@@ -5822,8 +5822,8 @@
       "layer": "src",
       "feature": null,
       "classification": "routes",
-      "size": 30301,
-      "contentHash": "8fb8db6d8cd7ad800b2028c823dc11714027b17d67cec8549b049e01de31f976",
+      "size": 30305,
+      "contentHash": "ea2d789f4d7481727059619ff711065bbe4ca91e24402205332d3aaa7f1dc789",
       "analysisStatus": "analyzed",
       "symbolCount": 2,
       "hints": {
@@ -6362,10 +6362,10 @@
       "layer": "core",
       "feature": null,
       "classification": "unit-test",
-      "size": 22226,
-      "contentHash": "6664a2987c7eff2ab67f6bef7ef64fd36f347cd09ac91c64550bb694de399471",
+      "size": 22564,
+      "contentHash": "61eccbae1e3eaf8bce83c9e7f3f05453b9efe3617b72add6a2beacf72fe2308b",
       "analysisStatus": "analyzed",
-      "symbolCount": 75,
+      "symbolCount": 76,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -6386,8 +6386,8 @@
       "layer": "core",
       "feature": null,
       "classification": "typescript",
-      "size": 13186,
-      "contentHash": "5ed5bf7c01a873e1ccb5854304c09c8cb868e60e3b0ae103ffff6a94f31614ac",
+      "size": 13631,
+      "contentHash": "97d139e113b2984a01b8570ab751515f535abb4c32af2e2c2ad63b987dc9d3a4",
       "analysisStatus": "analyzed",
       "symbolCount": 15,
       "hints": {
@@ -6742,8 +6742,8 @@
       "layer": "core",
       "feature": null,
       "classification": "service",
-      "size": 7114,
-      "contentHash": "11d1c6fc87453d82bf6c24680d51cde3050353a17ab00e5905b0681f20f2ce91",
+      "size": 7181,
+      "contentHash": "6aa223b6dcf0056ac6ad1b41deab30c84710d5b4b14ab861285f477de057368d",
       "analysisStatus": "analyzed",
       "symbolCount": 20,
       "hints": {
@@ -7078,8 +7078,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 2821,
-      "contentHash": "840ffa42fde40457db8b62399800dd612f9d6b13251f2be363e5ed5583abc33e",
+      "size": 3281,
+      "contentHash": "1b944f4e597e3cb10657fa4d086956ab8c2f0317d0c586d804e254d629b0a46d",
       "analysisStatus": "analyzed",
       "symbolCount": 4,
       "hints": {
@@ -8384,18 +8384,8 @@
       "layer": "features",
       "feature": "account",
       "classification": "template",
-      "size": 937,
-      "contentHash": "8b2e31a8d3eb4cfbcda8d65f6d2dfa3358ca61ecb6902bf5be532537574d8d44",
-      "analysisStatus": "skipped"
-    },
-    {
-      "path": "src/app/features/account/notifications/account-notifications.page.scss",
-      "kind": "style",
-      "layer": "features",
-      "feature": "account",
-      "classification": "style",
-      "size": 303,
-      "contentHash": "89e003e4101d26a9fba10db8430163f72cbcb86033138d7f0faddb77832cac34",
+      "size": 2169,
+      "contentHash": "98caa98e28aacec70ca871da920621c4cf067d80b8fa315e1a893cf9272f1537",
       "analysisStatus": "skipped"
     },
     {
@@ -8404,10 +8394,10 @@
       "layer": "features",
       "feature": "account",
       "classification": "page",
-      "size": 2486,
-      "contentHash": "c06e9b7a8db92efdace5acba960615f13a6b007b9435c44911d0e7ab7a964771",
+      "size": 4407,
+      "contentHash": "dec34263a68150869bac0b80d4ee8ba5aa8ca901a497c42c53b0f554da97b3d9",
       "analysisStatus": "analyzed",
-      "symbolCount": 1,
+      "symbolCount": 6,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -8428,18 +8418,8 @@
       "layer": "features",
       "feature": "account",
       "classification": "template",
-      "size": 1171,
-      "contentHash": "5fb1028939691a5055119ee50460186db938464ab070660530c4e95d244c6367",
-      "analysisStatus": "skipped"
-    },
-    {
-      "path": "src/app/features/account/profile/profile.page.scss",
-      "kind": "style",
-      "layer": "features",
-      "feature": "account",
-      "classification": "style",
-      "size": 224,
-      "contentHash": "b05d0d68decb1f18877c9ba6f9e6e987f0efc2479c4190e21e2ec8af345c7695",
+      "size": 4126,
+      "contentHash": "d12dcfb0b509e8fd3561db339cebd8ba9a6bdf306b78ae47ba8137c829f9ea1b",
       "analysisStatus": "skipped"
     },
     {
@@ -8448,10 +8428,10 @@
       "layer": "features",
       "feature": "account",
       "classification": "page",
-      "size": 3257,
-      "contentHash": "e5af2299cd52d4028a8d85e915affdce1d0d0b8edf8b8043f68db8ae8cd2ce70",
+      "size": 5011,
+      "contentHash": "af89d6c887bce6f61758ada92a9d216c7e7794261932c22e3603ea54411bfc4b",
       "analysisStatus": "analyzed",
-      "symbolCount": 3,
+      "symbolCount": 4,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -8472,18 +8452,8 @@
       "layer": "features",
       "feature": "account",
       "classification": "template",
-      "size": 3239,
-      "contentHash": "3932fb91122d639abb913b5ad05d41af6cdd404c94d2735efdcd986439a2edee",
-      "analysisStatus": "skipped"
-    },
-    {
-      "path": "src/app/features/account/security/security.page.scss",
-      "kind": "style",
-      "layer": "features",
-      "feature": "account",
-      "classification": "style",
-      "size": 539,
-      "contentHash": "159a6449a828d50c9186d858760ca2e31c8bc8da4267fc67185fed34801e8e85",
+      "size": 11956,
+      "contentHash": "0a31688ccd9c133d2e59392c5e60c86bb9e8503492397849133f6c9a349f4e94",
       "analysisStatus": "skipped"
     },
     {
@@ -8492,10 +8462,10 @@
       "layer": "features",
       "feature": "account",
       "classification": "page",
-      "size": 6135,
-      "contentHash": "bf90e8923b97f2fee973463d8a606b8d3fae33a5057f66d27062db91d9799eca",
+      "size": 8263,
+      "contentHash": "27658f3b74e7152ece4296873b8c6ae9a39892b3bcbef070e1a7f4aecf26e223",
       "analysisStatus": "analyzed",
-      "symbolCount": 6,
+      "symbolCount": 7,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -8560,10 +8530,10 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "constants",
-      "size": 4782,
-      "contentHash": "4a6a8081df25231409e563120621357f3f6c47fba138f9f76f9de6584e0dcb4d",
+      "size": 3962,
+      "contentHash": "72165eaf61743cf24482087900f25a1ba32511189db4c0cfeb46c5515b963c8d",
       "analysisStatus": "analyzed",
-      "symbolCount": 5,
+      "symbolCount": 4,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -8584,8 +8554,8 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "template",
-      "size": 5845,
-      "contentHash": "b7827f2f6202e9e5db7fcb1241ab42dba8866ace2f2c697e6d555bb97e7279e7",
+      "size": 8479,
+      "contentHash": "688fe12e4e46f8141e5205067e105601d68b6c9aae5aaadf51bb0c5cf91c3599",
       "analysisStatus": "skipped"
     },
     {
@@ -8594,8 +8564,8 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "style",
-      "size": 2777,
-      "contentHash": "3e1b4d6bb713604f951dd44b883d29260bcef835e2f12ea4238ef0147fd5af04",
+      "size": 2615,
+      "contentHash": "6d112f6800fbf1c2220bbfc84a74970990ec58c9954a4fd90ca427e2db1a1c4a",
       "analysisStatus": "skipped"
     },
     {
@@ -8604,10 +8574,10 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "unit-test",
-      "size": 3303,
-      "contentHash": "57c3f3a0f8561d792e9b9014e32016dc2113bb3cee495fbc5c689cd06c82d9c8",
+      "size": 5011,
+      "contentHash": "0e53f1a0ee6ba6c410ceb1a485a911ec4ce4e1e44c0a114131908247d15073fe",
       "analysisStatus": "analyzed",
-      "symbolCount": 7,
+      "symbolCount": 14,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -8628,10 +8598,10 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "page",
-      "size": 8901,
-      "contentHash": "8d8af5427cf1f2e8c83cc46a7e673ced3c72f780a776fe8959be129874d506b1",
+      "size": 11818,
+      "contentHash": "7656c61ee308031b6f14611f8c434a833f88ab65911d6a27689cbb9c672b99ef",
       "analysisStatus": "analyzed",
-      "symbolCount": 10,
+      "symbolCount": 11,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -8682,10 +8652,10 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "page",
-      "size": 7420,
-      "contentHash": "786599e0d7d70581bec6a56d9c53978cfd8d8f277d7cd4d89ef99a19d1e4cd0d",
+      "size": 7644,
+      "contentHash": "8e1673fea51daebd7575acdebcf0bf5851e26d966fc8feb6ec32439bc2494472",
       "analysisStatus": "analyzed",
-      "symbolCount": 6,
+      "symbolCount": 7,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -8701,14 +8671,52 @@
       }
     },
     {
+      "path": "src/app/features/admin/roles/utils/role-form-payload.ts",
+      "kind": "util",
+      "layer": "features",
+      "feature": "admin/roles",
+      "classification": "util",
+      "size": 1456,
+      "contentHash": "a5928397b6f085f16cda100e70c327250862d9bf3e5302a8b7f39f31049268ee",
+      "analysisStatus": "analyzed",
+      "symbolCount": 7,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
       "path": "src/app/features/admin/roles/utils/role-permission-matrix.spec.ts",
       "kind": "test",
       "layer": "features",
       "feature": "admin/roles",
       "classification": "unit-test",
-      "size": 2145,
-      "contentHash": "c3858023fbf52d97950c900881d22520d234cc2eacd0b0c05cd2316e18d08c68",
-      "analysisStatus": "not_in_program"
+      "size": 2856,
+      "contentHash": "c19ff3653f598d6f10bb5556deec73d3be20dcd9074c428f0aa63bb4b2c4e457",
+      "analysisStatus": "analyzed",
+      "symbolCount": 8,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
     },
     {
       "path": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
@@ -8716,10 +8724,10 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "util",
-      "size": 3429,
-      "contentHash": "f35a97a0e0139ec3f7c657c120d210f0f6f6ef548bd5e52961e0adf2ff6bcf61",
+      "size": 3565,
+      "contentHash": "f7b9e307812f1eba0bf245658744457949bc63ab279a4432e538d63a51c2ea55",
       "analysisStatus": "analyzed",
-      "symbolCount": 16,
+      "symbolCount": 18,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -8740,8 +8748,8 @@
       "layer": "features",
       "feature": "admin/users",
       "classification": "template",
-      "size": 6323,
-      "contentHash": "2ce2556bf168c2903ec07fe798ffa98083231d90be2897cfe885c02051142187",
+      "size": 11409,
+      "contentHash": "e61024e40e5d59d970db793d39da1b7bf8cfe8e667c97e6eebcc042c92e36d5d",
       "analysisStatus": "skipped"
     },
     {
@@ -8750,8 +8758,8 @@
       "layer": "features",
       "feature": "admin/users",
       "classification": "style",
-      "size": 2667,
-      "contentHash": "ef327957f3e6ad6fbd6d0bdc7d702865d9c11e60766b54dfa24ae4500bb3ce30",
+      "size": 2577,
+      "contentHash": "b0b93214c32931db5cf0a8c7e80f1ea6d24d7d988aed68e307422d399a29396e",
       "analysisStatus": "skipped"
     },
     {
@@ -8760,9 +8768,23 @@
       "layer": "features",
       "feature": "admin/users",
       "classification": "unit-test",
-      "size": 3024,
-      "contentHash": "b0d2f056686830340a8ae39128916af4feac1cc4d725d0393bcf71e413e02699",
-      "analysisStatus": "not_in_program"
+      "size": 5173,
+      "contentHash": "68a06796173b372c5ed26714f0664e33e20d016833e7420fb99f65b6880bc2ed",
+      "analysisStatus": "analyzed",
+      "symbolCount": 10,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
     },
     {
       "path": "src/app/features/admin/users/user-form.page.ts",
@@ -8770,10 +8792,10 @@
       "layer": "features",
       "feature": "admin/users",
       "classification": "page",
-      "size": 10768,
-      "contentHash": "3730734c22dab2932b86de8bbb9350143007d535bda5a0105ce0b3861c461a87",
+      "size": 14152,
+      "contentHash": "765d7f0d0507fa0b28b69b7263f57e4d1a74085311939536295fc18728aabe32",
       "analysisStatus": "analyzed",
-      "symbolCount": 11,
+      "symbolCount": 12,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -8838,6 +8860,30 @@
         "usesInject": true,
         "usesReactiveForms": false,
         "usesRxjs": true,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/admin/users/utils/user-form-payload.ts",
+      "kind": "util",
+      "layer": "features",
+      "feature": "admin/users",
+      "classification": "util",
+      "size": 1902,
+      "contentHash": "9eadb9e71ce2b16cf928e90c9aeb5682f499f22280a91336cb0dde1df4756100",
+      "analysisStatus": "analyzed",
+      "symbolCount": 10,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
         "hasLoadComponent": false,
         "hasHttpClient": false
       }
@@ -15431,6 +15477,16 @@
       }
     },
     {
+      "path": "src/app/shared/forms/fleet-form-card.scss",
+      "kind": "style",
+      "layer": "shared",
+      "feature": null,
+      "classification": "style",
+      "size": 4917,
+      "contentHash": "a265deedfd9f460eda711535cac5e693e7888d64746d686dc457fbbf99315236",
+      "analysisStatus": "skipped"
+    },
+    {
       "path": "src/app/shared/forms/fleet-form-layout.html",
       "kind": "template",
       "layer": "shared",
@@ -15484,6 +15540,30 @@
       "contentHash": "ec78e66fcb2dc46a0d45dc4f5dde79eaec87678f773217c0d7b0167c6a177d30",
       "analysisStatus": "analyzed",
       "symbolCount": 23,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/shared/forms/fleet-form-validators.ts",
+      "kind": "typescript",
+      "layer": "shared",
+      "feature": null,
+      "classification": "typescript",
+      "size": 1774,
+      "contentHash": "68e2d29e351ad5b63d1c0e98f914e0be2d1accc75fd6a610fd99410a072c63d2",
+      "analysisStatus": "analyzed",
+      "symbolCount": 7,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -15732,8 +15812,8 @@
       "layer": "shared",
       "feature": null,
       "classification": "typescript",
-      "size": 795,
-      "contentHash": "95f812b947cd46ed63f82ffb20b623efa29fcd96b890bfdc456d187e269b5b87",
+      "size": 836,
+      "contentHash": "5c428345a6aa7714eeeb77863be6181fd6222204488583edb37fbb3fe9e29f20",
       "analysisStatus": "analyzed",
       "symbolCount": 0,
       "hints": {

@@ -1,6 +1,6 @@
 <fleet-page-header
   title="Mi perfil"
-  description="Consulta y edita tus datos de contacto. El correo de acceso no se puede cambiar aquí."
+  description="Consulta y edita tus datos personales. El correo de acceso no se puede cambiar aquí."
 />
 
 @if (loading()) {
@@ -8,26 +8,100 @@
 } @else if (loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="reload()" />
 } @else {
-  <form class="account-form" [formGroup]="form" (ngSubmit)="save()">
-    <mat-form-field appearance="outline">
-      <mat-label>Nombre completo</mat-label>
-      <input matInput formControlName="fullName" autocomplete="name" />
-    </mat-form-field>
+  <form class="fleet-form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="form-intro">
+      <p class="form-note" aria-hidden="true">
+        Los campos marcados con <span class="required-mark">*</span> son obligatorios.
+      </p>
+      @if (serverError(); as error) {
+        <div class="form-alert" role="alert">
+          <mat-icon class="form-alert-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+            >error</mat-icon
+          >
+          <p>{{ error }}</p>
+        </div>
+      }
+    </div>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Nombre de usuario</mat-label>
-      <input matInput formControlName="userName" />
-      <mat-hint>Referencia visual; el acceso sigue siendo tu correo.</mat-hint>
-    </mat-form-field>
+    <section class="form-section" aria-labelledby="profile-sec-personal">
+      <header>
+        <h2 class="form-section-title" id="profile-sec-personal">Datos personales</h2>
+        <p class="form-section-description">
+          Así te verán tus compañeros en órdenes, auditoría y el menú de usuario.
+        </p>
+      </header>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Correo de contacto</mat-label>
-      <input matInput formControlName="email" autocomplete="email" />
-    </mat-form-field>
+      <div class="form-section-body">
+        <div class="form-fields">
+          <div class="form-field form-field-wide">
+            <label class="fleet-field-label" for="profile-full-name"
+              >Nombre completo<span class="required-mark" aria-hidden="true"> *</span></label
+            >
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input
+                matInput
+                id="profile-full-name"
+                formControlName="fullName"
+                autocomplete="name"
+                maxlength="120"
+                aria-required="true"
+              />
+              @if (form.controls.fullName.hasError('required') && form.controls.fullName.touched) {
+                <mat-error>Escribe tu nombre completo.</mat-error>
+              } @else if (
+                form.controls.fullName.hasError('minlength') && form.controls.fullName.touched
+              ) {
+                <mat-error>Escribe al menos 2 caracteres.</mat-error>
+              }
+            </mat-form-field>
+          </div>
 
-    <div class="motion-actions">
-      <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
-        Guardar cambios
+          <div class="form-field">
+            <label class="fleet-field-label" for="profile-username">Nombre de usuario</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input matInput id="profile-username" formControlName="userName" />
+            </mat-form-field>
+            <p class="field-hint">Referencia visual; el acceso sigue siendo tu correo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="profile-sec-access">
+      <header>
+        <h2 class="form-section-title" id="profile-sec-access">Correo de acceso</h2>
+        <p class="form-section-description">
+          Es tu usuario para iniciar sesión y recibir avisos de seguridad.
+        </p>
+      </header>
+
+      <div class="form-section-body">
+        <div class="form-fields">
+          <div class="form-field">
+            <label class="fleet-field-label" for="profile-email">Correo</label>
+            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+              <input matInput id="profile-email" formControlName="email" autocomplete="email" />
+            </mat-form-field>
+            <p class="field-hint">Para cambiarlo, pide ayuda a un administrador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button
+        mat-flat-button
+        type="submit"
+        class="form-submit fleet-press"
+        [disabled]="saving() || !hasChanges()"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        @if (saving()) {
+          <mat-spinner class="saving-spinner" diameter="16" aria-hidden="true" />
+          <span>Guardando…</span>
+        } @else {
+          Guardar cambios
+        }
       </button>
     </div>
   </form>

@@ -11,6 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../../core/auth/auth.service';
 import { APP_ROUTES, roleEditPath } from '../../../core/navigation/routes';
+import { grantedModuleCount, matrixFromCodes } from './utils/role-permission-matrix';
 import { PermissionService } from '../../../core/permissions/permission.service';
 import { FleetPermission } from '../../../core/permissions/permissions';
 import { Role } from '../../../data-access/models';
@@ -57,7 +58,8 @@ export class RolesPage implements OnInit {
 
   readonly newRolePath = APP_ROUTES.rolesNew;
   readonly canWrite = () => this.permissions.can(FleetPermission.RolesWrite);
-  readonly canDelete = () => this.permissions.can(FleetPermission.RolesDelete);
+  /** El API autoriza el borrado con `roles.write` (no existe `roles.delete`). */
+  readonly canDelete = this.canWrite;
 
   readonly roles = signal<Role[]>([]);
   readonly loading = signal(true);
@@ -137,8 +139,11 @@ export class RolesPage implements OnInit {
     {
       key: 'permissions',
       card: 'meta',
-      header: 'Permisos',
-      value: (role) => `${role.permissionCodes.length} códigos`,
+      header: 'Acceso',
+      value: (role) => {
+        const total = grantedModuleCount(matrixFromCodes(role.permissionCodes));
+        return total === 1 ? '1 módulo' : `${total} módulos`;
+      },
     },
   ];
 
@@ -202,7 +207,7 @@ export class RolesPage implements OnInit {
       .confirm({
         title: `Eliminar ${role.name}`,
         message:
-          'Se quitará el rol. Los usuarios que aún lo tengan no se pueden dejar huérfanos: el sistema bloqueará el borrado.',
+          'Esta acción no se puede deshacer. Si algún usuario aún tiene este rol, primero debes asignarle otro.',
         confirmLabel: 'Eliminar',
         tone: 'danger',
       })

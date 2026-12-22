@@ -1,15 +1,38 @@
 /**
- * Alta y edición de un rol: nombre + matriz Ver / Editar / Eliminar por módulo.
+ * Alta y edición de un rol: datos + matriz Ver / Editar por módulo.
  *
- * El código se genera del nombre en alta y no cambia en edición. ADMIN no
- * puede quitarse ver/editar en Usuarios ni en Roles.
+ * El código se genera del nombre en alta (mismo patrón que valida el API) y no
+ * cambia en edición. ADMIN conserva siempre ver/editar en Usuarios, Roles y
+ * Marca. Un rol debe dar acceso al menos a un módulo.
+ *
+ * Feedback: error del API en línea (con foco), diálogo de resultado al guardar
+ * y guardia de cambios sin guardar. El payload sale de `role-form-payload`.
  */
-import { Component, computed, HostListener, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  ElementRef,
+  HostListener,
+  inject,
+  Injector,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -23,15 +46,25 @@ import { Role } from '../../../data-access/models';
 import { ROLE_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
 import { FleetDialogService } from '../../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../../shared/error-state/fleet-error-state';
+import { normalizeRequiredText } from '../../../shared/forms/fleet-form-normalize';
+import { requiredTrimmed } from '../../../shared/forms/fleet-form-validators';
 import { FleetPageHeaderComponent } from '../../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../../shared/skeleton/fleet-skeleton';
-import { FleetToastService } from '../../../shared/toast/fleet-toast.service';
 import { ROLE_MODULE_DEFINITIONS, RoleModuleDefinition } from './constants/role-modules';
 import {
+  buildRoleFieldsPayload,
+  hasRoleFormChanges,
+  ROLE_DESCRIPTION_MAX_LENGTH,
+  ROLE_FORM_INITIAL_VALUE,
+  ROLE_NAME_MAX_LENGTH,
+  RoleFieldsPayload,
+} from './utils/role-form-payload';
+import {
   applyMatrixToggle,
-  codesFromMatrix,
+  grantedModuleCount,
   isAdminLocked,
   matrixFromCodes,
+  ROLE_CODE_PATTERN,
   RoleMatrixState,
   roleCodeFromName,
 } from './utils/role-permission-matrix';
@@ -43,11 +76,13 @@ const DISCARD = {
   tone: 'danger' as const,
 };
 
-function roleModuleIdToBusinessModule(id: string): string | null {
-  if (id === 'dashboard') return null;
-  if (id === 'service-catalog') return 'service_catalog';
-  if (id === 'users' || id === 'roles') return 'users_roles';
-  return id;
+/** En alta, el nombre debe producir un código que el API acepte. */
+function roleNameYieldsCode(control: AbstractControl): ValidationErrors | null {
+  const name = normalizeRequiredText(String(control.value ?? ''));
+  if (!name) {
+    return null;
+  }
+  return ROLE_CODE_PATTERN.test(roleCodeFromName(name)) ? null : { roleCode: true };
 }
 
 @Component({
@@ -56,13 +91,15 @@ function roleModuleIdToBusinessModule(id: string): string | null {
     ReactiveFormsModule,
     MatButtonModule,
     MatFormFieldModule,
+    MatIconModule,
     MatInputModule,
+    MatProgressSpinnerModule,
     FleetPageHeaderComponent,
     FleetSkeletonComponent,
     FleetErrorStateComponent,
   ],
   templateUrl: './role-form.page.html',
-  styleUrl: './role-form.page.scss',
+  styleUrls: ['../../../shared/forms/fleet-form-card.scss', './role-form.page.scss'],
 })
 export class RoleFormPage implements UnsavedChangesAware {
   private readonly router = inject(Router);
@@ -70,20 +107,21 @@ export class RoleFormPage implements UnsavedChangesAware {
   private readonly repo = inject(ROLE_REPOSITORY);
   private readonly permissions = inject(PermissionService);
   private readonly dialogs = inject(FleetDialogService);
-  private readonly toast = inject(FleetToastService);
   private readonly breadcrumbs = inject(BreadcrumbService);
   private readonly documentTitle = inject(Title);
+  private readonly injector = inject(Injector);
   private readonly roleId = inject(ActivatedRoute).snapshot.paramMap.get('id');
+  private readonly serverAlert = viewChild<ElementRef<HTMLElement>>('serverAlert');
   private leavePrompt$: Observable<boolean> | null = null;
   private leaveAllowed = false;
   private originalCodes: readonly string[] = [];
-  private savedSnapshot = '';
 
   readonly editing = this.roleId !== null;
-  readonly modules = ROLE_MODULE_DEFINITIONS.filter((item) => {
-    const moduleCode = roleModuleIdToBusinessModule(item.id);
-    return moduleCode === null || this.permissions.isModuleEnabled(moduleCode);
-  });
+  readonly nameMaxLength = ROLE_NAME_MAX_LENGTH;
+  readonly descriptionMaxLength = ROLE_DESCRIPTION_MAX_LENGTH;
+  readonly modules = ROLE_MODULE_DEFINITIONS.filter((item) =>
+    this.permissions.isModuleEnabled(item.businessModule),
+  );
   readonly sections = [...new Set(this.modules.map((item) => item.section))];
 
   readonly role = signal<Role | null>(null);
@@ -91,56 +129,86 @@ export class RoleFormPage implements UnsavedChangesAware {
   readonly loadError = signal<string | null>(null);
   readonly saving = signal(false);
   readonly serverError = signal<string | null>(null);
+  readonly matrixTouched = signal(false);
   readonly matrix = signal<RoleMatrixState>(matrixFromCodes([]));
+  private readonly saved = signal<RoleFieldsPayload | null>(null);
 
   readonly form = new FormGroup({
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    description: new FormControl('', { nonNullable: true }),
+    name: new FormControl(ROLE_FORM_INITIAL_VALUE.name, {
+      nonNullable: true,
+      validators: [
+        requiredTrimmed(2),
+        Validators.maxLength(ROLE_NAME_MAX_LENGTH),
+        ...(this.editing ? [] : [roleNameYieldsCode]),
+      ],
+    }),
+    description: new FormControl(ROLE_FORM_INITIAL_VALUE.description, {
+      nonNullable: true,
+      validators: [Validators.maxLength(ROLE_DESCRIPTION_MAX_LENGTH)],
+    }),
   });
-  private readonly nameValue = toSignal(
-    this.form.controls.name.valueChanges.pipe(startWith(this.form.controls.name.value)),
-    { initialValue: '' },
+
+  private readonly formValue = toSignal(
+    this.form.valueChanges.pipe(startWith(this.form.getRawValue())),
+    { initialValue: this.form.getRawValue() },
   );
 
   readonly title = computed(() =>
     this.editing ? `Editar ${this.role()?.name ?? 'rol'}` : 'Nuevo rol',
   );
-  readonly generatedCode = computed(() =>
-    this.editing ? (this.role()?.code ?? '') : roleCodeFromName(this.nameValue()),
-  );
   readonly description = computed(() =>
     this.editing
-      ? 'Marca Ver para el menú, Editar para alta y cambios, Eliminar para borrar registros.'
-      : 'El código se genera a partir del nombre. Luego puedes ajustar la matriz.',
+      ? 'Ajusta el nombre y a qué módulos accede este rol. Los cambios aplican a todos los usuarios que lo tienen.'
+      : 'Define un rol para tu equipo y marca a qué módulos accede.',
   );
+  readonly generatedCode = computed(() =>
+    this.editing
+      ? (this.role()?.code ?? '')
+      : roleCodeFromName(normalizeRequiredText(this.formValue().name ?? '')),
+  );
+  readonly grantedModules = computed(() => grantedModuleCount(this.matrix()));
+  readonly matrixError = computed(() =>
+    this.matrixTouched() && this.grantedModules() === 0
+      ? 'Marca Ver en al menos un módulo para que el rol tenga acceso.'
+      : null,
+  );
+
+  private readonly currentPayload = computed(() =>
+    buildRoleFieldsPayload(
+      { name: this.formValue().name ?? '', description: this.formValue().description ?? '' },
+      this.matrix(),
+      this.originalCodes,
+    ),
+  );
+  readonly hasChanges = computed(() => {
+    const saved = this.saved();
+    return saved === null || hasRoleFormChanges(this.currentPayload(), saved);
+  });
 
   constructor() {
     if (this.roleId) {
       this.load(this.roleId);
     } else {
-      this.savedSnapshot = this.snapshot();
+      this.saved.set(this.currentPayload());
     }
   }
 
   modulesOf(section: string): RoleModuleDefinition[] {
-    return ROLE_MODULE_DEFINITIONS.filter((item) => item.section === section);
+    return this.modules.filter((item) => item.section === section);
   }
 
   isLocked(module: RoleModuleDefinition): boolean {
     return isAdminLocked(module, this.role()?.code ?? '');
   }
 
-  toggle(
-    module: RoleModuleDefinition,
-    action: 'view' | 'edit' | 'delete' | string,
-    event: Event,
-  ): void {
+  toggle(module: RoleModuleDefinition, action: 'view' | 'edit' | string, event: Event): void {
+    const input = event.target as HTMLInputElement;
     if (this.isLocked(module) && (action === 'view' || action === 'edit')) {
-      (event.target as HTMLInputElement).checked = true;
+      input.checked = true;
       return;
     }
-    const checked = (event.target as HTMLInputElement).checked;
-    this.matrix.update((state) => applyMatrixToggle(state, module, action, checked));
+    this.matrixTouched.set(true);
+    this.matrix.update((state) => applyMatrixToggle(state, module, action, input.checked));
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -167,38 +235,50 @@ export class RoleFormPage implements UnsavedChangesAware {
   }
 
   save(): void {
-    if (this.form.invalid) {
+    this.matrixTouched.set(true);
+    if (this.form.invalid || this.grantedModules() === 0) {
       this.form.markAllAsTouched();
       return;
     }
-    const name = this.form.controls.name.value.trim();
-    const description = this.form.controls.description.value.trim();
-    const permissionCodes = codesFromMatrix(this.matrix(), this.originalCodes);
+    if (this.editing && !this.hasChanges()) {
+      return;
+    }
+    const payload = this.currentPayload();
     this.saving.set(true);
     this.serverError.set(null);
     const businessId = this.auth.businessId();
     const request$ = this.editing
       ? this.repo.update(businessId, this.roleId!, {
-          name,
-          description: description || null,
-          permissionCodes,
+          name: payload.name,
+          description: payload.description ?? null,
+          permissionCodes: payload.permissionCodes,
         })
       : this.repo.create(businessId, {
-          name,
-          code: roleCodeFromName(name),
-          description: description || undefined,
-          permissionCodes,
+          name: payload.name,
+          code: roleCodeFromName(payload.name),
+          description: payload.description,
+          permissionCodes: payload.permissionCodes,
         });
     request$.subscribe({
       next: (role) => {
         this.leaveAllowed = true;
+        this.saving.set(false);
         this.permissions.reload(businessId);
-        this.toast.success(this.editing ? `Se actualizó ${role.name}.` : `Se creó ${role.name}.`);
-        void this.router.navigateByUrl(APP_ROUTES.roles);
+        this.dialogs
+          .result({
+            tone: 'success',
+            title: this.editing ? 'Rol actualizado' : 'Rol creado',
+            message: this.editing
+              ? `Se guardaron los cambios de ${role.name}.`
+              : `Se creó el rol ${role.name}. Ya puedes asignarlo desde Usuarios.`,
+            confirmLabel: 'Volver a roles',
+          })
+          .subscribe(() => void this.router.navigateByUrl(APP_ROUTES.roles));
       },
       error: (err: Error) => {
         this.saving.set(false);
         this.serverError.set(err.message || 'No se pudo guardar el rol.');
+        this.focusServerAlert();
       },
     });
   }
@@ -216,12 +296,21 @@ export class RoleFormPage implements UnsavedChangesAware {
       next: (role) => {
         this.role.set(role);
         this.originalCodes = role.permissionCodes;
-        this.form.setValue({
-          name: role.name,
-          description: role.description ?? '',
-        });
-        this.matrix.set(matrixFromCodes(role.permissionCodes));
-        this.savedSnapshot = this.snapshot();
+        this.form.setValue({ name: role.name, description: role.description ?? '' });
+        let matrix = matrixFromCodes(role.permissionCodes);
+        for (const module of ROLE_MODULE_DEFINITIONS) {
+          if (isAdminLocked(module, role.code)) {
+            matrix = applyMatrixToggle(matrix, module, module.edit ? 'edit' : 'view', true);
+          }
+        }
+        this.matrix.set(matrix);
+        this.saved.set(
+          buildRoleFieldsPayload(
+            { name: role.name, description: role.description ?? '' },
+            matrix,
+            role.permissionCodes,
+          ),
+        );
         this.breadcrumbs.setCurrentLabel(role.name);
         this.documentTitle.setTitle(`${role.name} · KONTI`);
         this.loading.set(false);
@@ -233,15 +322,18 @@ export class RoleFormPage implements UnsavedChangesAware {
     });
   }
 
-  private hasUnsavedChanges(): boolean {
-    return !this.leaveAllowed && this.snapshot() !== this.savedSnapshot;
+  private focusServerAlert(): void {
+    afterNextRender(
+      () => {
+        const alert = this.serverAlert()?.nativeElement;
+        alert?.scrollIntoView({ block: 'center' });
+        alert?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
-  private snapshot(): string {
-    return JSON.stringify({
-      name: this.form.controls.name.value.trim(),
-      description: this.form.controls.description.value.trim(),
-      codes: codesFromMatrix(this.matrix(), this.originalCodes),
-    });
+  private hasUnsavedChanges(): boolean {
+    return !this.leaveAllowed && this.hasChanges();
   }
 }

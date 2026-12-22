@@ -452,7 +452,7 @@ describe('AdminShell (navegación e identidad)', () => {
       expect(overlay().querySelector('.mat-mdc-menu-panel')).not.toBeNull();
     });
 
-    it('"Cerrar sesión" llama al logout real y cierra el menú', async () => {
+    it('"Cerrar sesión" pide confirmación antes de llamar al logout real', async () => {
       const host = await createShell(['ADMIN']);
       await openMenu(host);
 
@@ -462,8 +462,17 @@ describe('AdminShell (navegación e identidad)', () => {
       logoutItem!.click();
       await afterMenuTransition();
 
-      expect(logout).toHaveBeenCalledTimes(1);
+      expect(logout).not.toHaveBeenCalled();
       expect(overlay().querySelector('.mat-mdc-menu-panel')).toBeNull();
+
+      const confirmBtn = [
+        ...overlay().querySelectorAll<HTMLButtonElement>('.fleet-confirm-dialog-panel button'),
+      ].find((btn) => btn.textContent?.includes('Cerrar sesión'));
+      expect(confirmBtn).toBeDefined();
+      confirmBtn!.click();
+      await settle();
+
+      expect(logout).toHaveBeenCalledTimes(1);
     });
   });
 

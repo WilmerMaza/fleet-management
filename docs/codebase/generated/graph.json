@@ -2774,10 +2774,6 @@
       "kind": "template"
     },
     {
-      "id": "src/app/features/account/notifications/account-notifications.page.scss",
-      "kind": "style"
-    },
-    {
       "id": "src/app/features/account/notifications/account-notifications.page.ts",
       "kind": "typescript"
     },
@@ -2786,20 +2782,12 @@
       "kind": "template"
     },
     {
-      "id": "src/app/features/account/profile/profile.page.scss",
-      "kind": "style"
-    },
-    {
       "id": "src/app/features/account/profile/profile.page.ts",
       "kind": "typescript"
     },
     {
       "id": "src/app/features/account/security/security.page.html",
       "kind": "template"
-    },
-    {
-      "id": "src/app/features/account/security/security.page.scss",
-      "kind": "style"
     },
     {
       "id": "src/app/features/account/security/security.page.ts",
@@ -2854,6 +2842,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/features/admin/roles/utils/role-form-payload.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/features/admin/roles/utils/role-permission-matrix.spec.ts",
       "kind": "typescript"
     },
@@ -2891,6 +2883,10 @@
     },
     {
       "id": "src/app/features/admin/users/users.page.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/admin/users/utils/user-form-payload.ts",
       "kind": "typescript"
     },
     {
@@ -4454,6 +4450,10 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/shared/forms/fleet-form-card.scss",
+      "kind": "style"
+    },
+    {
       "id": "src/app/shared/forms/fleet-form-layout.html",
       "kind": "template"
     },
@@ -4467,6 +4467,10 @@
     },
     {
       "id": "src/app/shared/forms/fleet-form-normalize.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/shared/forms/fleet-form-validators.ts",
       "kind": "typescript"
     },
     {
@@ -7516,6 +7520,54 @@
       "evidence": "styleUrl(s): './fleet-breadcrumbs.scss'"
     },
     {
+      "id": "uses_template:src/app/shared/dialogs/fleet-confirm-dialog.ts->src/app/shared/dialogs/fleet-confirm-dialog.html",
+      "type": "uses_template",
+      "from": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
+      "to": "src/app/shared/dialogs/fleet-confirm-dialog.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './fleet-confirm-dialog.html'"
+    },
+    {
+      "id": "uses_style:src/app/shared/dialogs/fleet-confirm-dialog.ts->src/app/shared/dialogs/fleet-confirm-dialog.scss",
+      "type": "uses_style",
+      "from": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
+      "to": "src/app/shared/dialogs/fleet-confirm-dialog.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './fleet-confirm-dialog.scss'"
+    },
+    {
+      "id": "uses_template:src/app/shared/dialogs/fleet-result-dialog.ts->src/app/shared/dialogs/fleet-result-dialog.html",
+      "type": "uses_template",
+      "from": "src/app/shared/dialogs/fleet-result-dialog.ts",
+      "to": "src/app/shared/dialogs/fleet-result-dialog.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './fleet-result-dialog.html'"
+    },
+    {
+      "id": "uses_style:src/app/shared/dialogs/fleet-result-dialog.ts->src/app/shared/dialogs/fleet-result-dialog.scss",
+      "type": "uses_style",
+      "from": "src/app/shared/dialogs/fleet-result-dialog.ts",
+      "to": "src/app/shared/dialogs/fleet-result-dialog.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './fleet-result-dialog.scss'"
+    },
+    {
+      "id": "imports:src/app/shared/dialogs/fleet-dialog.service.ts->src/app/shared/dialogs/fleet-confirm-dialog.ts",
+      "type": "imports",
+      "from": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "to": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-confirm-dialog'"
+    },
+    {
+      "id": "imports:src/app/shared/dialogs/fleet-dialog.service.ts->src/app/shared/dialogs/fleet-result-dialog.ts",
+      "type": "imports",
+      "from": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "to": "src/app/shared/dialogs/fleet-result-dialog.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-result-dialog'"
+    },
+    {
       "id": "imports:src/app/shared/user-identity/fleet-user-identity.ts->src/app/shared/user-identity/user-initials.ts",
       "type": "imports",
       "from": "src/app/shared/user-identity/fleet-user-identity.ts",
@@ -7618,6 +7670,14 @@
       "to": "src/app/shared/breadcrumbs/fleet-breadcrumbs.ts",
       "confidence": "high",
       "evidence": "import '../../shared/breadcrumbs/fleet-breadcrumbs'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
     },
     {
       "id": "imports:src/app/core/layout/admin-shell.ts->src/app/shared/user-identity/fleet-user-identity.ts",
@@ -7964,54 +8024,6 @@
       "evidence": "styleUrl(s): './platform-businesses.page.scss'"
     },
     {
-      "id": "uses_template:src/app/shared/dialogs/fleet-confirm-dialog.ts->src/app/shared/dialogs/fleet-confirm-dialog.html",
-      "type": "uses_template",
-      "from": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "to": "src/app/shared/dialogs/fleet-confirm-dialog.html",
-      "confidence": "high",
-      "evidence": "templateUrl: './fleet-confirm-dialog.html'"
-    },
-    {
-      "id": "uses_style:src/app/shared/dialogs/fleet-confirm-dialog.ts->src/app/shared/dialogs/fleet-confirm-dialog.scss",
-      "type": "uses_style",
-      "from": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "to": "src/app/shared/dialogs/fleet-confirm-dialog.scss",
-      "confidence": "high",
-      "evidence": "styleUrl(s): './fleet-confirm-dialog.scss'"
-    },
-    {
-      "id": "uses_template:src/app/shared/dialogs/fleet-result-dialog.ts->src/app/shared/dialogs/fleet-result-dialog.html",
-      "type": "uses_template",
-      "from": "src/app/shared/dialogs/fleet-result-dialog.ts",
-      "to": "src/app/shared/dialogs/fleet-result-dialog.html",
-      "confidence": "high",
-      "evidence": "templateUrl: './fleet-result-dialog.html'"
-    },
-    {
-      "id": "uses_style:src/app/shared/dialogs/fleet-result-dialog.ts->src/app/shared/dialogs/fleet-result-dialog.scss",
-      "type": "uses_style",
-      "from": "src/app/shared/dialogs/fleet-result-dialog.ts",
-      "to": "src/app/shared/dialogs/fleet-result-dialog.scss",
-      "confidence": "high",
-      "evidence": "styleUrl(s): './fleet-result-dialog.scss'"
-    },
-    {
-      "id": "imports:src/app/shared/dialogs/fleet-dialog.service.ts->src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "type": "imports",
-      "from": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "to": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-confirm-dialog'"
-    },
-    {
-      "id": "imports:src/app/shared/dialogs/fleet-dialog.service.ts->src/app/shared/dialogs/fleet-result-dialog.ts",
-      "type": "imports",
-      "from": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "to": "src/app/shared/dialogs/fleet-result-dialog.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-result-dialog'"
-    },
-    {
       "id": "imports:src/app/features/platform/businesses/constants/platform-business-form.constants.ts->src/app/shared/dialogs/fleet-confirm-dialog.ts",
       "type": "imports",
       "from": "src/app/features/platform/businesses/constants/platform-business-form.constants.ts",
@@ -8348,6 +8360,14 @@
       "evidence": "styleUrl(s): './plan.page.scss'"
     },
     {
+      "id": "imports:src/app/shared/forms/fleet-form-validators.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/shared/forms/fleet-form-validators.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-form-normalize'"
+    },
+    {
       "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/core/auth/auth.service.ts",
       "type": "imports",
       "from": "src/app/features/account/profile/profile.page.ts",
@@ -8364,12 +8384,36 @@
       "evidence": "import '../../../data-access/tokens/repositories.tokens'"
     },
     {
+      "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/account/profile/profile.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
       "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/shared/error-state/fleet-error-state.ts",
       "type": "imports",
       "from": "src/app/features/account/profile/profile.page.ts",
       "to": "src/app/shared/error-state/fleet-error-state.ts",
       "confidence": "high",
       "evidence": "import '../../../shared/error-state/fleet-error-state'"
+    },
+    {
+      "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/features/account/profile/profile.page.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-form-normalize'"
+    },
+    {
+      "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/shared/forms/fleet-form-validators.ts",
+      "type": "imports",
+      "from": "src/app/features/account/profile/profile.page.ts",
+      "to": "src/app/shared/forms/fleet-form-validators.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-form-validators'"
     },
     {
       "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/shared/page-header/fleet-page-header.ts",
@@ -8388,14 +8432,6 @@
       "evidence": "import '../../../shared/skeleton/fleet-skeleton'"
     },
     {
-      "id": "imports:src/app/features/account/profile/profile.page.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/account/profile/profile.page.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
       "id": "uses_template:src/app/features/account/profile/profile.page.ts->src/app/features/account/profile/profile.page.html",
       "type": "uses_template",
       "from": "src/app/features/account/profile/profile.page.ts",
@@ -8404,20 +8440,12 @@
       "evidence": "templateUrl: './profile.page.html'"
     },
     {
-      "id": "uses_style:src/app/features/account/profile/profile.page.ts->src/app/features/account/profile/profile.page.scss",
+      "id": "uses_style:src/app/features/account/profile/profile.page.ts->src/app/shared/forms/fleet-form-card.scss",
       "type": "uses_style",
       "from": "src/app/features/account/profile/profile.page.ts",
-      "to": "src/app/features/account/profile/profile.page.scss",
+      "to": "src/app/shared/forms/fleet-form-card.scss",
       "confidence": "high",
-      "evidence": "styleUrl(s): './profile.page.scss'"
-    },
-    {
-      "id": "imports:src/app/features/account/security/security.page.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/account/security/security.page.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
+      "evidence": "styleUrl(s): '../../../shared/forms/fleet-form-card.scss'"
     },
     {
       "id": "imports:src/app/features/account/security/security.page.ts->src/app/core/auth/google-identity.service.ts",
@@ -8434,6 +8462,14 @@
       "to": "src/app/data-access/tokens/repositories.tokens.ts",
       "confidence": "high",
       "evidence": "import '../../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/account/security/security.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/account/security/security.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
     },
     {
       "id": "imports:src/app/features/account/security/security.page.ts->src/app/shared/error-state/fleet-error-state.ts",
@@ -8460,14 +8496,6 @@
       "evidence": "import '../../../shared/skeleton/fleet-skeleton'"
     },
     {
-      "id": "imports:src/app/features/account/security/security.page.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/account/security/security.page.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
       "id": "uses_template:src/app/features/account/security/security.page.ts->src/app/features/account/security/security.page.html",
       "type": "uses_template",
       "from": "src/app/features/account/security/security.page.ts",
@@ -8476,12 +8504,12 @@
       "evidence": "templateUrl: './security.page.html'"
     },
     {
-      "id": "uses_style:src/app/features/account/security/security.page.ts->src/app/features/account/security/security.page.scss",
+      "id": "uses_style:src/app/features/account/security/security.page.ts->src/app/shared/forms/fleet-form-card.scss",
       "type": "uses_style",
       "from": "src/app/features/account/security/security.page.ts",
-      "to": "src/app/features/account/security/security.page.scss",
+      "to": "src/app/shared/forms/fleet-form-card.scss",
       "confidence": "high",
-      "evidence": "styleUrl(s): './security.page.scss'"
+      "evidence": "styleUrl(s): '../../../shared/forms/fleet-form-card.scss'"
     },
     {
       "id": "imports:src/app/features/account/notifications/account-notifications.page.ts->src/app/data-access/tokens/repositories.tokens.ts",
@@ -8490,6 +8518,14 @@
       "to": "src/app/data-access/tokens/repositories.tokens.ts",
       "confidence": "high",
       "evidence": "import '../../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/account/notifications/account-notifications.page.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/account/notifications/account-notifications.page.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
     },
     {
       "id": "imports:src/app/features/account/notifications/account-notifications.page.ts->src/app/shared/error-state/fleet-error-state.ts",
@@ -8516,14 +8552,6 @@
       "evidence": "import '../../../shared/skeleton/fleet-skeleton'"
     },
     {
-      "id": "imports:src/app/features/account/notifications/account-notifications.page.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/account/notifications/account-notifications.page.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
       "id": "uses_template:src/app/features/account/notifications/account-notifications.page.ts->src/app/features/account/notifications/account-notifications.page.html",
       "type": "uses_template",
       "from": "src/app/features/account/notifications/account-notifications.page.ts",
@@ -8532,12 +8560,12 @@
       "evidence": "templateUrl: './account-notifications.page.html'"
     },
     {
-      "id": "uses_style:src/app/features/account/notifications/account-notifications.page.ts->src/app/features/account/notifications/account-notifications.page.scss",
+      "id": "uses_style:src/app/features/account/notifications/account-notifications.page.ts->src/app/shared/forms/fleet-form-card.scss",
       "type": "uses_style",
       "from": "src/app/features/account/notifications/account-notifications.page.ts",
-      "to": "src/app/features/account/notifications/account-notifications.page.scss",
+      "to": "src/app/shared/forms/fleet-form-card.scss",
       "confidence": "high",
-      "evidence": "styleUrl(s): './account-notifications.page.scss'"
+      "evidence": "styleUrl(s): '../../../shared/forms/fleet-form-card.scss'"
     },
     {
       "id": "imports:src/app/shared/filters/fleet-filters.ts->src/app/shared/filters/fleet-filters.models.ts",
@@ -8708,6 +8736,14 @@
       "evidence": "styleUrl(s): './users.page.scss'"
     },
     {
+      "id": "imports:src/app/features/admin/users/utils/user-form-payload.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/utils/user-form-payload.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../shared/forms/fleet-form-normalize'"
+    },
+    {
       "id": "imports:src/app/features/admin/users/user-form.page.ts->src/environments/environment.ts",
       "type": "imports",
       "from": "src/app/features/admin/users/user-form.page.ts",
@@ -8796,6 +8832,14 @@
       "evidence": "import '../../../shared/error-state/fleet-error-state'"
     },
     {
+      "id": "imports:src/app/features/admin/users/user-form.page.ts->src/app/shared/forms/fleet-form-validators.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.ts",
+      "to": "src/app/shared/forms/fleet-form-validators.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-form-validators'"
+    },
+    {
       "id": "imports:src/app/features/admin/users/user-form.page.ts->src/app/shared/page-header/fleet-page-header.ts",
       "type": "imports",
       "from": "src/app/features/admin/users/user-form.page.ts",
@@ -8812,12 +8856,12 @@
       "evidence": "import '../../../shared/skeleton/fleet-skeleton'"
     },
     {
-      "id": "imports:src/app/features/admin/users/user-form.page.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "id": "imports:src/app/features/admin/users/user-form.page.ts->src/app/features/admin/users/utils/user-form-payload.ts",
       "type": "imports",
       "from": "src/app/features/admin/users/user-form.page.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "to": "src/app/features/admin/users/utils/user-form-payload.ts",
       "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
+      "evidence": "import './utils/user-form-payload'"
     },
     {
       "id": "uses_template:src/app/features/admin/users/user-form.page.ts->src/app/features/admin/users/user-form.page.html",
@@ -8828,12 +8872,28 @@
       "evidence": "templateUrl: './user-form.page.html'"
     },
     {
+      "id": "uses_style:src/app/features/admin/users/user-form.page.ts->src/app/shared/forms/fleet-form-card.scss",
+      "type": "uses_style",
+      "from": "src/app/features/admin/users/user-form.page.ts",
+      "to": "src/app/shared/forms/fleet-form-card.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): '../../../shared/forms/fleet-form-card.scss'"
+    },
+    {
       "id": "uses_style:src/app/features/admin/users/user-form.page.ts->src/app/features/admin/users/user-form.page.scss",
       "type": "uses_style",
       "from": "src/app/features/admin/users/user-form.page.ts",
       "to": "src/app/features/admin/users/user-form.page.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './user-form.page.scss'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/utils/role-permission-matrix.ts->src/app/features/admin/roles/constants/role-modules.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "to": "src/app/features/admin/roles/constants/role-modules.ts",
+      "confidence": "high",
+      "evidence": "import '../constants/role-modules'"
     },
     {
       "id": "imports:src/app/features/admin/roles/roles.page.ts->src/app/core/auth/auth.service.ts",
@@ -8850,6 +8910,14 @@
       "to": "src/app/core/navigation/routes.ts",
       "confidence": "high",
       "evidence": "import '../../../core/navigation/routes'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/roles.page.ts->src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/roles.page.ts",
+      "to": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "confidence": "high",
+      "evidence": "import './utils/role-permission-matrix'"
     },
     {
       "id": "imports:src/app/features/admin/roles/roles.page.ts->src/app/core/permissions/permission.service.ts",
@@ -9228,20 +9296,20 @@
       "evidence": "styleUrl(s): './branding-form.page.scss'"
     },
     {
-      "id": "imports:src/app/features/admin/roles/constants/role-modules.ts->src/app/core/permissions/permissions.ts",
+      "id": "imports:src/app/features/admin/roles/utils/role-form-payload.ts->src/app/shared/forms/fleet-form-normalize.ts",
       "type": "imports",
-      "from": "src/app/features/admin/roles/constants/role-modules.ts",
-      "to": "src/app/core/permissions/permissions.ts",
+      "from": "src/app/features/admin/roles/utils/role-form-payload.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
       "confidence": "high",
-      "evidence": "import '../../../../core/permissions/permissions'"
+      "evidence": "import '../../../../shared/forms/fleet-form-normalize'"
     },
     {
-      "id": "imports:src/app/features/admin/roles/utils/role-permission-matrix.ts->src/app/features/admin/roles/constants/role-modules.ts",
+      "id": "imports:src/app/features/admin/roles/utils/role-form-payload.ts->src/app/features/admin/roles/utils/role-permission-matrix.ts",
       "type": "imports",
-      "from": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
-      "to": "src/app/features/admin/roles/constants/role-modules.ts",
+      "from": "src/app/features/admin/roles/utils/role-form-payload.ts",
+      "to": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
       "confidence": "high",
-      "evidence": "import '../constants/role-modules'"
+      "evidence": "import './role-permission-matrix'"
     },
     {
       "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/core/auth/auth.service.ts",
@@ -9316,6 +9384,22 @@
       "evidence": "import '../../../shared/error-state/fleet-error-state'"
     },
     {
+      "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/shared/forms/fleet-form-normalize.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.ts",
+      "to": "src/app/shared/forms/fleet-form-normalize.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-form-normalize'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/shared/forms/fleet-form-validators.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.ts",
+      "to": "src/app/shared/forms/fleet-form-validators.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/forms/fleet-form-validators'"
+    },
+    {
       "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/shared/page-header/fleet-page-header.ts",
       "type": "imports",
       "from": "src/app/features/admin/roles/role-form.page.ts",
@@ -9332,20 +9416,20 @@
       "evidence": "import '../../../shared/skeleton/fleet-skeleton'"
     },
     {
-      "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
       "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/features/admin/roles/constants/role-modules.ts",
       "type": "imports",
       "from": "src/app/features/admin/roles/role-form.page.ts",
       "to": "src/app/features/admin/roles/constants/role-modules.ts",
       "confidence": "high",
       "evidence": "import './constants/role-modules'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/features/admin/roles/utils/role-form-payload.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.ts",
+      "to": "src/app/features/admin/roles/utils/role-form-payload.ts",
+      "confidence": "high",
+      "evidence": "import './utils/role-form-payload'"
     },
     {
       "id": "imports:src/app/features/admin/roles/role-form.page.ts->src/app/features/admin/roles/utils/role-permission-matrix.ts",
@@ -9362,6 +9446,14 @@
       "to": "src/app/features/admin/roles/role-form.page.html",
       "confidence": "high",
       "evidence": "templateUrl: './role-form.page.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/admin/roles/role-form.page.ts->src/app/shared/forms/fleet-form-card.scss",
+      "type": "uses_style",
+      "from": "src/app/features/admin/roles/role-form.page.ts",
+      "to": "src/app/shared/forms/fleet-form-card.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): '../../../shared/forms/fleet-form-card.scss'"
     },
     {
       "id": "uses_style:src/app/features/admin/roles/role-form.page.ts->src/app/features/admin/roles/role-form.page.scss",
@@ -17028,6 +17120,14 @@
       "evidence": "export … from './fleet-form-normalize'"
     },
     {
+      "id": "reexports:src/app/shared/forms/index.ts->src/app/shared/forms/fleet-form-validators.ts",
+      "type": "reexports",
+      "from": "src/app/shared/forms/index.ts",
+      "to": "src/app/shared/forms/fleet-form-validators.ts",
+      "confidence": "high",
+      "evidence": "export … from './fleet-form-validators'"
+    },
+    {
       "id": "reexports:src/app/shared/forms/index.ts->src/app/shared/forms/document-types.ts",
       "type": "reexports",
       "from": "src/app/shared/forms/index.ts",
@@ -17274,62 +17374,6 @@
       "to": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
       "confidence": "high",
       "evidence": "export … from './motion/fleet-view-transition-name.directive'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/role-permissions.map.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/permissions/role-permissions.map.ts",
-      "confidence": "high",
-      "evidence": "import '../permissions/role-permissions.map'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/layout/admin-shell.ts",
-      "confidence": "high",
-      "evidence": "import './admin-shell'"
-    },
-    {
-      "id": "tests:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
-      "type": "tests",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/layout/admin-shell.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
     },
     {
       "id": "imports:src/app/core/permissions/permission.guard.spec.ts->src/app/data-access/models/index.ts",
@@ -18004,86 +18048,6 @@
       "evidence": "co-located .spec.ts naming"
     },
     {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permissions.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/permissions/permissions.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permissions'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/features/admin/roles/role-form.page.ts",
-      "confidence": "high",
-      "evidence": "import './role-form.page'"
-    },
-    {
-      "id": "tests:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
-      "type": "tests",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/features/admin/roles/role-form.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
       "id": "imports:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast-host.ts",
       "type": "imports",
       "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
@@ -18296,6 +18260,214 @@
       "type": "tests",
       "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
       "to": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/toast/fleet-toast.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/role-permissions.map.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/permissions/role-permissions.map.ts",
+      "confidence": "high",
+      "evidence": "import '../permissions/role-permissions.map'"
+    },
+    {
+      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
+      "type": "imports",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/layout/admin-shell.ts",
+      "confidence": "high",
+      "evidence": "import './admin-shell'"
+    },
+    {
+      "id": "tests:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
+      "type": "tests",
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "to": "src/app/core/layout/admin-shell.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/utils/role-permission-matrix.spec.ts->src/app/features/admin/roles/constants/role-modules.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/utils/role-permission-matrix.spec.ts",
+      "to": "src/app/features/admin/roles/constants/role-modules.ts",
+      "confidence": "high",
+      "evidence": "import '../constants/role-modules'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/utils/role-permission-matrix.spec.ts->src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/utils/role-permission-matrix.spec.ts",
+      "to": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "confidence": "high",
+      "evidence": "import './role-permission-matrix'"
+    },
+    {
+      "id": "tests:src/app/features/admin/roles/utils/role-permission-matrix.spec.ts->src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "type": "tests",
+      "from": "src/app/features/admin/roles/utils/role-permission-matrix.spec.ts",
+      "to": "src/app/features/admin/roles/utils/role-permission-matrix.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/navigation/breadcrumb.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/navigation/breadcrumb.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/features/admin/roles/role-form.page.ts",
+      "confidence": "high",
+      "evidence": "import './role-form.page'"
+    },
+    {
+      "id": "tests:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
+      "type": "tests",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/features/admin/roles/role-form.page.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/core/navigation/breadcrumb.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/navigation/breadcrumb.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/features/admin/users/user-form.page.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/features/admin/users/user-form.page.ts",
+      "confidence": "high",
+      "evidence": "import './user-form.page'"
+    },
+    {
+      "id": "tests:src/app/features/admin/users/user-form.page.spec.ts->src/app/features/admin/users/user-form.page.ts",
+      "type": "tests",
+      "from": "src/app/features/admin/users/user-form.page.spec.ts",
+      "to": "src/app/features/admin/users/user-form.page.ts",
       "confidence": "high",
       "evidence": "co-located .spec.ts naming"
     },
