@@ -19,7 +19,12 @@ import { normalizeHexColor } from '../../core/branding/brand-palette';
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
   template: `
     <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-      <span matIconPrefix class="fleet-color-field__trigger" [class.is-disabled]="disabled()">
+      <span
+        matIconPrefix
+        class="fleet-color-field__trigger"
+        [class.is-disabled]="disabled()"
+        title="Elegir color"
+      >
         <span
           class="fleet-color-field__swatch"
           [style.background-color]="swatch()"
@@ -32,6 +37,7 @@ import { normalizeHexColor } from '../../core/branding/brand-palette';
           aria-hidden="true"
           [value]="swatch()"
           [disabled]="disabled()"
+          (mousedown)="$event.stopPropagation()"
           (click)="$event.stopPropagation()"
           (input)="onPick($event)"
           (change)="onPick($event)"

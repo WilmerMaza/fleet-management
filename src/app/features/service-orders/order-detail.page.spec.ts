@@ -4,7 +4,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
 import { PermissionService } from '../../core/permissions/permission.service';
@@ -341,5 +341,68 @@ describe('OrderDetailPage', () => {
     expect(host.querySelector('#order-evidence-label')).toBeNull();
     expect(host.textContent).not.toContain('Tomar evidencia');
     expect(host.textContent).not.toContain('Editar orden');
+  });
+
+  describe('foco al terminar «Completar» (WCAG 2.4.3)', () => {
+    const inProgress: ServiceOrder = { ...openOrder, status: 'IN_PROGRESS' };
+    const primary = () => host.querySelector<HTMLButtonElement>('.order-primary-action');
+
+    async function startCompletion(): Promise<{
+      cta: HTMLButtonElement;
+      result: Subject<ServiceOrder>;
+    }> {
+      await setup(inProgress);
+      const result = new Subject<ServiceOrder>();
+      complete.mockReturnValue(result);
+      const cta = primary()!;
+      cta.focus();
+      cta.click();
+      fixture.detectChanges();
+      return { cta, result };
+    }
+
+    async function render(): Promise<void> {
+      fixture.detectChanges();
+      TestBed.tick();
+      await fixture.whenStable();
+    }
+
+    it('mientras guarda, el CTA sigue enfocable: aria-disabled sin disabled nativo', async () => {
+      const { cta } = await startCompletion();
+      expect(buttonText(cta)).toBe('Procesando…');
+      expect(cta.disabled).toBe(false);
+      expect(cta.getAttribute('aria-disabled')).toBe('true');
+      expect(document.activeElement).toBe(cta);
+    });
+
+    it('error: el foco sigue en «Completar»', async () => {
+      const { cta, result } = await startCompletion();
+      result.error(new Error('Inventario insuficiente'));
+      await render();
+      expect(primary()).toBe(cta);
+      expect(buttonText(cta)).toBe('Completar');
+      expect(document.activeElement).toBe(cta);
+    });
+
+    it('error con el foco perdido: vuelve al CTA, nunca a body', async () => {
+      const { result } = await startCompletion();
+      (document.activeElement as HTMLElement).blur();
+      expect(document.activeElement).toBe(document.body);
+      result.error(new Error('Inventario insuficiente'));
+      await render();
+      expect(document.activeElement).toBe(primary());
+      expect(document.activeElement).not.toBe(document.body);
+    });
+
+    it('éxito: sin CTA (orden completada) el foco va al H1 de la página', async () => {
+      const { result } = await startCompletion();
+      result.next({ ...inProgress, status: 'COMPLETED' });
+      result.complete();
+      await render();
+      expect(primary()).toBeNull();
+      const h1 = host.querySelector<HTMLElement>('fleet-page-header h1')!;
+      expect(document.activeElement).toBe(h1);
+      expect(h1.tabIndex).toBe(-1);
+    });
   });
 });

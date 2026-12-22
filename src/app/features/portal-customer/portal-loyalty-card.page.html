@@ -25,6 +25,7 @@
   } @else if (card(); as c) {
     <article
       class="portal-loyalty-card"
+      [class.has-design]="!!c.cardDesign"
       [style.background]="c.cardDesign?.backgroundColor || null"
       [style.color]="c.cardDesign?.foregroundColor || null"
     >

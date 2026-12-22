@@ -48,7 +48,7 @@ h2[mat-dialog-title] {
   flex-direction: column;
   gap: $spacing-sm;
   min-height: 0;
-  padding: $spacing-sm $spacing-md;
+  /* Inset (móvil y tablet+): `styles.scss` (Content inset canónico). */
 }
 
 .scanner-stage {
@@ -152,10 +152,6 @@ h2[mat-dialog-title] {
 @include bp.up(bp.$bp-tablet) {
   .scanner-header {
     padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x 0;
-  }
-
-  .scanner-body {
-    padding: $spacing-md dialog.$dialog-pad-x $spacing-sm;
   }
 
   .scanner-stage {

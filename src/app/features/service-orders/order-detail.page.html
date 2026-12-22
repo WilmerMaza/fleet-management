@@ -62,8 +62,10 @@
       <button
         mat-flat-button
         type="button"
-        class="fleet-press header-action"
+        class="fleet-press header-action order-primary-action"
+        data-fleet-focus-twin="order-primary"
         [disabled]="mutating()"
+        disabledInteractive
         [attr.aria-busy]="mutating() ? 'true' : null"
         (click)="runStatus(action.to, action.complete, action.danger)"
       >
@@ -143,8 +145,11 @@
         class="order-tab"
         [class.is-active]="detailTab() === 'services'"
         [attr.aria-selected]="detailTab() === 'services'"
+        [attr.aria-controls]="detailTab() === 'services' ? 'order-panel-services' : null"
+        [attr.tabindex]="detailTab() === 'services' ? 0 : -1"
         id="order-tab-services"
         (click)="setDetailTab('services')"
+        (keydown)="onDetailTabKeydown($event, 0)"
       >
         Servicios
         <span class="order-tab-count">{{ o.items.length }}</span>
@@ -155,8 +160,11 @@
         class="order-tab"
         [class.is-active]="detailTab() === 'evidence'"
         [attr.aria-selected]="detailTab() === 'evidence'"
+        [attr.aria-controls]="detailTab() === 'evidence' ? 'order-panel-evidence' : null"
+        [attr.tabindex]="detailTab() === 'evidence' ? 0 : -1"
         id="order-tab-evidence"
         (click)="setDetailTab('evidence')"
+        (keydown)="onDetailTabKeydown($event, 1)"
       >
         Evidencias
         <span class="order-tab-count">{{ evidences().length + pending().length }}</span>
@@ -167,8 +175,11 @@
         class="order-tab"
         [class.is-active]="detailTab() === 'notes'"
         [attr.aria-selected]="detailTab() === 'notes'"
+        [attr.aria-controls]="detailTab() === 'notes' ? 'order-panel-notes' : null"
+        [attr.tabindex]="detailTab() === 'notes' ? 0 : -1"
         id="order-tab-notes"
         (click)="setDetailTab('notes')"
+        (keydown)="onDetailTabKeydown($event, 2)"
       >
         Notas
       </button>
@@ -178,8 +189,11 @@
         class="order-tab"
         [class.is-active]="detailTab() === 'history'"
         [attr.aria-selected]="detailTab() === 'history'"
+        [attr.aria-controls]="detailTab() === 'history' ? 'order-panel-history' : null"
+        [attr.tabindex]="detailTab() === 'history' ? 0 : -1"
         id="order-tab-history"
         (click)="setDetailTab('history')"
+        (keydown)="onDetailTabKeydown($event, 3)"
       >
         Historial
         <span class="order-tab-count">{{ activity().length }}</span>
@@ -191,6 +205,7 @@
         <section
           class="order-tab-panel fleet-motion-tab-panel"
           role="tabpanel"
+          id="order-panel-services"
           aria-labelledby="order-tab-services"
         >
           @if (isEditingWork()) {
@@ -281,6 +296,7 @@
         <section
           class="order-tab-panel fleet-motion-tab-panel"
           role="tabpanel"
+          id="order-panel-evidence"
           aria-labelledby="order-tab-evidence"
         >
           <p class="muted panel-lead">
@@ -390,6 +406,7 @@
         <section
           class="order-tab-panel fleet-motion-tab-panel"
           role="tabpanel"
+          id="order-panel-notes"
           aria-labelledby="order-tab-notes"
         >
           @if (isEditingWork()) {
@@ -411,6 +428,7 @@
         <section
           class="order-tab-panel fleet-motion-tab-panel"
           role="tabpanel"
+          id="order-panel-history"
           aria-labelledby="order-tab-history"
         >
           <ol class="history">
@@ -436,8 +454,11 @@
         <button
           mat-flat-button
           type="button"
-          class="fleet-press"
+          class="fleet-press order-primary-action"
+          data-fleet-focus-twin="order-primary"
           [disabled]="mutating()"
+          disabledInteractive
+          [attr.aria-busy]="mutating() ? 'true' : null"
           (click)="runStatus(action.to, action.complete, action.danger)"
         >
           {{ mutating() ? 'Procesando…' : action.label }}

@@ -1,4 +1,4 @@
-<form novalidate (ngSubmit)="submit()">
+<form novalidate (submit)="$event.preventDefault(); submit()">
   <h2 id="complete-dialog-title" mat-dialog-title>Completar orden</h2>
   <mat-dialog-content>
     <p class="complete-ref">
@@ -32,10 +32,11 @@
         <input
           #mileageInput
           id="complete-mileage"
-          type="number"
+          type="text"
           inputmode="numeric"
+          autocomplete="off"
+          fleetInteger
           cdkFocusInitial
-          [min]="minMileage"
           [formControl]="mileage"
           [attr.aria-invalid]="mileage.invalid && mileage.touched ? true : null"
           [attr.aria-describedby]="describedBy"

@@ -281,6 +281,8 @@ export class LoyaltyDeskPage implements OnInit {
             option: { ...current.option, card },
             voided: true,
           });
+          // El estado anulado quita «Deshacer», donde el diálogo había restaurado el foco.
+          queueMicrotask(() => this.revealOutcome());
         },
         error: (err: Error) => {
           this.actionError.set(err.message || 'No se pudo deshacer la visita.');
@@ -327,8 +329,8 @@ export class LoyaltyDeskPage implements OnInit {
 
   showCardQr(cardId: string, programName: string, customerName: string): void {
     if (this.busy()) return;
-    // `busy` deshabilita el disparador y el navegador le quita el foco: se guarda antes
-    // para que el diálogo lo restaure al cerrar.
+    // Se guarda el disparador para que el diálogo lo restaure al cerrar aunque el
+    // escritorio cambie de estado mientras está abierto.
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const businessId = this.auth.businessId();
     this.actionError.set(null);
@@ -427,6 +429,33 @@ export class LoyaltyDeskPage implements OnInit {
 
   progressTransform(card: LoyaltyCard): string {
     return `scaleX(${this.progressPercent(card) / 100})`;
+  }
+
+  /**
+   * Nombre accesible de «Registrar visita» por tarjeta: con varias opciones el
+   * texto visible se repite, así que se añade el programa (y el cliente si el
+   * documento está en más de uno). Empieza por el texto visible (WCAG 2.5.3).
+   */
+  registerActionLabel(option: ScanOption): string {
+    const visible =
+      this.registeringCardId() === option.card.id
+        ? 'Guardando visita'
+        : this.recentVisitLabel(option.card)
+          ? 'Registrar de todos modos'
+          : 'Registrar visita';
+    return `${visible} en ${this.optionContext(option)}`;
+  }
+
+  /** Nombre accesible de «Agregar a Wallet» por tarjeta (mismo criterio). */
+  walletActionLabel(option: ScanOption): string {
+    const visible = this.walletCardId() === option.card.id ? 'Generando' : 'Agregar a Wallet';
+    return `${visible}: tarjeta ${this.optionContext(option)}`;
+  }
+
+  private optionContext(option: ScanOption): string {
+    return this.multipleCustomers()
+      ? `${option.card.programName}, ${option.customer.displayName}`
+      : option.card.programName;
   }
 
   recentVisitLabel(card: LoyaltyCard): string | null {

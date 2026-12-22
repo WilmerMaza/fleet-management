@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T08:04:34.060Z",
+  "generatedAt": "2026-12-22T15:55:39.928Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -5378,6 +5378,23 @@
     },
     {
       "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "moduleSpecifier": "../../shared/a11y/tablist-keyboard",
+      "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "tablistKeyTarget",
+          "kind": "named",
+          "original": "tablistKeyTarget"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
       "moduleSpecifier": "../../shared/badge/fleet-badge",
       "resolved": "src/app/shared/badge/fleet-badge.ts",
       "status": "resolved",
@@ -7464,45 +7481,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/shared/toast/fleet-toast-host.ts",
-      "moduleSpecifier": "@angular/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core",
-      "imported": [
-        {
-          "name": "Component",
-          "kind": "named",
-          "original": "Component"
-        },
-        {
-          "name": "inject",
-          "kind": "named",
-          "original": "inject"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/toast/fleet-toast-host.ts",
-      "moduleSpecifier": "./fleet-toast.service",
-      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastService",
-          "kind": "named",
-          "original": "FleetToastService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/shared/user-identity/fleet-user-identity.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -7990,23 +7968,6 @@
           "name": "FleetBreadcrumbsComponent",
           "kind": "named",
           "original": "FleetBreadcrumbsComponent"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/core/layout/admin-shell.ts",
-      "moduleSpecifier": "../../shared/toast/fleet-toast-host",
-      "resolved": "src/app/shared/toast/fleet-toast-host.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastHostComponent",
-          "kind": "named",
-          "original": "FleetToastHostComponent"
         }
       ],
       "typeOnly": false,
@@ -25520,6 +25481,23 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.ts",
+      "moduleSpecifier": "../../../../shared/a11y/tablist-keyboard",
+      "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "tablistKeyTarget",
+          "kind": "named",
+          "original": "tablistKeyTarget"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
       "moduleSpecifier": "@angular/common",
       "resolved": null,
@@ -25633,6 +25611,23 @@
           "name": "MatDialogRef",
           "kind": "named",
           "original": "MatDialogRef"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "moduleSpecifier": "../../../../shared/forms/fleet-integer.directive",
+      "resolved": "src/app/shared/forms/fleet-integer.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetIntegerDirective",
+          "kind": "named",
+          "original": "FleetIntegerDirective"
         }
       ],
       "typeOnly": false,
@@ -25774,6 +25769,11 @@
       "external": "@angular/core",
       "imported": [
         {
+          "name": "afterNextRender",
+          "kind": "named",
+          "original": "afterNextRender"
+        },
+        {
           "name": "Component",
           "kind": "named",
           "original": "Component"
@@ -25797,6 +25797,11 @@
           "name": "inject",
           "kind": "named",
           "original": "inject"
+        },
+        {
+          "name": "Injector",
+          "kind": "named",
+          "original": "Injector"
         },
         {
           "name": "OnInit",
@@ -26270,6 +26275,23 @@
           "name": "OrderProductLinesComponent",
           "kind": "named",
           "original": "OrderProductLinesComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.ts",
+      "moduleSpecifier": "../../shared/a11y/tablist-keyboard",
+      "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "tablistKeyTarget",
+          "kind": "named",
+          "original": "tablistKeyTarget"
         }
       ],
       "typeOnly": false,
@@ -28574,6 +28596,23 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
       "moduleSpecifier": "@angular/material/button",
       "resolved": null,
       "status": "external",
@@ -28605,6 +28644,11 @@
           "name": "MatDialogModule",
           "kind": "named",
           "original": "MatDialogModule"
+        },
+        {
+          "name": "MatDialogRef",
+          "kind": "named",
+          "original": "MatDialogRef"
         }
       ],
       "typeOnly": false,
@@ -28622,6 +28666,23 @@
           "name": "MatIconModule",
           "kind": "named",
           "original": "MatIconModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "filter",
+          "kind": "named",
+          "original": "filter"
         }
       ],
       "typeOnly": false,
@@ -29763,14 +29824,29 @@
           "original": "DestroyRef"
         },
         {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
           "name": "HostListener",
           "kind": "named",
           "original": "HostListener"
         },
         {
+          "name": "Injector",
+          "kind": "named",
+          "original": "Injector"
+        },
+        {
           "name": "OnInit",
           "kind": "named",
           "original": "OnInit"
+        },
+        {
+          "name": "afterNextRender",
+          "kind": "named",
+          "original": "afterNextRender"
         },
         {
           "name": "inject",
@@ -32835,6 +32911,23 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/a11y/tablist-keyboard",
+      "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "tablistKeyTarget",
+          "kind": "named",
+          "original": "tablistKeyTarget"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
       "moduleSpecifier": "../../shared/badge/fleet-badge",
       "resolved": "src/app/shared/badge/fleet-badge.ts",
       "status": "resolved",
@@ -34603,6 +34696,23 @@
           "name": "PRODUCT_CATALOG_REPOSITORY",
           "kind": "named",
           "original": "PRODUCT_CATALOG_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/inventory/inventory.page.ts",
+      "moduleSpecifier": "../../shared/a11y/tablist-keyboard",
+      "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "tablistKeyTarget",
+          "kind": "named",
+          "original": "tablistKeyTarget"
         }
       ],
       "typeOnly": false,
@@ -43502,7 +43612,41 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/app.ts",
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
+      "moduleSpecifier": "@angular/cdk/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/dialog",
+      "imported": [
+        {
+          "name": "Dialog",
+          "kind": "named",
+          "original": "Dialog"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
+      "moduleSpecifier": "@angular/cdk/overlay",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/overlay",
+      "imported": [
+        {
+          "name": "OverlayContainer",
+          "kind": "named",
+          "original": "OverlayContainer"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
       "status": "external",
@@ -43512,6 +43656,244 @@
           "name": "Component",
           "kind": "named",
           "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        },
+        {
+          "name": "untracked",
+          "kind": "named",
+          "original": "untracked"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "merge",
+          "kind": "named",
+          "original": "merge"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
+      "moduleSpecifier": "./fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "moduleSpecifier": "@angular/cdk/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/dialog",
+      "imported": [
+        {
+          "name": "Dialog",
+          "kind": "named",
+          "original": "Dialog"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "afterNextRender",
+          "kind": "named",
+          "original": "afterNextRender"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "Injector",
+          "kind": "named",
+          "original": "Injector"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "takeUntilDestroyed",
+          "kind": "named",
+          "original": "takeUntilDestroyed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "take",
+          "kind": "named",
+          "original": "take"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "ApplicationRef",
+          "kind": "named",
+          "original": "ApplicationRef"
+        },
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "DestroyRef",
+          "kind": "named",
+          "original": "DestroyRef"
+        },
+        {
+          "name": "EnvironmentInjector",
+          "kind": "named",
+          "original": "EnvironmentInjector"
+        },
+        {
+          "name": "afterNextRender",
+          "kind": "named",
+          "original": "afterNextRender"
+        },
+        {
+          "name": "createComponent",
+          "kind": "named",
+          "original": "createComponent"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
         },
         {
           "name": "signal",
@@ -44227,57 +44609,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
-      "moduleSpecifier": "@angular/core/testing",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/testing",
-      "imported": [
-        {
-          "name": "TestBed",
-          "kind": "named",
-          "original": "TestBed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
-      "moduleSpecifier": "./fleet-toast-host",
-      "resolved": "src/app/shared/toast/fleet-toast-host.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastHostComponent",
-          "kind": "named",
-          "original": "FleetToastHostComponent"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
-      "moduleSpecifier": "./fleet-toast.service",
-      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastService",
-          "kind": "named",
-          "original": "FleetToastService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/core/layout/admin-shell.spec.ts",
       "moduleSpecifier": "@angular/cdk/overlay",
       "resolved": null,
@@ -44641,220 +44972,6 @@
           "name": "permissionGuard",
           "kind": "named",
           "original": "permissionGuard"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "@angular/core/testing",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/testing",
-      "imported": [
-        {
-          "name": "ComponentFixture",
-          "kind": "named",
-          "original": "ComponentFixture"
-        },
-        {
-          "name": "TestBed",
-          "kind": "named",
-          "original": "TestBed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "@angular/router",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/router",
-      "imported": [
-        {
-          "name": "ActivatedRoute",
-          "kind": "named",
-          "original": "ActivatedRoute"
-        },
-        {
-          "name": "provideRouter",
-          "kind": "named",
-          "original": "provideRouter"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "rxjs",
-      "resolved": null,
-      "status": "external",
-      "external": "rxjs",
-      "imported": [
-        {
-          "name": "of",
-          "kind": "named",
-          "original": "of"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../core/auth/auth.service",
-      "resolved": "src/app/core/auth/auth.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "AuthService",
-          "kind": "named",
-          "original": "AuthService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../core/navigation/breadcrumb.service",
-      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "BreadcrumbService",
-          "kind": "named",
-          "original": "BreadcrumbService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../core/permissions/permission.service",
-      "resolved": "src/app/core/permissions/permission.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "PermissionService",
-          "kind": "named",
-          "original": "PermissionService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../core/permissions/permissions",
-      "resolved": "src/app/core/permissions/permissions.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetPermission",
-          "kind": "named",
-          "original": "FleetPermission"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../data-access/models",
-      "resolved": "src/app/data-access/models/index.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "Role",
-          "kind": "named",
-          "original": "Role"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
-      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "ROLE_REPOSITORY",
-          "kind": "named",
-          "original": "ROLE_REPOSITORY"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../shared/dialogs/fleet-dialog.service",
-      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetDialogService",
-          "kind": "named",
-          "original": "FleetDialogService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "../../../shared/toast/fleet-toast.service",
-      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastService",
-          "kind": "named",
-          "original": "FleetToastService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "moduleSpecifier": "./role-form.page",
-      "resolved": "src/app/features/admin/roles/role-form.page.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "RoleFormPage",
-          "kind": "named",
-          "original": "RoleFormPage"
         }
       ],
       "typeOnly": false,
@@ -46572,287 +46689,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "@angular/core/testing",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/testing",
-      "imported": [
-        {
-          "name": "ComponentFixture",
-          "kind": "named",
-          "original": "ComponentFixture"
-        },
-        {
-          "name": "TestBed",
-          "kind": "named",
-          "original": "TestBed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "@angular/material/dialog",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/dialog",
-      "imported": [
-        {
-          "name": "MatDialog",
-          "kind": "named",
-          "original": "MatDialog"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "@angular/router",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/router",
-      "imported": [
-        {
-          "name": "ActivatedRoute",
-          "kind": "named",
-          "original": "ActivatedRoute"
-        },
-        {
-          "name": "convertToParamMap",
-          "kind": "named",
-          "original": "convertToParamMap"
-        },
-        {
-          "name": "provideRouter",
-          "kind": "named",
-          "original": "provideRouter"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "rxjs",
-      "resolved": null,
-      "status": "external",
-      "external": "rxjs",
-      "imported": [
-        {
-          "name": "of",
-          "kind": "named",
-          "original": "of"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../core/auth/auth.service",
-      "resolved": "src/app/core/auth/auth.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "AuthService",
-          "kind": "named",
-          "original": "AuthService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
-      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "BreadcrumbService",
-          "kind": "named",
-          "original": "BreadcrumbService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../core/permissions/permission.service",
-      "resolved": "src/app/core/permissions/permission.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "PermissionService",
-          "kind": "named",
-          "original": "PermissionService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../core/permissions/permissions",
-      "resolved": "src/app/core/permissions/permissions.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetPermission",
-          "kind": "named",
-          "original": "FleetPermission"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../data-access/models",
-      "resolved": "src/app/data-access/models/index.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "Attachment",
-          "kind": "named",
-          "original": "Attachment"
-        },
-        {
-          "name": "AuditLog",
-          "kind": "named",
-          "original": "AuditLog"
-        },
-        {
-          "name": "ServiceOrder",
-          "kind": "named",
-          "original": "ServiceOrder"
-        },
-        {
-          "name": "Vehicle",
-          "kind": "named",
-          "original": "Vehicle"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
-      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "ATTACHMENT_REPOSITORY",
-          "kind": "named",
-          "original": "ATTACHMENT_REPOSITORY"
-        },
-        {
-          "name": "CUSTOMER_REPOSITORY",
-          "kind": "named",
-          "original": "CUSTOMER_REPOSITORY"
-        },
-        {
-          "name": "INVENTORY_REPOSITORY",
-          "kind": "named",
-          "original": "INVENTORY_REPOSITORY"
-        },
-        {
-          "name": "SERVICE_CATALOG_REPOSITORY",
-          "kind": "named",
-          "original": "SERVICE_CATALOG_REPOSITORY"
-        },
-        {
-          "name": "SERVICE_ORDER_REPOSITORY",
-          "kind": "named",
-          "original": "SERVICE_ORDER_REPOSITORY"
-        },
-        {
-          "name": "SERVICE_SUGGESTION_REPOSITORY",
-          "kind": "named",
-          "original": "SERVICE_SUGGESTION_REPOSITORY"
-        },
-        {
-          "name": "VEHICLE_REPOSITORY",
-          "kind": "named",
-          "original": "VEHICLE_REPOSITORY"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
-      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetDialogService",
-          "kind": "named",
-          "original": "FleetDialogService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
-      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastService",
-          "kind": "named",
-          "original": "FleetToastService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "moduleSpecifier": "./order-detail.page",
-      "resolved": "src/app/features/service-orders/order-detail.page.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "OrderDetailPage",
-          "kind": "named",
-          "original": "OrderDetailPage"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
       "moduleSpecifier": "../../../data-access/models",
       "resolved": "src/app/data-access/models/index.ts",
@@ -47096,6 +46932,1302 @@
           "name": "sanitizeViewTransitionName",
           "kind": "named",
           "original": "sanitizeViewTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/http/api-error.spec.ts",
+      "moduleSpecifier": "@angular/common/http",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common/http",
+      "imported": [
+        {
+          "name": "HttpErrorResponse",
+          "kind": "named",
+          "original": "HttpErrorResponse"
+        },
+        {
+          "name": "HttpHeaders",
+          "kind": "named",
+          "original": "HttpHeaders"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/http/api-error.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AccountExistsError",
+          "kind": "named",
+          "original": "AccountExistsError"
+        },
+        {
+          "name": "BusinessSelectionRequiredError",
+          "kind": "named",
+          "original": "BusinessSelectionRequiredError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/http/api-error.spec.ts",
+      "moduleSpecifier": "./api-error",
+      "resolved": "src/app/core/http/api-error.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "toApiError",
+          "kind": "named",
+          "original": "toApiError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "@angular/material/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/core",
+      "imported": [
+        {
+          "name": "MATERIAL_ANIMATIONS",
+          "kind": "named",
+          "original": "MATERIAL_ANIMATIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCard",
+          "kind": "named",
+          "original": "LoyaltyCard"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "./loyalty-desk.page",
+      "resolved": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyDeskPage",
+          "kind": "named",
+          "original": "LoyaltyDeskPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "./utils/loyalty-scan",
+      "resolved": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ScanCustomer",
+          "kind": "named",
+          "original": "ScanCustomer"
+        },
+        {
+          "name": "ScanOption",
+          "kind": "named",
+          "original": "ScanOption"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/tablist-keyboard.spec.ts",
+      "moduleSpecifier": "./tablist-keyboard",
+      "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "tablistKeyTarget",
+          "kind": "named",
+          "original": "tablistKeyTarget"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast.service.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast.service.spec.ts",
+      "moduleSpecifier": "./fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        },
+        {
+          "name": "TOAST_ERROR_MS",
+          "kind": "named",
+          "original": "TOAST_ERROR_MS"
+        },
+        {
+          "name": "TOAST_MAX_MS",
+          "kind": "named",
+          "original": "TOAST_MAX_MS"
+        },
+        {
+          "name": "TOAST_MIN_MS",
+          "kind": "named",
+          "original": "TOAST_MIN_MS"
+        },
+        {
+          "name": "toastDurationMs",
+          "kind": "named",
+          "original": "toastDurationMs"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.spec.ts",
+      "moduleSpecifier": "@angular/cdk/overlay",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/overlay",
+      "imported": [
+        {
+          "name": "OverlayContainer",
+          "kind": "named",
+          "original": "OverlayContainer"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.spec.ts",
+      "moduleSpecifier": "@angular/common/http",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common/http",
+      "imported": [
+        {
+          "name": "provideHttpClient",
+          "kind": "named",
+          "original": "provideHttpClient"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.spec.ts",
+      "moduleSpecifier": "./app",
+      "resolved": "src/app/app.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "App",
+          "kind": "named",
+          "original": "App"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.spec.ts",
+      "moduleSpecifier": "./data-access/provide-data-access",
+      "resolved": "src/app/data-access/provide-data-access.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "provideDataAccess",
+          "kind": "named",
+          "original": "provideDataAccess"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/permissions/permissions",
+      "resolved": "src/app/core/permissions/permissions.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPermission",
+          "kind": "named",
+          "original": "FleetPermission"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Role",
+          "kind": "named",
+          "original": "Role"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ROLE_REPOSITORY",
+          "kind": "named",
+          "original": "ROLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "./role-form.page",
+      "resolved": "src/app/features/admin/roles/role-form.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "RoleFormPage",
+          "kind": "named",
+          "original": "RoleFormPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "moduleSpecifier": "./fleet-toast-host",
+      "resolved": "src/app/shared/toast/fleet-toast-host.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastHostComponent",
+          "kind": "named",
+          "original": "FleetToastHostComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "moduleSpecifier": "./fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MAT_DIALOG_DATA",
+          "kind": "named",
+          "original": "MAT_DIALOG_DATA"
+        },
+        {
+          "name": "MatDialogRef",
+          "kind": "named",
+          "original": "MatDialogRef"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts",
+      "moduleSpecifier": "./order-complete-dialog",
+      "resolved": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "OrderCompleteDialogComponent",
+          "kind": "named",
+          "original": "OrderCompleteDialogComponent"
+        },
+        {
+          "name": "OrderCompleteDialogData",
+          "kind": "named",
+          "original": "OrderCompleteDialogData"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "convertToParamMap",
+          "kind": "named",
+          "original": "convertToParamMap"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "Subject",
+          "kind": "named",
+          "original": "Subject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permissions",
+      "resolved": "src/app/core/permissions/permissions.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPermission",
+          "kind": "named",
+          "original": "FleetPermission"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Attachment",
+          "kind": "named",
+          "original": "Attachment"
+        },
+        {
+          "name": "AuditLog",
+          "kind": "named",
+          "original": "AuditLog"
+        },
+        {
+          "name": "ServiceOrder",
+          "kind": "named",
+          "original": "ServiceOrder"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ATTACHMENT_REPOSITORY",
+          "kind": "named",
+          "original": "ATTACHMENT_REPOSITORY"
+        },
+        {
+          "name": "CUSTOMER_REPOSITORY",
+          "kind": "named",
+          "original": "CUSTOMER_REPOSITORY"
+        },
+        {
+          "name": "INVENTORY_REPOSITORY",
+          "kind": "named",
+          "original": "INVENTORY_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_CATALOG_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_CATALOG_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_ORDER_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_ORDER_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_SUGGESTION_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_SUGGESTION_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "./order-detail.page",
+      "resolved": "src/app/features/service-orders/order-detail.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "OrderDetailPage",
+          "kind": "named",
+          "original": "OrderDetailPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "moduleSpecifier": "@angular/cdk/a11y",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/a11y",
+      "imported": [
+        {
+          "name": "InteractivityChecker",
+          "kind": "named",
+          "original": "InteractivityChecker"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "moduleSpecifier": "@angular/material/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/core",
+      "imported": [
+        {
+          "name": "MATERIAL_ANIMATIONS",
+          "kind": "named",
+          "original": "MATERIAL_ANIMATIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
+        },
+        {
+          "name": "MatDialogModule",
+          "kind": "named",
+          "original": "MatDialogModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "moduleSpecifier": "./dialog-focus-recovery",
+      "resolved": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "DialogFocusRecovery",
+          "kind": "named",
+          "original": "DialogFocusRecovery"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "@angular/cdk/a11y",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/a11y",
+      "imported": [
+        {
+          "name": "InteractivityChecker",
+          "kind": "named",
+          "original": "InteractivityChecker"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "@angular/cdk/overlay",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/overlay",
+      "imported": [
+        {
+          "name": "OverlayContainer",
+          "kind": "named",
+          "original": "OverlayContainer"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "@angular/material/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/core",
+      "imported": [
+        {
+          "name": "MATERIAL_ANIMATIONS",
+          "kind": "named",
+          "original": "MATERIAL_ANIMATIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
+        },
+        {
+          "name": "MatDialogModule",
+          "kind": "named",
+          "original": "MatDialogModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "./fleet-toast-host",
+      "resolved": "src/app/shared/toast/fleet-toast-host.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastHostComponent",
+          "kind": "named",
+          "original": "FleetToastHostComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "moduleSpecifier": "./fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
         }
       ],
       "typeOnly": false,

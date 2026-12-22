@@ -30,10 +30,8 @@ h2[mat-dialog-title] {
   line-height: $line-height-tight;
 }
 
+/* Inset y alto máximo del cuerpo: `styles.scss` (Content inset canónico). */
 mat-dialog-content {
-  margin: 0;
-  padding: $spacing-sm dialog.$dialog-pad-x dialog.$dialog-pad-y-header-bottom;
-  max-height: dialog.$dialog-content-max-h;
   overflow: auto;
 }
 

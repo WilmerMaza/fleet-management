@@ -4,6 +4,10 @@
  * `POST .../complete` exige `mileage >= vehicle.currentMileage`. La ficha no
  * edita km; este diálogo lo captura y el padre hace `PATCH` + `complete`.
  *
+ * El campo usa `fleetInteger` (texto numérico con miles, `formularios-fleet`):
+ * un `type="number"` sin `max` expone en Chromium `aria-valuemax=0`, un máximo
+ * que no existe. El mínimo lo valida el `FormControl` (`Validators.min`).
+ *
  * Relacionados: order-detail.page.ts, docs/api-contracts/06-service-orders.md.
  */
 import { DecimalPipe } from '@angular/common';
@@ -11,6 +15,7 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { FleetIntegerDirective } from '../../../../shared/forms/fleet-integer.directive';
 
 export interface OrderCompleteDialogData {
   readonly orderNumber: string;
@@ -21,7 +26,13 @@ export interface OrderCompleteDialogData {
 
 @Component({
   selector: 'app-order-complete-dialog',
-  imports: [DecimalPipe, MatButtonModule, MatDialogModule, ReactiveFormsModule],
+  imports: [
+    DecimalPipe,
+    MatButtonModule,
+    MatDialogModule,
+    ReactiveFormsModule,
+    FleetIntegerDirective,
+  ],
   templateUrl: './order-complete-dialog.html',
   styleUrl: './order-complete-dialog.scss',
 })

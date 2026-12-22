@@ -334,6 +334,16 @@ th[aria-sort='descending'] .col-sort-icon {
   font-weight: $font-weight-medium;
   white-space: nowrap;
   cursor: pointer;
+  position: relative;
+}
+
+/* Acción única de fila: caja visual de 40 px (densidad de cabina), zona de
+   toque de 48 px (objetivo KONTI; WCAG 2.5.8 AA ya se cumple con 24). Cabe en
+   la fila de escritorio (49 px) y en el padding de la card móvil. */
+.row-action::before {
+  content: '';
+  position: absolute;
+  inset: calc((#{$control-height} - #{$control-height-touch}) / 2) 0;
 }
 
 .row-action-icon {

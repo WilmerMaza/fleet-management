@@ -1,24 +1,45 @@
-<div class="loyalty-qr-dialog">
-  <header class="loyalty-qr-header">
-    <div class="loyalty-qr-icon" aria-hidden="true">
-      <mat-icon fontSet="material-symbols-outlined">qr_code_2</mat-icon>
-    </div>
+<div class="loyalty-qr-dialog" [class.is-expanded]="expanded()">
+  @if (expanded()) {
+    <header class="loyalty-qr-stage-head" animate.enter="fleet-motion-enter-fade">
+      <img
+        class="loyalty-qr-brand loyalty-qr-brand--stage"
+        src="/brand/konti-app-icon.svg"
+        width="40"
+        height="40"
+        alt=""
+      />
+      <h2 mat-dialog-title class="loyalty-qr-stage-title">Escanea con la cámara</h2>
+      <p class="loyalty-qr-stage-text">
+        Se abre {{ walletName() }} para guardar la tarjeta de
+        <strong>{{ data.customerName }}</strong
+        >.
+      </p>
+    </header>
+  } @else {
+    <header class="loyalty-qr-header">
+      <img class="loyalty-qr-brand" src="/brand/konti-app-icon.svg" width="48" height="48" alt="" />
 
-    <h2 mat-dialog-title class="loyalty-qr-title">Agregar a Wallet</h2>
+      <h2 mat-dialog-title class="loyalty-qr-title">Agregar a Wallet</h2>
 
-    <p class="loyalty-qr-subtitle">
-      <span class="loyalty-qr-customer">{{ data.customerName }}</span>
-      <span class="loyalty-qr-sep" aria-hidden="true">·</span>
-      <span>{{ data.programName }}</span>
-    </p>
+      <p class="loyalty-qr-subtitle">
+        <span class="loyalty-qr-customer">{{ data.customerName }}</span>
+        <span class="loyalty-qr-program">{{ data.programName }}</span>
+      </p>
 
-    @if (current().providerLabel) {
-      <span class="loyalty-qr-provider">{{ current().providerLabel }}</span>
-    }
-  </header>
+      @if (current().providerLabel) {
+        <span class="loyalty-qr-provider">{{ current().providerLabel }}</span>
+      }
+    </header>
+  }
 
   <mat-dialog-content class="loyalty-qr-body">
-    <div class="loyalty-qr-frame">
+    <button
+      type="button"
+      class="loyalty-qr-frame"
+      [attr.aria-label]="expanded() ? 'Reducir código QR' : 'Ampliar código QR a pantalla completa'"
+      [attr.aria-pressed]="expanded()"
+      (click)="setExpanded(!expanded())"
+    >
       <img
         class="loyalty-qr-image"
         [src]="current().qrObjectUrl"
@@ -26,73 +47,90 @@
         height="280"
         alt="Código QR para agregar la tarjeta a Apple Wallet o Google Wallet"
       />
-    </div>
+    </button>
 
-    <p class="loyalty-qr-hint">
-      El cliente escanea con el teléfono para guardar el pase en Wallet. No registra visitas.
-    </p>
+    @if (!expanded()) {
+      <p class="loyalty-qr-hint">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">open_in_full</mat-icon>
+        <span>Toca el código para ampliarlo. No registra visitas.</span>
+      </p>
+    }
 
     @if (switchError()) {
-      <p class="loyalty-qr-hint" role="alert">
+      <p class="loyalty-qr-error" role="alert">
         No se pudo cargar el QR del otro Wallet. Intenta de nuevo.
       </p>
     }
   </mat-dialog-content>
 
   <mat-dialog-actions class="loyalty-qr-actions" align="end">
-    @if (data.alternativeProvider) {
+    @if (expanded()) {
+      <button
+        mat-stroked-button
+        type="button"
+        class="loyalty-qr-btn loyalty-qr-reduce"
+        (click)="setExpanded(false)"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">close_fullscreen</mat-icon>
+        Reducir
+      </button>
+    } @else {
+      @if (data.alternativeProvider) {
+        <button
+          mat-stroked-button
+          type="button"
+          class="loyalty-qr-btn"
+          [disabled]="switching()"
+          disabledInteractive
+          [attr.aria-busy]="switching() ? 'true' : null"
+          (click)="swapProvider()"
+        >
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">swap_horiz</mat-icon>
+          @if (switching()) {
+            Cargando…
+          } @else {
+            Ver QR para {{ targetLabel() }}
+          }
+        </button>
+      }
+
       <button
         mat-stroked-button
         type="button"
         class="loyalty-qr-btn"
-        [disabled]="switching()"
-        (click)="swapProvider()"
+        [class.is-copied]="copyState() === 'copied'"
+        [class.is-error]="copyState() === 'error'"
+        (click)="copyLink()"
       >
-        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">swap_horiz</mat-icon>
-        @if (switching()) {
-          Cargando…
-        } @else {
-          Ver QR para {{ targetLabel() }}
-        }
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+          @switch (copyState()) {
+            @case ('copied') {
+              check
+            }
+            @case ('error') {
+              error_outline
+            }
+            @default {
+              content_copy
+            }
+          }
+        </mat-icon>
+        <span aria-live="polite">
+          @switch (copyState()) {
+            @case ('copied') {
+              Enlace copiado
+            }
+            @case ('error') {
+              No se pudo copiar
+            }
+            @default {
+              Copiar enlace
+            }
+          }
+        </span>
       </button>
+
+      <button mat-flat-button type="button" class="loyalty-qr-btn" mat-dialog-close>Cerrar</button>
     }
-
-    <button
-      mat-stroked-button
-      type="button"
-      class="loyalty-qr-btn"
-      [class.is-copied]="copyState() === 'copied'"
-      [class.is-error]="copyState() === 'error'"
-      (click)="copyLink()"
-    >
-      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
-        @switch (copyState()) {
-          @case ('copied') {
-            check
-          }
-          @case ('error') {
-            error_outline
-          }
-          @default {
-            content_copy
-          }
-        }
-      </mat-icon>
-      <span aria-live="polite">
-        @switch (copyState()) {
-          @case ('copied') {
-            Enlace copiado
-          }
-          @case ('error') {
-            No se pudo copiar
-          }
-          @default {
-            Copiar enlace
-          }
-        }
-      </span>
-    </button>
-
-    <button mat-flat-button type="button" class="loyalty-qr-btn" mat-dialog-close>Cerrar</button>
   </mat-dialog-actions>
 </div>

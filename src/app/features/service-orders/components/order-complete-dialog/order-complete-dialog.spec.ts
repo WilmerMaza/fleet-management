@@ -44,6 +44,42 @@ describe('OrderCompleteDialogComponent', () => {
     expect(close).toHaveBeenCalledWith(28100);
   });
 
+  it('el envío del formulario cierra con el valor sin envío nativo (no recarga)', () => {
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    const event = new SubmitEvent('submit', { cancelable: true });
+    form.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(close).toHaveBeenCalledWith(28100);
+  });
+
+  it('el km es texto numérico con miles: sin rango expuesto (no valuemin/valuemax)', () => {
+    const input = fixture.nativeElement.querySelector('#complete-mileage') as HTMLInputElement;
+    expect(input.type).toBe('text');
+    expect(input.inputMode).toBe('numeric');
+    expect(input.hasAttribute('min')).toBe(false);
+    expect(input.hasAttribute('max')).toBe(false);
+    expect(input.hasAttribute('aria-valuemax')).toBe(false);
+    expect(input.value).toBe('28.100');
+  });
+
+  it('lo escrito llega al control como número y se envía tal cual', () => {
+    const input = fixture.nativeElement.querySelector('#complete-mileage') as HTMLInputElement;
+    input.value = '30.500 km';
+    input.dispatchEvent(new Event('input'));
+    expect(input.value).toBe('30.500');
+    expect(fixture.componentInstance.mileage.value).toBe(30500);
+    fixture.componentInstance.submit();
+    expect(close).toHaveBeenCalledWith(30500);
+  });
+
+  it('vacío no cierra (obligatorio)', () => {
+    const input = fixture.nativeElement.querySelector('#complete-mileage') as HTMLInputElement;
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    fixture.componentInstance.submit();
+    expect(close).not.toHaveBeenCalled();
+  });
+
   it('no cierra si el km es menor al del vehículo', () => {
     const input = fixture.nativeElement.querySelector('#complete-mileage') as HTMLInputElement;
     input.value = '100';

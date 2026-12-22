@@ -17,10 +17,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { tablistKeyTarget } from '../../../../shared/a11y/tablist-keyboard';
 
 export type OrderCameraDialogResult = File | 'file-picker' | null;
 
 export type OrderCameraMode = 'photo' | 'video';
+
+const CAMERA_MODES: readonly OrderCameraMode[] = ['photo', 'video'];
 type CameraFacing = 'environment' | 'user';
 
 /** Tope de video de evidencia (segundos). */
@@ -91,6 +94,18 @@ export class OrderCameraDialogComponent implements OnDestroy {
       return;
     }
     this.mode.set(next);
+  }
+
+  /** Activación automática: cambiar de modo no reinicia la cámara. */
+  onModeKeydown(event: KeyboardEvent, index: number): void {
+    const target = tablistKeyTarget(event.key, index, CAMERA_MODES.length);
+    if (target === null) {
+      return;
+    }
+    event.preventDefault();
+    const next = CAMERA_MODES[target];
+    this.setMode(next);
+    queueMicrotask(() => document.getElementById(`camera-mode-${next}`)?.focus());
   }
 
   async flipCamera(): Promise<void> {

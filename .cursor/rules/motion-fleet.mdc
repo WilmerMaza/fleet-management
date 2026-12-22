@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Motion KONTI (KMDS)
 
-Estándar obligatorio: `design-system/motion/MOTION-DESIGN-SYSTEM.md` (decisiones KMDS-001…015). Patrones: `MOTION-PATTERNS.md`. Auditoría: `MOTION-AUDIT.md`.
+Estándar obligatorio: `design-system/motion/MOTION-DESIGN-SYSTEM.md` (decisiones KMDS-001…017). Patrones: `MOTION-PATTERNS.md`. Auditoría: `MOTION-AUDIT.md`.
 
 ## Fuentes en código
 
@@ -19,10 +19,10 @@ Estándar obligatorio: `design-system/motion/MOTION-DESIGN-SYSTEM.md` (decisione
 1. Solo tokens (`$motion-duration-*`, `$motion-easing-*`, `$motion-distance-*`, `$motion-scale-*`, `$motion-opacity-*`, `$motion-blur-*`). Sin ms, curvas, distancias ni escalas literales.
 2. Entrada/salida del DOM: `animate.enter` / `animate.leave` + clases `fleet-motion-*`. **No** `@angular/animations` en código nuevo.
 3. CSS nativo primero; WAAPI solo para FLIP/valores dinámicos con cancelación y cleanup.
-4. Animar `transform` / `opacity`. Nunca `transition: all`. No `width/height/top/left/box-shadow` en interacciones frecuentes.
+4. Propiedades (KMDS-016): movimiento con `transform` / `opacity`. Feedback de estado con `color`, `background-color`, `border-color`, `outline-color` (permitido; sin reduced motion obligatorio, KMDS-007). `box-shadow` solo si comunica algo y nunca en hover/press/filas; no quitar sombras estáticas. Nunca `transition: all` ni layout (`width/height/top/left/margin/padding`) para simular progreso o movimiento (progreso = `scaleX`). Excepciones → §9.
 5. Bloque `@media (prefers-reduced-motion: reduce)` (o mixin `motion-reduced`) en todo archivo con movimiento. Prohibido `* { animation: none !important }`.
 6. Hover solo con `motion-hover` (puntero fino); en táctil el feedback es el press.
-7. Shared elements solo con `[fleetViewTransitionName]`, `FleetTableColumn.viewTransitionName` o `titleTransitionName` (nunca nombrar todas las filas).
+7. Shared elements solo con `[fleetViewTransitionName]`, `FleetTableColumn.viewTransitionName` o `titleTransitionName` (nunca nombrar todas las filas). En táctil se conserva el morph con duración `moderate` (KMDS-017).
 8. La UI funciona sin animaciones: nada de lógica en `animationend` ni timers para sincronizar.
 9. Los módulos no redefinen tokens globales. Excepciones → `MOTION-DESIGN-SYSTEM.md` §9.
 

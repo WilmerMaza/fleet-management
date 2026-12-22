@@ -30,13 +30,13 @@
 
 ## Inventario por kind
 
-- **asset**: 227
-- **doc**: 186
+- **asset**: 255
+- **doc**: 192
 - **other**: 127
 - **style**: 116
-- **typescript**: 103
+- **typescript**: 105
 - **template**: 102
-- **test**: 67
+- **test**: 73
 - **component**: 60
 - **service**: 52
 - **util**: 32

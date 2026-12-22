@@ -76,6 +76,14 @@ Consumidores: `fleet-confirm-dialog` / `fleet-result-dialog` · `order-complete-
 
 Nunca depender solo del SCSS encapsulado del componente.
 
+**Anti-regresión D-BODY (2026-12-22):** el mismo reset pone `padding: 0` y `max-height: none` en `mat-dialog-content` con especificidad (0,2,1), que gana a `mat-dialog-content` encapsulado (0,1,1). El inset del cuerpo de los diálogos que no envuelven su contenido (completar orden, QR de tarjeta, escáner) se restaura en `styles.scss` («Content inset canónico»), igual que el footer. Al añadir un diálogo al reset, añadir también su inset de cuerpo allí o envolver el contenido en un bloque propio con padding. Si el panel puede superar la altura del viewport (360 × 740 con acciones apiladas), la cabecera y el pie quedan fijos y solo el cuerpo se desplaza.
+
+**Toasts con diálogo abierto:** el host de toasts vive en `.cdk-overlay-container` como `popover="manual"` y sube a la cima de la top layer en cada `Dialog.afterOpened`: los avisos se ven y se anuncian sobre el diálogo sin mover el foco. En móvil (< 640) suben al borde superior, se apilan en una celda y muestran como máximo dos líneas para no tapar el título del diálogo. Solo se ve el de arriba (el último error o, sin errores, el último aviso); un contador «+N» (`aria-hidden`, fuera de las regiones vivas) indica los que esperan debajo, que siguen en el árbol de accesibilidad y no vencen hasta quedar visibles.
+
+**Foco al cerrar:** CDK devuelve el foco al disparador. Si ese elemento ya no existe o quedó oculto (p. ej. el CTA de cabecera ↔ dock al cruzar un breakpoint o rotar), `DialogFocusRecovery` (`shared/a11y`) lo lleva al gemelo visible marcado con `data-fleet-focus-twin="<id>"` o, sin gemelo, al H1 de `main` (`tabindex="-1"`). Nunca queda en `body`. Las acciones duplicadas por breakpoint deben compartir el mismo `data-fleet-focus-twin`.
+
+Un error que exige una acción del formulario va en línea dentro del diálogo, no en un toast.
+
 ---
 
 ## 4. Patrones por propósito
@@ -102,10 +110,10 @@ tone?: 'success' | 'info' | 'danger';
 
 ## 5. Responsive
 
-| Viewport | Comportamiento                                                                    |
-| -------- | --------------------------------------------------------------------------------- |
-| ≥ 640    | Acciones en fila, `flex-end` / center                                             |
-| < 640    | Confirm / complete: columna full-width (`column-reverse`); result: CTA full-width |
+| Viewport | Comportamiento                                                                                                                                                                            |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ≥ 640    | Acciones en fila, `flex-end` / center                                                                                                                                                     |
+| < 640    | Confirm / complete: columna full-width en orden del DOM (`column`: secundarias arriba, primaria abajo, en la zona del pulgar; orden visual = orden de tabulación); result: CTA full-width |
 
 ---
 

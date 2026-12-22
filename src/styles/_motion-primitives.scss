@@ -287,6 +287,7 @@ html[data-konti-nav='back']::view-transition-new(konti-main) {
   animation-timing-function: var(--konti-motion-easing-emphasized);
 }
 
+/* Táctil: mismo morph de caja, más corto (KMDS-017); no se reduce a crossfade. */
 @include motion-coarse {
   ::view-transition-group(*.fleet-shared) {
     animation-duration: var(--konti-motion-duration-moderate);

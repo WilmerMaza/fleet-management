@@ -2,8 +2,9 @@
  * Muestra de color dentro del `mat-form-field.fleet-field`.
  *
  * El `<input type="color">` nativo queda superpuesto con `opacity: 0` sobre una
- * muestra CSS propia: mismo aspecto en iOS Safari, Chrome Android y escritorio,
- * y objetivo táctil de 48 px en pantallas táctiles.
+ * muestra CSS propia de 32 px que llena casi todo el alto del campo: mismo
+ * aspecto en iOS Safari, Chrome Android y escritorio. El disparador ocupa el
+ * alto del campo (40 px; 48 px en táctil) para que el objetivo sea generoso.
  */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
@@ -22,16 +23,15 @@
 
 .fleet-color-field__trigger {
   position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: $control-height;
+  display: inline-flex;
+  align-items: center;
   height: $control-height;
-  margin-left: -$spacing-xs;
+  padding: 0 $spacing-xs;
   cursor: pointer;
 
   @include motion-coarse {
-    width: $control-height-touch;
     height: $control-height-touch;
+    padding: 0 $spacing-sm;
   }
 
   &.is-disabled {
@@ -42,10 +42,12 @@
 
 .fleet-color-field__swatch {
   display: block;
-  width: $spacing-xl;
-  height: $spacing-xl;
+  flex: 0 0 auto;
+  width: $spacing-2xl;
+  height: $spacing-2xl;
   border: 1px solid $color-control-border;
   border-radius: $radius-sm;
+  background-clip: padding-box;
   pointer-events: none;
 }
 

@@ -79,14 +79,18 @@
       ).toUpperCase();
       const hit = match(method, url);
       if (!hit) return origFetch(input, init);
+      const blob = hit.body && hit.body.__blob !== undefined ? hit.body : null;
       return new Promise((resolve) =>
         setTimeout(
           () =>
             resolve(
-              new Response(JSON.stringify(hit.body), {
-                status: hit.status,
-                headers: { 'content-type': 'application/json' },
-              }),
+              new Response(
+                blob ? new Blob([blob.__blob], { type: blob.type }) : JSON.stringify(hit.body),
+                {
+                  status: hit.status,
+                  headers: { 'content-type': blob ? blob.type : 'application/json' },
+                },
+              ),
             ),
           300,
         ),
@@ -103,17 +107,18 @@
     proto.send = function (body) {
       const hit = this.__kmds && match(this.__kmds.method, this.__kmds.url);
       if (!hit) return origSend.call(this, body);
-      const text = JSON.stringify(hit.body);
+      const blob = hit.body && hit.body.__blob !== undefined ? hit.body : null;
+      const text = blob ? blob.__blob : JSON.stringify(hit.body);
+      const type = blob ? blob.type : 'application/json';
       const def = (k, v) => Object.defineProperty(this, k, { configurable: true, value: v });
       def('readyState', 4);
       def('status', hit.status);
       def('statusText', hit.status === 200 ? 'OK' : 'Conflict');
       def('responseText', text);
-      def('response', text);
+      def('response', this.responseType === 'blob' ? new Blob([text], { type }) : text);
       def('responseURL', this.__kmds.url);
-      this.getAllResponseHeaders = () => 'content-type: application/json\r\n';
-      this.getResponseHeader = (h) =>
-        h.toLowerCase() === 'content-type' ? 'application/json' : null;
+      this.getAllResponseHeaders = () => `content-type: ${type}\r\n`;
+      this.getResponseHeader = (h) => (h.toLowerCase() === 'content-type' ? type : null);
       setTimeout(() => {
         this.dispatchEvent(new ProgressEvent('readystatechange'));
         this.dispatchEvent(new ProgressEvent('load'));
@@ -146,6 +151,202 @@
       }),
     });
     return 'ok';
+  };
+
+  /**
+   * Escritorio de visitas (`/app/loyalty/desk`) en memoria. Documentos:
+   * KMDS1001 una tarjeta (3/5) · KMDS1002 dos tarjetas · KMDS1003 sin tarjeta activa ·
+   * KMDS1004 no encontrado · KMDS1005 documento en dos clientes (nombres largos) ·
+   * KMDS1006 una tarjeta a una visita de la recompensa.
+   * Registrar, deshacer, emitir pase y QR responden aquí; nada sale al API.
+   */
+  window.useLoyaltyDeskFixture = (businessId) => {
+    const root = `/businesses/${businessId}/loyalty`;
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const base = esc(root);
+    const customer = (n, name, doc) => ({
+      id: `kmds-cust-${n}`,
+      type: 'PERSON',
+      displayName: name,
+      documentType: 'CC',
+      documentNumber: doc,
+      nit: null,
+    });
+    const card = (
+      id,
+      customerId,
+      programName,
+      visitsInCycle,
+      visitsRequired,
+      status = 'ACTIVE',
+    ) => ({
+      id,
+      businessId,
+      enrollmentId: `${id}-enr`,
+      programId: `${id}-prog`,
+      customerId,
+      status: 'ACTIVE',
+      currentCycle: 1,
+      visitsInCycle,
+      totalVisits: visitsInCycle,
+      visitsRequired,
+      visitsNeeded: visitsRequired - visitsInCycle,
+      lastVisitAt: null,
+      programName,
+      programStatus: status,
+      repeatable: true,
+    });
+    const c1 = customer(1, 'Cliente KMDS', 'KMDS1001');
+    const c2 = customer(2, 'Cliente dos tarjetas', 'KMDS1002');
+    const c3 = customer(3, 'Cliente sin tarjeta', 'KMDS1003');
+    const c5a = customer(5, 'María Fernanda de los Ángeles Rodríguez Villalobos', 'KMDS1005');
+    const c5b = customer(6, 'Distribuidora Automotriz del Caribe y los Llanos S.A.S.', 'KMDS1005');
+    const c6 = customer(7, 'Cliente casi premio', 'KMDS1006');
+    const cards = new Map(
+      [
+        card('kmds-card-1', c1.id, 'Lavado 5 = 1 gratis', 3, 5),
+        card('kmds-card-2a', c2.id, 'Lavado 5 = 1 gratis', 1, 5),
+        card(
+          'kmds-card-2b',
+          c2.id,
+          'Cambio de aceite: la sexta visita con filtro de cortesía',
+          4,
+          6,
+        ),
+        card('kmds-card-3', c3.id, 'Programa pausado', 2, 5, 'PAUSED'),
+        card('kmds-card-5a', c5a.id, 'Lavado 5 = 1 gratis', 2, 5),
+        card('kmds-card-5b', c5b.id, 'Lavado 5 = 1 gratis', 0, 5),
+        card('kmds-card-6', c6.id, 'Lavado 5 = 1 gratis', 4, 5),
+      ].map((c) => [c.id, c]),
+    );
+    const lookups = {
+      KMDS1001: [{ customer: c1, cards: ['kmds-card-1'] }],
+      KMDS1002: [{ customer: c2, cards: ['kmds-card-2a', 'kmds-card-2b'] }],
+      KMDS1003: [{ customer: c3, cards: ['kmds-card-3'] }],
+      KMDS1004: [],
+      KMDS1005: [
+        { customer: c5a, cards: ['kmds-card-5a'] },
+        { customer: c5b, cards: ['kmds-card-5b'] },
+      ],
+      KMDS1006: [{ customer: c6, cards: ['kmds-card-6'] }],
+    };
+    const visit = (cardId, n, status = 'ACTIVE') => ({
+      id: `kmds-visit-${cardId}-${n}`,
+      businessId,
+      cardId,
+      cycle: 1,
+      visitNumber: n,
+      status,
+      occurredAt: NOW,
+      recordedByUserId: 'kmds',
+      source: 'CABIN',
+      idempotencyKey: 'kmds',
+    });
+    const qrSvg = (label) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" width="280" height="280"><rect width="29" height="29" fill="#fff"/><rect x="2" y="2" width="7" height="7"/><rect x="20" y="2" width="7" height="7"/><rect x="2" y="20" width="7" height="7"/><text x="14.5" y="16" font-size="3" text-anchor="middle">${label}</text></svg>`;
+
+    window.__kmdsRules.push(
+      {
+        method: 'GET',
+        test: new RegExp(`${base}/cards\\?document=`),
+        body: (url) => {
+          const doc = new URL(url, location.origin).searchParams.get('document');
+          const rows = lookups[doc];
+          if (!rows) return { data: [] };
+          return {
+            data: rows.map((r) => ({
+              customer: r.customer,
+              cards: r.cards.map((id) => cards.get(id)),
+            })),
+          };
+        },
+      },
+      {
+        method: 'POST',
+        test: new RegExp(`${base}/cards/[^/]+/visits$`),
+        body: (url) => {
+          const id = url.match(/cards\/([^/]+)\/visits$/)[1];
+          const c = cards.get(id);
+          const reached = c.visitsInCycle + 1 >= c.visitsRequired;
+          const next = {
+            ...c,
+            visitsInCycle: reached ? c.visitsRequired : c.visitsInCycle + 1,
+            totalVisits: c.totalVisits + 1,
+            visitsNeeded: reached ? 0 : c.visitsNeeded - 1,
+            lastVisitAt: new Date().toISOString(),
+          };
+          cards.set(id, next);
+          return {
+            visit: visit(id, next.totalVisits),
+            card: next,
+            reward: reached
+              ? {
+                  id: `kmds-reward-${id}`,
+                  businessId,
+                  cardId: id,
+                  cycle: 1,
+                  status: 'AVAILABLE',
+                  title: 'Lavado gratis',
+                  description: null,
+                  issuedAt: NOW,
+                  redeemedAt: null,
+                }
+              : null,
+            replayed: false,
+          };
+        },
+      },
+      {
+        method: 'POST',
+        test: new RegExp(`${base}/visits/[^/]+/void$`),
+        body: (url) => {
+          const id = url.match(/visits\/kmds-visit-(.+)-\d+\/void$/)[1];
+          const c = cards.get(id);
+          const prev = {
+            ...c,
+            visitsInCycle: Math.max(0, c.visitsInCycle - 1),
+            totalVisits: Math.max(0, c.totalVisits - 1),
+            visitsNeeded: c.visitsNeeded + 1,
+          };
+          cards.set(id, prev);
+          return { visit: visit(id, c.totalVisits, 'VOIDED'), card: prev };
+        },
+      },
+      {
+        method: 'GET',
+        test: new RegExp(`${base}/wallet/status`),
+        body: () => ({ apple: true, google: true }),
+      },
+      {
+        method: 'POST',
+        test: new RegExp(`${base}/cards/[^/]+/wallet/(apple|google)$`),
+        body: (url) => {
+          const [, cardId, path] = url.match(/cards\/([^/]+)\/wallet\/(apple|google)$/);
+          return {
+            id: `kmds-pass-${path}`,
+            businessId,
+            cardId,
+            provider: path.toUpperCase(),
+            serialNumber: `KMDS-${path}`,
+            installUrl: `https://example.invalid/kmds/${path}`,
+            syncStatus: 'SYNCED',
+            syncError: null,
+            passVersion: 1,
+            lastSyncedAt: NOW,
+            revokedAt: null,
+          };
+        },
+      },
+      {
+        method: 'GET',
+        test: new RegExp(`${base}/wallet-passes/[^/?]+/add-to-wallet-qr`),
+        body: (url) => ({
+          __blob: qrSvg(/apple/.test(url) ? 'APPLE' : 'GOOGLE'),
+          type: 'image/svg+xml',
+        }),
+      },
+    );
+    return Object.keys(lookups);
   };
 
   const sale = (businessId, n) => ({

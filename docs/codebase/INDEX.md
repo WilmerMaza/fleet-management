@@ -17,9 +17,9 @@ Punto de entrada para agentes. **Léelo primero**; luego abre solo el documento 
 ## Estado del índice
 
 - Esquema: `1.0.0` · Generador: `1.0.0`
-- Generado: `2026-12-22T08:04:34.060Z`
-- Rama/commit: `qa@cbe7087da2e8`
-- Archivos inventariados: **1176** · Símbolos: **2747** · Rutas: **73**
+- Generado: `2026-12-22T15:55:39.928Z`
+- Rama/commit: `qa@3fe3a3147d2d`
+- Archivos inventariados: **1218** · Símbolos: **2922** · Rutas: **73**
 - Validación: OK · Ciclos de import: **0**
 
 ## Protocolo rápido
@@ -32,14 +32,14 @@ Punto de entrada para agentes. **Léelo primero**; luego abre solo el documento 
 
 ## Capas (conteo de archivos)
 
-- `features`: 380
-- `docs`: 168
+- `features`: 381
+- `docs`: 169
 - `repo`: 142
 - `agents`: 132
-- `shared`: 86
-- `design-system`: 72
+- `design-system`: 105
+- `shared`: 92
 - `data-access`: 65
-- `core`: 42
+- `core`: 43
 - `public`: 34
 - `tools`: 31
 - `styles`: 14

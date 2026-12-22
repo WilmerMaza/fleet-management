@@ -34,6 +34,7 @@ import {
   INVENTORY_REPOSITORY,
   PRODUCT_CATALOG_REPOSITORY,
 } from '../../data-access/tokens/repositories.tokens';
+import { tablistKeyTarget } from '../../shared/a11y/tablist-keyboard';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import {
@@ -493,6 +494,18 @@ export class InventoryPage implements OnInit {
       queryParamsHandling: '',
       replaceUrl: true,
     });
+  }
+
+  /** Activación automática: ambas vistas usan datos ya cargados. */
+  onViewTabKeydown(event: KeyboardEvent, index: number): void {
+    const target = tablistKeyTarget(event.key, index, this.views.length);
+    if (target === null) {
+      return;
+    }
+    event.preventDefault();
+    const next = this.views[target].id;
+    this.setView(next);
+    queueMicrotask(() => document.getElementById(`inventory-tab-${next}`)?.focus());
   }
 
   onProductFiltersChange(values: FleetFilterValues): void {

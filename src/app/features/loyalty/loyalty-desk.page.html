@@ -40,6 +40,7 @@
           type="submit"
           class="desk-search-btn"
           [disabled]="working()"
+          disabledInteractive
           [attr.aria-busy]="lookingUp() ? 'true' : null"
         >
           @if (lookingUp()) {
@@ -139,6 +140,7 @@
             mat-stroked-button
             type="button"
             [disabled]="busy()"
+            disabledInteractive
             [attr.aria-busy]="walletCardId() === s.option.card.id ? 'true' : null"
             (click)="
               showCardQr(s.option.card.id, s.option.card.programName, s.option.customer.displayName)
@@ -157,6 +159,7 @@
               mat-stroked-button
               type="button"
               [disabled]="busy()"
+              disabledInteractive
               [attr.aria-busy]="busy() ? 'true' : null"
               (click)="undo()"
             >
@@ -204,12 +207,15 @@
                 }
               </div>
               <div class="desk-option-actions">
+                <!-- En móvil solo se oculta si la barra inferior la sustituye (una opción). -->
                 <button
                   mat-flat-button
                   type="button"
-                  class="desk-primary-inline"
+                  [class.desk-primary-inline]="s.options.length === 1"
                   [disabled]="working() || busy()"
+                  disabledInteractive
                   [attr.aria-busy]="registeringCardId() === o.card.id ? 'true' : null"
+                  [attr.aria-label]="registerActionLabel(o)"
                   (click)="register(o, s.fromScan)"
                 >
                   @if (registeringCardId() === o.card.id) {
@@ -223,7 +229,9 @@
                   mat-stroked-button
                   type="button"
                   [disabled]="busy()"
+                  disabledInteractive
                   [attr.aria-busy]="walletCardId() === o.card.id ? 'true' : null"
+                  [attr.aria-label]="walletActionLabel(o)"
                   (click)="showCardQr(o.card.id, o.card.programName, o.customer.displayName)"
                 >
                   @if (walletCardId() === o.card.id) {
@@ -322,7 +330,9 @@
           type="button"
           class="desk-stickybar-btn"
           [disabled]="working() || busy()"
+          disabledInteractive
           [attr.aria-busy]="registeringCardId() === only.card.id ? 'true' : null"
+          [attr.aria-label]="registerActionLabel(only)"
           (click)="register(only, s.fromScan)"
         >
           @if (registeringCardId() === only.card.id) {
@@ -366,6 +376,7 @@
         mat-flat-button
         type="submit"
         [disabled]="busy()"
+        disabledInteractive
         [attr.aria-busy]="busy() ? 'true' : null"
       >
         @if (busy()) {

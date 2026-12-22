@@ -21,6 +21,7 @@ import {
   PortalVehicleView,
 } from '../../data-access/models/portal.model';
 import { PORTAL_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
+import { tablistKeyTarget } from '../../shared/a11y/tablist-keyboard';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import {
@@ -117,6 +118,18 @@ export class PortalHomePage implements OnInit {
   setTab(tab: PortalLifeTab): void {
     this.activeTab.set(tab);
     this.closeDetail();
+  }
+
+  /** Activación automática: la hoja de vida ya está cargada al mostrar las pestañas. */
+  onTabKeydown(event: KeyboardEvent, index: number): void {
+    const target = tablistKeyTarget(event.key, index, this.tabs.length);
+    if (target === null) {
+      return;
+    }
+    event.preventDefault();
+    const next = this.tabs[target].id;
+    this.setTab(next);
+    queueMicrotask(() => document.getElementById(`tab-${next}`)?.focus());
   }
 
   openServiceDetail(serviceId: string): void {

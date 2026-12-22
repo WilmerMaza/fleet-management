@@ -21,9 +21,13 @@
         role="tab"
         class="camera-mode"
         [class.is-active]="mode() === 'photo'"
+        [id]="'camera-mode-photo'"
         [attr.aria-selected]="mode() === 'photo'"
+        [attr.aria-controls]="mode() === 'photo' ? 'camera-stage' : null"
+        [attr.tabindex]="mode() === 'photo' ? 0 : -1"
         [disabled]="recording() || capturing()"
         (click)="setMode('photo')"
+        (keydown)="onModeKeydown($event, 0)"
       >
         <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">photo_camera</mat-icon>
         Foto
@@ -33,9 +37,13 @@
         role="tab"
         class="camera-mode"
         [class.is-active]="mode() === 'video'"
+        [id]="'camera-mode-video'"
         [attr.aria-selected]="mode() === 'video'"
+        [attr.aria-controls]="mode() === 'video' ? 'camera-stage' : null"
+        [attr.tabindex]="mode() === 'video' ? 0 : -1"
         [disabled]="recording() || capturing()"
         (click)="setMode('video')"
+        (keydown)="onModeKeydown($event, 1)"
       >
         <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">videocam</mat-icon>
         Video
@@ -43,7 +51,10 @@
     </div>
 
     <div
+      id="camera-stage"
       class="camera-stage"
+      role="tabpanel"
+      [attr.aria-labelledby]="'camera-mode-' + mode()"
       [class.is-ready]="ready()"
       [attr.aria-busy]="starting() ? 'true' : null"
     >

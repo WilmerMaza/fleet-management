@@ -81,7 +81,6 @@ import { APP_ROUTES } from '../navigation/routes';
 import { PermissionService } from '../permissions/permission.service';
 import { FleetPermission } from '../permissions/permissions';
 import { FleetBreadcrumbsComponent } from '../../shared/breadcrumbs/fleet-breadcrumbs';
-import { FleetToastHostComponent } from '../../shared/toast/fleet-toast-host';
 import { FleetUserIdentityComponent } from '../../shared/user-identity/fleet-user-identity';
 
 const MOBILE_MQ = '(max-width: 900px)';
@@ -107,7 +106,6 @@ type SidebarState = 'expanded' | 'collapsed';
     MatMenuModule,
     MatTooltipModule,
     FleetBreadcrumbsComponent,
-    FleetToastHostComponent,
     FleetUserIdentityComponent,
   ],
   templateUrl: './admin-shell.html',

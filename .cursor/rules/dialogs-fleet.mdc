@@ -33,7 +33,7 @@ Contrato: `design-system/components/DIALOGS.md`. Tokens: `src/styles/_dialogs.sc
 ## Responsive
 
 - Ancho: `min($dialog-width-sm|md, 100vw - 2rem)`.
-- `< 640`: acciones confirm/complete en columna full-width (`column-reverse`).
+- `< 640`: acciones confirm/complete en columna full-width en orden del DOM (`column`; primaria última = abajo). Prohibido `column-reverse` / `order` que separen orden visual y de tabulación.
 
 ## Feedback
 

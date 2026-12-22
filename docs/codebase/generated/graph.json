@@ -1138,7 +1138,27 @@
       "kind": "node"
     },
     {
+      "id": "design-system/motion/audits/2026-12-22-a11y-feedback-hardening.md",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/2026-12-22-accessibility-closure.md",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/2026-12-22-cierre-hallazgos.md",
+      "kind": "node"
+    },
+    {
       "id": "design-system/motion/audits/2026-12-22-componentes.md",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/2026-12-22-fidelizacion-movil.md",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/2026-12-22-final-a11y-polish.md",
       "kind": "node"
     },
     {
@@ -1154,7 +1174,119 @@
       "kind": "node"
     },
     {
+      "id": "design-system/motion/audits/evidence/2026-12-22-a01-portal-tabs-1024.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-a03-toasts-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-closure-1440-toasts.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-closure-360-qr.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-closure-360-stack.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-closure-390-stack.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-closure-834-toasts.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-d01-qr-dialog-360.png",
+      "kind": "node"
+    },
+    {
       "id": "design-system/motion/audits/evidence/2026-12-22-dashboard-desktop.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-loyalty-desk-done-mobile.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-loyalty-desk-two-cards-mobile-before.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-loyalty-program-form-invalid-mobile-after.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-loyalty-unsaved-guard-mobile.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-o02-complete-dialog-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-o06-dialog-toast-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-o06-dialog-toast-fixed-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-o06-dialog-toast-hidden-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-o07-roles-single-action-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-p01-preview-error-834.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-km-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-1440.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-834.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-after-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-after-390.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-before-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-qr-360.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-polish-o06-qr-390.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-portal-loyalty-card-mobile-after.png",
+      "kind": "node"
+    },
+    {
+      "id": "design-system/motion/audits/evidence/2026-12-22-portal-loyalty-card-mobile-before.png",
       "kind": "node"
     },
     {
@@ -1583,6 +1715,10 @@
     },
     {
       "id": "docs/audits/customer-portal/evidence/mobile-resumen-390.png",
+      "kind": "node"
+    },
+    {
+      "id": "docs/audits/kmds-cross-module-consistency-audit.md",
       "kind": "node"
     },
     {
@@ -2271,6 +2407,10 @@
     },
     {
       "id": "src/app/core/http/api-csrf.interceptor.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/core/http/api-error.spec.ts",
       "kind": "typescript"
     },
     {
@@ -3486,6 +3626,10 @@
       "kind": "style"
     },
     {
+      "id": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/features/loyalty/loyalty-desk.page.ts",
       "kind": "typescript"
     },
@@ -4150,6 +4294,22 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/shared/a11y/dialog-focus-recovery.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/shared/a11y/tablist-keyboard.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/shared/a11y/tablist-keyboard.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/shared/badge/fleet-badge.ts",
       "kind": "typescript"
     },
@@ -4462,11 +4622,19 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/shared/toast/fleet-toast-host.spec.ts",
       "kind": "typescript"
     },
     {
       "id": "src/app/shared/toast/fleet-toast-host.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/shared/toast/fleet-toast.service.spec.ts",
       "kind": "typescript"
     },
     {
@@ -6676,6 +6844,14 @@
       "evidence": "import '../../data-access/tokens/repositories.tokens'"
     },
     {
+      "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "imports",
+      "from": "src/app/features/portal-customer/portal-home.page.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/a11y/tablist-keyboard'"
+    },
+    {
       "id": "imports:src/app/features/portal-customer/portal-home.page.ts->src/app/shared/badge/fleet-badge.ts",
       "type": "imports",
       "from": "src/app/features/portal-customer/portal-home.page.ts",
@@ -7340,14 +7516,6 @@
       "evidence": "styleUrl(s): './fleet-breadcrumbs.scss'"
     },
     {
-      "id": "imports:src/app/shared/toast/fleet-toast-host.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/shared/toast/fleet-toast-host.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-toast.service'"
-    },
-    {
       "id": "imports:src/app/shared/user-identity/fleet-user-identity.ts->src/app/shared/user-identity/user-initials.ts",
       "type": "imports",
       "from": "src/app/shared/user-identity/fleet-user-identity.ts",
@@ -7450,14 +7618,6 @@
       "to": "src/app/shared/breadcrumbs/fleet-breadcrumbs.ts",
       "confidence": "high",
       "evidence": "import '../../shared/breadcrumbs/fleet-breadcrumbs'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.ts->src/app/shared/toast/fleet-toast-host.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.ts",
-      "to": "src/app/shared/toast/fleet-toast-host.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast-host'"
     },
     {
       "id": "imports:src/app/core/layout/admin-shell.ts->src/app/shared/user-identity/fleet-user-identity.ts",
@@ -11972,6 +12132,14 @@
       "evidence": "styleUrl(s): './order-wizard.page.scss'"
     },
     {
+      "id": "imports:src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "imports",
+      "from": "src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../shared/a11y/tablist-keyboard'"
+    },
+    {
       "id": "uses_template:src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.ts->src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.html",
       "type": "uses_template",
       "from": "src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.ts",
@@ -11986,6 +12154,14 @@
       "to": "src/app/features/service-orders/components/order-camera-dialog/order-camera-dialog.scss",
       "confidence": "high",
       "evidence": "styleUrl(s): './order-camera-dialog.scss'"
+    },
+    {
+      "id": "imports:src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts->src/app/shared/forms/fleet-integer.directive.ts",
+      "type": "imports",
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "to": "src/app/shared/forms/fleet-integer.directive.ts",
+      "confidence": "high",
+      "evidence": "import '../../../../shared/forms/fleet-integer.directive'"
     },
     {
       "id": "uses_template:src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts->src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.html",
@@ -12122,6 +12298,14 @@
       "to": "src/app/features/service-orders/components/order-product-lines/order-product-lines.ts",
       "confidence": "high",
       "evidence": "import './components/order-product-lines/order-product-lines'"
+    },
+    {
+      "id": "imports:src/app/features/service-orders/order-detail.page.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "imports",
+      "from": "src/app/features/service-orders/order-detail.page.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/a11y/tablist-keyboard'"
     },
     {
       "id": "imports:src/app/features/service-orders/order-detail.page.ts->src/app/shared/badge/fleet-badge.ts",
@@ -13868,6 +14052,14 @@
       "evidence": "import '../../data-access/models'"
     },
     {
+      "id": "imports:src/app/features/loyalty/loyalty-program-detail.page.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/a11y/tablist-keyboard'"
+    },
+    {
       "id": "imports:src/app/features/loyalty/loyalty-program-detail.page.ts->src/app/shared/badge/fleet-badge.ts",
       "type": "imports",
       "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
@@ -14394,6 +14586,14 @@
       "to": "src/app/data-access/tokens/repositories.tokens.ts",
       "confidence": "high",
       "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/inventory/inventory.page.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "imports",
+      "from": "src/app/features/inventory/inventory.page.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/a11y/tablist-keyboard'"
     },
     {
       "id": "imports:src/app/features/inventory/inventory.page.ts->src/app/shared/empty-state/fleet-empty-state.ts",
@@ -16644,6 +16844,14 @@
       "evidence": "import './data-access/provide-data-access'"
     },
     {
+      "id": "imports:src/app/shared/toast/fleet-toast-host.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/shared/toast/fleet-toast-host.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-toast.service'"
+    },
+    {
       "id": "uses_template:src/app/app.ts->src/app/app.html",
       "type": "uses_template",
       "from": "src/app/app.ts",
@@ -17060,30 +17268,6 @@
       "evidence": "export … from './motion/fleet-view-transition-name.directive'"
     },
     {
-      "id": "imports:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast-host.ts",
-      "type": "imports",
-      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast-host.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-toast-host'"
-    },
-    {
-      "id": "imports:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-toast.service'"
-    },
-    {
-      "id": "tests:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast-host.ts",
-      "type": "tests",
-      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast-host.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
       "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/data-access/models/index.ts",
       "type": "imports",
       "from": "src/app/core/layout/admin-shell.spec.ts",
@@ -17184,86 +17368,6 @@
       "type": "tests",
       "from": "src/app/core/permissions/permission.guard.spec.ts",
       "to": "src/app/core/permissions/permission.guard.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permissions.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/core/permissions/permissions.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permissions'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/features/admin/roles/role-form.page.ts",
-      "confidence": "high",
-      "evidence": "import './role-form.page'"
-    },
-    {
-      "id": "tests:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
-      "type": "tests",
-      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
-      "to": "src/app/features/admin/roles/role-form.page.ts",
       "confidence": "high",
       "evidence": "co-located .spec.ts naming"
     },
@@ -17756,6 +17860,326 @@
       "evidence": "co-located .spec.ts naming"
     },
     {
+      "id": "imports:src/app/features/loyalty/utils/loyalty-scan.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/utils/loyalty-scan.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "confidence": "high",
+      "evidence": "import './loyalty-scan'"
+    },
+    {
+      "id": "tests:src/app/features/loyalty/utils/loyalty-scan.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "type": "tests",
+      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/core/navigation/view-transition.spec.ts->src/app/core/navigation/view-transition.ts",
+      "type": "imports",
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "to": "src/app/core/navigation/view-transition.ts",
+      "confidence": "high",
+      "evidence": "import './view-transition'"
+    },
+    {
+      "id": "tests:src/app/core/navigation/view-transition.spec.ts->src/app/core/navigation/view-transition.ts",
+      "type": "tests",
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "to": "src/app/core/navigation/view-transition.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/shared/motion/fleet-view-transition-name.directive.spec.ts->src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "type": "imports",
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
+      "to": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-view-transition-name.directive'"
+    },
+    {
+      "id": "tests:src/app/shared/motion/fleet-view-transition-name.directive.spec.ts->src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "type": "tests",
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
+      "to": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/core/http/api-error.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/core/http/api-error.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/core/http/api-error.spec.ts->src/app/core/http/api-error.ts",
+      "type": "imports",
+      "from": "src/app/core/http/api-error.spec.ts",
+      "to": "src/app/core/http/api-error.ts",
+      "confidence": "high",
+      "evidence": "import './api-error'"
+    },
+    {
+      "id": "tests:src/app/core/http/api-error.spec.ts->src/app/core/http/api-error.ts",
+      "type": "tests",
+      "from": "src/app/core/http/api-error.spec.ts",
+      "to": "src/app/core/http/api-error.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/loyalty-desk.page.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "confidence": "high",
+      "evidence": "import './loyalty-desk.page'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "confidence": "high",
+      "evidence": "import './utils/loyalty-scan'"
+    },
+    {
+      "id": "tests:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/loyalty-desk.page.ts",
+      "type": "tests",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/shared/a11y/tablist-keyboard.spec.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "imports",
+      "from": "src/app/shared/a11y/tablist-keyboard.spec.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "import './tablist-keyboard'"
+    },
+    {
+      "id": "tests:src/app/shared/a11y/tablist-keyboard.spec.ts->src/app/shared/a11y/tablist-keyboard.ts",
+      "type": "tests",
+      "from": "src/app/shared/a11y/tablist-keyboard.spec.ts",
+      "to": "src/app/shared/a11y/tablist-keyboard.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/shared/toast/fleet-toast.service.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/shared/toast/fleet-toast.service.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-toast.service'"
+    },
+    {
+      "id": "tests:src/app/shared/toast/fleet-toast.service.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "tests",
+      "from": "src/app/shared/toast/fleet-toast.service.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/app.spec.ts->src/app/app.ts",
+      "type": "imports",
+      "from": "src/app/app.spec.ts",
+      "to": "src/app/app.ts",
+      "confidence": "high",
+      "evidence": "import './app'"
+    },
+    {
+      "id": "imports:src/app/app.spec.ts->src/app/data-access/provide-data-access.ts",
+      "type": "imports",
+      "from": "src/app/app.spec.ts",
+      "to": "src/app/data-access/provide-data-access.ts",
+      "confidence": "high",
+      "evidence": "import './data-access/provide-data-access'"
+    },
+    {
+      "id": "tests:src/app/app.spec.ts->src/app/app.ts",
+      "type": "tests",
+      "from": "src/app/app.spec.ts",
+      "to": "src/app/app.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/navigation/breadcrumb.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/navigation/breadcrumb.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/core/permissions/permissions.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/core/permissions/permissions.ts",
+      "confidence": "high",
+      "evidence": "import '../../../core/permissions/permissions'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../../shared/toast/fleet-toast.service'"
+    },
+    {
+      "id": "imports:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
+      "type": "imports",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/features/admin/roles/role-form.page.ts",
+      "confidence": "high",
+      "evidence": "import './role-form.page'"
+    },
+    {
+      "id": "tests:src/app/features/admin/roles/role-form.page.spec.ts->src/app/features/admin/roles/role-form.page.ts",
+      "type": "tests",
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "to": "src/app/features/admin/roles/role-form.page.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast-host.ts",
+      "type": "imports",
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast-host.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-toast-host'"
+    },
+    {
+      "id": "imports:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import './fleet-toast.service'"
+    },
+    {
+      "id": "tests:src/app/shared/toast/fleet-toast-host.spec.ts->src/app/shared/toast/fleet-toast-host.ts",
+      "type": "tests",
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast-host.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
+      "id": "imports:src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts->src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "type": "imports",
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts",
+      "to": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "confidence": "high",
+      "evidence": "import './order-complete-dialog'"
+    },
+    {
+      "id": "tests:src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts->src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "type": "tests",
+      "from": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.spec.ts",
+      "to": "src/app/features/service-orders/components/order-complete-dialog/order-complete-dialog.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
+    },
+    {
       "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/core/auth/auth.service.ts",
       "type": "imports",
       "from": "src/app/features/service-orders/order-detail.page.spec.ts",
@@ -17836,60 +18260,36 @@
       "evidence": "co-located .spec.ts naming"
     },
     {
-      "id": "imports:src/app/features/loyalty/utils/loyalty-scan.spec.ts->src/app/data-access/models/index.ts",
+      "id": "imports:src/app/shared/a11y/dialog-focus-recovery.spec.ts->src/app/shared/a11y/dialog-focus-recovery.ts",
       "type": "imports",
-      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "to": "src/app/shared/a11y/dialog-focus-recovery.ts",
       "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
+      "evidence": "import './dialog-focus-recovery'"
     },
     {
-      "id": "imports:src/app/features/loyalty/utils/loyalty-scan.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
-      "confidence": "high",
-      "evidence": "import './loyalty-scan'"
-    },
-    {
-      "id": "tests:src/app/features/loyalty/utils/loyalty-scan.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "id": "tests:src/app/shared/a11y/dialog-focus-recovery.spec.ts->src/app/shared/a11y/dialog-focus-recovery.ts",
       "type": "tests",
-      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "from": "src/app/shared/a11y/dialog-focus-recovery.spec.ts",
+      "to": "src/app/shared/a11y/dialog-focus-recovery.ts",
       "confidence": "high",
       "evidence": "co-located .spec.ts naming"
     },
     {
-      "id": "imports:src/app/core/navigation/view-transition.spec.ts->src/app/core/navigation/view-transition.ts",
+      "id": "imports:src/app/shared/toast/fleet-toast-dialog.spec.ts->src/app/shared/toast/fleet-toast-host.ts",
       "type": "imports",
-      "from": "src/app/core/navigation/view-transition.spec.ts",
-      "to": "src/app/core/navigation/view-transition.ts",
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast-host.ts",
       "confidence": "high",
-      "evidence": "import './view-transition'"
+      "evidence": "import './fleet-toast-host'"
     },
     {
-      "id": "tests:src/app/core/navigation/view-transition.spec.ts->src/app/core/navigation/view-transition.ts",
-      "type": "tests",
-      "from": "src/app/core/navigation/view-transition.spec.ts",
-      "to": "src/app/core/navigation/view-transition.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/shared/motion/fleet-view-transition-name.directive.spec.ts->src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "id": "imports:src/app/shared/toast/fleet-toast-dialog.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
       "type": "imports",
-      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
-      "to": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "from": "src/app/shared/toast/fleet-toast-dialog.spec.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
       "confidence": "high",
-      "evidence": "import './fleet-view-transition-name.directive'"
-    },
-    {
-      "id": "tests:src/app/shared/motion/fleet-view-transition-name.directive.spec.ts->src/app/shared/motion/fleet-view-transition-name.directive.ts",
-      "type": "tests",
-      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
-      "to": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
+      "evidence": "import './fleet-toast.service'"
     },
     {
       "id": "references_type:src/app/shared/status/fleet-status-labels.ts->src/app/data-access/models/index.ts",

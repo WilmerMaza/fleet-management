@@ -52,7 +52,7 @@ Convención de ficha: **Duración · Easing · Distancia · Escala · Opacidad**
 - **Casos:** placa del vehículo (lista → hoja de vida), nombre de producto, avatar, encabezado de entidad.
 - **Prohibido:** elementos semánticamente distintos con el mismo nombre; más de un nombre igual en la página; listas completas con nombre.
 - **Ficha:** slow · emphasized · (morph de caja) · — · —.
-- **Responsive:** D completo; T/M simplificado (crossfade del grupo, sin morph de tamaño) con `pointer: coarse`.
+- **Responsive:** D completo (slow); T/M con `pointer: coarse` conserva el morph de caja (posición y tamaño) pero acortado a `moderate` · emphasized (KMDS-017). Sin pareja en destino → fundido (`:only-child`), nunca morph.
 - **Reducido:** desactivado (solo crossfade de raíz).
 - **Implementación:** `fleetViewTransitionName="vehicle-{{ id }}"` en ambos extremos. En tablas, solo la fila activada recibe el nombre (`FleetTableColumn.viewTransitionName`). Ver MOTION-IMPLEMENTATION §4.
 

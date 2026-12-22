@@ -7,3 +7,6 @@ $z-drawer: 200;
 $z-modal: 300;
 $z-toast: 400;
 $z-tooltip: 500;
+// Dentro de `.cdk-overlay-container` (paneles y backdrops CDK = 1000): toasts
+// por encima de diálogos abiertos.
+$z-overlay-toast: 1010;

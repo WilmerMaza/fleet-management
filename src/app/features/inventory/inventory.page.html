@@ -27,16 +27,20 @@
 
 <!-- Región: Pestañas Productos | Movimientos -->
 <nav class="inventory-tabs" role="tablist" aria-label="Secciones de inventario">
-  @for (tab of views; track tab.id) {
+  @for (tab of views; track tab.id; let i = $index) {
     <button
       type="button"
       class="inventory-tab"
       role="tab"
       [id]="'inventory-tab-' + tab.id"
       [attr.aria-selected]="view() === tab.id"
-      [attr.aria-controls]="'inventory-panel-' + tab.id"
+      [attr.aria-controls]="
+        view() === tab.id && loaded() && !loadError() ? 'inventory-panel-' + tab.id : null
+      "
+      [attr.tabindex]="view() === tab.id ? 0 : -1"
       [class.is-active]="view() === tab.id"
       (click)="setView(tab.id)"
+      (keydown)="onViewTabKeydown($event, i)"
     >
       {{ tab.label }}
     </button>

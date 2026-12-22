@@ -5,7 +5,7 @@
 } @else {
   <fleet-page-header [title]="title()" [description]="description()" />
 
-  <form class="role-form" (ngSubmit)="save()" novalidate>
+  <form class="role-form" (submit)="$event.preventDefault(); save()" novalidate>
     @if (serverError(); as error) {
       <p class="role-form-error" role="alert">{{ error }}</p>
     }

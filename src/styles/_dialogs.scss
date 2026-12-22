@@ -72,9 +72,11 @@ $dialog-mobile-max: bp.$bp-tablet; // < 640
   border-top: none;
 }
 
+/// Columna en el orden del DOM (secundarias → primaria): la primaria queda abajo,
+/// en la zona del pulgar, y el orden visual coincide con el de tabulación (WCAG 1.3.2 / 2.4.3).
 @mixin dialog-actions-mobile-stack {
   @include bp.down($dialog-mobile-max) {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
 
     .mat-mdc-button-base,

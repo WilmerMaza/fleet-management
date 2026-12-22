@@ -65,4 +65,13 @@ describe('RoleFormPage', () => {
     );
     expect(usersView).toBeTruthy();
   });
+
+  it('el envío del formulario guarda sin envío nativo (no recarga la página)', () => {
+    const save = vi.spyOn(fixture.componentInstance, 'save').mockImplementation(() => undefined);
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    const event = new SubmitEvent('submit', { cancelable: true });
+    form.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(save).toHaveBeenCalledTimes(1);
+  });
 });

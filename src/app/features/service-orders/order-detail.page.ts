@@ -12,11 +12,13 @@
  */
 import { DatePipe, DecimalPipe } from '@angular/common';
 import {
+  afterNextRender,
   Component,
   computed,
   ElementRef,
   HostListener,
   inject,
+  Injector,
   OnInit,
   signal,
   viewChild,
@@ -60,6 +62,7 @@ import {
 } from '../../data-access/models';
 import { formatCatalogPrice } from '../../shared/format/catalog-price';
 import { OrderProductLinesComponent } from './components/order-product-lines/order-product-lines';
+import { tablistKeyTarget } from '../../shared/a11y/tablist-keyboard';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
@@ -111,6 +114,9 @@ import {
 type OrderDetailViewMode = 'summary' | 'work';
 type OrderDetailTab = 'services' | 'evidence' | 'notes' | 'history';
 
+/** Orden visual de las pestañas del detalle (teclado del tablist). */
+const ORDER_DETAIL_TABS: readonly OrderDetailTab[] = ['services', 'evidence', 'notes', 'history'];
+
 interface PendingUpload {
   readonly id: string;
   readonly file: File;
@@ -154,6 +160,8 @@ export class OrderDetailPage implements OnInit, UnsavedChangesAware {
   private readonly dialogs = inject(FleetDialogService);
   private readonly dialog = inject(MatDialog);
   private readonly toast = inject(FleetToastService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
   private loadedVehicle: Vehicle | null = null;
   /** Snapshot al entrar a editar; Cancelar restaura esto. */
   private editBaseline: ServiceOrder | null = null;
@@ -369,6 +377,18 @@ export class OrderDetailPage implements OnInit, UnsavedChangesAware {
 
   setDetailTab(tab: OrderDetailTab): void {
     this.detailTab.set(tab);
+  }
+
+  /** Activación automática: los paneles ya están cargados con la orden. */
+  onDetailTabKeydown(event: KeyboardEvent, index: number): void {
+    const target = tablistKeyTarget(event.key, index, ORDER_DETAIL_TABS.length);
+    if (target === null) {
+      return;
+    }
+    event.preventDefault();
+    const next = ORDER_DETAIL_TABS[target];
+    this.setDetailTab(next);
+    queueMicrotask(() => document.getElementById(`order-tab-${next}`)?.focus());
   }
 
   reload(): void {
@@ -926,9 +946,45 @@ export class OrderDetailPage implements OnInit, UnsavedChangesAware {
           }
           this.toast.success(`Orden #${updated.orderNumber}: ${this.statusLabel[updated.status]}`);
           this.refreshActivity(updated.id);
+          this.recoverLostFocus();
         },
-        error: (err: Error) => this.toast.error(err.message || ORDER_STATUS_FAILED),
+        error: (err: Error) => {
+          this.toast.error(err.message || ORDER_STATUS_FAILED);
+          this.recoverLostFocus();
+        },
       });
+  }
+
+  /**
+   * El diálogo devuelve el foco al CTA que lo abrió; si al terminar ese CTA ya
+   * no existe (orden completada) o el foco cayó en `body`, va al CTA visible o,
+   * sin él, al H1 (foco programático). Se resuelve en el momento: sin refs.
+   */
+  private recoverLostFocus(): void {
+    afterNextRender(
+      () => {
+        const root = this.host.nativeElement;
+        const doc = root.ownerDocument;
+        const active = doc.activeElement;
+        if (active && active !== doc.body && active.isConnected) {
+          return;
+        }
+        const visible = (el: HTMLElement) =>
+          typeof el.checkVisibility === 'function' ? el.checkVisibility() : true;
+        const action = [...root.querySelectorAll<HTMLElement>('.order-primary-action')].find(
+          visible,
+        );
+        const target = action ?? root.querySelector<HTMLElement>('fleet-page-header h1');
+        if (!target) {
+          return;
+        }
+        if (!action) {
+          target.tabIndex = -1;
+        }
+        target.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   private applyStatusChange(

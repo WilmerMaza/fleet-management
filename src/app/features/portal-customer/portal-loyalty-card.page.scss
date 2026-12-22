@@ -95,3 +95,21 @@
   border-top: 1px solid $color-border;
   font-size: $font-size-sm;
 }
+
+// El fondo lo define el diseño del negocio (a menudo oscuro): los textos
+// derivan del color de texto del diseño en lugar de tonos fijos para fondo claro.
+.portal-loyalty-card.has-design {
+  .portal-loyalty-program {
+    color: inherit;
+  }
+
+  .portal-loyalty-meta,
+  .portal-loyalty-reward,
+  .portal-loyalty-note {
+    color: color-mix(in srgb, currentColor 85%, transparent);
+  }
+
+  .portal-loyalty-note {
+    border-top-color: color-mix(in srgb, currentColor 25%, transparent);
+  }
+}

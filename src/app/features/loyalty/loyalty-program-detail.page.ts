@@ -42,6 +42,7 @@ import { APP_ROUTES } from '../../core/navigation/routes';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import { LoyaltyProgramStatus } from '../../data-access/models';
+import { tablistKeyTarget } from '../../shared/a11y/tablist-keyboard';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
@@ -271,12 +272,12 @@ export class LoyaltyProgramDetailPage implements OnInit, UnsavedChangesAware {
   }
 
   onTabKeydown(event: KeyboardEvent, index: number): void {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) {
+    const target = tablistKeyTarget(event.key, index, this.tabs.length);
+    if (target === null) {
       return;
     }
     event.preventDefault();
-    const next = this.tabs[(index + step + this.tabs.length) % this.tabs.length];
+    const next = this.tabs[target];
     this.selectTab(next.id);
     queueMicrotask(() => document.getElementById(`loyalty-tab-${next.id}`)?.focus());
   }

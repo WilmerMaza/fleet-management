@@ -8,7 +8,17 @@
  *
  * Relacionados: loyalty-program-detail.page.ts, utils/loyalty-program-form-payload.ts.
  */
-import { Component, DestroyRef, HostListener, OnInit, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  Injector,
+  OnInit,
+  afterNextRender,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -58,6 +68,8 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
   private readonly repo = inject(LOYALTY_REPOSITORY);
   private readonly dialogs = inject(FleetDialogService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly injector = inject(Injector);
 
   private readonly initialValue = loyaltyProgramFormInitialValue();
   private leaveAllowed = false;
@@ -121,6 +133,7 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
     this.rewardForm.markAllAsTouched();
     if (this.rulesForm.invalid || this.rewardForm.invalid) {
       this.serverError.set('Revisa los campos marcados antes de crear el programa.');
+      this.focusFirstInvalid();
       return;
     }
     const payload = buildLoyaltyProgramFieldsPayload(this.currentValue());
@@ -149,6 +162,25 @@ export class LoyaltyProgramFormPage implements OnInit, UnsavedChangesAware {
           this.serverError.set(err.message || 'No se pudo crear el programa.');
         },
       });
+  }
+
+  // En teléfono el botón queda muy por debajo de los campos; sin mover el foco
+  // el error no se ve y el toque parece ignorado.
+  private focusFirstInvalid(): void {
+    afterNextRender(
+      () => {
+        const hostEl = this.host.nativeElement as HTMLElement;
+        const invalid =
+          (hostEl.querySelector(
+            '.mat-mdc-form-field.ng-invalid input, .mat-mdc-form-field.ng-invalid textarea',
+          ) as HTMLElement | null) ??
+          (hostEl.querySelector(
+            '.mat-mdc-form-field.ng-invalid .mat-mdc-select',
+          ) as HTMLElement | null);
+        invalid?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   private currentValue(): LoyaltyProgramFormValue {

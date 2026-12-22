@@ -134,7 +134,7 @@ Reglas (KMDS-006):
 - El nombre se sanitiza (`[^A-Za-z0-9_-]` → `-`, prefijo si empieza por dígito o es palabra reservada) y se registra en `FleetViewTransitionRegistry`: el último elemento que lo reclama lo conserva y el anterior lo pierde. Nunca hay dos elementos con el mismo nombre (la transición no se aborta), sin importar el orden en que el router destruye y crea las vistas.
 - El nombre se retira al destruir el elemento o al cambiar el input.
 - En tablas, **nunca** nombrar todas las filas: `fleet-table` asigna el nombre solo a la fila activada.
-- La directiva añade `view-transition-class: fleet-shared` para estilos (morph `slow` · `emphasized`; simplificado en `pointer: coarse`; sin animación en reduced motion).
+- La directiva añade `view-transition-class: fleet-shared` para estilos (morph `slow` · `emphasized`; en `pointer: coarse` el mismo morph acortado a `moderate`, KMDS-017; sin animación en reduced motion).
 - El morph solo ocurre si el destino ya tiene el elemento al capturar el estado nuevo. Con datos HTTP, el origen envía una **vista previa** por el estado de navegación y el destino pinta el elemento mientras carga:
   - `FleetTableColumn.linkState: (row) => state` → `routerLink [state]` en la celda enlace (la navegación por fila o acción pasa el mismo `state` a `navigateByUrl`).
   - El destino lee `router.currentNavigation()?.extras.state ?? location.getState()`, valida el id contra la ruta y pinta `fleet-page-header` con `titleTransitionName` sobre un skeleton reducido. La vista previa se descarta al llegar los datos.
@@ -167,7 +167,7 @@ destroyRef.onDestroy(() => anim.cancel());
 ## 7. Performance
 
 - Animar `transform` y `opacity`. `filter`, `backdrop-filter`, `clip-path`: con moderación y en superficies pequeñas.
-- No animar `width`, `height`, `top`, `left`, `box-shadow` en interacciones frecuentes. Excepción heredada documentada: `grid-template-columns` del rail del shell (una sola transición por acción explícita del usuario).
+- Propiedades según KMDS-016: `color` / `background-color` / `border-color` / `outline-color` permitidas como feedback; `box-shadow` solo si comunica algo y nunca en hover, press o filas (excepción M-07: borde de scroll de `fleet-table`); sombras estáticas intactas. No animar `width`, `height`, `top`, `left`, `margin`, `padding` en interacciones frecuentes ni para simular progreso (usar `transform: scaleX()`). Excepción heredada documentada: `grid-template-columns` del rail del shell (una sola transición por acción explícita del usuario).
 - Expand/collapse con `grid-template-rows` (0fr ↔ 1fr), no `height`.
 - Stagger con tope `$motion-stagger-max` (8).
 - Objetivo: 60 fps, CLS 0 por animación, sin tareas largas en el hilo principal.
