@@ -1,12 +1,21 @@
 @if (store.loading()) {
-  <fleet-skeleton variant="detail" />
+  @if (preview(); as p) {
+    <fleet-page-header [title]="p.title" [titleTransitionName]="transitionName(p.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" />
+  }
 } @else if (store.loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="load()" />
   <p class="back-link">
     <a mat-stroked-button [routerLink]="listPath">Volver a fidelización</a>
   </p>
 } @else if (store.program(); as program) {
-  <fleet-page-header [title]="program.name" [description]="copy.detailDescription">
+  <fleet-page-header
+    [title]="program.name"
+    [description]="copy.detailDescription"
+    [titleTransitionName]="transitionName(program.id)"
+  >
     <fleet-badge
       fleetHeaderMeta
       [label]="statusLabel[program.status]"
@@ -47,7 +56,7 @@
   </fleet-page-header>
 
   @if (pageError(); as message) {
-    <div class="page-alert" role="alert">
+    <div #pageAlert class="page-alert" role="alert" tabindex="-1">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error</mat-icon>
       <p>{{ message }}</p>
     </div>
@@ -79,7 +88,7 @@
 
   @for (tab of tabs; track tab.id) {
     <div
-      class="tab-panel"
+      class="tab-panel fleet-motion-tab-panel"
       role="tabpanel"
       [id]="'loyalty-panel-' + tab.id"
       [attr.aria-labelledby]="'loyalty-tab-' + tab.id"

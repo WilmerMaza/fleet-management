@@ -7,6 +7,7 @@
 @use 'styles/radius' as *;
 @use 'styles/typography' as *;
 @use 'styles/motion' as *;
+@use 'styles/controls' as *;
 
 :host {
   display: block;
@@ -94,9 +95,15 @@
     font-size: 1.25rem;
   }
 
-  &:hover:not(.is-active) {
-    background: $color-surface-muted;
-    color: $color-text-primary;
+  @include motion-hover {
+    &:hover:not(.is-active) {
+      background: $color-surface-muted;
+      color: $color-text-primary;
+    }
+  }
+
+  @include motion-coarse {
+    min-height: $control-height-touch;
   }
 
   &:focus-visible {

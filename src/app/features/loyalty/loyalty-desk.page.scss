@@ -7,6 +7,7 @@
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
 @use 'styles/motion' as *;
+@use 'styles/z-index' as *;
 @use 'styles/breakpoints' as bp;
 
 :host {
@@ -18,6 +19,7 @@
   display: grid;
   gap: $spacing-md;
   max-width: 40rem;
+  margin-inline: auto;
 }
 
 .desk-entry,
@@ -69,7 +71,8 @@
 .desk-actions a,
 .desk-option-actions button,
 .desk-enroll button,
-.desk-customer-picks button {
+.desk-customer-picks button,
+.desk-link-btn {
   min-height: 3rem;
 }
 
@@ -172,7 +175,12 @@
     display: block;
     height: 100%;
     background: $color-accent;
-    transition: width $motion-base $easing-standard;
+    transform-origin: left center;
+    transition: transform $motion-duration-normal $motion-easing-standard;
+
+    @include motion-reduced {
+      transition: none;
+    }
   }
 }
 
@@ -195,7 +203,7 @@
   display: grid;
   gap: $spacing-sm;
   padding: $spacing-md;
-  border: 1px solid $color-border;
+  background: $color-surface-muted;
   border-radius: $radius-md;
 }
 
@@ -218,6 +226,16 @@
   justify-self: start;
 }
 
+/* Foco programático al aparecer el resultado: sin anillo (no es parada de tab). */
+.desk-outcome:focus {
+  outline: none;
+}
+
+/* Barra inferior móvil (skill móvil KONTI): acción primaria siempre al pulgar. */
+.desk-stickybar {
+  display: none;
+}
+
 button mat-spinner {
   display: inline-block;
   margin-right: $spacing-xs;
@@ -237,8 +255,24 @@ button mat-spinner {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .desk-bar span {
-    transition: none;
+@include bp.down(bp.$bp-tablet) {
+  /* La acción primaria vive en la barra inferior; la inline se oculta para no duplicar. */
+  .desk-primary-inline {
+    display: none;
+  }
+
+  .desk-stickybar {
+    position: sticky;
+    bottom: 0;
+    z-index: $z-sticky;
+    display: flex;
+    padding: $spacing-sm $spacing-md calc($spacing-sm + env(safe-area-inset-bottom, 0px));
+    background: $color-surface;
+    border-top: 1px solid $color-border;
+  }
+
+  .desk-stickybar-btn {
+    flex: 1;
+    min-height: 3.25rem;
   }
 }

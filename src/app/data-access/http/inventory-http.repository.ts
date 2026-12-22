@@ -12,7 +12,7 @@ import {
   AdjustStockPayload,
   CreatePurchaseReceiptPayload,
   InventoryMovement,
-  ListQuery,
+  ProductListQuery,
   Paginated,
   Product,
   PurchaseReceipt,
@@ -88,7 +88,7 @@ export class InventoryHttpRepository extends InventoryRepository {
   private readonly http = inject(HttpClient);
   private readonly base = environment.apiBaseUrl;
 
-  listProducts(businessId: string, query: ListQuery = {}): Observable<Paginated<Product>> {
+  listProducts(businessId: string, query: ProductListQuery = {}): Observable<Paginated<Product>> {
     let params = new HttpParams();
     if (query.search) {
       params = params.set('search', query.search);
@@ -107,6 +107,9 @@ export class InventoryHttpRepository extends InventoryRepository {
     }
     if (query.brandId) {
       params = params.set('brandId', query.brandId);
+    }
+    if (query.lowStock) {
+      params = params.set('lowStock', 'true');
     }
     return this.http
       .get<PageDto<ProductDto>>(`${this.base}/businesses/${businessId}/products`, { params })

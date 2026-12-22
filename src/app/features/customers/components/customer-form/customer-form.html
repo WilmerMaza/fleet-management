@@ -84,6 +84,9 @@
                     [type]="field.inputType ?? 'text'"
                     [formControlName]="field.name"
                     [attr.autocomplete]="field.autocomplete ?? 'off'"
+                    [attr.autocapitalize]="
+                      field.name === 'documentNumber' || field.name === 'nit' ? 'characters' : null
+                    "
                     [attr.aria-required]="field.required ? 'true' : null"
                   />
                   @if (showError(field.name)) {

@@ -5,7 +5,8 @@
  * acciones de fila, query params del contexto en la URL y tiempos de la
  * tubería de consulta. Inactivo usa `tone-muted` (D11) y Activo el par AA de
  * éxito (D3). El nombre enlaza a la consulta (n.º 22 A) y el documento lleva
- * su tipo delante. "Editar" navega a la página de edición.
+ * su tipo delante. "Editar" navega a la página de edición. El enlace del
+ * nombre es shared element con el H1 del detalle (KMDS-006).
  *
  * Relacionados: customers.page.ts, utils/customer-format.ts,
  * CUSTOMERS_SPEC.md (Interactions → Listado, Dimensions).
@@ -13,6 +14,10 @@
 import { customerDetailPath } from '../../../core/navigation/routes';
 import { Customer, customerDisplayName } from '../../../data-access/models';
 import { FleetFilterControl } from '../../../shared/filters/fleet-filters.models';
+import {
+  entityPreviewState,
+  entityTransitionName,
+} from '../../../shared/motion/fleet-entity-preview';
 import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-table.models';
 import {
   CUSTOMER_EMPTY_VALUE,
@@ -20,6 +25,11 @@ import {
   customerStatusLabel,
   customerTypeLabel,
 } from '../utils/customer-format';
+
+/** `state` de navegación hacia el detalle: el H1 continúa el nombre (KMDS-006). */
+export function customerPreviewState(customer: Customer): Record<string, unknown> {
+  return entityPreviewState('customer', customer.id, customerDisplayName(customer));
+}
 
 export const CUSTOMER_PAGE_DESCRIPTION =
   'Gestiona las personas naturales y empresas asociadas a tu negocio.';
@@ -121,6 +131,8 @@ export const CUSTOMER_TABLE_COLUMNS: FleetTableColumn<Customer>[] = [
     sticky: 'start',
     card: 'title',
     link: (c) => customerDetailPath(c.id),
+    linkState: (c) => customerPreviewState(c),
+    viewTransitionName: (c) => entityTransitionName('customer', c.id),
     ord: true,
   },
   {

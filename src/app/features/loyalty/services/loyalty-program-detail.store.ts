@@ -42,6 +42,10 @@ export class LoyaltyProgramDetailStore {
   readonly loadError = signal<string | null>(null);
   readonly publicationError = signal<string | null>(null);
   readonly publishing = signal(false);
+  /** Entre tocar «Publicar» y abrir la confirmación (guardar borrador + consultar impacto). */
+  readonly preparingPublish = signal(false);
+  /** Bloquea los disparadores de publicar mientras se prepara o publica. */
+  readonly publishBusy = computed(() => this.publishing() || this.preparingPublish());
   readonly syncProgress = signal<{ synced: number; failed: number; remaining: number } | null>(
     null,
   );

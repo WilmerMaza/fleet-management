@@ -13,6 +13,7 @@
  *
  * Fuente: design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md
  */
+@use 'sass:meta';
 @use '@angular/material' as mat;
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
@@ -88,6 +89,27 @@ html:has(app-admin-shell) {
   --konti-accent: #{$color-accent};
   --konti-spot: #{$color-brand-spot};
 
+  /* Motion KMDS (design-system/motion/MOTION-TOKENS.md) */
+  @each $name, $value in $motion-durations {
+    --konti-motion-duration-#{$name}: #{$value};
+  }
+  @each $name, $value in $motion-easings {
+    --konti-motion-easing-#{$name}: #{$value};
+  }
+  @each $name, $value in $motion-distances {
+    --konti-motion-distance-#{$name}: #{$value};
+  }
+  @each $name, $value in $motion-scales {
+    --konti-motion-scale-#{$name}: #{$value};
+  }
+  @each $name, $value in $motion-opacities {
+    --konti-motion-opacity-#{$name}: #{$value};
+  }
+  @each $name, $value in $motion-blurs {
+    --konti-motion-blur-#{$name}: #{$value};
+  }
+  --konti-motion-stagger-step: #{$motion-stagger-step};
+
   font-family: $font-family-sans;
   color: var(--text);
   background: var(--bg);
@@ -117,6 +139,27 @@ html:has(app-admin-shell) {
   --mat-tooltip-supporting-text-font: #{$font-family-sans};
 }
 
+/* Reduced motion por tokens: sin desplazamiento, escala, blur, stagger ni
+   rebote; los fundidos breves se conservan como feedback (KMDS-007). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    @each $name, $value in $motion-distances {
+      --konti-motion-distance-#{$name}: 0px;
+    }
+    @each $name, $value in $motion-scales {
+      --konti-motion-scale-#{$name}: 1;
+    }
+    @each $name, $value in $motion-blurs {
+      --konti-motion-blur-#{$name}: 0px;
+    }
+    --konti-motion-stagger-step: 0ms;
+    --konti-motion-easing-spring-soft: #{$motion-easing-standard};
+    --konti-motion-duration-slow: #{$motion-duration-fast};
+    --konti-motion-duration-emphasis: #{$motion-duration-fast};
+    --konti-motion-duration-expressive: #{$motion-duration-fast};
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -132,6 +175,13 @@ body {
   font-size: $font-size-md;
   line-height: $line-height-normal;
   -webkit-font-smoothing: antialiased;
+}
+
+/* `[hidden]` siempre oculta: sin esto, cualquier `display` de componente
+   (grid, flex, block) gana al `display: none` del navegador y el atributo
+   deja de tener efecto. */
+[hidden] {
+  display: none !important;
 }
 
 /* Login a pantalla completa: sin scroll de documento (el panel/card hacen
@@ -525,9 +575,48 @@ label {
   transform: none;
 }
 
+/*
+ * Press KMDS en botones sin degradado (secundario y terciario). Usa la
+ * propiedad `scale` (no `transform`) para no pisar transformaciones propias
+ * de Material ni de pantallas; con reduced motion el token vale 1.
+ */
+.mat-mdc-outlined-button:not(:disabled),
+.mat-mdc-button:not(:disabled) {
+  transition: scale $motion-duration-micro $motion-easing-standard;
+}
+
+.mat-mdc-outlined-button:not(:disabled):active,
+.mat-mdc-button:not(:disabled):active {
+  scale: var(--konti-motion-scale-press);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .mat-mdc-unelevated-button:not(:disabled) {
+  .mat-mdc-unelevated-button:not(:disabled),
+  .mat-mdc-outlined-button:not(:disabled),
+  .mat-mdc-button:not(:disabled) {
     transition: none;
+  }
+}
+
+/*
+ * Táctil: Material pinta hover sin `@media (hover: hover)` y, al cerrar un
+ * diálogo por backdrop o por código, devuelve el foco al disparador como
+ * `cdk-program-focused`. En ambos casos la capa de estado queda encendida y el
+ * botón parece presionado o bloqueado. En táctil el feedback es el press (KMDS).
+ */
+@media (hover: none) {
+  :root {
+    --mat-button-filled-hover-state-layer-opacity: 0;
+    --mat-button-outlined-hover-state-layer-opacity: 0;
+    --mat-button-text-hover-state-layer-opacity: 0;
+    --mat-button-protected-hover-state-layer-opacity: 0;
+    --mat-button-tonal-hover-state-layer-opacity: 0;
+    --mat-icon-button-hover-state-layer-opacity: 0;
+  }
+
+  .mat-mdc-button-base.cdk-program-focused:not(.cdk-keyboard-focused)
+    > .mat-mdc-button-persistent-ripple::before {
+    opacity: 0;
   }
 }
 
@@ -652,6 +741,7 @@ label {
 .mat-mdc-dialog-container:has(fleet-confirm-dialog),
 .mat-mdc-dialog-container:has(fleet-result-dialog),
 .mat-mdc-dialog-container:has(app-loyalty-card-qr-dialog),
+.mat-mdc-dialog-container:has(app-publish-changes-dialog),
 .mat-mdc-dialog-container:has(app-order-complete-dialog),
 .mat-mdc-dialog-container:has(app-loyalty-qr-scanner-dialog),
 .mat-mdc-dialog-container:has(app-order-camera-dialog) {
@@ -688,6 +778,7 @@ label {
 .mat-mdc-dialog-container:has(fleet-confirm-dialog) .fleet-confirm-actions,
 .mat-mdc-dialog-container:has(fleet-result-dialog) .fleet-result-actions,
 .mat-mdc-dialog-container:has(app-loyalty-card-qr-dialog) .loyalty-qr-actions,
+.mat-mdc-dialog-container:has(app-publish-changes-dialog) .publish-dialog__actions,
 .mat-mdc-dialog-container:has(app-order-complete-dialog) .fleet-complete-actions,
 .mat-mdc-dialog-container:has(app-loyalty-qr-scanner-dialog) .scanner-actions,
 .mat-mdc-dialog-container:has(app-order-camera-dialog) .camera-actions {
@@ -697,6 +788,7 @@ label {
 @include bp.down(dialog.$dialog-mobile-max) {
   .mat-mdc-dialog-container:has(fleet-confirm-dialog) .fleet-confirm-actions,
   .mat-mdc-dialog-container:has(app-loyalty-card-qr-dialog) .loyalty-qr-actions,
+  .mat-mdc-dialog-container:has(app-publish-changes-dialog) .publish-dialog__actions,
   .mat-mdc-dialog-container:has(app-order-complete-dialog) .fleet-complete-actions,
   .mat-mdc-dialog-container:has(app-loyalty-qr-scanner-dialog) .scanner-actions,
   .mat-mdc-dialog-container:has(app-order-camera-dialog) .camera-actions {
@@ -1161,3 +1253,85 @@ th {
     grid-column: 1 / -1;
   }
 }
+
+/* Táctil en cualquier ancho (tablet, teléfono horizontal): botones, icon-buttons
+   y menús a 48 px. El bloque siguiente añade campos y CTA móvil bajo $bp-tablet. */
+@media (pointer: coarse) {
+  :root {
+    --mat-button-filled-container-height: #{$control-height-touch};
+    --mat-button-outlined-container-height: #{$control-height-touch};
+    --mat-button-text-container-height: #{$control-height-touch};
+    --mat-icon-button-state-layer-size: #{$control-height-touch};
+    --mat-menu-item-container-height: #{$control-height-touch};
+  }
+
+  .btn {
+    min-height: $control-height-touch;
+  }
+
+  .btn.icon {
+    width: $control-height-touch;
+  }
+}
+
+/* Mobile: controles, botones e icon-buttons a 48 px de objetivo táctil.
+   Misma especificación de control; solo cambia el alto bajo $bp-tablet. */
+@include bp.down(bp.$bp-tablet) {
+  :root {
+    --mat-button-filled-container-height: #{$control-height-touch};
+    --mat-button-outlined-container-height: #{$control-height-touch};
+    --mat-button-text-container-height: #{$control-height-touch};
+    --mat-icon-button-state-layer-size: #{$control-height-touch};
+    --mat-menu-item-container-height: #{$control-height-touch};
+  }
+
+  :where(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+    select
+  ) {
+    min-height: $control-height-touch;
+  }
+
+  .btn {
+    min-height: $control-height-touch;
+  }
+
+  .btn.icon {
+    width: $control-height-touch;
+  }
+
+  .mat-mdc-form-field.fleet-field {
+    --mat-form-field-container-height: #{$control-height-touch};
+    --mat-form-field-container-vertical-padding: #{$spacing-sm};
+  }
+
+  /* CTA de creación de listados en la zona del pulgar: botón extendido abajo a
+     la derecha (una sola acción por pantalla). `.content` reserva su alto para
+     que no tape la última card ni el paginador. */
+  .mat-mdc-unelevated-button.fleet-mobile-cta {
+    position: fixed;
+    right: $spacing-md;
+    bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom, 0px));
+    z-index: $z-sticky;
+    border-radius: $radius-lg;
+    box-shadow: $elevation-3;
+  }
+
+  /* Bottom sheet KONTI (filtros, selectores): superficie neutra, radio xl
+     arriba y espacio para la barra de gestos. */
+  .fleet-bottom-sheet .mat-bottom-sheet-container {
+    --mat-bottom-sheet-container-background-color: #{$color-surface};
+    --mat-bottom-sheet-container-text-color: #{$color-text-primary};
+    padding: $spacing-lg $spacing-md calc(#{$spacing-md} + env(safe-area-inset-bottom, 0px));
+    border-radius: $radius-xl $radius-xl 0 0;
+    box-shadow: $elevation-3;
+  }
+
+  .content:has(.fleet-mobile-cta) {
+    padding-bottom: calc(#{$spacing-5xl} + #{$spacing-md} + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Primitivas de movimiento KMDS: al final para que sus ajustes por
+   capacidades (`pointer: coarse`, mobile) ganen a los tokens de `:root`. */
+@include meta.load-css('styles/motion-primitives');

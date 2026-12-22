@@ -3,6 +3,7 @@
 @use 'styles/radius' as *;
 @use 'styles/typography' as *;
 @use 'styles/motion' as *;
+@use 'styles/z-index' as *;
 @use 'styles/breakpoints' as bp;
 
 .checkbox.schedule-check {
@@ -381,5 +382,51 @@ form.card > .form-actions {
 @include bp.down(bp.$bp-desktop) {
   .wizard-steps {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile: pasos compactos (solo el activo muestra su nombre, sin truncar) y
+   pie Atrás/Siguiente fijo en la zona del pulgar, a ancho completo. */
+@include bp.down(bp.$bp-tablet) {
+  .wizard-steps {
+    display: flex;
+    gap: $spacing-xs;
+  }
+
+  .wizard-step {
+    flex: 0 0 auto;
+    padding: $spacing-xs;
+  }
+
+  .wizard-step:not(.active) .wizard-step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wizard-step.active {
+    flex: 1 1 auto;
+    padding-inline: $spacing-sm;
+  }
+
+  .wizard-step.active .wizard-step-label {
+    white-space: normal;
+  }
+
+  form.card > .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: $z-sticky;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: $spacing-md (-$spacing-lg) (-$spacing-md);
+    padding: $spacing-sm $spacing-md calc(#{$spacing-sm} + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid $color-border;
+    border-radius: 0 0 $radius-lg $radius-lg;
+    background: $color-surface;
   }
 }

@@ -155,6 +155,7 @@ export class UsersPage implements OnInit {
   readonly columns: FleetTableColumn<User>[] = [
     {
       key: 'fullName',
+      card: 'title',
       header: 'Nombre',
       value: (user) => user.fullName,
       className: 'col-name',
@@ -163,11 +164,13 @@ export class UsersPage implements OnInit {
     { key: 'email', header: 'Email', value: (user) => user.email },
     {
       key: 'roles',
+      card: 'meta',
       header: 'Roles',
       value: (user) => user.roleCodes.map((code) => this.roleNames().get(code) ?? code).join(', '),
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (user) => (user.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
@@ -176,14 +179,22 @@ export class UsersPage implements OnInit {
   ];
 
   readonly invitationColumns: FleetTableColumn<BusinessInvitation>[] = [
-    { key: 'email', header: 'Email', value: (row) => row.email, className: 'col-name' },
+    {
+      key: 'email',
+      header: 'Email',
+      value: (row) => row.email,
+      className: 'col-name',
+      card: 'title',
+    },
     {
       key: 'role',
+      card: 'meta',
       header: 'Rol',
       value: (row) => this.roleNames().get(row.roleCode) ?? row.roleCode,
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (row) => INVITE_STATUS_LABEL[row.status] ?? row.status,
@@ -196,6 +207,7 @@ export class UsersPage implements OnInit {
     },
     {
       key: 'expiresAt',
+      card: 'meta',
       header: 'Expira',
       type: 'date',
       value: (row) => row.expiresAt,

@@ -163,6 +163,23 @@
   padding: $spacing-sm 0;
   border-bottom: 1px solid $color-border;
   scrollbar-width: thin;
+
+  /* Mobile: sin barra de scroll; el degradado del borde indica más secciones. */
+  @include bp.down(bp.$bp-tablet) {
+    padding-inline-end: $spacing-2xl;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    mask-image: linear-gradient(to right, black calc(100% - #{$spacing-2xl}), transparent);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .portal-life__tab {
+      min-height: $spacing-4xl;
+      scroll-snap-align: start;
+    }
+  }
 }
 
 .portal-life__tab {
@@ -179,9 +196,7 @@
   cursor: pointer;
   white-space: nowrap;
   min-height: 2.75rem;
-  transition:
-    color $motion-fast ease,
-    box-shadow $motion-fast ease;
+  transition: color $motion-fast $motion-easing-standard;
 
   &.is-active {
     color: $color-primary;
@@ -312,7 +327,7 @@
   appearance: none;
   font: inherit;
   cursor: pointer;
-  transition: border-color $motion-fast ease;
+  transition: border-color $motion-fast $motion-easing-standard;
 
   &:hover {
     border-color: $color-border-strong;

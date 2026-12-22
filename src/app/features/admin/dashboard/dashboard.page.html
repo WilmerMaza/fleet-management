@@ -1,58 +1,255 @@
-<fleet-page-header
-  title="Dashboard"
-  description="Indicadores operativos del negocio conectado a la API."
->
-  <a mat-stroked-button routerLink="/app/plan">Ver plan completo</a>
-  <a mat-flat-button routerLink="/app/orders/new">Nueva orden · cambio de aceite</a>
+<fleet-page-header title="Inicio" [description]="loading() ? null : finding()">
+  @if (isSuperAdmin()) {
+    <a mat-stroked-button routerLink="/app/plan">Ver plan completo</a>
+  }
+  @if (canCreateOrder()) {
+    <a mat-flat-button [routerLink]="routes.ordersNew">Nueva orden</a>
+  }
 </fleet-page-header>
 
 @if (loading()) {
   <fleet-skeleton variant="detail" [rows]="6" />
 } @else if (loadError(); as err) {
-  <fleet-error-state title="Error al cargar el dashboard" [message]="err" (retry)="reload()" />
+  <fleet-error-state title="Error al cargar el inicio" [message]="err" (retry)="reload()" />
 } @else {
-  <div class="card plan-card">
-    <div class="grid cols-3">
-      <div class="stat">
-        <span>Avance del plan</span>
-        <strong>{{ plan.pct }}%</strong>
+  @if (isSuperAdmin()) {
+    <section class="card plan-card" aria-label="Avance del plan de producto">
+      <div class="grid cols-3">
+        <div class="stat">
+          <span>Avance del plan</span>
+          <strong>{{ plan.pct }}%</strong>
+        </div>
+        <div class="stat">
+          <span>Fases hechas</span>
+          <strong>{{ plan.done }}/{{ plan.total }}</strong>
+        </div>
+        <div class="stat">
+          <span>Pendientes</span>
+          <strong>{{ plan.planned }}</strong>
+        </div>
       </div>
-      <div class="stat">
-        <span>Fases hechas</span>
-        <strong>{{ plan.done }}/{{ plan.total }}</strong>
-      </div>
-      <div class="stat">
-        <span>Pendientes</span>
-        <strong>{{ plan.planned }}</strong>
-      </div>
-    </div>
-    <p class="plan-note">
-      Datos del tenant vía API Nest → PostgreSQL. MVP 2/3 y expansión en el plan y en
-      <code>docs/api-contracts/</code>.
-    </p>
-  </div>
+      <p class="plan-note">
+        Datos del tenant vía API Nest → PostgreSQL. MVP 2/3 y expansión en el plan y en
+        <code>docs/api-contracts/</code>.
+      </p>
+    </section>
+  }
 
-  <div class="grid cols-4 stats-grid">
-    <a class="card stat" routerLink="/app/customers"
-      ><span>Clientes</span><strong>{{ stats().customers }}</strong></a
-    >
-    <a class="card stat" routerLink="/app/vehicles"
-      ><span>Vehículos</span><strong>{{ stats().vehicles }}</strong></a
-    >
-    <a class="card stat" routerLink="/app/orders"
-      ><span>Órdenes abiertas</span><strong>{{ stats().openOrders }}</strong></a
-    >
-    <a class="card stat" routerLink="/app/orders"
-      ><span>Órdenes completadas</span><strong>{{ stats().completedOrders }}</strong></a
-    >
-    <a class="card stat" routerLink="/app/inventory"
-      ><span>Stock bajo</span><strong>{{ stats().lowStock }}</strong></a
-    >
-    <a class="card stat" routerLink="/app/maintenance"
-      ><span>Mant. próximos</span><strong>{{ stats().upcomingMaintenance }}</strong></a
-    >
-    <a class="card stat" routerLink="/app/maintenance"
-      ><span>Mant. vencidos</span><strong>{{ stats().overdueMaintenance }}</strong></a
-    >
-  </div>
+  @if (canOrders() || attentionItems().length || showOnboarding()) {
+    <div class="work-grid" [class.work-grid--rail]="canOrders() && attentionItems().length > 0">
+      <div class="main-col">
+        @if (showOnboarding()) {
+          <section class="card panel" aria-labelledby="start-title">
+            <header class="panel-header">
+              <h2 id="start-title">Empieza a atender vehículos</h2>
+            </header>
+            <p class="panel-empty">
+              Todavía no hay órdenes registradas. La primera orden deja la placa, el cliente y el
+              servicio en un solo lugar.
+            </p>
+            <div class="onboarding-actions">
+              @if (canCreateOrder()) {
+                <a mat-flat-button [routerLink]="routes.ordersNew">Nueva orden</a>
+              }
+              @if (canCreateVehicle()) {
+                <a mat-stroked-button [routerLink]="routes.vehiclesNew">Nuevo vehículo</a>
+              }
+              @if (canCreateCustomer()) {
+                <a mat-stroked-button [routerLink]="routes.customersNew">Nuevo cliente</a>
+              }
+            </div>
+          </section>
+        }
+
+        @if (canOrders() && !showOnboarding()) {
+          <section class="card panel" aria-labelledby="active-orders-title">
+            <header class="panel-header">
+              <h2 id="active-orders-title">Órdenes en curso</h2>
+              <a class="panel-link" [routerLink]="routes.orders">Ver todas</a>
+            </header>
+            @if (data()?.orders; as orders) {
+              @if (orders.oldest.length) {
+                <ul class="order-list">
+                  @for (order of orders.oldest; track order.id) {
+                    <li>
+                      <a class="order-row" [routerLink]="orderPath(order.id)">
+                        <span class="order-main">
+                          <span class="order-number">{{ order.orderNumber }}</span>
+                          <span class="order-meta">
+                            {{ order.vehiclePlate || 'Sin placa' }}
+                            @if (order.customerName) {
+                              · {{ order.customerName }}
+                            }
+                          </span>
+                        </span>
+                        <span class="order-tech">
+                          @if (order.technicianName) {
+                            {{ order.technicianName }}
+                          } @else {
+                            <span class="muted">Sin técnico</span>
+                          }
+                        </span>
+                        <span class="order-km">
+                          {{ order.mileage | number: '1.0-0' }} <span class="unit">km</span>
+                        </span>
+                        <fleet-badge
+                          class="order-status"
+                          [label]="statusLabel[order.status]"
+                          [tone]="statusTone(order.status)"
+                        />
+                        <span class="order-age">
+                          <span class="order-age-days">{{ daysInShop(order.openedAt) }}</span>
+                          <span class="order-age-date">{{
+                            order.openedAt | date: dateFormat
+                          }}</span>
+                        </span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+                @if (orders.open + orders.inProgress > orders.oldest.length) {
+                  <p class="panel-foot">
+                    Las {{ orders.oldest.length }} más antiguas de
+                    {{ orders.open + orders.inProgress }}.
+                  </p>
+                }
+              } @else {
+                <p class="panel-empty">
+                  No hay órdenes abiertas ni en progreso.
+                  @if (canCreateOrder()) {
+                    <a [routerLink]="routes.ordersNew">Crear una orden</a>
+                  }
+                </p>
+              }
+            } @else {
+              <p class="panel-empty">No se pudieron cargar las órdenes.</p>
+            }
+          </section>
+        }
+
+        @if (data()?.lowStock; as stock) {
+          @if (stock.total > 0) {
+            <section class="card panel" aria-labelledby="low-stock-title">
+              <header class="panel-header">
+                <h2 id="low-stock-title">Stock bajo</h2>
+                <a class="panel-link" [routerLink]="routes.inventory">Ver inventario</a>
+              </header>
+              <table class="stock-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col" class="num">Stock</th>
+                    <th scope="col" class="num">Mínimo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (product of stock.items; track product.id) {
+                    <tr>
+                      <td class="stock-name">
+                        <span class="stock-product" [title]="product.name">{{ product.name }}</span>
+                        <span class="stock-sku">{{ product.sku }}</span>
+                      </td>
+                      <td class="num" [class.stock-out]="product.stock <= 0">
+                        {{ product.stock | number: '1.0-3' }}
+                        <span class="unit">{{ product.unit }}</span>
+                      </td>
+                      <td class="num muted">{{ product.minStock | number: '1.0-3' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (stock.total > stock.items.length) {
+                <p class="panel-foot">{{ stock.items.length }} de {{ stock.total }} productos.</p>
+              }
+            </section>
+          }
+        }
+
+        @if (data()?.orders?.recentCompleted; as completed) {
+          @if (completed.length) {
+            <section class="card panel" aria-labelledby="completed-title">
+              <header class="panel-header">
+                <h2 id="completed-title">Últimas completadas</h2>
+                <a class="panel-link" [routerLink]="routes.orders">Ver órdenes</a>
+              </header>
+              <ul class="order-list">
+                @for (order of completed; track order.id) {
+                  <li>
+                    <a class="order-row" [routerLink]="orderPath(order.id)">
+                      <span class="order-main">
+                        <span class="order-number">{{ order.orderNumber }}</span>
+                        <span class="order-meta">
+                          {{ order.vehiclePlate || 'Sin placa' }}
+                          @if (order.customerName) {
+                            · {{ order.customerName }}
+                          }
+                        </span>
+                      </span>
+                      <span class="order-tech">
+                        @if (order.technicianName) {
+                          {{ order.technicianName }}
+                        } @else {
+                          <span class="muted">Sin técnico</span>
+                        }
+                      </span>
+                      <span class="order-km">
+                        {{ order.mileage | number: '1.0-0' }} <span class="unit">km</span>
+                      </span>
+                      <fleet-badge
+                        class="order-status"
+                        [label]="statusLabel[order.status]"
+                        [tone]="statusTone(order.status)"
+                      />
+                      <span class="order-age">
+                        <span class="order-age-days">{{
+                          order.closedAt ?? order.updatedAt | date: dateFormat
+                        }}</span>
+                        <span class="order-age-date">cierre</span>
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      </div>
+
+      @if (attentionItems().length) {
+        <section class="card panel attention" aria-labelledby="attention-title">
+          <header class="panel-header">
+            <h2 id="attention-title">Necesita atención</h2>
+          </header>
+          <ul class="attention-list">
+            @for (item of attentionItems(); track item.id) {
+              <li>
+                <a [routerLink]="item.route" [class]="'attention-row tone-' + item.tone">
+                  <span class="attention-main">
+                    <span class="attention-label">{{ item.label }}</span>
+                    <span class="attention-detail">{{ item.detail }}</span>
+                  </span>
+                  <span class="attention-count">{{ item.count }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+
+  @if (baseLine().customers !== undefined || baseLine().vehicles !== undefined) {
+    <p class="base-line">
+      Base del taller:
+      @if (baseLine().customers !== undefined) {
+        <a [routerLink]="routes.customers">{{ baseLine().customers ?? '—' }} clientes</a>
+      }
+      @if (baseLine().customers !== undefined && baseLine().vehicles !== undefined) {
+        <span aria-hidden="true">·</span>
+      }
+      @if (baseLine().vehicles !== undefined) {
+        <a [routerLink]="routes.vehicles">{{ baseLine().vehicles ?? '—' }} vehículos</a>
+      }
+    </p>
+  }
 }

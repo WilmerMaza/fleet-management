@@ -332,7 +332,9 @@ describe('FleetsPage', () => {
     overlayButton('Ver detalle')!.click();
     fixture.detectChanges();
 
-    expect(navigateByUrl).toHaveBeenCalledWith(fleetDetailPath('f-26'));
+    expect(navigateByUrl).toHaveBeenCalledWith(fleetDetailPath('f-26'), {
+      state: { fleetPreview: { id: 'f-26', title: expect.any(String) } },
+    });
     expect(host.querySelector('.fleet-summary')).toBeNull();
     expect(TestBed.inject(FleetListStateService).query).toMatchObject({
       page: 2,

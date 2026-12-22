@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "222582e10e0e7cee2ed521e57c6fd5ea951aa7f4",
+      "computedHash": "c9e2962f544a1866b60af1d5d8d0cb6ae29d976be0f72d0cf0351a52f513d862",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "angular-new-app": {
+      "commit": "222582e10e0e7cee2ed521e57c6fd5ea951aa7f4",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
+      "skillPath": "angular-new-app/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "mobile-ux": {
+      "commit": "ef588ab29148187a3843d23ebdb1ccafebcfcdb6",
+      "computedHash": "06fde35847703d014363b2ff14a3ec6c978dacbc40a9153f48c8953ce503ece0",
+      "skillPath": ".claude/skills/mobile-ux/SKILL.md",
+      "source": "Horonomos-laps/Yana-AI",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

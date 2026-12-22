@@ -34,7 +34,6 @@ import {
   ServiceOrder,
   ServiceOrderListSortBy,
 } from '../../data-access/models';
-import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FleetFilterValues } from '../../shared/filters/fleet-filters.models';
@@ -43,10 +42,6 @@ import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-he
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetTablePageEvent, FleetTableSortEvent } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
-import {
-  SERVICE_ORDER_STATUS_LABEL,
-  serviceOrderStatusTone,
-} from '../../shared/status/fleet-status-labels';
 import {
   ORDER_FILTER_CONTROLS,
   ORDER_LIST_DEFAULT_PAGE_SIZE,
@@ -57,6 +52,7 @@ import {
   ORDER_SEARCH_DEBOUNCE_MS,
   ORDER_SORT_FIELDS,
   ORDER_TABLE_COLUMNS,
+  orderPreviewState,
 } from './constants/orders-list.constants';
 import {
   OrderListOutcome,
@@ -82,7 +78,6 @@ import {
     MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
-    FleetBadgeComponent,
     FleetPageHeaderComponent,
     FleetFiltersComponent,
     FleetTableComponent,
@@ -109,8 +104,6 @@ export class OrdersPage {
   readonly filterControls = ORDER_FILTER_CONTROLS;
   readonly columns = ORDER_TABLE_COLUMNS;
   readonly newOrderPath = APP_ROUTES.ordersNew;
-  readonly statusLabel = SERVICE_ORDER_STATUS_LABEL;
-  readonly statusTone = serviceOrderStatusTone;
 
   readonly result = signal<Paginated<ServiceOrder> | null>(null);
   readonly appliedQuery = signal<ServiceOrderListQuery | null>(null);
@@ -216,15 +209,11 @@ export class OrdersPage {
   }
 
   onRowClick(row: ServiceOrder): void {
-    void this.router.navigateByUrl(orderDetailPath(row.id));
+    void this.router.navigateByUrl(orderDetailPath(row.id), { state: orderPreviewState(row) });
   }
 
   goNew(): void {
     void this.router.navigateByUrl(this.newOrderPath);
-  }
-
-  openOrder(row: ServiceOrder): void {
-    void this.router.navigateByUrl(orderDetailPath(row.id));
   }
 
   private applyOutcome(outcome: OrderListOutcome): void {

@@ -262,7 +262,7 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
   getWalletPassQr(businessId: string, passId: string): Observable<Blob> {
     return this.http
       .get(`${this.root(businessId)}/wallet-passes/${passId}/add-to-wallet-qr`, {
-        params: { format: 'png' },
+        params: { format: 'svg' },
         responseType: 'blob',
       })
       .pipe(catchError((error) => throwError(() => toApiError(error))));

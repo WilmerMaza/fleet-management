@@ -1,17 +1,35 @@
 /**
  * Copys, filtros, columnas y query params del listado de órdenes.
  *
+ * El enlace del número es shared element con el H1 del detalle (KMDS-006).
+ *
  * Relacionados: orders.page.ts, ORDERS_SPEC.md, docs/api-contracts/06-service-orders.md.
  */
 import { orderDetailPath } from '../../../core/navigation/routes';
 import { ServiceOrder, ServiceOrderListSortBy } from '../../../data-access/models';
 import { FleetFilterControl } from '../../../shared/filters/fleet-filters.models';
+import {
+  entityPreviewState,
+  entityTransitionName,
+} from '../../../shared/motion/fleet-entity-preview';
 import { FleetTableColumn } from '../../../shared/table/fleet-table.models';
 import { formatOrderDateTime } from '../utils/order-format';
 import {
   SERVICE_ORDER_STATUS_LABEL,
   serviceOrderStatusTone,
 } from '../../../shared/status/fleet-status-labels';
+
+/** Título del H1 del detalle: `Orden #<número>`. */
+export function orderDetailTitle(order: Pick<ServiceOrder, 'orderNumber'>): string {
+  return `Orden #${order.orderNumber}`;
+}
+
+/** `state` de navegación hacia el detalle (KMDS-006). */
+export function orderPreviewState(
+  order: Pick<ServiceOrder, 'id' | 'orderNumber'>,
+): Record<string, unknown> {
+  return entityPreviewState('order', order.id, orderDetailTitle(order));
+}
 
 export const ORDER_PAGE_DESCRIPTION =
   'Órdenes abiertas sin técnico asignado: el equipo las toma del listado y ejecuta desde la ficha.';
@@ -85,19 +103,24 @@ export const ORDER_TABLE_COLUMNS: FleetTableColumn<ServiceOrder>[] = [
     minWidth: '7rem',
     sticky: 'start',
     link: (o) => orderDetailPath(o.id),
+    linkState: (o) => orderPreviewState(o),
+    viewTransitionName: (o) => entityTransitionName('order', o.id),
     ord: true,
+    card: 'title',
   },
   {
     key: 'vehicle',
     header: 'Vehículo',
     value: (o) => o.vehicleLabel || o.vehiclePlate || '—',
     minWidth: '11rem',
+    card: 'meta',
   },
   {
     key: 'services',
     header: 'Servicios',
     value: servicesSummary,
     minWidth: '10rem',
+    card: 'meta',
   },
   {
     key: 'status',
@@ -107,6 +130,7 @@ export const ORDER_TABLE_COLUMNS: FleetTableColumn<ServiceOrder>[] = [
     cellClass: (o) => `tone-${serviceOrderStatusTone(o.status)}`,
     minWidth: '8rem',
     ord: true,
+    card: 'badge',
   },
   {
     key: 'technician',

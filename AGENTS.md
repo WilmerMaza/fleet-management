@@ -73,6 +73,7 @@ docs/codebase/INDEX.md          ← mapa de código para agentes
 
 - Tokens: `src/styles/_*.scss`
 - MASTER / DESIGN / Manual KONTI / Playbook
+- Movimiento: KMDS en `design-system/motion/` + regla `.cursor/rules/motion-fleet.mdc` (tokens `_motion.scss`, primitivas `fleet-motion-*`, reduced motion obligatorio, sin `@angular/animations` nuevo)
 - Skills: `docs/README-skills-diseno.md`
 
 ## Validar cambios
@@ -95,6 +96,7 @@ Requiere API Nest en `localhost:3000`. Flujo: Login → órdenes → nueva orden
 | `design-system/MASTER.md`                                                                                                  | Fuente de verdad diseño                                      |
 | `design-system/KONTI_MANUAL_DE_MARCA_Y_DESIGN_SYSTEM.md`                                                                   | Manual de marca                                              |
 | `design-system/assets/`                                                                                                    | Referencias visuales de marca                                |
+| `design-system/motion/MOTION-DESIGN-SYSTEM.md`                                                                             | KONTI Motion Design System (KMDS): tokens, patrones, a11y    |
 | `docs/PLAN_EJECUCION_COMPLETO.md`                                                                                          | Fases de producto (vertical vehicular)                       |
 | `docs/estrategia/README.md`                                                                                                | Visión estratégica y líneas de negocio                       |
 | `/app/admin/strategy`                                                                                                      | Consola SUPER_ADMIN: consulta del plan estratégico           |

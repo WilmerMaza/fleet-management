@@ -1,6 +1,6 @@
 <fleet-page-header [title]="copy.listTitle" [description]="copy.listDescription">
   @if (canWrite()) {
-    <a mat-flat-button [routerLink]="newPath">
+    <a mat-flat-button class="fleet-mobile-cta" [routerLink]="newPath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nuevo proveedor
     </a>

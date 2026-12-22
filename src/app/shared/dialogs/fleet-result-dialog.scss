@@ -1,6 +1,7 @@
 /**
  * Resultado modal: icono semántico + título + un CTA (feedback de mutación).
- * Entrada: scale 0.96 + opacity (nunca desde 0). Motion ≤ 250 ms ease-out.
+ * Entrada (KMDS, éxito): `scale-enter` + `distance-xs` + opacity, `moderate`
+ * con `emphasized`. Press del CTA con `scale-press`.
  * Footer: tokens `_dialogs.scss` + padding global en `styles.scss`.
  */
 @use 'styles/colors' as *;
@@ -15,12 +16,11 @@
 }
 
 .fleet-result {
-  --ease-out: #{$easing-emphasized};
   display: flex;
   flex-direction: column;
   min-width: 0;
   text-align: center;
-  animation: fleet-result-in $motion-slow var(--ease-out) both;
+  animation: fleet-result-in $motion-duration-moderate $motion-easing-emphasized backwards;
 }
 
 .fleet-result-body {
@@ -94,10 +94,10 @@
 
 .fleet-result-cta {
   min-width: 10rem;
-  transition: transform $motion-fast $easing-standard;
+  transition: transform $motion-duration-micro $motion-easing-standard;
 
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale($motion-scale-press);
   }
 
   &:focus-visible:not(:disabled) {
@@ -109,7 +109,7 @@
 @keyframes fleet-result-in {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(0.35rem);
+    transform: scale($motion-scale-enter) translateY($motion-distance-xs);
   }
   to {
     opacity: 1;

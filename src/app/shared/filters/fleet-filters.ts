@@ -12,21 +12,44 @@
  * "Limpiar filtros" restablece todos los campos. "Limpiar filtros" es un
  * `mat-stroked-button` con icono (secundario: no compite con el CTA). La
  * barra va en una tarjeta alineada con el marco de la tabla.
+ *
+ * Bajo 640 px (`$bp-tablet`) la barra queda en la búsqueda + "Filtros (n)": los
+ * selects se abren en una `MatBottomSheet` para no empujar los resultados
+ * fuera de la primera pantalla. Los cambios se emiten al instante igual que en
+ * escritorio; "Ver resultados" solo cierra la hoja.
  */
-import { Component, ElementRef, inject, input, output } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectChange, MatSelectModule } from '@angular/material/select';
+import { map } from 'rxjs/operators';
 import { FleetFilterControl, FleetFilterValues } from './fleet-filters.models';
 
 let nextFiltersId = 0;
 
+/** Alineado a `$bp-tablet` (640px), igual que `fleet-table`. */
+const FLEET_FILTERS_MOBILE_QUERY = '(max-width: 639.98px)';
+
 @Component({
   selector: 'fleet-filters',
   imports: [
+    NgTemplateOutlet,
     FormsModule,
     MatButtonModule,
     MatFormFieldModule,
@@ -39,6 +62,16 @@ let nextFiltersId = 0;
 })
 export class FleetFiltersComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly bottomSheet = inject(MatBottomSheet);
+  private readonly sheetTpl = viewChild.required<TemplateRef<unknown>>('sheet');
+  private sheetRef: MatBottomSheetRef<unknown> | null = null;
+
+  private readonly isMobile = toSignal(
+    inject(BreakpointObserver)
+      .observe(FLEET_FILTERS_MOBILE_QUERY)
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
 
   readonly controls = input.required<FleetFilterControl[]>();
   readonly values = input<FleetFilterValues>({});
@@ -50,6 +83,30 @@ export class FleetFiltersComponent {
 
   /** Prefijo único por instancia para enlazar etiquetas y campos. */
   readonly idPrefix = `fleet-filters-${nextFiltersId++}`;
+
+  readonly selectControls = computed(() => this.controls().filter((c) => c.type !== 'text'));
+  /** Mobile con selects: barra compacta + bottom sheet. */
+  readonly compact = computed(() => this.isMobile() && this.selectControls().length > 0);
+  readonly activeSelectCount = computed(() => {
+    const values = this.values();
+    return this.selectControls().filter((c) => !!values[c.key]).length;
+  });
+  readonly sheetTriggerLabel = computed(() => {
+    const n = this.activeSelectCount();
+    return n ? `Filtros, ${n} activo${n === 1 ? '' : 's'}` : 'Filtros';
+  });
+
+  openSheet(): void {
+    this.sheetRef = this.bottomSheet.open(this.sheetTpl(), {
+      panelClass: 'fleet-bottom-sheet',
+      ariaLabel: 'Filtros',
+    });
+    this.sheetRef.afterDismissed().subscribe(() => (this.sheetRef = null));
+  }
+
+  closeSheet(): void {
+    this.sheetRef?.dismiss();
+  }
 
   fieldId(ctrl: FleetFilterControl): string {
     return `${this.idPrefix}-${ctrl.key}`;

@@ -17,12 +17,11 @@
 }
 
 .loyalty-qr-dialog {
-  --ease-out: #{$easing-emphasized};
   display: flex;
   flex-direction: column;
   min-width: 0;
   background: $color-surface;
-  animation: loyalty-qr-in $motion-slow var(--ease-out) both;
+  animation: loyalty-qr-in $motion-duration-moderate $motion-easing-enter backwards;
 }
 
 .loyalty-qr-header {
@@ -105,12 +104,11 @@
 }
 
 .loyalty-qr-frame {
-  position: relative;
   display: grid;
   place-items: center;
-  width: min(15.5rem, 100%);
-  padding: $spacing-sm;
-  border-radius: $radius-md;
+  width: min(18.5rem, 100%);
+  padding: $spacing-xs;
+  border-radius: $radius-lg;
   background: $color-surface;
   border: 1px solid $color-border;
   box-sizing: border-box;
@@ -122,31 +120,6 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: $radius-sm;
-  image-rendering: pixelated;
-}
-
-.loyalty-qr-logo-badge {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 21%;
-  height: 21%;
-  display: grid;
-  place-items: center;
-  padding: $spacing-2xs;
-  border-radius: $radius-md;
-  background: $color-surface;
-  border: 1px solid $color-border;
-  box-shadow: 0 0 0 3px $color-surface;
-  box-sizing: border-box;
-  pointer-events: none;
-}
-
-.loyalty-qr-logo-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .loyalty-qr-hint {
@@ -163,6 +136,7 @@
 }
 
 .loyalty-qr-btn {
+  min-height: 3rem;
   transition:
     transform $motion-fast $easing-standard,
     color $motion-fast $easing-standard,
@@ -170,7 +144,7 @@
     background-color $motion-fast $easing-standard;
 
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale($motion-scale-press);
   }
 
   &:focus-visible:not(:disabled) {
@@ -194,7 +168,7 @@
 @keyframes loyalty-qr-in {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(0.35rem);
+    transform: scale($motion-scale-enter) translateY($motion-distance-xs);
   }
   to {
     opacity: 1;

@@ -6,6 +6,10 @@
  * El picker de asignación solo ofrece activos del cliente **sin** flota
  * (`fleetId == null`). Asignar/desasignar viven aquí, no en el listado.
  *
+ * Shared elements (KMDS-006): el H1 continúa el nombre del listado (con
+ * encabezado provisional mientras carga) y cada placa continúa hacia su hoja
+ * de vida.
+ *
  * Relacionados: FLEETS_SPEC.md, docs/api-contracts/04-fleets.md.
  */
 import { DatePipe } from '@angular/common';
@@ -34,7 +38,13 @@ import {
   FleetSearchSelectOption,
 } from '../../shared/forms/fleet-search-select';
 import { FLEET_DATE_TIME_FORMAT } from '../../shared/format/fleet-date-format';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../shared/motion/fleet-entity-preview';
+import { vehicleTransitionName } from '../../shared/motion/fleet-view-transition-name.directive';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { vehicleLifePreviewState } from '../vehicles/utils/vehicle-life-preview';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import {
   FleetTableAction,
@@ -95,6 +105,10 @@ export class FleetDetailPage {
   readonly dateTimeFormat = FLEET_DATE_TIME_FORMAT;
   readonly vehiclesPath = APP_ROUTES.vehicles;
 
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(injectEntityPreview('fleet', this.route.snapshot.paramMap.get('id')));
+  readonly transitionName = (id: string) => entityTransitionName('fleet', id);
+
   readonly fleet = signal<Fleet | null>(null);
   readonly summary = signal<FleetSummary | null>(null);
   readonly loading = signal(true);
@@ -141,12 +155,16 @@ export class FleetDetailPage {
         className: 'col-plate',
         minWidth: '7rem',
         link: linkable ? (v) => vehicleLifePath(v.id) : undefined,
+        linkState: linkable ? (v) => vehicleLifePreviewState(v) : undefined,
+        viewTransitionName: linkable ? (v) => vehicleTransitionName(v.id) : undefined,
+        card: 'title',
       },
       {
         key: 'vehicle',
         header: 'Vehículo',
         value: (v) => `${v.brand} ${v.line}${v.year ? ` ${v.year}` : ''}`,
         minWidth: '13rem',
+        card: 'meta',
       },
       {
         key: 'status',
@@ -155,6 +173,7 @@ export class FleetDetailPage {
         value: (v) => (v.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
         cellClass: (v) => (v.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
         minWidth: '7rem',
+        card: 'badge',
       },
     ];
   });
@@ -237,6 +256,9 @@ export class FleetDetailPage {
         map((params) => params.get('id') ?? ''),
         tap((id) => {
           this.fleetId = id;
+          if (this.preview()?.id !== id) {
+            this.preview.set(null);
+          }
           this.loading.set(true);
           this.loadError.set(null);
           this.fleet.set(null);

@@ -1,6 +1,7 @@
 @use 'styles/colors' as *;
 @use 'styles/radius' as *;
 @use 'styles/spacing' as *;
+@use 'styles/motion' as *;
 
 // Sin “card” bordeada: el skeleton no debe competir con la tabla real.
 .fleet-skeleton {
@@ -23,7 +24,7 @@
   border-radius: $radius-sm;
   background: $color-surface-muted;
   // Pulso suave (Motion bajo); no shimmer horizontal infinito.
-  animation: fleet-skeleton-pulse 1.5s ease-in-out infinite;
+  animation: fleet-skeleton-pulse $motion-loop-pulse ease-in-out infinite;
 }
 
 .sk-title {

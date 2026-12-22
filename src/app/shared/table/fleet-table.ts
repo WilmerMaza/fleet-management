@@ -33,6 +33,9 @@
  * Texto recortado: `fleetOverflowTooltip` muestra el valor completo al pasar
  * el puntero, solo si la celda desborda.
  *
+ * Shared element (KMDS): `FleetTableColumn.viewTransitionName` se aplica solo
+ * a la fila que el usuario activa, justo antes de navegar.
+ *
  * Orden: solo columnas con `ord`. La tabla no reordena `data`; emite
  * `sortChange` para que el repositorio ordene el conjunto y pagine.
  */
@@ -56,6 +59,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
+import { FleetViewTransitionNameDirective } from '../motion/fleet-view-transition-name.directive';
 import { FleetOverflowTooltipDirective } from './fleet-overflow-tooltip';
 import { provideFleetPaginatorIntl } from './fleet-paginator-intl';
 import {
@@ -89,6 +93,7 @@ const FLEET_TABLE_ACTIONS_MIN_WIDTH = '6rem';
     MatButtonModule,
     MatIconModule,
     FleetOverflowTooltipDirective,
+    FleetViewTransitionNameDirective,
   ],
   providers: [provideFleetPaginatorIntl()],
   templateUrl: './fleet-table.html',
@@ -123,6 +128,8 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
   readonly scrolledEnd = signal(false);
   /** Hay overflow horizontal (para affordance aunque scrollLeft = 0). */
   readonly canScrollX = signal(false);
+  /** Fila activada para navegar: la única que recibe `viewTransitionName`. */
+  readonly transitionRowKey = signal<string | null>(null);
 
   private readonly isMobile = toSignal(
     this.breakpoints.observe(FLEET_TABLE_MOBILE_QUERY).pipe(map((state) => state.matches)),
@@ -199,6 +206,10 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
     return col.link?.(row) ?? null;
   }
 
+  cellLinkState(row: T, col: FleetTableColumn<T>): Record<string, unknown> | undefined {
+    return col.linkState?.(row);
+  }
+
   cellTooltip(row: T, col: FleetTableColumn<T>): string {
     const value = this.cellValue(row, col);
     if (value == null) {
@@ -247,8 +258,20 @@ export class FleetTableComponent<T extends object = Record<string, unknown>> {
 
   onRowActivate(row: T): void {
     if (this.clickableRows()) {
+      this.markTransitionRow(row);
       this.rowClick.emit(row);
     }
+  }
+
+  markTransitionRow(row: T): void {
+    this.transitionRowKey.set(this.rowKey(row));
+  }
+
+  cellTransitionName(row: T, col: FleetTableColumn<T>): string | null {
+    if (!col.viewTransitionName || this.transitionRowKey() !== this.rowKey(row)) {
+      return null;
+    }
+    return col.viewTransitionName(row);
   }
 
   onPage(event: PageEvent): void {

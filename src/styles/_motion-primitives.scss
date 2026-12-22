@@ -1,0 +1,313 @@
+/**
+ * Primitivas globales de movimiento KONTI (KMDS).
+ *
+ * Keyframes `fleet-motion-*`, clases para `animate.enter` / `animate.leave`,
+ * stagger, tabs, collapsible, crossfade y estilos de View Transitions del
+ * router (`::view-transition-*`).
+ *
+ * Se carga UNA sola vez desde `styles.scss` (emite CSS). Los componentes que
+ * solo necesitan mixins usan `@use 'styles/motion' as *`, que no emite CSS.
+ *
+ * Todo se expresa con `--konti-motion-*`: con `prefers-reduced-motion` las
+ * distancias, escalas, blur y stagger valen 0/1 y cada primitiva se reduce a
+ * un fundido breve sin reglas destructivas globales.
+ *
+ * Fuente: design-system/motion/MOTION-PATTERNS.md y MOTION-IMPLEMENTATION.md
+ */
+@use 'styles/motion' as *;
+@use 'styles/breakpoints' as bp;
+
+// ---------------------------------------------------------------------------
+// Adaptación por capacidades (no solo viewport)
+// ---------------------------------------------------------------------------
+
+/* Táctil: distancias y stagger más cortos, blur moderado. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  :root {
+    --konti-motion-distance-md: #{$motion-distance-sm + $motion-distance-xs};
+    --konti-motion-distance-lg: #{$motion-distance-md};
+    --konti-motion-blur-medium: #{$motion-blur-subtle};
+    --konti-motion-blur-strong: #{$motion-blur-medium};
+    --konti-motion-stagger-step: #{$motion-stagger-step * 0.5};
+  }
+}
+
+/* Mobile: sin blur (coste de GPU y legibilidad en pantallas pequeñas). */
+@include bp.down(bp.$bp-tablet) {
+  :root {
+    --konti-motion-blur-subtle: 0px;
+    --konti-motion-blur-medium: 0px;
+    --konti-motion-blur-strong: 0px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Keyframes
+// ---------------------------------------------------------------------------
+
+@keyframes fleet-motion-fade-in {
+  from {
+    opacity: $motion-opacity-hidden;
+  }
+}
+
+@keyframes fleet-motion-fade-out {
+  to {
+    opacity: $motion-opacity-hidden;
+  }
+}
+
+@keyframes fleet-motion-fade-up-in {
+  from {
+    opacity: $motion-opacity-hidden;
+    transform: translateY(var(--fleet-motion-distance, var(--konti-motion-distance-sm)));
+  }
+}
+
+@keyframes fleet-motion-fade-down-in {
+  from {
+    opacity: $motion-opacity-hidden;
+    transform: translateY(calc(-1 * var(--fleet-motion-distance, var(--konti-motion-distance-sm))));
+  }
+}
+
+@keyframes fleet-motion-fade-down-out {
+  to {
+    opacity: $motion-opacity-hidden;
+    transform: translateY(var(--fleet-motion-distance, var(--konti-motion-distance-sm)));
+  }
+}
+
+@keyframes fleet-motion-scale-in {
+  from {
+    opacity: $motion-opacity-hidden;
+    transform: scale(var(--konti-motion-scale-enter));
+  }
+}
+
+@keyframes fleet-motion-scale-out {
+  to {
+    opacity: $motion-opacity-hidden;
+    transform: scale(var(--konti-motion-scale-enter));
+  }
+}
+
+@keyframes fleet-motion-blur-in {
+  from {
+    opacity: $motion-opacity-hidden;
+    filter: blur(var(--konti-motion-blur-subtle));
+  }
+}
+
+@keyframes fleet-motion-shake {
+  25% {
+    transform: translateX(calc(-1 * var(--konti-motion-distance-xs)));
+  }
+  75% {
+    transform: translateX(var(--konti-motion-distance-xs));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Entrada / salida (para `animate.enter` / `animate.leave` o clase estática)
+// ---------------------------------------------------------------------------
+
+.fleet-motion-enter-fade {
+  animation: fleet-motion-fade-in var(--konti-motion-duration-normal)
+    var(--konti-motion-easing-enter) backwards;
+}
+
+.fleet-motion-enter-fade-up {
+  animation: fleet-motion-fade-up-in var(--konti-motion-duration-normal)
+    var(--konti-motion-easing-enter) backwards;
+}
+
+.fleet-motion-enter-fade-down {
+  animation: fleet-motion-fade-down-in var(--konti-motion-duration-normal)
+    var(--konti-motion-easing-enter) backwards;
+}
+
+.fleet-motion-enter-scale {
+  animation: fleet-motion-scale-in var(--konti-motion-duration-moderate)
+    var(--konti-motion-easing-emphasized) backwards;
+}
+
+.fleet-motion-enter-blur {
+  animation: fleet-motion-blur-in var(--konti-motion-duration-normal)
+    var(--konti-motion-easing-enter) backwards;
+}
+
+.fleet-motion-leave-fade {
+  animation: fleet-motion-fade-out var(--konti-motion-duration-fast) var(--konti-motion-easing-exit)
+    both;
+}
+
+.fleet-motion-leave-fade-down {
+  animation: fleet-motion-fade-down-out var(--konti-motion-duration-fast)
+    var(--konti-motion-easing-exit) both;
+}
+
+.fleet-motion-leave-scale {
+  animation: fleet-motion-scale-out var(--konti-motion-duration-fast)
+    var(--konti-motion-easing-exit) both;
+}
+
+.fleet-motion-shake {
+  animation: fleet-motion-shake var(--konti-motion-duration-moderate)
+    var(--konti-motion-easing-standard) 1;
+}
+
+/* Modificadores: van después de las clases base para ganar por orden. */
+.fleet-motion-spring {
+  animation-duration: var(--konti-motion-duration-moderate);
+  animation-timing-function: var(--konti-motion-easing-spring-soft);
+}
+
+/* Stagger: `[style.--fleet-motion-index]="$index"`; tope de 8 elementos. */
+.fleet-motion-stagger {
+  animation-delay: calc(
+    min(var(--fleet-motion-index, 0), #{$motion-stagger-max}) * var(--konti-motion-stagger-step)
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Patrones de contenedor
+// ---------------------------------------------------------------------------
+
+/* Panel de pestaña: corre al insertarse o al pasar de `hidden` a visible. */
+.fleet-motion-tab-panel {
+  --fleet-motion-distance: var(--konti-motion-distance-xs);
+  animation: fleet-motion-fade-up-in var(--konti-motion-duration-normal)
+    var(--konti-motion-easing-standard) backwards;
+}
+
+/* Expand / collapse sin animar `height`: `.is-open` en el contenedor.
+   El hijo directo no debe tener padding ni borde (no se recortan): poner el
+   padding en un nieto. */
+.fleet-motion-collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--konti-motion-duration-fast) var(--konti-motion-easing-exit),
+    visibility 0s linear var(--konti-motion-duration-fast);
+
+  > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--konti-motion-duration-moderate) var(--konti-motion-easing-standard),
+      visibility 0s;
+  }
+
+  @include motion-reduced {
+    transition: none;
+
+    &.is-open {
+      transition: none;
+    }
+  }
+}
+
+/* Crossfade: los hijos comparten celda; el que entra usa una clase enter. */
+.fleet-motion-crossfade {
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// View Transitions del router (core/navigation/view-transition.ts)
+// ---------------------------------------------------------------------------
+
+/* La página sigue recibiendo clics durante la transición (KMDS-010). */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Raíz (sidebar, topbar y rutas sin shell): fundido corto. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--konti-motion-duration-fast);
+  animation-timing-function: var(--konti-motion-easing-standard);
+}
+
+/* Contenido: sin morph de tamaño; imágenes alineadas arriba y fundidas. */
+::view-transition-group(konti-main) {
+  animation: none;
+}
+
+/* Fade-through entre módulos: la salida termina antes de que entre la
+   imagen nueva, para que dos títulos en la misma posición no se monten
+   durante el crossfade. Total: micro (salida) + normal (entrada) = 300 ms.
+   `backwards` mantiene la imagen nueva invisible durante el delay. */
+::view-transition-old(konti-main) {
+  animation: fleet-motion-fade-out var(--konti-motion-duration-micro)
+    var(--konti-motion-easing-exit) both;
+}
+
+::view-transition-new(konti-main) {
+  animation: fleet-motion-fade-in var(--konti-motion-duration-normal)
+    var(--konti-motion-easing-standard) var(--konti-motion-duration-micro) backwards;
+}
+
+/* Lista → detalle. */
+html[data-konti-nav='forward']::view-transition-new(konti-main) {
+  animation: fleet-motion-fade-up-in var(--konti-motion-duration-slow)
+    var(--konti-motion-easing-emphasized) both;
+}
+
+/* Detalle → lista. */
+html[data-konti-nav='back']::view-transition-new(konti-main) {
+  --fleet-motion-distance: var(--konti-motion-distance-xs);
+  animation: fleet-motion-fade-down-in var(--konti-motion-duration-moderate)
+    var(--konti-motion-easing-standard) both;
+}
+
+/* Toasts: no participan del fundido del contenido. */
+::view-transition-group(konti-toast),
+::view-transition-new(konti-toast) {
+  animation: none;
+}
+
+::view-transition-old(konti-toast) {
+  display: none;
+}
+
+/* Shared elements (`fleetViewTransitionName` → `view-transition-class: fleet-shared`). */
+::view-transition-group(*.fleet-shared) {
+  animation-duration: var(--konti-motion-duration-slow);
+  animation-timing-function: var(--konti-motion-easing-emphasized);
+}
+
+@include motion-coarse {
+  ::view-transition-group(*.fleet-shared) {
+    animation-duration: var(--konti-motion-duration-moderate);
+  }
+}
+
+/* Sin pareja (datos aún cargando en destino): acompaña al contenido, sin morph. */
+::view-transition-old(*.fleet-shared):only-child {
+  animation: fleet-motion-fade-out var(--konti-motion-duration-fast) var(--konti-motion-easing-exit)
+    both;
+}
+
+::view-transition-new(*.fleet-shared):only-child {
+  animation: fleet-motion-fade-in var(--konti-motion-duration-moderate)
+    var(--konti-motion-easing-standard) both;
+}
+
+@include motion-reduced {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

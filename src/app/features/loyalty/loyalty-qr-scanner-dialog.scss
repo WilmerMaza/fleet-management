@@ -58,6 +58,8 @@ h2[mat-dialog-title] {
   overflow: hidden;
   border-radius: $radius-lg;
   background: $color-surface-dark;
+  /* Unidades cqh para barrer la línea con transform (KMDS: sin animar top). */
+  container-type: size;
 }
 
 .scanner-video {
@@ -94,10 +96,11 @@ h2[mat-dialog-title] {
 .scanner-line {
   position: absolute;
   inset-inline: 8%;
-  top: 10%;
+  top: 0;
   height: 2px;
   background: $color-accent;
-  animation: scanner-sweep 1.8s $easing-standard infinite alternate;
+  transform: translateY(10cqh);
+  animation: scanner-sweep $motion-loop-scan $easing-standard infinite alternate;
 }
 
 .scanner-error {
@@ -135,14 +138,14 @@ h2[mat-dialog-title] {
 
 @keyframes scanner-sweep {
   to {
-    top: 88%;
+    transform: translateY(88cqh);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scanner-line {
     animation: none;
-    top: 50%;
+    transform: translateY(49cqh);
   }
 }
 

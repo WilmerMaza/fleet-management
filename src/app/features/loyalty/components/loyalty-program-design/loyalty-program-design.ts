@@ -11,6 +11,7 @@
 import {
   Component,
   DestroyRef,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -18,6 +19,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
@@ -97,8 +99,17 @@ export class LoyaltyProgramDesignComponent {
   readonly backgroundBusy = signal(false);
   readonly backgroundError = signal<string | null>(null);
 
+  /** «Publicar» tocado: guarda el borrador antes de pedir la confirmación. */
+  private readonly publishIntent = signal(false);
+  private readonly saveAlert = viewChild<ElementRef<HTMLElement>>('saveAlert');
+
   readonly photoUrl = computed(() => this.store.design()?.stripUrl ?? null);
-  readonly busy = computed(() => this.saving() || this.backgroundBusy() || this.store.publishing());
+  readonly busy = computed(
+    () =>
+      this.saving() || this.backgroundBusy() || this.publishIntent() || this.store.publishBusy(),
+  );
+  readonly publishPending = computed(() => this.publishIntent() || this.store.publishBusy());
+  readonly savingDraft = computed(() => this.saving() && !this.publishIntent());
 
   readonly status = computed(() => {
     const design = this.store.design();
@@ -140,6 +151,17 @@ export class LoyaltyProgramDesignComponent {
       const disabled = !this.canWrite();
       untracked(() => (disabled ? this.form.disable() : this.form.enable()));
     });
+
+    // El error queda arriba del editor y la acción en la barra inferior: en el
+    // teléfono se lleva a la vista para que el toque no parezca ignorado.
+    effect(() => {
+      const el = this.saveAlert()?.nativeElement;
+      if (el && this.saveError()) {
+        el.focus({ preventScroll: true });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    });
   }
 
   hasUnsavedChanges(): boolean {
@@ -157,7 +179,12 @@ export class LoyaltyProgramDesignComponent {
   }
 
   publish(): void {
-    this.persist().subscribe((ok) => {
+    if (this.busy()) {
+      return;
+    }
+    const saved$ = this.persist();
+    this.publishIntent.set(true);
+    saved$.pipe(finalize(() => this.publishIntent.set(false))).subscribe((ok) => {
       if (ok) {
         this.publishRequested.emit();
       }

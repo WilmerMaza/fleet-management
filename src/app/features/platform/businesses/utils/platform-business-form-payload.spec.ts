@@ -17,6 +17,7 @@ describe('buildPlatformBusinessFieldsPayload', () => {
       email: '  Contacto@Taller.LOCAL ',
       phone: '+57 300 123 4567',
       address: '',
+      planCode: '',
       adminEmail: ' Admin@Taller.LOCAL ',
     });
 
@@ -27,8 +28,20 @@ describe('buildPlatformBusinessFieldsPayload', () => {
       email: 'contacto@taller.local',
       phone: '+573001234567',
       address: undefined,
+      planCode: undefined,
       adminEmail: 'admin@taller.local',
     });
+  });
+
+  it('normaliza el código de plan a mayúsculas', () => {
+    const payload = buildPlatformBusinessFieldsPayload({
+      ...PLATFORM_BUSINESS_FORM_EMPTY,
+      name: 'Taller Norte',
+      planCode: ' pro ',
+      adminEmail: 'admin@taller.local',
+    });
+
+    expect(payload.planCode).toBe('PRO');
   });
 });
 

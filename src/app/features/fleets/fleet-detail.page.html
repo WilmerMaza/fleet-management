@@ -1,9 +1,18 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" />
+  @if (preview(); as p) {
+    <fleet-page-header [title]="p.title" [titleTransitionName]="transitionName(p.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" />
+  }
 } @else if (loadError(); as message) {
   <app-fleet-load-error [message]="message" (retry)="retry()" />
 } @else if (fleet(); as f) {
-  <fleet-page-header [title]="title()" [description]="description()">
+  <fleet-page-header
+    [title]="title()"
+    [description]="description()"
+    [titleTransitionName]="transitionName(f.id)"
+  >
     <fleet-badge fleetHeaderMeta [label]="statusLabel()" [tone]="statusTone()" />
     @if (canWrite()) {
       <button

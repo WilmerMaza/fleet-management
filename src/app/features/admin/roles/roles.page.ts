@@ -119,6 +119,7 @@ export class RolesPage implements OnInit {
   readonly columns: FleetTableColumn<Role>[] = [
     {
       key: 'name',
+      card: 'title',
       header: 'Rol',
       value: (role) => role.name,
       className: 'col-name',
@@ -127,6 +128,7 @@ export class RolesPage implements OnInit {
     { key: 'code', header: 'Código', value: (role) => role.code },
     {
       key: 'kind',
+      card: 'badge',
       header: 'Tipo',
       type: 'badge',
       value: (role) => (role.isSystem ? 'Sistema' : 'Personalizado'),
@@ -134,6 +136,7 @@ export class RolesPage implements OnInit {
     },
     {
       key: 'permissions',
+      card: 'meta',
       header: 'Permisos',
       value: (role) => `${role.permissionCodes.length} códigos`,
     },

@@ -34,7 +34,8 @@
  * centrada en el eje x = 36 dentro de la misma banda de 64 px, ítems de
  * 40 px solo icono (nombre por `aria-label`), sin hover que expanda, y
  * secciones separadas por un hairline. La columna anima en
- * `grid-template-columns` salvo con reduced-motion.
+ * `grid-template-columns` salvo con reduced-motion: excepción KMDS §9 medida
+ * (sin fotogramas > 17 ms ni con CPU 4x), interacción infrecuente.
  *
  * Relacionados: APP_SHELL_SPEC.md → "Auditoría complementaria 2026-10-12";
  * DECISIONS.md n.º 26–32.
@@ -120,8 +121,9 @@ $bp-compact-max: 639.98px;
   display: grid;
   grid-template-columns: $sidebar-width 1fr;
   min-height: 100vh;
+  min-height: 100dvh;
   background: $color-canvas;
-  transition: grid-template-columns $motion-base $easing-standard;
+  transition: grid-template-columns $motion-duration-normal $motion-easing-standard;
 }
 
 .shell.is-collapsed {
@@ -150,8 +152,11 @@ $bp-compact-max: 639.98px;
   padding-inline: var(--shell-gutter);
 }
 
+/* Único bloque que transiciona al navegar (KMDS, `::view-transition-*` en
+   `styles/_motion-primitives.scss`); sidebar y topbar quedan en `root`. */
 .content {
   padding-block: $spacing-xl $spacing-3xl;
+  view-transition-name: konti-main;
 }
 
 /* ── Sidebar ───────────────────────────────────────────────── */
@@ -316,8 +321,8 @@ $bp-compact-max: 639.98px;
   line-height: $line-height-tight;
   text-decoration: none;
   transition:
-    background-color $motion-fast $easing-standard,
-    color $motion-fast $easing-standard;
+    background-color $motion-duration-fast $motion-easing-standard,
+    color $motion-duration-fast $motion-easing-standard;
 }
 
 .nav-section a:hover {
@@ -392,8 +397,8 @@ $bp-compact-max: 639.98px;
   height: $control-min-height;
   transform: translateX(calc(#{$sidebar-width} - #{$control-min-height} / 2));
   transition:
-    transform $motion-base $easing-standard,
-    background-color $motion-fast $easing-standard;
+    transform $motion-duration-normal $motion-easing-standard,
+    background-color $motion-duration-fast $motion-easing-standard;
   --mat-icon-button-state-layer-size: #{$control-min-height};
   --mat-icon-button-icon-color: #{$color-nav-muted};
   --mat-icon-button-state-layer-color: #{$color-text-on-primary};
@@ -534,7 +539,7 @@ $bp-compact-max: 639.98px;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color $motion-fast $easing-standard;
+  transition: background-color $motion-duration-fast $motion-easing-standard;
 
   &:hover,
   &[aria-expanded='true'] {
@@ -556,7 +561,7 @@ $bp-compact-max: 639.98px;
   height: $icon-size;
   color: $color-text-secondary;
   font-size: $icon-size;
-  transition: transform $motion-fast $easing-standard;
+  transition: transform $motion-duration-fast $motion-easing-standard;
 }
 
 .user-trigger[aria-expanded='true'] .user-chevron {
@@ -644,27 +649,42 @@ $bp-compact-max: 639.98px;
     z-index: $z-drawer;
     visibility: hidden;
     transform: translateX($drawer-hidden-offset);
+    // Cierre (KMDS Drawer): sale acelerando; `visibility` espera al final.
     transition:
-      transform $motion-slow $easing-standard,
-      visibility 0s linear $motion-slow;
+      transform $motion-duration-moderate $motion-easing-exit,
+      visibility 0s linear $motion-duration-moderate;
   }
 
   .shell.nav-open .sidebar {
     visibility: visible;
     transform: translateX(0);
-    transition-delay: 0s;
+    transition:
+      transform $motion-duration-moderate $motion-easing-enter,
+      visibility 0s;
   }
 }
 
 @media (max-width: $bp-drawer-max) and (prefers-reduced-motion: reduce) {
-  .sidebar {
+  .sidebar,
+  .shell.nav-open .sidebar {
     transition: none;
   }
 }
 
+// Mobile: objetivos táctiles de 48 px en navegación y topbar.
 @media (max-width: $bp-compact-max) {
   .main {
     --shell-gutter: #{$shell-gutter-compact};
+  }
+
+  .nav-section a,
+  .nav-section-toggle,
+  .user-trigger {
+    min-height: $spacing-4xl;
+  }
+
+  .topbar-icon-button {
+    --mat-icon-button-state-layer-size: #{$spacing-4xl};
   }
 
   .content {

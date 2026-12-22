@@ -3,7 +3,8 @@
  *
  * Presentacional: edita el `FormGroup` del dueño y emite la foto elegida o
  * su retiro; la subida la hace la pestaña Diseño. Secciones plegables con
- * botón `aria-expanded` (todas abiertas al entrar).
+ * botón `aria-expanded` (todas abiertas al entrar) y pliegue animado con
+ * `fleet-motion-collapsible`.
  *
  * El logo NO se sube aquí: es el de Marca del negocio (una sola fuente), así
  * ninguna tarjeta muestra un logo distinto al del tenant.

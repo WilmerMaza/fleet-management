@@ -1,0 +1,39 @@
+---
+description: KONTI Motion Design System (KMDS) — tokens, primitivas, reduced motion y navegación
+alwaysApply: true
+---
+
+# Motion KONTI (KMDS)
+
+Estándar obligatorio: `design-system/motion/MOTION-DESIGN-SYSTEM.md` (decisiones KMDS-001…015). Patrones: `MOTION-PATTERNS.md`. Auditoría: `MOTION-AUDIT.md`.
+
+## Fuentes en código
+
+- Tokens + mixins: `src/styles/_motion.scss` (`@use 'styles/motion' as *;`). CSS: `--konti-motion-*`.
+- Clases/keyframes globales `fleet-motion-*` y `::view-transition-*`: `src/styles/_motion-primitives.scss` (no importar desde componentes).
+- Navegación: `withViewTransitions` + `src/app/core/navigation/view-transition.ts`.
+- Shared elements: `src/app/shared/motion/fleet-view-transition-name.directive.ts`.
+
+## Obligatorio
+
+1. Solo tokens (`$motion-duration-*`, `$motion-easing-*`, `$motion-distance-*`, `$motion-scale-*`, `$motion-opacity-*`, `$motion-blur-*`). Sin ms, curvas, distancias ni escalas literales.
+2. Entrada/salida del DOM: `animate.enter` / `animate.leave` + clases `fleet-motion-*`. **No** `@angular/animations` en código nuevo.
+3. CSS nativo primero; WAAPI solo para FLIP/valores dinámicos con cancelación y cleanup.
+4. Animar `transform` / `opacity`. Nunca `transition: all`. No `width/height/top/left/box-shadow` en interacciones frecuentes.
+5. Bloque `@media (prefers-reduced-motion: reduce)` (o mixin `motion-reduced`) en todo archivo con movimiento. Prohibido `* { animation: none !important }`.
+6. Hover solo con `motion-hover` (puntero fino); en táctil el feedback es el press.
+7. Shared elements solo con `[fleetViewTransitionName]`, `FleetTableColumn.viewTransitionName` o `titleTransitionName` (nunca nombrar todas las filas).
+8. La UI funciona sin animaciones: nada de lógica en `animationend` ni timers para sincronizar.
+9. Los módulos no redefinen tokens globales. Excepciones → `MOTION-DESIGN-SYSTEM.md` §9.
+
+## Restringido (solo con condiciones KMDS §8)
+
+Parallax, scroll-based, magnification, spring-soft, blur, loops, duraciones emphasis/expressive (500–650 ms).
+
+## Checklist
+
+- [ ] Patrón KMDS identificado y tokens correctos
+- [ ] Reduced motion
+- [ ] Desktop / tablet / mobile
+- [ ] Sin bloqueo de interacción ni CLS
+- [ ] Auditoría de motion registrada (`design-system/motion/audits/`)

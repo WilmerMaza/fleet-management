@@ -401,7 +401,7 @@ Cuando evalúes loading:
 - [ ] Se respetan tokens.
 - [ ] Spacing consistente.
 - [ ] Radius consistente.
-- [ ] Motion consistente cuando sea observable.
+- [ ] Motion conforme a KMDS (ver "Movimiento (KMDS)" abajo).
 - [ ] Estados visuales correctos.
 - [ ] Semántica comunica mediante color + información textual cuando aplica.
 
@@ -413,6 +413,22 @@ Cuando evalúes loading:
 - [ ] `aria-*` cuando esté definido/aplicable.
 - [ ] Targets táctiles adecuados.
 - [ ] La información no depende exclusivamente del color.
+
+## Movimiento (KMDS)
+
+Criterios, severidades y plantilla: `design-system/motion/MOTION-AUDIT.md`. Registrar en `design-system/motion/audits/`. **Una captura estática no es evidencia suficiente para validar una animación**: usar CDP `Animation`, `document.getAnimations()`, trazas de Performance y capturas secuenciales; sin poder observar el movimiento real → `AUDIT_BLOCKED`.
+
+- [ ] Duración y easing = token del patrón.
+- [ ] Distancia y escala dentro de los tokens; menores en táctil.
+- [ ] Blur no compromete legibilidad.
+- [ ] Stagger ≤ 8 elementos; nunca en tablas paginadas.
+- [ ] Shared elements continuos y sin colisión (consola limpia).
+- [ ] Reduced motion: sin desplazamiento/escala/stagger/shared; feedback conservado (CRITICAL).
+- [ ] Teclado: foco visible inmediato y restaurado (CRITICAL).
+- [ ] Responsive: desktop, tablet y mobile; hover solo con puntero fino.
+- [ ] Performance: transform/opacity, sin CLS ni jank.
+- [ ] Interrupción: navegar o hacer clic durante la animación deja estado consistente.
+- [ ] Navegación: solo el contenido transiciona; filtros/paginación sin transición.
 
 ---
 
@@ -438,12 +454,12 @@ diferencia estructural importante.
 
 # 11. Clasificación de severidad
 
-| Nivel | Significado |
-|---|---|
-| CRITICAL | Cambia materialmente la pantalla o rompe una regla fundamental; bloquea PASS. |
-| HIGH | Diferencia claramente visible que afecta significativamente la fidelidad; normalmente bloquea PASS. |
-| MEDIUM | Diferencia visible pero sin impacto material en la composición. |
-| LOW | Diferencia mínima de polish sin impacto relevante. |
+| Nivel    | Significado                                                                                         |
+| -------- | --------------------------------------------------------------------------------------------------- |
+| CRITICAL | Cambia materialmente la pantalla o rompe una regla fundamental; bloquea PASS.                       |
+| HIGH     | Diferencia claramente visible que afecta significativamente la fidelidad; normalmente bloquea PASS. |
+| MEDIUM   | Diferencia visible pero sin impacto material en la composición.                                     |
+| LOW      | Diferencia mínima de polish sin impacto relevante.                                                  |
 
 ### CRITICAL
 

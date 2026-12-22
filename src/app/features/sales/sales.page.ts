@@ -3,7 +3,7 @@
  *
  * La búsqueda, el estado y el pago se consultan en el repositorio. Las fechas
  * y el cliente viven en esta pantalla porque el filtro compartido no tiene
- * fechas.
+ * fechas. El número es shared element con el H1 del detalle (KMDS-006).
  */
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -38,7 +38,9 @@ import {
 } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
 import { millisToDecimal } from '../../data-access/sales/sale-money';
+import { entityTransitionName } from '../../shared/motion/fleet-entity-preview';
 import { saleActorFromUser } from './utils/sale-actor';
+import { salePreviewState } from './utils/sale-preview';
 
 @Component({
   selector: 'app-sales-page',
@@ -115,13 +117,17 @@ export class SalesPage implements OnInit {
   readonly columns: FleetTableColumn<Sale>[] = [
     {
       key: 'saleNumber',
+      card: 'title',
       header: 'Número',
       ord: 'saleNumber',
       value: (row) => row.saleNumber,
       link: (row) => saleDetailPath(row.id),
+      linkState: (row) => salePreviewState(row),
+      viewTransitionName: (row) => entityTransitionName('sale', row.id),
     },
     {
       key: 'openedAt',
+      card: 'meta',
       header: 'Fecha',
       ord: 'openedAt',
       value: (row) => new Date(row.createdAt).toLocaleString('es-CO'),
@@ -137,12 +143,14 @@ export class SalesPage implements OnInit {
     },
     {
       key: 'totalMinor',
+      card: 'meta',
       header: 'Total',
       ord: 'totalMinor',
       value: (row) => formatMoney(row.totalMinor, row.currencyCode, row.currencyScale),
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Venta',
       type: 'badge',
       value: (row) => saleStatusLabel(row.status),
@@ -150,6 +158,7 @@ export class SalesPage implements OnInit {
     },
     {
       key: 'paymentStatus',
+      card: 'badge',
       header: 'Pago',
       type: 'badge',
       value: (row) => paymentStatusLabel(row.paymentStatus),
@@ -209,7 +218,7 @@ export class SalesPage implements OnInit {
   }
 
   open(row: Sale): void {
-    void this.router.navigateByUrl(saleDetailPath(row.id));
+    void this.router.navigateByUrl(saleDetailPath(row.id), { state: salePreviewState(row) });
   }
 
   openNew(): void {

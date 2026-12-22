@@ -100,12 +100,12 @@ No agrupes módulos o pantallas no relacionadas en una misma ejecución.
 
 # 3. Agent Registry
 
-| Phase | Agent | Responsibility | Writes |
-|---|---|---|---|
-| 0 | `orchestrator` | Coordinar, planificar y controlar gates | Plan / handoffs |
-| 1 | `design-analyst` | Analizar y especificar | Screen specification |
-| 2 | `frontend-developer` | Implementar | UI code |
-| 3 | `visual-auditor` | Validar visualmente | Audit report |
+| Phase | Agent                | Responsibility                          | Writes               |
+| ----- | -------------------- | --------------------------------------- | -------------------- |
+| 0     | `orchestrator`       | Coordinar, planificar y controlar gates | Plan / handoffs      |
+| 1     | `design-analyst`     | Analizar y especificar                  | Screen specification |
+| 2     | `frontend-developer` | Implementar                             | UI code              |
+| 3     | `visual-auditor`     | Validar visualmente                     | Audit report         |
 
 Cada agente debe respetar su propio archivo:
 
@@ -592,6 +592,15 @@ Debe comparar:
 - visibility;
 - reflow.
 
+### Motion (gate KMDS)
+
+Obligatorio si la pantalla añade o cambia movimiento. Criterios de
+`design-system/motion/MOTION-AUDIT.md` (duración, easing, distancia, escala,
+opacidad, blur, stagger, shared elements, reduced motion, teclado,
+responsive, performance, interrupción, navegación). Un CRITICAL o HIGH abierto
+es `FAIL`; sin poder observar el movimiento real es `AUDIT_BLOCKED`. Una
+captura estática no basta.
+
 El auditor evalúa el **resultado renderizado**, no la técnica interna utilizada
 para producirlo.
 
@@ -633,11 +642,11 @@ El auditor no modifica código.
 
 # 18. Gate 3 — Visual Validation
 
-| Resultado | Acción |
-|---|---|
-| `PASS` | Cerrar workflow |
-| `FAIL` | Entrar en correction loop |
-| `AUDIT_BLOCKED` | Detener workflow |
+| Resultado           | Acción                               |
+| ------------------- | ------------------------------------ |
+| `PASS`              | Cerrar workflow                      |
+| `FAIL`              | Entrar en correction loop            |
+| `AUDIT_BLOCKED`     | Detener workflow                     |
 | `REQUIRES_DECISION` | Detener workflow y resolver decisión |
 
 No convertir:
@@ -869,7 +878,8 @@ Debe proporcionar:
 - relevant reference;
 - changed files;
 - deviations;
-- technical validation.
+- technical validation;
+- motion: patrones KMDS aplicados, tokens y cómo observar cada animación (pasos para dispararla).
 
 ---
 

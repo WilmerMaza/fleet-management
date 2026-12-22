@@ -118,7 +118,11 @@ $link-target-height: $spacing-2xl;
     display: inline-block;
   }
 
+  // 48 px táctiles; el margen negativo conserva el alto visual de la línea.
   .breadcrumbs-link {
+    min-height: $spacing-4xl;
+    margin-block: (-$spacing-xs);
+    padding-inline-end: $spacing-sm;
     color: $color-primary;
     font-weight: $font-weight-semibold;
   }

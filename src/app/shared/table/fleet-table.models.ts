@@ -53,6 +53,12 @@ export interface FleetTableColumn<T = unknown> {
    */
   link?: (row: T) => FleetTableLinkCommands | null | undefined;
   /**
+   * Estado de navegación del enlace (`routerLink [state]`). Útil para que el
+   * destino pinte datos ya conocidos mientras carga (p. ej. el título que
+   * recibe el shared element). Solo presentación: el destino no depende de él.
+   */
+  linkState?: (row: T) => Record<string, unknown> | undefined;
+  /**
    * Si está definido, la cabecera es un control de orden. No ordena en el
    * cliente: emite `sortChange` para que el listado consulte de nuevo (página 1).
    */
@@ -62,6 +68,12 @@ export interface FleetTableColumn<T = unknown> {
    * columna, el listado sigue en tabla también en mobile.
    */
   card?: FleetTableCardRole;
+  /**
+   * Shared element de navegación (KMDS-006) para la celda `link`. La tabla
+   * solo lo asigna a la fila activada (clic en enlace o fila), nunca a todas,
+   * para no generar colisiones ni capturas innecesarias.
+   */
+  viewTransitionName?: (row: T) => string;
 }
 
 export type FleetTableSortDir = 'asc' | 'desc';

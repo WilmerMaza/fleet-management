@@ -132,27 +132,27 @@ El símbolo debe funcionar sin el logotipo completo en:
 
 ### Colores principales
 
-| Nombre | HEX | Uso |
-|---|---|---|
-| Verde Petrol | `#0F5B5B` | Color principal de marca |
+| Nombre       | HEX       | Uso                                     |
+| ------------ | --------- | --------------------------------------- |
+| Verde Petrol | `#0F5B5B` | Color principal de marca                |
 | Verde Acento | `#19C3B1` | Acciones, highlights, elementos activos |
-| Verde Claro | `#D1FAE5` | Fondos suaves y estados positivos |
-| Gris Oscuro | `#101820` | Texto principal y navegación |
-| Gris Medio | `#64748B` | Texto secundario |
-| Gris Claro | `#E2E8F0` | Bordes y divisores |
-| Fondo | `#F8FAFC` | Fondo general |
-| Blanco | `#FFFFFF` | Superficies y tarjetas |
+| Verde Claro  | `#D1FAE5` | Fondos suaves y estados positivos       |
+| Gris Oscuro  | `#101820` | Texto principal y navegación            |
+| Gris Medio   | `#64748B` | Texto secundario                        |
+| Gris Claro   | `#E2E8F0` | Bordes y divisores                      |
+| Fondo        | `#F8FAFC` | Fondo general                           |
+| Blanco       | `#FFFFFF` | Superficies y tarjetas                  |
 
 ### Colores semánticos
 
 Estos colores no representan la identidad de KONTI; representan estados funcionales.
 
-| Estado | HEX | Uso |
-|---|---|---|
-| Success | `#16A34A` | Correcto / vigente / completado |
-| Warning | `#D99000` | Próximo / requiere atención |
-| Danger | `#DC3E42` | Vencido / error / crítico |
-| Info | `#2563EB` | Información / acción informativa |
+| Estado  | HEX       | Uso                              |
+| ------- | --------- | -------------------------------- |
+| Success | `#16A34A` | Correcto / vigente / completado  |
+| Warning | `#D99000` | Próximo / requiere atención      |
+| Danger  | `#DC3E42` | Vencido / error / crítico        |
+| Info    | `#2563EB` | Información / acción informativa |
 
 ### Regla
 
@@ -210,17 +210,17 @@ Pesos: 400, 500, 600 y 700.
 
 ## 9. Escala tipográfica
 
-| Elemento | Tamaño | Peso |
-|---|---:|---|
-| Display | 40–48 px | 700 |
-| H1 | 32 px | 700 |
-| H2 | 24 px | 700 |
-| H3 | 20 px | 600 |
-| H4 | 18 px | 600 |
-| Body | 16 px | 400 |
-| Body small | 14 px | 400 |
-| Caption | 12 px | 400 |
-| KPI | 28–36 px | 700 |
+| Elemento   |   Tamaño | Peso |
+| ---------- | -------: | ---- |
+| Display    | 40–48 px | 700  |
+| H1         |    32 px | 700  |
+| H2         |    24 px | 700  |
+| H3         |    20 px | 600  |
+| H4         |    18 px | 600  |
+| Body       |    16 px | 400  |
+| Body small |    14 px | 400  |
+| Caption    |    12 px | 400  |
+| KPI        | 28–36 px | 700  |
 
 ---
 
@@ -559,11 +559,14 @@ Duraciones orientativas:
 
 ```text
 100–150 ms → microinteracciones
-150–250 ms → componentes
-250–350 ms → paneles / overlays
+150–280 ms → componentes
+200–380 ms → paneles / overlays / navegación
+500–650 ms → énfasis puntual (marca, resultado)
 ```
 
 No usar animaciones decorativas que ralenticen el trabajo.
+
+Estándar completo y obligatorio: KONTI Motion Design System (`design-system/motion/MOTION-DESIGN-SYSTEM.md`), con tokens, 24 patrones, accesibilidad (`prefers-reduced-motion`) y criterios de auditoría.
 
 ---
 

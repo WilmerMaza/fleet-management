@@ -1,10 +1,12 @@
 /**
  * Consulta de flota: resumen, varios vehículos, asignación y contexto.
  */
+import { Location } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
+import { NEVER, Observable, of, throwError } from 'rxjs';
+import { entityPreviewState } from '../../shared/motion/fleet-entity-preview';
 import { AuthService } from '../../core/auth/auth.service';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
 import { PermissionService } from '../../core/permissions/permission.service';
@@ -73,11 +75,15 @@ describe('FleetDetailPage', () => {
     canViewVehicles?: boolean;
     failSummary?: boolean;
     failAssign?: boolean;
+    pendingSummary?: boolean;
+    navigationState?: unknown;
   }): Promise<void> {
     getSummary = vi.fn(() =>
-      options?.failSummary
-        ? throwError(() => new Error('Flota no encontrada'))
-        : of(options?.summary ?? SUMMARY),
+      options?.pendingSummary
+        ? NEVER
+        : options?.failSummary
+          ? throwError(() => new Error('Flota no encontrada'))
+          : of(options?.summary ?? SUMMARY),
     );
     listVehicles = vi.fn((_b: string, query: { fleetId?: string; customerId?: string }) => {
       if (query.fleetId) {
@@ -129,11 +135,17 @@ describe('FleetDetailPage', () => {
         { provide: BreadcrumbService, useValue: { setCurrentLabel: vi.fn() } },
         {
           provide: ActivatedRoute,
-          useValue: { paramMap: of(convertToParamMap({ id: 'fleet-1' })) },
+          useValue: {
+            paramMap: of(convertToParamMap({ id: 'fleet-1' })),
+            snapshot: { paramMap: convertToParamMap({ id: 'fleet-1' }) },
+          },
         },
       ],
     }).compileComponents();
 
+    if (options?.navigationState !== undefined) {
+      vi.spyOn(TestBed.inject(Location), 'getState').mockReturnValue(options.navigationState);
+    }
     fixture = TestBed.createComponent(FleetDetailPage);
     host = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
@@ -158,6 +170,30 @@ describe('FleetDetailPage', () => {
     expect(host.querySelectorAll('tr.mat-mdc-row').length).toBe(2);
     expect(host.textContent).toContain('XYZ456');
     expect(host.textContent).toContain('KLM789');
+  });
+
+  it('pinta el encabezado provisional del listado mientras carga (destino del morph)', async () => {
+    await createPage({
+      pendingSummary: true,
+      navigationState: entityPreviewState('fleet', 'fleet-1', 'Flota Cartagena'),
+    });
+    const h1 = host.querySelector<HTMLElement>('h1');
+    expect(h1?.textContent).toContain('Flota Cartagena');
+    expect(h1?.style.getPropertyValue('view-transition-name')).toBe('fleet-fleet-1');
+  });
+
+  it('ignora una vista previa de otra flota', async () => {
+    await createPage({
+      pendingSummary: true,
+      navigationState: entityPreviewState('fleet', 'fleet-2', 'Flota Ajena'),
+    });
+    expect(host.textContent).not.toContain('Flota Ajena');
+  });
+
+  it('el encabezado final conserva el nombre de transición', async () => {
+    await createPage();
+    const h1 = host.querySelector<HTMLElement>('h1');
+    expect(h1?.style.getPropertyValue('view-transition-name')).toBe('fleet-fleet-1');
   });
 
   it('flota sin vehículos muestra vacío y no tabla', async () => {

@@ -85,7 +85,13 @@ Estados de documento o mantenimiento: color **y** texto (“Vigente”, “Por v
 
 ## 9. Transiciones
 
-150–250 ms en hover/press/abrir diálogo. Sin parallax ni loops.
+Estándar: KONTI Motion Design System (`design-system/motion/`). Resumen:
+
+- Hover/press/foco 100–150 ms; componentes (tabs, toasts, menús) 150–200 ms; diálogos y drawer 200–280 ms; navegación 200–380 ms (View Transitions, solo el contenido).
+- Tokens `$motion-duration-*` / `$motion-easing-*` o `--konti-motion-*`; primitivas `fleet-motion-*` con `animate.enter` / `animate.leave`.
+- Parallax, spring y magnification: permitidos con condiciones (opt-in, superficies de marca o énfasis, nunca en tablas ni formularios densos, desactivados con reduced motion y en táctil).
+- Loops solo como indicador de espera (skeleton, spinner, escáner).
+- `prefers-reduced-motion` obligatorio.
 
 ## 10. Consistencia entre módulos
 

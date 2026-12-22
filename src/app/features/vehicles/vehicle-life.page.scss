@@ -564,6 +564,10 @@
   .mat-expansion-panel-header,
   .mat-expansion-indicator {
     transition-duration: $motion-base;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: $motion-duration-instant;
+    }
   }
 
   /* Expandido: título un tono más marcado; meta se atenúa. */

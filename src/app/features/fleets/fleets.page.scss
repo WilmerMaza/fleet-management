@@ -11,7 +11,7 @@
 }
 
 .fleet-press:active {
-  transform: scale(0.97);
+  transform: scale($motion-scale-press);
 }
 
 @media (hover: hover) and (pointer: fine) {

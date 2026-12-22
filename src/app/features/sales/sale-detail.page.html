@@ -1,11 +1,17 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" [rows]="8" />
+  @if (preview(); as p) {
+    <fleet-page-header [title]="p.title" [titleTransitionName]="transitionName(p.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" [rows]="8" />
+  }
 } @else if (loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="reload()" />
 } @else if (view(); as current) {
   <fleet-page-header
-    [title]="'Venta ' + current.sale.saleNumber"
+    [title]="detailTitle(current.sale)"
     description="Operación comercial. El inventario y la factura son registros distintos."
+    [titleTransitionName]="transitionName(current.sale.id)"
   >
     <a mat-stroked-button [routerLink]="listPath">Volver al listado</a>
   </fleet-page-header>
@@ -75,6 +81,7 @@
               <input
                 [id]="'price-' + line.id"
                 type="number"
+                inputmode="numeric"
                 [value]="line.unitPriceMinor"
                 (change)="savePrice(line.id, $any($event.target).value)"
               />
@@ -84,6 +91,7 @@
               <input
                 [id]="'discount-' + line.id"
                 type="number"
+                inputmode="numeric"
                 [value]="line.discountMinor"
                 (change)="saveDiscount(line.id, $any($event.target).value)"
               />

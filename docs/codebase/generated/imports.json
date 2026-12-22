@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T04:57:43.587Z",
+  "generatedAt": "2026-12-22T08:04:34.060Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -182,6 +182,11 @@
           "name": "EntityStatus",
           "kind": "named",
           "original": "EntityStatus"
+        },
+        {
+          "name": "ListQuery",
+          "kind": "named",
+          "original": "ListQuery"
         }
       ],
       "typeOnly": false,
@@ -893,11 +898,6 @@
           "original": "InventoryMovement"
         },
         {
-          "name": "ListQuery",
-          "kind": "named",
-          "original": "ListQuery"
-        },
-        {
           "name": "Paginated",
           "kind": "named",
           "original": "Paginated"
@@ -906,6 +906,11 @@
           "name": "Product",
           "kind": "named",
           "original": "Product"
+        },
+        {
+          "name": "ProductListQuery",
+          "kind": "named",
+          "original": "ProductListQuery"
         },
         {
           "name": "PurchaseReceipt",
@@ -3374,6 +3379,57 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/shared/motion/fleet-entity-preview.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "Location",
+          "kind": "named",
+          "original": "Location"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-entity-preview.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-entity-preview.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/shared/status/fleet-status-labels.ts",
       "moduleSpecifier": "../../data-access/models",
       "resolved": "src/app/data-access/models/index.ts",
@@ -3489,6 +3545,28 @@
           "name": "FleetFilterControl",
           "kind": "named",
           "original": "FleetFilterControl"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/constants/customers-list.constants.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
         }
       ],
       "typeOnly": false,
@@ -3883,6 +3961,28 @@
     },
     {
       "from": "src/app/features/fleets/constants/fleets-list.constants.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/constants/fleets-list.constants.ts",
       "moduleSpecifier": "../../../shared/table/fleet-table.models",
       "resolved": "src/app/shared/table/fleet-table.models.ts",
       "status": "resolved",
@@ -4229,6 +4329,28 @@
           "name": "FleetFilterControl",
           "kind": "named",
           "original": "FleetFilterControl"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/constants/orders-list.constants.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
         }
       ],
       "typeOnly": false,
@@ -7909,6 +8031,65 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Directive",
+          "kind": "named",
+          "original": "Directive"
+        },
+        {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        },
+        {
+          "name": "Injectable",
+          "kind": "named",
+          "original": "Injectable"
+        },
+        {
+          "name": "input",
+          "kind": "named",
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "moduleSpecifier": "./fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/shared/page-header/fleet-page-header.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -7931,6 +8112,45 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/shared/page-header/fleet-page-header.ts",
+      "moduleSpecifier": "../motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetViewTransitionNameDirective",
+          "kind": "named",
+          "original": "FleetViewTransitionNameDirective"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "DatePipe",
+          "kind": "named",
+          "original": "DatePipe"
+        },
+        {
+          "name": "DecimalPipe",
+          "kind": "named",
+          "original": "DecimalPipe"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/admin/dashboard/dashboard.page.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
@@ -7941,6 +8161,11 @@
           "name": "Component",
           "kind": "named",
           "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
         },
         {
           "name": "inject",
@@ -8009,6 +8234,11 @@
           "original": "forkJoin"
         },
         {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
           "name": "of",
           "kind": "named",
           "original": "of"
@@ -8029,6 +8259,11 @@
           "name": "catchError",
           "kind": "named",
           "original": "catchError"
+        },
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
         }
       ],
       "typeOnly": false,
@@ -8054,25 +8289,71 @@
     },
     {
       "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../core/navigation/routes",
+      "resolved": "src/app/core/navigation/routes.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "APP_ROUTES",
+          "kind": "named",
+          "original": "APP_ROUTES"
+        },
+        {
+          "name": "orderDetailPath",
+          "kind": "named",
+          "original": "orderDetailPath"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../core/permissions/permissions",
+      "resolved": "src/app/core/permissions/permissions.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPermission",
+          "kind": "named",
+          "original": "FleetPermission"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
       "moduleSpecifier": "../../../data-access/models",
       "resolved": "src/app/data-access/models/index.ts",
       "status": "resolved",
       "external": null,
       "imported": [
         {
-          "name": "Customer",
-          "kind": "named",
-          "original": "Customer"
-        },
-        {
           "name": "MaintenanceSchedule",
           "kind": "named",
           "original": "MaintenanceSchedule"
-        },
-        {
-          "name": "Paginated",
-          "kind": "named",
-          "original": "Paginated"
         },
         {
           "name": "Product",
@@ -8083,11 +8364,28 @@
           "name": "ServiceOrder",
           "kind": "named",
           "original": "ServiceOrder"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../data-access/repositories/sale.repository",
+      "resolved": "src/app/data-access/repositories/sale.repository.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "SaleActor",
+          "kind": "named",
+          "original": "SaleActor"
         },
         {
-          "name": "Vehicle",
+          "name": "SaleRepository",
           "kind": "named",
-          "original": "Vehicle"
+          "original": "SaleRepository"
         }
       ],
       "typeOnly": false,
@@ -8117,6 +8415,11 @@
           "original": "MAINTENANCE_REPOSITORY"
         },
         {
+          "name": "SALE_REPOSITORY",
+          "kind": "named",
+          "original": "SALE_REPOSITORY"
+        },
+        {
           "name": "SERVICE_ORDER_REPOSITORY",
           "kind": "named",
           "original": "SERVICE_ORDER_REPOSITORY"
@@ -8125,6 +8428,23 @@
           "name": "VEHICLE_REPOSITORY",
           "kind": "named",
           "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../shared/badge/fleet-badge",
+      "resolved": "src/app/shared/badge/fleet-badge.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetBadgeComponent",
+          "kind": "named",
+          "original": "FleetBadgeComponent"
         }
       ],
       "typeOnly": false,
@@ -8142,6 +8462,28 @@
           "name": "FleetErrorStateComponent",
           "kind": "named",
           "original": "FleetErrorStateComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../shared/format/fleet-date-format",
+      "resolved": "src/app/shared/format/fleet-date-format.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FLEET_DATE_FORMAT",
+          "kind": "named",
+          "original": "FLEET_DATE_FORMAT"
+        },
+        {
+          "name": "formatFleetDateDisplay",
+          "kind": "named",
+          "original": "formatFleetDateDisplay"
         }
       ],
       "typeOnly": false,
@@ -8176,6 +8518,28 @@
           "name": "FleetSkeletonComponent",
           "kind": "named",
           "original": "FleetSkeletonComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/dashboard/dashboard.page.ts",
+      "moduleSpecifier": "../../../shared/status/fleet-status-labels",
+      "resolved": "src/app/shared/status/fleet-status-labels.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "SERVICE_ORDER_STATUS_LABEL",
+          "kind": "named",
+          "original": "SERVICE_ORDER_STATUS_LABEL"
+        },
+        {
+          "name": "serviceOrderStatusTone",
+          "kind": "named",
+          "original": "serviceOrderStatusTone"
         }
       ],
       "typeOnly": false,
@@ -8577,6 +8941,23 @@
     },
     {
       "from": "src/app/shared/table/fleet-table.ts",
+      "moduleSpecifier": "../motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetViewTransitionNameDirective",
+          "kind": "named",
+          "original": "FleetViewTransitionNameDirective"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/table/fleet-table.ts",
       "moduleSpecifier": "./fleet-overflow-tooltip",
       "resolved": "src/app/shared/table/fleet-overflow-tooltip.ts",
       "status": "resolved",
@@ -8877,6 +9258,28 @@
           "name": "PlatformBusiness",
           "kind": "named",
           "original": "PlatformBusiness"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-businesses.page.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
         }
       ],
       "typeOnly": false,
@@ -10188,6 +10591,28 @@
     },
     {
       "from": "src/app/features/platform/businesses/platform-business-detail.page.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/platform-business-detail.page.ts",
       "moduleSpecifier": "../../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -11270,6 +11695,40 @@
     },
     {
       "from": "src/app/shared/filters/fleet-filters.ts",
+      "moduleSpecifier": "@angular/cdk/layout",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/layout",
+      "imported": [
+        {
+          "name": "BreakpointObserver",
+          "kind": "named",
+          "original": "BreakpointObserver"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/filters/fleet-filters.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "NgTemplateOutlet",
+          "kind": "named",
+          "original": "NgTemplateOutlet"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/filters/fleet-filters.ts",
       "moduleSpecifier": "@angular/core",
       "resolved": null,
       "status": "external",
@@ -11279,6 +11738,11 @@
           "name": "Component",
           "kind": "named",
           "original": "Component"
+        },
+        {
+          "name": "computed",
+          "kind": "named",
+          "original": "computed"
         },
         {
           "name": "ElementRef",
@@ -11299,6 +11763,33 @@
           "name": "output",
           "kind": "named",
           "original": "output"
+        },
+        {
+          "name": "TemplateRef",
+          "kind": "named",
+          "original": "TemplateRef"
+        },
+        {
+          "name": "viewChild",
+          "kind": "named",
+          "original": "viewChild"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/filters/fleet-filters.ts",
+      "moduleSpecifier": "@angular/core/rxjs-interop",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/rxjs-interop",
+      "imported": [
+        {
+          "name": "toSignal",
+          "kind": "named",
+          "original": "toSignal"
         }
       ],
       "typeOnly": false,
@@ -11316,6 +11807,28 @@
           "name": "FormsModule",
           "kind": "named",
           "original": "FormsModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/filters/fleet-filters.ts",
+      "moduleSpecifier": "@angular/material/bottom-sheet",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/bottom-sheet",
+      "imported": [
+        {
+          "name": "MatBottomSheet",
+          "kind": "named",
+          "original": "MatBottomSheet"
+        },
+        {
+          "name": "MatBottomSheetRef",
+          "kind": "named",
+          "original": "MatBottomSheetRef"
         }
       ],
       "typeOnly": false,
@@ -11406,6 +11919,23 @@
           "name": "MatSelectModule",
           "kind": "named",
           "original": "MatSelectModule"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/filters/fleet-filters.ts",
+      "moduleSpecifier": "rxjs/operators",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs/operators",
+      "imported": [
+        {
+          "name": "map",
+          "kind": "named",
+          "original": "map"
         }
       ],
       "typeOnly": false,
@@ -15184,6 +15714,11 @@
           "name": "CustomerListSortBy",
           "kind": "named",
           "original": "CustomerListSortBy"
+        },
+        {
+          "name": "customerPreviewState",
+          "kind": "named",
+          "original": "customerPreviewState"
         }
       ],
       "typeOnly": false,
@@ -16265,6 +16800,55 @@
       "confidence": "high"
     },
     {
+      "from": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityPreviewStateKey",
+          "kind": "named",
+          "original": "entityPreviewStateKey"
+        },
+        {
+          "name": "FleetEntityPreview",
+          "kind": "named",
+          "original": "FleetEntityPreview"
+        },
+        {
+          "name": "readEntityPreview",
+          "kind": "named",
+          "original": "readEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
       "from": "src/app/features/customers/customer-detail.page.ts",
       "moduleSpecifier": "@angular/common",
       "resolved": null,
@@ -16723,6 +17307,45 @@
     },
     {
       "from": "src/app/features/customers/customer-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleTransitionName",
+          "kind": "named",
+          "original": "vehicleTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -16732,6 +17355,23 @@
           "name": "FleetPageHeaderComponent",
           "kind": "named",
           "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.ts",
+      "moduleSpecifier": "../vehicles/utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
         }
       ],
       "typeOnly": false,
@@ -16940,6 +17580,23 @@
     },
     {
       "from": "src/app/features/vehicles/constants/vehicles-list.constants.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleTransitionName",
+          "kind": "named",
+          "original": "vehicleTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/constants/vehicles-list.constants.ts",
       "moduleSpecifier": "../../../shared/table/fleet-table.models",
       "resolved": "src/app/shared/table/fleet-table.models.ts",
       "status": "resolved",
@@ -16954,6 +17611,23 @@
           "name": "FleetTableColumn",
           "kind": "named",
           "original": "FleetTableColumn"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/constants/vehicles-list.constants.ts",
+      "moduleSpecifier": "../utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
         }
       ],
       "typeOnly": false,
@@ -17763,6 +18437,23 @@
           "name": "VehicleActionsService",
           "kind": "named",
           "original": "VehicleActionsService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.ts",
+      "moduleSpecifier": "./utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
         }
       ],
       "typeOnly": false,
@@ -19536,6 +20227,23 @@
     },
     {
       "from": "src/app/features/vehicles/vehicle-life.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleTransitionName",
+          "kind": "named",
+          "original": "vehicleTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.ts",
       "moduleSpecifier": "../../shared/skeleton/fleet-skeleton",
       "resolved": "src/app/shared/skeleton/fleet-skeleton.ts",
       "status": "resolved",
@@ -19749,6 +20457,40 @@
           "name": "VehicleLifeKpi",
           "kind": "named",
           "original": "VehicleLifeKpi"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.ts",
+      "moduleSpecifier": "./utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifeTitle",
+          "kind": "named",
+          "original": "vehicleLifeTitle"
         }
       ],
       "typeOnly": false,
@@ -20330,6 +21072,11 @@
           "name": "FLEET_WRITE_ACTIONS",
           "kind": "named",
           "original": "FLEET_WRITE_ACTIONS"
+        },
+        {
+          "name": "fleetPreviewState",
+          "kind": "named",
+          "original": "fleetPreviewState"
         }
       ],
       "typeOnly": false,
@@ -22005,6 +22752,45 @@
     },
     {
       "from": "src/app/features/fleets/fleet-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleTransitionName",
+          "kind": "named",
+          "original": "vehicleTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -22014,6 +22800,23 @@
           "name": "FleetPageHeaderComponent",
           "kind": "named",
           "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.ts",
+      "moduleSpecifier": "../vehicles/utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
         }
       ],
       "typeOnly": false,
@@ -23693,23 +24496,6 @@
     },
     {
       "from": "src/app/features/service-orders/orders.page.ts",
-      "moduleSpecifier": "../../shared/badge/fleet-badge",
-      "resolved": "src/app/shared/badge/fleet-badge.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetBadgeComponent",
-          "kind": "named",
-          "original": "FleetBadgeComponent"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/orders.page.ts",
       "moduleSpecifier": "../../shared/empty-state/fleet-empty-state",
       "resolved": "src/app/shared/empty-state/fleet-empty-state.ts",
       "status": "resolved",
@@ -23851,28 +24637,6 @@
     },
     {
       "from": "src/app/features/service-orders/orders.page.ts",
-      "moduleSpecifier": "../../shared/status/fleet-status-labels",
-      "resolved": "src/app/shared/status/fleet-status-labels.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "SERVICE_ORDER_STATUS_LABEL",
-          "kind": "named",
-          "original": "SERVICE_ORDER_STATUS_LABEL"
-        },
-        {
-          "name": "serviceOrderStatusTone",
-          "kind": "named",
-          "original": "serviceOrderStatusTone"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/service-orders/orders.page.ts",
       "moduleSpecifier": "./constants/orders-list.constants",
       "resolved": "src/app/features/service-orders/constants/orders-list.constants.ts",
       "status": "resolved",
@@ -23922,6 +24686,11 @@
           "name": "ORDER_TABLE_COLUMNS",
           "kind": "named",
           "original": "ORDER_TABLE_COLUMNS"
+        },
+        {
+          "name": "orderPreviewState",
+          "kind": "named",
+          "original": "orderPreviewState"
         }
       ],
       "typeOnly": false,
@@ -25582,6 +26351,28 @@
     },
     {
       "from": "src/app/features/service-orders/order-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -25591,6 +26382,23 @@
           "name": "FleetPageHeaderComponent",
           "kind": "named",
           "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.ts",
+      "moduleSpecifier": "./constants/orders-list.constants",
+      "resolved": "src/app/features/service-orders/constants/orders-list.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "orderDetailTitle",
+          "kind": "named",
+          "original": "orderDetailTitle"
         }
       ],
       "typeOnly": false,
@@ -25871,6 +26679,40 @@
           "name": "SaleActor",
           "kind": "named",
           "original": "SaleActor"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/utils/sale-preview.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Sale",
+          "kind": "named",
+          "original": "Sale"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/utils/sale-preview.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
         }
       ],
       "typeOnly": false,
@@ -26381,6 +27223,23 @@
     },
     {
       "from": "src/app/features/sales/sales.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/sales.page.ts",
       "moduleSpecifier": "./utils/sale-actor",
       "resolved": "src/app/features/sales/utils/sale-actor.ts",
       "status": "resolved",
@@ -26390,6 +27249,23 @@
           "name": "saleActorFromUser",
           "kind": "named",
           "original": "saleActorFromUser"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/sales.page.ts",
+      "moduleSpecifier": "./utils/sale-preview",
+      "resolved": "src/app/features/sales/utils/sale-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "salePreviewState",
+          "kind": "named",
+          "original": "salePreviewState"
         }
       ],
       "typeOnly": false,
@@ -27059,6 +27935,28 @@
     },
     {
       "from": "src/app/features/sales/sale-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/sale-detail.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -27068,6 +27966,23 @@
           "name": "FleetPageHeaderComponent",
           "kind": "named",
           "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/sale-detail.page.ts",
+      "moduleSpecifier": "./utils/sale-preview",
+      "resolved": "src/app/features/sales/utils/sale-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "saleDetailTitle",
+          "kind": "named",
+          "original": "saleDetailTitle"
         }
       ],
       "typeOnly": false,
@@ -27578,6 +28493,28 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-programs.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-programs.page.ts",
       "moduleSpecifier": "./constants/loyalty-form.constants",
       "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
       "status": "resolved",
@@ -27692,23 +28629,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
-      "moduleSpecifier": "../../core/branding/brand-theme.service",
-      "resolved": "src/app/core/branding/brand-theme.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "BrandThemeService",
-          "kind": "named",
-          "original": "BrandThemeService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/features/loyalty/utils/loyalty-scan.ts",
       "moduleSpecifier": "../../../data-access/models",
       "resolved": "src/app/data-access/models/index.ts",
@@ -27724,6 +28644,11 @@
           "name": "LoyaltyCardLookup",
           "kind": "named",
           "original": "LoyaltyCardLookup"
+        },
+        {
+          "name": "LoyaltyWalletProvider",
+          "kind": "named",
+          "original": "LoyaltyWalletProvider"
         }
       ],
       "typeOnly": false,
@@ -27929,6 +28854,11 @@
           "original": "DestroyRef"
         },
         {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
           "name": "OnInit",
           "kind": "named",
           "original": "OnInit"
@@ -27939,6 +28869,11 @@
           "original": "computed"
         },
         {
+          "name": "effect",
+          "kind": "named",
+          "original": "effect"
+        },
+        {
           "name": "inject",
           "kind": "named",
           "original": "inject"
@@ -27947,6 +28882,11 @@
           "name": "signal",
           "kind": "named",
           "original": "signal"
+        },
+        {
+          "name": "viewChild",
+          "kind": "named",
+          "original": "viewChild"
         }
       ],
       "typeOnly": false,
@@ -28146,6 +29086,11 @@
           "original": "filter"
         },
         {
+          "name": "firstValueFrom",
+          "kind": "named",
+          "original": "firstValueFrom"
+        },
+        {
           "name": "map",
           "kind": "named",
           "original": "map"
@@ -28313,6 +29258,23 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "moduleSpecifier": "../../shared/error-state/fleet-error-state",
+      "resolved": "src/app/shared/error-state/fleet-error-state.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetErrorStateComponent",
+          "kind": "named",
+          "original": "FleetErrorStateComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -28322,23 +29284,6 @@
           "name": "FleetPageHeaderComponent",
           "kind": "named",
           "original": "FleetPageHeaderComponent"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
-      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
-      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetToastService",
-          "kind": "named",
-          "original": "FleetToastService"
         }
       ],
       "typeOnly": false,
@@ -28442,6 +29387,11 @@
           "name": "normalizeScanCode",
           "kind": "named",
           "original": "normalizeScanCode"
+        },
+        {
+          "name": "orderWalletProviders",
+          "kind": "named",
+          "original": "orderWalletProviders"
         },
         {
           "name": "scanIdempotencyKey",
@@ -30348,6 +31298,11 @@
           "original": "DestroyRef"
         },
         {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
           "name": "computed",
           "kind": "named",
           "original": "computed"
@@ -30381,6 +31336,11 @@
           "name": "untracked",
           "kind": "named",
           "original": "untracked"
+        },
+        {
+          "name": "viewChild",
+          "kind": "named",
+          "original": "viewChild"
         }
       ],
       "typeOnly": false,
@@ -31531,6 +32491,11 @@
           "original": "DestroyRef"
         },
         {
+          "name": "ElementRef",
+          "kind": "named",
+          "original": "ElementRef"
+        },
+        {
           "name": "HostListener",
           "kind": "named",
           "original": "HostListener"
@@ -31732,6 +32697,11 @@
           "original": "filter"
         },
         {
+          "name": "finalize",
+          "kind": "named",
+          "original": "finalize"
+        },
+        {
           "name": "map",
           "kind": "named",
           "original": "map"
@@ -31750,6 +32720,11 @@
           "name": "switchMap",
           "kind": "named",
           "original": "switchMap"
+        },
+        {
+          "name": "tap",
+          "kind": "named",
+          "original": "tap"
         }
       ],
       "typeOnly": false,
@@ -31903,6 +32878,28 @@
           "name": "FleetErrorStateComponent",
           "kind": "named",
           "original": "FleetErrorStateComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-program-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
         }
       ],
       "typeOnly": false,
@@ -33684,6 +34681,28 @@
           "name": "FleetFiltersComponent",
           "kind": "named",
           "original": "FleetFiltersComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/inventory/inventory.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
         }
       ],
       "typeOnly": false,
@@ -37810,6 +38829,28 @@
     },
     {
       "from": "src/app/features/inventory/product-detail.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "injectEntityPreview",
+          "kind": "named",
+          "original": "injectEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/inventory/product-detail.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -38203,6 +39244,23 @@
     },
     {
       "from": "src/app/features/maintenance/maintenance.page.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleTransitionName",
+          "kind": "named",
+          "original": "vehicleTransitionName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.ts",
       "moduleSpecifier": "../../shared/page-header/fleet-page-header",
       "resolved": "src/app/shared/page-header/fleet-page-header.ts",
       "status": "resolved",
@@ -38212,6 +39270,23 @@
           "name": "FleetPageHeaderComponent",
           "kind": "named",
           "original": "FleetPageHeaderComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.ts",
+      "moduleSpecifier": "../vehicles/utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
         }
       ],
       "typeOnly": false,
@@ -38619,6 +39694,62 @@
           "name": "TitleStrategy",
           "kind": "named",
           "original": "TitleStrategy"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "inject",
+          "kind": "named",
+          "original": "inject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRouteSnapshot",
+          "kind": "named",
+          "original": "ActivatedRouteSnapshot"
+        },
+        {
+          "name": "ViewTransitionInfo",
+          "kind": "named",
+          "original": "ViewTransitionInfo"
         }
       ],
       "typeOnly": false,
@@ -39470,9 +40601,9 @@
           "original": "InventoryMovement"
         },
         {
-          "name": "ListQuery",
+          "name": "ProductListQuery",
           "kind": "named",
-          "original": "ListQuery"
+          "original": "ProductListQuery"
         },
         {
           "name": "Paginated",
@@ -42150,6 +43281,11 @@
           "name": "withRouterConfig",
           "kind": "named",
           "original": "withRouterConfig"
+        },
+        {
+          "name": "withViewTransitions",
+          "kind": "named",
+          "original": "withViewTransitions"
         }
       ],
       "typeOnly": false,
@@ -42325,6 +43461,23 @@
           "name": "KontiTitleStrategy",
           "kind": "named",
           "original": "KontiTitleStrategy"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/app.config.ts",
+      "moduleSpecifier": "./core/navigation/view-transition",
+      "resolved": "src/app/core/navigation/view-transition.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "onKontiViewTransitionCreated",
+          "kind": "named",
+          "original": "onKontiViewTransitionCreated"
         }
       ],
       "typeOnly": false,
@@ -42573,9 +43726,9 @@
           "original": "Component"
         },
         {
-          "name": "Input",
+          "name": "input",
           "kind": "named",
-          "original": "Input"
+          "original": "input"
         }
       ],
       "typeOnly": false,
@@ -43064,9 +44217,2885 @@
           "original": "Component"
         },
         {
-          "name": "Input",
+          "name": "input",
           "kind": "named",
-          "original": "Input"
+          "original": "input"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "moduleSpecifier": "./fleet-toast-host",
+      "resolved": "src/app/shared/toast/fleet-toast-host.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastHostComponent",
+          "kind": "named",
+          "original": "FleetToastHostComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/toast/fleet-toast-host.spec.ts",
+      "moduleSpecifier": "./fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/cdk/overlay",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/cdk/overlay",
+      "imported": [
+        {
+          "name": "OverlayContainer",
+          "kind": "named",
+          "original": "OverlayContainer"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/material/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/core",
+      "imported": [
+        {
+          "name": "MATERIAL_ANIMATIONS",
+          "kind": "named",
+          "original": "MATERIAL_ANIMATIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/material/tooltip",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/tooltip",
+      "imported": [
+        {
+          "name": "MatTooltip",
+          "kind": "named",
+          "original": "MatTooltip"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "RoleCode",
+          "kind": "named",
+          "original": "RoleCode"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "../permissions/role-permissions.map",
+      "resolved": "src/app/core/permissions/role-permissions.map.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ROLE_PERMISSIONS",
+          "kind": "named",
+          "original": "ROLE_PERMISSIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/layout/admin-shell.spec.ts",
+      "moduleSpecifier": "./admin-shell",
+      "resolved": "src/app/core/layout/admin-shell.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AdminShell",
+          "kind": "named",
+          "original": "AdminShell"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRouteSnapshot",
+          "kind": "named",
+          "original": "ActivatedRouteSnapshot"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        },
+        {
+          "name": "RouterStateSnapshot",
+          "kind": "named",
+          "original": "RouterStateSnapshot"
+        },
+        {
+          "name": "UrlTree",
+          "kind": "named",
+          "original": "UrlTree"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "RoleCode",
+          "kind": "named",
+          "original": "RoleCode"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "../auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "../guards/auth.guard",
+      "resolved": "src/app/core/guards/auth.guard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "guestGuard",
+          "kind": "named",
+          "original": "guestGuard"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "../navigation/routes",
+      "resolved": "src/app/core/navigation/routes.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "APP_ROUTES",
+          "kind": "named",
+          "original": "APP_ROUTES"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/permissions/permission.guard.spec.ts",
+      "moduleSpecifier": "./permission.guard",
+      "resolved": "src/app/core/permissions/permission.guard.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "permissionGuard",
+          "kind": "named",
+          "original": "permissionGuard"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../core/permissions/permissions",
+      "resolved": "src/app/core/permissions/permissions.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPermission",
+          "kind": "named",
+          "original": "FleetPermission"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Role",
+          "kind": "named",
+          "original": "Role"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ROLE_REPOSITORY",
+          "kind": "named",
+          "original": "ROLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "../../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/admin/roles/role-form.page.spec.ts",
+      "moduleSpecifier": "./role-form.page",
+      "resolved": "src/app/features/admin/roles/role-form.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "RoleFormPage",
+          "kind": "named",
+          "original": "RoleFormPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/utils/platform-business-form-payload.spec.ts",
+      "moduleSpecifier": "vitest",
+      "resolved": null,
+      "status": "external",
+      "external": "vitest",
+      "imported": [
+        {
+          "name": "describe",
+          "kind": "named",
+          "original": "describe"
+        },
+        {
+          "name": "expect",
+          "kind": "named",
+          "original": "expect"
+        },
+        {
+          "name": "it",
+          "kind": "named",
+          "original": "it"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/platform/businesses/utils/platform-business-form-payload.spec.ts",
+      "moduleSpecifier": "./platform-business-form-payload",
+      "resolved": "src/app/features/platform/businesses/utils/platform-business-form-payload.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "buildPlatformBusinessFieldsPayload",
+          "kind": "named",
+          "original": "buildPlatformBusinessFieldsPayload"
+        },
+        {
+          "name": "hasPlatformBusinessFormChanges",
+          "kind": "named",
+          "original": "hasPlatformBusinessFormChanges"
+        },
+        {
+          "name": "PLATFORM_BUSINESS_FORM_EMPTY",
+          "kind": "named",
+          "original": "PLATFORM_BUSINESS_FORM_EMPTY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "Location",
+          "kind": "named",
+          "original": "Location"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "convertToParamMap",
+          "kind": "named",
+          "original": "convertToParamMap"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "NEVER",
+          "kind": "named",
+          "original": "NEVER"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Attachment",
+          "kind": "named",
+          "original": "Attachment"
+        },
+        {
+          "name": "Customer",
+          "kind": "named",
+          "original": "Customer"
+        },
+        {
+          "name": "MaintenanceSchedule",
+          "kind": "named",
+          "original": "MaintenanceSchedule"
+        },
+        {
+          "name": "Paginated",
+          "kind": "named",
+          "original": "Paginated"
+        },
+        {
+          "name": "ServiceOrder",
+          "kind": "named",
+          "original": "ServiceOrder"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        },
+        {
+          "name": "VehicleLifeHistory",
+          "kind": "named",
+          "original": "VehicleLifeHistory"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ATTACHMENT_REPOSITORY",
+          "kind": "named",
+          "original": "ATTACHMENT_REPOSITORY"
+        },
+        {
+          "name": "CUSTOMER_REPOSITORY",
+          "kind": "named",
+          "original": "CUSTOMER_REPOSITORY"
+        },
+        {
+          "name": "MAINTENANCE_REPOSITORY",
+          "kind": "named",
+          "original": "MAINTENANCE_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_CATALOG_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_CATALOG_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_ORDER_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_ORDER_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "./constants/vehicle-life.constants",
+      "resolved": "src/app/features/vehicles/constants/vehicle-life.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "serviceTypeDisplayName",
+          "kind": "named",
+          "original": "serviceTypeDisplayName"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "./services/vehicle-actions.service",
+      "resolved": "src/app/features/vehicles/services/vehicle-actions.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "VehicleActionsService",
+          "kind": "named",
+          "original": "VehicleActionsService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "./vehicle-life.page",
+      "resolved": "src/app/features/vehicles/vehicle-life.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "VehicleLifePage",
+          "kind": "named",
+          "original": "VehicleLifePage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
+      "moduleSpecifier": "./utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "Subject",
+          "kind": "named",
+          "original": "Subject"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/routes",
+      "resolved": "src/app/core/navigation/routes.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "APP_ROUTES",
+          "kind": "named",
+          "original": "APP_ROUTES"
+        },
+        {
+          "name": "vehicleEditPath",
+          "kind": "named",
+          "original": "vehicleEditPath"
+        },
+        {
+          "name": "vehicleLifePath",
+          "kind": "named",
+          "original": "vehicleLifePath"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Customer",
+          "kind": "named",
+          "original": "Customer"
+        },
+        {
+          "name": "Paginated",
+          "kind": "named",
+          "original": "Paginated"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "CUSTOMER_REPOSITORY",
+          "kind": "named",
+          "original": "CUSTOMER_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "./services/vehicle-actions.service",
+      "resolved": "src/app/features/vehicles/services/vehicle-actions.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "VehicleActionsService",
+          "kind": "named",
+          "original": "VehicleActionsService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "./vehicles.page",
+      "resolved": "src/app/features/vehicles/vehicles.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "VehiclesPage",
+          "kind": "named",
+          "original": "VehiclesPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/vehicles/vehicles.page.spec.ts",
+      "moduleSpecifier": "./utils/vehicle-life-preview",
+      "resolved": "src/app/features/vehicles/utils/vehicle-life-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "vehicleLifePreviewState",
+          "kind": "named",
+          "original": "vehicleLifePreviewState"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/utils/sale-preview.spec.ts",
+      "moduleSpecifier": "../../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "readEntityPreview",
+          "kind": "named",
+          "original": "readEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/sales/utils/sale-preview.spec.ts",
+      "moduleSpecifier": "./sale-preview",
+      "resolved": "src/app/features/sales/utils/sale-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "saleDetailTitle",
+          "kind": "named",
+          "original": "saleDetailTitle"
+        },
+        {
+          "name": "salePreviewState",
+          "kind": "named",
+          "original": "salePreviewState"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-entity-preview.spec.ts",
+      "moduleSpecifier": "vitest",
+      "resolved": null,
+      "status": "external",
+      "external": "vitest",
+      "imported": [
+        {
+          "name": "describe",
+          "kind": "named",
+          "original": "describe"
+        },
+        {
+          "name": "expect",
+          "kind": "named",
+          "original": "expect"
+        },
+        {
+          "name": "it",
+          "kind": "named",
+          "original": "it"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-entity-preview.spec.ts",
+      "moduleSpecifier": "./fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        },
+        {
+          "name": "entityTransitionName",
+          "kind": "named",
+          "original": "entityTransitionName"
+        },
+        {
+          "name": "readEntityPreview",
+          "kind": "named",
+          "original": "readEntityPreview"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "Location",
+          "kind": "named",
+          "original": "Location"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "convertToParamMap",
+          "kind": "named",
+          "original": "convertToParamMap"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "NEVER",
+          "kind": "named",
+          "original": "NEVER"
+        },
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Customer",
+          "kind": "named",
+          "original": "Customer"
+        },
+        {
+          "name": "Paginated",
+          "kind": "named",
+          "original": "Paginated"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "CUSTOMER_REPOSITORY",
+          "kind": "named",
+          "original": "CUSTOMER_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "./constants/customer-form.constants",
+      "resolved": "src/app/features/customers/constants/customer-form.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "CUSTOMER_LOAD_RETRY_LABEL",
+          "kind": "named",
+          "original": "CUSTOMER_LOAD_RETRY_LABEL"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "./customer-detail.page",
+      "resolved": "src/app/features/customers/customer-detail.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "CustomerDetailPage",
+          "kind": "named",
+          "original": "CustomerDetailPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/customers/customer-detail.page.spec.ts",
+      "moduleSpecifier": "./services/customer-actions.service",
+      "resolved": "src/app/features/customers/services/customer-actions.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "CustomerActionsService",
+          "kind": "named",
+          "original": "CustomerActionsService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "Location",
+          "kind": "named",
+          "original": "Location"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "Title",
+          "kind": "named",
+          "original": "Title"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "convertToParamMap",
+          "kind": "named",
+          "original": "convertToParamMap"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "NEVER",
+          "kind": "named",
+          "original": "NEVER"
+        },
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "../../shared/motion/fleet-entity-preview",
+      "resolved": "src/app/shared/motion/fleet-entity-preview.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "entityPreviewState",
+          "kind": "named",
+          "original": "entityPreviewState"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Fleet",
+          "kind": "named",
+          "original": "Fleet"
+        },
+        {
+          "name": "FleetSummary",
+          "kind": "named",
+          "original": "FleetSummary"
+        },
+        {
+          "name": "Paginated",
+          "kind": "named",
+          "original": "Paginated"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FLEET_REPOSITORY",
+          "kind": "named",
+          "original": "FLEET_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "./fleet-detail.page",
+      "resolved": "src/app/features/fleets/fleet-detail.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDetailPage",
+          "kind": "named",
+          "original": "FleetDetailPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
+      "moduleSpecifier": "./services/fleet-actions.service",
+      "resolved": "src/app/features/fleets/services/fleet-actions.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetActionsService",
+          "kind": "named",
+          "original": "FleetActionsService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "@angular/material/select",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/select",
+      "imported": [
+        {
+          "name": "MatSelect",
+          "kind": "named",
+          "original": "MatSelect"
+        },
+        {
+          "name": "MatSelectChange",
+          "kind": "named",
+          "original": "MatSelectChange"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "@angular/platform-browser",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/platform-browser",
+      "imported": [
+        {
+          "name": "By",
+          "kind": "named",
+          "original": "By"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "convertToParamMap",
+          "kind": "named",
+          "original": "convertToParamMap"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "Observable",
+          "kind": "named",
+          "original": "Observable"
+        },
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        },
+        {
+          "name": "Subject",
+          "kind": "named",
+          "original": "Subject"
+        },
+        {
+          "name": "throwError",
+          "kind": "named",
+          "original": "throwError"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/routes",
+      "resolved": "src/app/core/navigation/routes.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "fleetDetailPath",
+          "kind": "named",
+          "original": "fleetDetailPath"
+        },
+        {
+          "name": "fleetEditPath",
+          "kind": "named",
+          "original": "fleetEditPath"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Fleet",
+          "kind": "named",
+          "original": "Fleet"
+        },
+        {
+          "name": "Paginated",
+          "kind": "named",
+          "original": "Paginated"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "CUSTOMER_REPOSITORY",
+          "kind": "named",
+          "original": "CUSTOMER_REPOSITORY"
+        },
+        {
+          "name": "FLEET_REPOSITORY",
+          "kind": "named",
+          "original": "FLEET_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "../../shared/table/fleet-table",
+      "resolved": "src/app/shared/table/fleet-table.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetTableComponent",
+          "kind": "named",
+          "original": "FleetTableComponent"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "./constants/fleets-list.constants",
+      "resolved": "src/app/features/fleets/constants/fleets-list.constants.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FLEET_LIST_DEFAULT_PAGE_SIZE",
+          "kind": "named",
+          "original": "FLEET_LIST_DEFAULT_PAGE_SIZE"
+        },
+        {
+          "name": "FLEET_SEARCH_DEBOUNCE_MS",
+          "kind": "named",
+          "original": "FLEET_SEARCH_DEBOUNCE_MS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "./models/fleet-list.models",
+      "resolved": "src/app/features/fleets/models/fleet-list.models.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetListQuery",
+          "kind": "named",
+          "original": "FleetListQuery"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "./services/fleet-list-state.service",
+      "resolved": "src/app/features/fleets/services/fleet-list-state.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetListStateService",
+          "kind": "named",
+          "original": "FleetListStateService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/fleets/fleets.page.spec.ts",
+      "moduleSpecifier": "./fleets.page",
+      "resolved": "src/app/features/fleets/fleets.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetsPage",
+          "kind": "named",
+          "original": "FleetsPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        },
+        {
+          "name": "Router",
+          "kind": "named",
+          "original": "Router"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "MaintenanceSchedule",
+          "kind": "named",
+          "original": "MaintenanceSchedule"
+        },
+        {
+          "name": "Paginated",
+          "kind": "named",
+          "original": "Paginated"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "MAINTENANCE_REPOSITORY",
+          "kind": "named",
+          "original": "MAINTENANCE_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_CATALOG_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_CATALOG_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
+      "moduleSpecifier": "./maintenance.page",
+      "resolved": "src/app/features/maintenance/maintenance.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "MaintenancePage",
+          "kind": "named",
+          "original": "MaintenancePage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "ComponentFixture",
+          "kind": "named",
+          "original": "ComponentFixture"
+        },
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/material/dialog",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/dialog",
+      "imported": [
+        {
+          "name": "MatDialog",
+          "kind": "named",
+          "original": "MatDialog"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRoute",
+          "kind": "named",
+          "original": "ActivatedRoute"
+        },
+        {
+          "name": "convertToParamMap",
+          "kind": "named",
+          "original": "convertToParamMap"
+        },
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/navigation/breadcrumb.service",
+      "resolved": "src/app/core/navigation/breadcrumb.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "BreadcrumbService",
+          "kind": "named",
+          "original": "BreadcrumbService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permissions",
+      "resolved": "src/app/core/permissions/permissions.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetPermission",
+          "kind": "named",
+          "original": "FleetPermission"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "Attachment",
+          "kind": "named",
+          "original": "Attachment"
+        },
+        {
+          "name": "AuditLog",
+          "kind": "named",
+          "original": "AuditLog"
+        },
+        {
+          "name": "ServiceOrder",
+          "kind": "named",
+          "original": "ServiceOrder"
+        },
+        {
+          "name": "Vehicle",
+          "kind": "named",
+          "original": "Vehicle"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ATTACHMENT_REPOSITORY",
+          "kind": "named",
+          "original": "ATTACHMENT_REPOSITORY"
+        },
+        {
+          "name": "CUSTOMER_REPOSITORY",
+          "kind": "named",
+          "original": "CUSTOMER_REPOSITORY"
+        },
+        {
+          "name": "INVENTORY_REPOSITORY",
+          "kind": "named",
+          "original": "INVENTORY_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_CATALOG_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_CATALOG_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_ORDER_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_ORDER_REPOSITORY"
+        },
+        {
+          "name": "SERVICE_SUGGESTION_REPOSITORY",
+          "kind": "named",
+          "original": "SERVICE_SUGGESTION_REPOSITORY"
+        },
+        {
+          "name": "VEHICLE_REPOSITORY",
+          "kind": "named",
+          "original": "VEHICLE_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
+      "moduleSpecifier": "./order-detail.page",
+      "resolved": "src/app/features/service-orders/order-detail.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "OrderDetailPage",
+          "kind": "named",
+          "original": "OrderDetailPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "moduleSpecifier": "../../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCard",
+          "kind": "named",
+          "original": "LoyaltyCard"
+        },
+        {
+          "name": "LoyaltyCardLookup",
+          "kind": "named",
+          "original": "LoyaltyCardLookup"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "moduleSpecifier": "./loyalty-scan",
+      "resolved": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "RECENT_VISIT_WINDOW_MS",
+          "kind": "named",
+          "original": "RECENT_VISIT_WINDOW_MS"
+        },
+        {
+          "name": "decideScanAction",
+          "kind": "named",
+          "original": "decideScanAction"
+        },
+        {
+          "name": "maskScanCode",
+          "kind": "named",
+          "original": "maskScanCode"
+        },
+        {
+          "name": "normalizeScanCode",
+          "kind": "named",
+          "original": "normalizeScanCode"
+        },
+        {
+          "name": "orderWalletProviders",
+          "kind": "named",
+          "original": "orderWalletProviders"
+        },
+        {
+          "name": "scanIdempotencyKey",
+          "kind": "named",
+          "original": "scanIdempotencyKey"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "moduleSpecifier": "@angular/common",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/common",
+      "imported": [
+        {
+          "name": "DOCUMENT",
+          "kind": "named",
+          "original": "DOCUMENT"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "EnvironmentInjector",
+          "kind": "named",
+          "original": "EnvironmentInjector"
+        },
+        {
+          "name": "runInInjectionContext",
+          "kind": "named",
+          "original": "runInInjectionContext"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "ActivatedRouteSnapshot",
+          "kind": "named",
+          "original": "ActivatedRouteSnapshot"
+        },
+        {
+          "name": "UrlSegment",
+          "kind": "named",
+          "original": "UrlSegment"
+        },
+        {
+          "name": "ViewTransitionInfo",
+          "kind": "named",
+          "original": "ViewTransitionInfo"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/core/navigation/view-transition.spec.ts",
+      "moduleSpecifier": "./view-transition",
+      "resolved": "src/app/core/navigation/view-transition.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "KONTI_NAV_ATTRIBUTE",
+          "kind": "named",
+          "original": "KONTI_NAV_ATTRIBUTE"
+        },
+        {
+          "name": "NAV_DRAWER_OPEN_CLASS",
+          "kind": "named",
+          "original": "NAV_DRAWER_OPEN_CLASS"
+        },
+        {
+          "name": "onKontiViewTransitionCreated",
+          "kind": "named",
+          "original": "onKontiViewTransitionCreated"
+        },
+        {
+          "name": "resolveNavigationKind",
+          "kind": "named",
+          "original": "resolveNavigationKind"
+        },
+        {
+          "name": "snapshotSegments",
+          "kind": "named",
+          "original": "snapshotSegments"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
+      "moduleSpecifier": "@angular/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core",
+      "imported": [
+        {
+          "name": "Component",
+          "kind": "named",
+          "original": "Component"
+        },
+        {
+          "name": "signal",
+          "kind": "named",
+          "original": "signal"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/shared/motion/fleet-view-transition-name.directive.spec.ts",
+      "moduleSpecifier": "./fleet-view-transition-name.directive",
+      "resolved": "src/app/shared/motion/fleet-view-transition-name.directive.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FLEET_SHARED_TRANSITION_CLASS",
+          "kind": "named",
+          "original": "FLEET_SHARED_TRANSITION_CLASS"
+        },
+        {
+          "name": "FleetViewTransitionNameDirective",
+          "kind": "named",
+          "original": "FleetViewTransitionNameDirective"
+        },
+        {
+          "name": "sanitizeViewTransitionName",
+          "kind": "named",
+          "original": "sanitizeViewTransitionName"
         }
       ],
       "typeOnly": false,

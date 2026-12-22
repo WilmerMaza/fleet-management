@@ -32,6 +32,10 @@
  * (AU-N1b / AU-N3). Las órdenes por cliente no se muestran: el repositorio
  * de órdenes no filtra por cliente (bloqueo B5).
  *
+ * Shared elements (KMDS-006): el H1 continúa el nombre del listado (con
+ * encabezado provisional desde el `state` mientras carga) y la placa de cada
+ * vehículo continúa hacia el H1 de su hoja de vida.
+ *
  * Relacionados: services/customer-actions.service.ts, utils/customer-format.ts,
  * CUSTOMERS_CRUD_AUDIT.md (sección 4).
  */
@@ -64,7 +68,13 @@ import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetEmptyStateComponent } from '../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FLEET_DATE_TIME_FORMAT } from '../../shared/format/fleet-date-format';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../shared/motion/fleet-entity-preview';
+import { vehicleTransitionName } from '../../shared/motion/fleet-view-transition-name.directive';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { vehicleLifePreviewState } from '../vehicles/utils/vehicle-life-preview';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetTableColumn, FleetTablePageEvent } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
@@ -136,6 +146,12 @@ export class CustomerDetailPage {
   readonly dateTimeFormat = FLEET_DATE_TIME_FORMAT;
   readonly vehiclesNewPath = APP_ROUTES.vehiclesNew;
 
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(
+    injectEntityPreview('customer', this.route.snapshot.paramMap.get('id')),
+  );
+  readonly transitionName = (id: string) => entityTransitionName('customer', id);
+
   readonly customer = signal<Customer | null>(null);
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
@@ -187,12 +203,16 @@ export class CustomerDetailPage {
         className: 'col-plate',
         minWidth: '7rem',
         link: linkable ? (v) => vehicleLifePath(v.id) : undefined,
+        linkState: linkable ? (v) => vehicleLifePreviewState(v) : undefined,
+        viewTransitionName: linkable ? (v) => vehicleTransitionName(v.id) : undefined,
+        card: 'title',
       },
       {
         key: 'vehicle',
         header: 'Vehículo',
         value: (v) => `${v.brand} ${v.line}${v.year ? ` ${v.year}` : ''}`,
         minWidth: '13rem',
+        card: 'meta',
       },
       {
         key: 'mileage',
@@ -200,6 +220,7 @@ export class CustomerDetailPage {
         type: 'number',
         value: (v) => `${v.currentMileage.toLocaleString('es-CO')} km`,
         minWidth: '8rem',
+        card: 'meta',
       },
       {
         key: 'status',
@@ -208,6 +229,7 @@ export class CustomerDetailPage {
         value: (v) => (v.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
         cellClass: (v) => (v.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
         minWidth: '7rem',
+        card: 'badge',
       },
     ];
   });
@@ -265,6 +287,9 @@ export class CustomerDetailPage {
         map((params) => params.get('id') ?? ''),
         tap((id) => {
           this.customerId = id;
+          if (this.preview()?.id !== id) {
+            this.preview.set(null);
+          }
           this.loading.set(true);
           this.loadError.set(null);
           this.customer.set(null);

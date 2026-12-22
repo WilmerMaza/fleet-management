@@ -10,7 +10,17 @@
  * "Agregar a Wallet" se conservan para clientes sin tarjeta.
  */
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnInit,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,7 +31,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
-import { filter, map, switchMap } from 'rxjs';
+import { filter, firstValueFrom, map, switchMap } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 import { AuthService } from '../../core/auth/auth.service';
 import { APP_ROUTES } from '../../core/navigation/routes';
@@ -35,8 +45,8 @@ import {
 } from '../../data-access/models';
 import { LOYALTY_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
+import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
-import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 import { LOYALTY_PAGE_COPY } from './constants/loyalty-form.constants';
 import { LoyaltyCardQrDialogComponent } from './loyalty-card-qr-dialog';
 import {
@@ -51,6 +61,7 @@ import {
   decideScanAction,
   maskScanCode,
   normalizeScanCode,
+  orderWalletProviders,
   scanIdempotencyKey,
 } from './utils/loyalty-scan';
 
@@ -81,6 +92,7 @@ type DeskStage =
     MatIconModule,
     MatProgressSpinnerModule,
     FleetPageHeaderComponent,
+    FleetErrorStateComponent,
   ],
   templateUrl: './loyalty-desk.page.html',
   styleUrl: './loyalty-desk.page.scss',
@@ -89,7 +101,6 @@ export class LoyaltyDeskPage implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly loyalty = inject(LOYALTY_REPOSITORY);
-  private readonly toast = inject(FleetToastService);
   private readonly dialogs = inject(FleetDialogService);
   private readonly matDialog = inject(MatDialog);
   private readonly permissions = inject(PermissionService);
@@ -107,11 +118,17 @@ export class LoyaltyDeskPage implements OnInit {
   /** Tarjeta que se está registrando (spinner en su botón). */
   readonly registeringCardId = signal<string | null>(null);
   readonly busy = signal(false);
+  /** Tarjeta cuyo pase Wallet se está emitiendo (spinner en su botón). */
+  readonly walletCardId = signal<string | null>(null);
   readonly error = signal<string | null>(null);
+  /** Error de la acción en curso (registrar / afiliar / deshacer): se muestra junto a ella. */
+  readonly actionError = signal<string | null>(null);
+  readonly programsError = signal(false);
   readonly activePrograms = signal<LoyaltyProgram[]>([]);
   /** Cliente elegido para afiliar cuando el documento no tiene tarjetas usables. */
   readonly enrollCustomerId = signal<string | null>(null);
 
+  private readonly outcomeRef = viewChild<ElementRef<HTMLElement>>('deskOutcome');
   private lastCode = '';
 
   readonly searchForm = this.fb.nonNullable.group({
@@ -124,13 +141,38 @@ export class LoyaltyDeskPage implements OnInit {
 
   readonly working = computed(() => this.lookingUp() || this.registeringCardId() !== null);
 
+  constructor() {
+    // Al aparecer un resultado nuevo se lleva a la vista: en el teléfono suele
+    // quedar bajo el pliegue y sin foco para lectores de pantalla.
+    let previous = this.stage().kind;
+    effect(() => {
+      const kind = this.stage().kind;
+      if (kind === previous) {
+        return;
+      }
+      previous = kind;
+      if (kind === 'idle') {
+        return;
+      }
+      queueMicrotask(() => this.revealOutcome());
+    });
+  }
+
   ngOnInit(): void {
+    this.loadActivePrograms();
+  }
+
+  loadActivePrograms(): void {
+    this.programsError.set(false);
     this.loyalty
       .listPrograms(this.auth.businessId(), { status: 'ACTIVE' })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (rows) => this.activePrograms.set(rows),
-        error: () => this.activePrograms.set([]),
+        error: () => {
+          this.activePrograms.set([]);
+          this.programsError.set(true);
+        },
       });
   }
 
@@ -168,6 +210,7 @@ export class LoyaltyDeskPage implements OnInit {
   reset(scanNext = false): void {
     this.stage.set({ kind: 'idle' });
     this.error.set(null);
+    this.actionError.set(null);
     this.enrollCustomerId.set(null);
     this.searchForm.reset({ document: '' });
     this.lastCode = '';
@@ -179,7 +222,7 @@ export class LoyaltyDeskPage implements OnInit {
   register(option: ScanOption, fromScan: boolean): void {
     if (this.working() || this.busy()) return;
     this.registeringCardId.set(option.card.id);
-    this.error.set(null);
+    this.actionError.set(null);
     this.loyalty
       .recordVisit(
         this.auth.businessId(),
@@ -201,7 +244,7 @@ export class LoyaltyDeskPage implements OnInit {
           });
         },
         error: (err: Error) => {
-          this.error.set(err.message || 'No se pudo registrar la visita.');
+          this.actionError.set(err.message || 'No se pudo registrar la visita.');
         },
       });
   }
@@ -223,6 +266,7 @@ export class LoyaltyDeskPage implements OnInit {
       .pipe(
         filter((ok) => ok === true),
         switchMap(() => {
+          this.actionError.set(null);
           this.busy.set(true);
           return this.loyalty
             .voidVisit(this.auth.businessId(), current.result.visit.id, VOID_REASON)
@@ -237,10 +281,9 @@ export class LoyaltyDeskPage implements OnInit {
             option: { ...current.option, card },
             voided: true,
           });
-          this.toast.success('Visita anulada');
         },
         error: (err: Error) => {
-          this.toast.error(err.message || 'No se pudo deshacer la visita.');
+          this.actionError.set(err.message || 'No se pudo deshacer la visita.');
         },
       });
   }
@@ -257,6 +300,7 @@ export class LoyaltyDeskPage implements OnInit {
     const programName = this.activePrograms().find((p) => p.id === programId)?.name ?? 'Programa';
     const customerName =
       this.stageCustomers().find((c) => c.id === customerId)?.displayName ?? 'Cliente';
+    this.actionError.set(null);
     this.busy.set(true);
     this.loyalty
       .enroll(this.auth.businessId(), programId, customerId, 'CABIN')
@@ -266,71 +310,87 @@ export class LoyaltyDeskPage implements OnInit {
       )
       .subscribe({
         next: (enrollment) => {
-          this.toast.success('Cliente afiliado (sin visita automática)');
           this.enrollForm.reset({ programId: '' });
           this.enrollCustomerId.set(null);
           if (this.lastCode) {
             this.lookup(this.lastCode, false);
           }
+          // `finalize` libera `busy` después de `next`; sin esto showCardQr se descarta.
+          this.busy.set(false);
           this.showCardQr(enrollment.cardId, programName, customerName);
         },
         error: (err: Error) => {
-          this.toast.error(err.message || 'No se pudo afiliar.');
+          this.actionError.set(err.message || 'No se pudo afiliar.');
         },
       });
   }
 
   showCardQr(cardId: string, programName: string, customerName: string): void {
     if (this.busy()) return;
+    // `busy` deshabilita el disparador y el navegador le quita el foco: se guarda antes
+    // para que el diálogo lo restaure al cerrar.
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const businessId = this.auth.businessId();
+    this.actionError.set(null);
     this.busy.set(true);
+    this.walletCardId.set(cardId);
     this.loyalty
       .getWalletStatus(businessId)
       .pipe(
         switchMap((status) => {
-          const provider = this.pickWalletProvider(status);
-          if (!provider) {
+          const providers = orderWalletProviders(status, prefersAppleWallet());
+          if (providers.length === 0) {
             throw new Error(
               'Wallet no configurado. Faltan credenciales Apple PassKit y/o Google Wallet en el API.',
             );
           }
-          return this.loyalty.issueWalletPass(businessId, cardId, provider).pipe(
-            switchMap((pass) =>
-              this.loyalty.getWalletPassQr(businessId, pass.id).pipe(
-                map((qr) => ({
-                  pass,
-                  qr,
-                  providerLabel: provider === 'APPLE' ? 'Apple Wallet' : 'Google Wallet',
-                })),
-              ),
-            ),
+          const [preferred, alternative] = providers;
+          return this.issueWalletQr(businessId, cardId, preferred).pipe(
+            map((issued) => ({ ...issued, alternative })),
           );
         }),
-        finalize(() => this.busy.set(false)),
+        finalize(() => {
+          this.busy.set(false);
+          this.walletCardId.set(null);
+        }),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: ({ pass, qr, providerLabel }) => {
+        next: ({ pass, qrObjectUrl, providerLabel, alternative }) => {
           if (!pass.installUrl) {
-            this.toast.error('El pase no tiene URL de instalación.');
+            URL.revokeObjectURL(qrObjectUrl);
+            this.actionError.set('El pase no tiene URL de instalación.');
             return;
           }
           this.matDialog.open(LoyaltyCardQrDialogComponent, {
             data: {
               programName,
               customerName,
-              qrObjectUrl: URL.createObjectURL(qr),
+              qrObjectUrl,
               installUrl: pass.installUrl,
               providerLabel,
+              alternativeProvider: alternative
+                ? {
+                    label: alternative === 'APPLE' ? 'Apple Wallet' : 'Google Wallet',
+                    load: () =>
+                      firstValueFrom(this.issueWalletQr(businessId, cardId, alternative)).then(
+                        (issued) => ({
+                          qrObjectUrl: issued.qrObjectUrl,
+                          installUrl: issued.pass.installUrl ?? '',
+                          providerLabel: issued.providerLabel,
+                        }),
+                      ),
+                  }
+                : undefined,
             },
             width: '26rem',
             autoFocus: 'dialog',
-            restoreFocus: true,
+            restoreFocus: trigger && trigger !== document.body ? trigger : true,
             panelClass: 'fleet-result-dialog-panel',
           });
         },
         error: (err: Error) => {
-          this.toast.error(err.message || 'No se pudo emitir el pase Wallet.');
+          this.actionError.set(err.message || 'No se pudo emitir el pase Wallet.');
         },
       });
   }
@@ -365,6 +425,10 @@ export class LoyaltyDeskPage implements OnInit {
     return Math.min(100, Math.round((card.visitsInCycle / card.visitsRequired) * 100));
   }
 
+  progressTransform(card: LoyaltyCard): string {
+    return `scaleX(${this.progressPercent(card) / 100})`;
+  }
+
   recentVisitLabel(card: LoyaltyCard): string | null {
     if (!card.lastVisitAt) return null;
     const ago = Date.now() - Date.parse(card.lastVisitAt);
@@ -382,10 +446,23 @@ export class LoyaltyDeskPage implements OnInit {
       : `${customer.documentType || 'Doc'} ${masked}`;
   }
 
+  /** Lleva el resultado a la vista y al foco (scroll suave salvo reduced motion). */
+  private revealOutcome(): void {
+    const el = this.outcomeRef()?.nativeElement;
+    // Con un diálogo abierto (p. ej. QR tras afiliar) no se le roba el foco.
+    if (!el || this.matDialog.openDialogs.length > 0) {
+      return;
+    }
+    el.focus({ preventScroll: true });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
   private lookup(code: string, fromScan: boolean): void {
     this.lastCode = code;
     this.lookingUp.set(true);
     this.error.set(null);
+    this.actionError.set(null);
     this.enrollCustomerId.set(null);
     this.stage.set({ kind: 'idle' });
     this.loyalty
@@ -424,13 +501,27 @@ export class LoyaltyDeskPage implements OnInit {
       });
   }
 
-  /** Prefer Google (Android frecuente en taller); si no, Apple. */
-  private pickWalletProvider(status: {
-    apple: boolean;
-    google: boolean;
-  }): LoyaltyWalletProvider | null {
-    if (status.google) return 'GOOGLE';
-    if (status.apple) return 'APPLE';
-    return null;
+  /** Emite el pase de un proveedor y deja su QR listo para mostrar. */
+  private issueWalletQr(businessId: string, cardId: string, provider: LoyaltyWalletProvider) {
+    return this.loyalty.issueWalletPass(businessId, cardId, provider).pipe(
+      switchMap((pass) =>
+        this.loyalty.getWalletPassQr(businessId, pass.id).pipe(
+          map((qr) => ({
+            pass,
+            qrObjectUrl: URL.createObjectURL(qr),
+            providerLabel: provider === 'APPLE' ? 'Apple Wallet' : 'Google Wallet',
+          })),
+        ),
+      ),
+    );
   }
+}
+
+/** iPhone/iPad prefieren Apple Wallet; iPadOS se anuncia como Mac y se distingue por tacto. */
+function prefersAppleWallet(): boolean {
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua)) {
+    return true;
+  }
+  return /macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
 }

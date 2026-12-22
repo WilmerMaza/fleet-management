@@ -1,6 +1,7 @@
 /**
  * Ficha de una venta. El borrador se ajusta; la confirmada solo admite
  * pagos o una cancelación. No se reescribe el precio histórico.
+ * El H1 es shared element con el número del listado (KMDS-006).
  */
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +20,12 @@ import { millisToDecimal } from '../../data-access/sales/sale-money';
 import { formatMoney } from '../../shared/format/catalog-price';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { saleDetailTitle } from './utils/sale-preview';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { paymentStatusLabel, saleStatusLabel } from './sales.page';
 import { saleActorFromUser } from './utils/sale-actor';
@@ -46,6 +52,10 @@ export class SaleDetailPage implements OnInit {
   private readonly permissions = inject(PermissionService);
 
   readonly listPath = APP_ROUTES.sales;
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(injectEntityPreview('sale', this.route.snapshot.paramMap.get('id')));
+  readonly transitionName = (id: string) => entityTransitionName('sale', id);
+  readonly detailTitle = saleDetailTitle;
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
   readonly workError = signal<string | null>(null);

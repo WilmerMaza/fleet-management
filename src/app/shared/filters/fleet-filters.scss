@@ -62,4 +62,51 @@
     min-width: 0;
     max-width: none;
   }
+
+  /* Compacta: búsqueda arriba; "Filtros" y el resumen comparten la fila. */
+  .fleet-filters.is-compact .filter-summary {
+    min-height: $control-height-touch;
+  }
+}
+
+.filter-sheet-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: $spacing-lg;
+  height: $spacing-lg;
+  margin-left: $spacing-2xs;
+  padding: 0 $spacing-2xs;
+  border-radius: $radius-pill;
+  background: $color-primary;
+  color: $color-text-on-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Contenido de la bottom sheet (la superficie la define `.fleet-bottom-sheet`). */
+.filter-sheet {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.filter-sheet-title {
+  margin: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.filter-sheet .filter-control {
+  width: 100%;
+}
+
+.filter-sheet-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: $spacing-sm;
+  margin-top: $spacing-xs;
 }

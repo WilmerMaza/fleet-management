@@ -193,7 +193,15 @@ export class AdminShell implements OnInit, OnDestroy {
       .filter((section) => section.items.length > 0);
   });
 
-  readonly secondaryItems = computed(() => this.navItems().filter((n) => n.group === 'upcoming'));
+  /**
+   * Módulos próximos ("Próximamente"): visibles solo para `SUPER_ADMIN` para no
+   * exponer placeholders internos a los clientes del taller.
+   */
+  readonly secondaryItems = computed(() =>
+    this.auth.user()?.platformRole === 'SUPER_ADMIN'
+      ? this.navItems().filter((n) => n.group === 'upcoming')
+      : [],
+  );
 
   readonly roleLabel = computed(() =>
     (this.auth.user()?.roleCodes ?? [])

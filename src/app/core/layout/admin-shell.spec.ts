@@ -241,7 +241,10 @@ describe('AdminShell (navegación e identidad)', () => {
   let fixture: ComponentFixture<AdminShell>;
   let logout: ReturnType<typeof vi.fn>;
 
-  async function createShell(roleCodes: string[]): Promise<HTMLElement> {
+  async function createShell(
+    roleCodes: string[],
+    platformRole?: 'SUPER_ADMIN',
+  ): Promise<HTMLElement> {
     media = stubMatchMedia(false);
     logout = vi.fn();
     await TestBed.configureTestingModule({
@@ -257,6 +260,7 @@ describe('AdminShell (navegación e identidad)', () => {
               fullName: 'Ana María Pérez Gómez',
               email: 'ana@fleet.local',
               roleCodes,
+              platformRole,
             }),
             business: () => ({ name: 'Taller Demo' }),
             businessId: () => 'biz-001',
@@ -319,7 +323,9 @@ describe('AdminShell (navegación e identidad)', () => {
       'Ventas',
       'Servicios',
       'Mantenimiento',
+      'Fidelización',
       'Inventario',
+      'Proveedores',
       'Usuarios',
       'Roles y permisos',
       'Marca',
@@ -497,8 +503,14 @@ describe('AdminShell (navegación e identidad)', () => {
     localStorage.removeItem('konti.sidebarState');
   });
 
-  it('los placeholders y los portales van en "Próximamente", plegado por defecto', async () => {
+  it('oculta "Próximamente" para clientes sin rol SUPER_ADMIN', async () => {
     const host = await createShell(['ADMIN']);
+    expect(secondaryToggle(host)).toBeNull();
+    expect(secondaryLinks(host).length).toBe(0);
+  });
+
+  it('los placeholders y los portales van en "Próximamente" solo para SUPER_ADMIN, plegado por defecto', async () => {
+    const host = await createShell(['ADMIN'], 'SUPER_ADMIN');
     expect(secondaryLinks(host).length).toBe(0);
 
     secondaryToggle(host)!.click();
@@ -513,21 +525,15 @@ describe('AdminShell (navegación e identidad)', () => {
     ]);
   });
 
-  it('CUSTOMER (solo módulos próximos) ve el toggle y puede desplegar el grupo', async () => {
+  it('CUSTOMER sin SUPER_ADMIN no ve el toggle de próximos módulos', async () => {
     const host = await createShell(['CUSTOMER']);
 
     expect(primaryLinks(host).length).toBe(0);
-    expect(secondaryToggle(host)?.getAttribute('aria-expanded')).toBe('false');
-
-    secondaryToggle(host)!.click();
-    await settle();
-
-    expect(secondaryToggle(host)?.getAttribute('aria-expanded')).toBe('true');
-    expect(labelsOf(secondaryLinks(host))).toEqual(['Documentos', 'Portal particular']);
+    expect(secondaryToggle(host)).toBeNull();
   });
 
-  it('con la ruta activa dentro del grupo, este se despliega y el ítem activo es visible', async () => {
-    const host = await createShell(['ADMIN']);
+  it('con la ruta activa dentro del grupo (SUPER_ADMIN), este se despliega y el ítem activo es visible', async () => {
+    const host = await createShell(['ADMIN'], 'SUPER_ADMIN');
 
     await TestBed.inject(Router).navigateByUrl('/app/portal-fleet');
     await settle();
@@ -543,7 +549,7 @@ describe('AdminShell (navegación e identidad)', () => {
   });
 
   it('una ruta de la lista principal no despliega el grupo', async () => {
-    const host = await createShell(['ADMIN']);
+    const host = await createShell(['ADMIN'], 'SUPER_ADMIN');
 
     await TestBed.inject(Router).navigateByUrl('/app/customers');
     await settle();
@@ -555,7 +561,7 @@ describe('AdminShell (navegación e identidad)', () => {
     const host = await createShell(['ADMIN']);
     const icons = host.querySelectorAll<HTMLElement>('.sidebar-nav a .nav-icon');
 
-    expect(icons.length).toBe(11);
+    expect(icons.length).toBe(14);
     icons.forEach((icon) => {
       expect(icon.classList).toContain('material-symbols-outlined');
       expect(icon.getAttribute('aria-hidden')).toBe('true');

@@ -16,7 +16,7 @@
 }
 
 .fleet-press:active {
-  transform: scale(0.97);
+  transform: scale($motion-scale-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -105,6 +105,19 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Mobile: el degradado del borde indica que hay más pestañas; el padding
+     final deja que la última salga del degradado al desplazar. */
+  @include bp.down(bp.$bp-tablet) {
+    padding-inline-end: $spacing-2xl;
+    scroll-snap-type: x proximity;
+    mask-image: linear-gradient(to right, black calc(100% - #{$spacing-2xl}), transparent);
+
+    .order-tab {
+      min-height: $spacing-4xl;
+      scroll-snap-align: start;
+    }
   }
 }
 

@@ -4,7 +4,8 @@
  * La placa enlaza a la hoja de vida (n.º 22). Alta y edición son páginas
  * (`/app/vehicles/new`, `/app/vehicles/:id/edit`). Inactivar/Activar siguen
  * en la fila vía `VehicleActionsService`. La primera carga usa skeleton; una
- * recarga con datos ya visibles deja la tabla montada.
+ * recarga con datos ya visibles deja la tabla montada. Abrir la hoja de vida
+ * (enlace, fila o acción) envía la vista previa del título (KMDS-006).
  *
  * Relacionados: constants/vehicles-list.constants.ts, VEHICLES_SPEC.md.
  */
@@ -43,6 +44,7 @@ import {
   vehicleTableColumns,
 } from './constants/vehicles-list.constants';
 import { VehicleActionsService } from './services/vehicle-actions.service';
+import { vehicleLifePreviewState } from './utils/vehicle-life-preview';
 
 @Component({
   selector: 'app-vehicles-page',
@@ -150,7 +152,7 @@ export class VehiclesPage implements OnInit {
     const { action, row } = event;
     switch (action.id) {
       case VEHICLE_ROW_ACTIONS.view:
-        void this.router.navigateByUrl(vehicleLifePath(row.id));
+        this.openLife(row);
         break;
       case VEHICLE_ROW_ACTIONS.edit:
         void this.router.navigateByUrl(vehicleEditPath(row.id));
@@ -172,6 +174,12 @@ export class VehiclesPage implements OnInit {
   }
 
   onRowClick(row: Vehicle): void {
-    void this.router.navigateByUrl(vehicleLifePath(row.id));
+    this.openLife(row);
+  }
+
+  private openLife(row: Vehicle): void {
+    void this.router.navigateByUrl(vehicleLifePath(row.id), {
+      state: vehicleLifePreviewState(row),
+    });
   }
 }

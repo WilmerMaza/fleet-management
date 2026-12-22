@@ -7,7 +7,7 @@
  * Se mantiene fuera del componente para probar sin DOM ni cámara y para que la
  * regla de auto-registro (una sola tarjeta activa, sin visita reciente) sea explícita.
  */
-import { LoyaltyCard, LoyaltyCardLookup } from '../../../data-access/models';
+import { LoyaltyCard, LoyaltyCardLookup, LoyaltyWalletProvider } from '../../../data-access/models';
 
 export const SCAN_CODE_MAX_LENGTH = 40;
 
@@ -79,6 +79,22 @@ export function decideScanAction(
     return { kind: 'confirm-recent', option: only };
   }
   return options.fromScan ? { kind: 'auto', option: only } : { kind: 'pick', options: usable };
+}
+
+/**
+ * Orden de proveedores Wallet para emitir el pase: primero el del teléfono del
+ * cliente (Apple en iPhone/iPad), luego el otro si también está configurado.
+ * Vacío si Wallet no está configurado en el API.
+ */
+export function orderWalletProviders(
+  status: { apple: boolean; google: boolean },
+  prefersApple: boolean,
+): LoyaltyWalletProvider[] {
+  const preferred: LoyaltyWalletProvider = prefersApple ? 'APPLE' : 'GOOGLE';
+  const secondary: LoyaltyWalletProvider = prefersApple ? 'GOOGLE' : 'APPLE';
+  const enabled = (provider: LoyaltyWalletProvider): boolean =>
+    provider === 'APPLE' ? status.apple : status.google;
+  return [preferred, secondary].filter(enabled);
 }
 
 /** Clave única por intento: el API la usa para no duplicar si la red reintenta. */

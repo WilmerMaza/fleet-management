@@ -355,6 +355,21 @@ Do not invent business behavior.
 
 ---
 
+### Step 7.1 — Motion (KMDS)
+
+For every state change, entry/exit and navigation in the screen, specify motion using the KONTI Motion Design System (`design-system/motion/`):
+
+- select the pattern from `MOTION-PATTERNS.md` (e.g. Toast, Dialog, Tab, List insertion, Navigation, Shared element);
+- reference only official tokens (`$motion-duration-*`, `$motion-easing-*`, `$motion-distance-*`, `$motion-scale-*`), never raw ms/curves;
+- define the reduced-motion variant and the desktop / tablet / mobile adaptation;
+- name shared elements (entity + id) when list ↔ detail continuity applies;
+- mark restricted patterns (parallax, spring, magnification, blur, scroll-based) as exceptions with justification (`MOTION-DESIGN-SYSTEM.md` §8–§9);
+- write "no motion" explicitly when the state must change instantly (critical data, validation errors).
+
+Add a `## Motion` section to the screen specification with these decisions.
+
+---
+
 ### Step 8 — Uncertainty
 
 Identify everything that cannot be established reliably.
@@ -367,14 +382,14 @@ Never hide uncertainty inside the specification.
 
 Every important design decision should have an evidence status.
 
-| Status | Meaning |
-|---|---|
-| `KNOWN` | Explicitly defined by an authoritative source |
-| `ESTIMATED` | Measured or approximated from a visual reference |
-| `INFERRED` | Reasonably derived from available evidence |
-| `UNKNOWN` | Cannot currently be determined |
+| Status              | Meaning                                                 |
+| ------------------- | ------------------------------------------------------- |
+| `KNOWN`             | Explicitly defined by an authoritative source           |
+| `ESTIMATED`         | Measured or approximated from a visual reference        |
+| `INFERRED`          | Reasonably derived from available evidence              |
+| `UNKNOWN`           | Cannot currently be determined                          |
 | `REQUIRES_DECISION` | Conflicting or ambiguous information requiring approval |
-| `NOT_DEFINED` | The design does not specify the behavior |
+| `NOT_DEFINED`       | The design does not specify the behavior                |
 
 Rules:
 
@@ -731,22 +746,22 @@ The specification should use the following structure:
 ## Anatomy
 
 | Zone | Content | Component | Notes | Evidence |
-|---|---|---|---|---|
+| ---- | ------- | --------- | ----- | -------- |
 
 ## Components
 
 | Component | Existing/New | Priority | Notes |
-|---|---|---|---|
+| --------- | ------------ | -------- | ----- |
 
 ## Typography
 
 | Element | Font | Size | Weight | Line Height | Status |
-|---|---|---:|---:|---:|---|
+| ------- | ---- | ---: | -----: | ----------: | ------ |
 
 ## Colors
 
 | Element | Token | Value | Status |
-|---|---|---|---|
+| ------- | ----- | ----- | ------ |
 
 ## Spacing
 
@@ -759,7 +774,7 @@ The specification should use the following structure:
 ## Assets
 
 | Asset | Source | Usage | Status |
-|---|---|---|---|
+| ----- | ------ | ----- | ------ |
 
 ## States
 
@@ -768,6 +783,11 @@ The specification should use the following structure:
 ## Interactions
 
 ...
+
+## Motion
+
+| Trigger / state | KMDS pattern | Tokens (duration · easing · distance · scale) | Reduced motion | D / T / M |
+| --------------- | ------------ | --------------------------------------------- | -------------- | --------- |
 
 ## Fidelity Requirements
 

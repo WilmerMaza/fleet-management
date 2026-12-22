@@ -57,8 +57,12 @@
     }
   </section>
 
-  <div class="desk-outcome" aria-live="polite">
+  <div class="desk-outcome" #deskOutcome tabindex="-1" aria-live="polite">
     @let s = stage();
+
+    @if (s.kind === 'idle' && actionError(); as message) {
+      <p class="desk-alert" role="alert">{{ message }}</p>
+    }
 
     @if (s.kind === 'idle' && registeringCardId()) {
       <section class="card desk-pending">
@@ -106,7 +110,7 @@
             aria-valuemin="0"
             [attr.aria-label]="'Progreso en ' + s.option.card.programName"
           >
-            <span [style.width.%]="progressPercent(s.option.card)"></span>
+            <span [style.transform]="progressTransform(s.option.card)"></span>
           </div>
         </div>
 
@@ -114,18 +118,39 @@
           <p class="desk-reward">
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">redeem</mat-icon>
             <span
-              ><strong>¡Recompensa lista!</strong> {{ s.result.reward.title }}. Entrégala al
+              ><strong>Recompensa lista</strong>. {{ s.result.reward.title }}. Entrégala al
               cliente.</span
             >
           </p>
         }
 
+        @if (actionError(); as message) {
+          <p class="desk-alert" role="alert">{{ message }}</p>
+        }
+
         <div class="desk-actions">
-          <button mat-flat-button type="button" (click)="reset(true)">
+          <button mat-flat-button type="button" class="desk-primary-inline" (click)="reset(true)">
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
               >qr_code_scanner</mat-icon
             >
             Escanear siguiente
+          </button>
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="busy()"
+            [attr.aria-busy]="walletCardId() === s.option.card.id ? 'true' : null"
+            (click)="
+              showCardQr(s.option.card.id, s.option.card.programName, s.option.customer.displayName)
+            "
+          >
+            @if (walletCardId() === s.option.card.id) {
+              <mat-spinner diameter="16" aria-hidden="true" />
+              Generando…
+            } @else {
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">wallet</mat-icon>
+              Agregar a Wallet
+            }
           </button>
           @if (canVoid() && !s.voided) {
             <button
@@ -154,6 +179,9 @@
             Este documento está en más de un cliente. Verifica el nombre antes de registrar.
           </p>
         }
+        @if (actionError(); as message) {
+          <p class="desk-alert" role="alert">{{ message }}</p>
+        }
         <ul class="desk-options">
           @for (o of s.options; track o.card.id) {
             @let recent = recentVisitLabel(o.card);
@@ -169,7 +197,7 @@
                   {{ o.customer.displayName }} · {{ documentLabel(o.customer) }}
                 </p>
                 <div class="desk-bar" aria-hidden="true">
-                  <span [style.width.%]="progressPercent(o.card)"></span>
+                  <span [style.transform]="progressTransform(o.card)"></span>
                 </div>
                 @if (recent) {
                   <p class="desk-warn">{{ recent }}</p>
@@ -179,6 +207,7 @@
                 <button
                   mat-flat-button
                   type="button"
+                  class="desk-primary-inline"
                   [disabled]="working() || busy()"
                   [attr.aria-busy]="registeringCardId() === o.card.id ? 'true' : null"
                   (click)="register(o, s.fromScan)"
@@ -194,10 +223,18 @@
                   mat-stroked-button
                   type="button"
                   [disabled]="busy()"
+                  [attr.aria-busy]="walletCardId() === o.card.id ? 'true' : null"
                   (click)="showCardQr(o.card.id, o.card.programName, o.customer.displayName)"
                 >
-                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">wallet</mat-icon>
-                  Agregar a Wallet
+                  @if (walletCardId() === o.card.id) {
+                    <mat-spinner diameter="16" aria-hidden="true" />
+                    Generando…
+                  } @else {
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                      >wallet</mat-icon
+                    >
+                    Agregar a Wallet
+                  }
                 </button>
               </div>
             </li>
@@ -265,13 +302,54 @@
         </div>
       </section>
     }
+
+    @if (s.kind === 'done') {
+      <div class="desk-stickybar">
+        <button mat-flat-button type="button" class="desk-stickybar-btn" (click)="reset(true)">
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+            qr_code_scanner
+          </mat-icon>
+          Escanear siguiente
+        </button>
+      </div>
+    }
+    @if (s.kind === 'choose' && s.options.length === 1) {
+      @let only = s.options[0];
+      @let onlyRecent = recentVisitLabel(only.card);
+      <div class="desk-stickybar">
+        <button
+          mat-flat-button
+          type="button"
+          class="desk-stickybar-btn"
+          [disabled]="working() || busy()"
+          [attr.aria-busy]="registeringCardId() === only.card.id ? 'true' : null"
+          (click)="register(only, s.fromScan)"
+        >
+          @if (registeringCardId() === only.card.id) {
+            <mat-spinner diameter="16" aria-hidden="true" />
+            Guardando…
+          } @else {
+            {{ onlyRecent ? 'Registrar de todos modos' : 'Registrar visita' }}
+          }
+        </button>
+      </div>
+    }
   </div>
 </div>
 
 <ng-template #enrollTpl>
-  @if (enrollablePrograms().length === 0) {
+  @if (programsError()) {
+    <fleet-error-state
+      title="No se pudieron cargar los programas"
+      message="Revisa tu conexión e intenta de nuevo."
+      (retry)="loadActivePrograms()"
+    />
+  } @else if (enrollablePrograms().length === 0) {
     <p class="desk-meta">No hay más programas activos para afiliar.</p>
   } @else {
+    @if (actionError(); as message) {
+      <p class="desk-alert" role="alert">{{ message }}</p>
+    }
     <form class="desk-enroll" [formGroup]="enrollForm" (ngSubmit)="enroll()" novalidate>
       <label class="fleet-field-label" for="desk-program">Afiliar a programa</label>
       <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
@@ -281,7 +359,9 @@
           }
         </mat-select>
       </mat-form-field>
-      <p class="desk-hint">Afiliar no suma visita. Luego podrás agregar la tarjeta al Wallet.</p>
+      <p class="desk-hint">
+        Afiliar no suma visita. Después se muestra el QR para agregar la tarjeta al Wallet.
+      </p>
       <button
         mat-flat-button
         type="submit"

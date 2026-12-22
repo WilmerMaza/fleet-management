@@ -1,7 +1,8 @@
 /**
  * Mantenimientos programados — shared UI Fleet.
  *
- * La placa enlaza a la hoja de vida del vehículo (vía accesible); el clic en
+ * La placa enlaza a la hoja de vida del vehículo (vía accesible, shared
+ * element con su H1, KMDS-006); el clic en
  * la fila es un atajo de ratón (DECISIONS.md n.º 22 A). No hay alta: las
  * programaciones salen de evaluar órdenes. La próxima fecha usa
  * `FLEET_DATE_FORMAT` y `LOCALE_ID`. El filtro es en cliente y no recarga.
@@ -29,7 +30,9 @@ import {
 } from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
 import { FLEET_DATE_FORMAT } from '../../shared/format/fleet-date-format';
+import { vehicleTransitionName } from '../../shared/motion/fleet-view-transition-name.directive';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { vehicleLifePreviewState } from '../vehicles/utils/vehicle-life-preview';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetTableAction, FleetTableColumn } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
@@ -123,13 +126,20 @@ export class MaintenancePage implements OnInit {
   readonly columns: FleetTableColumn<MaintenanceSchedule>[] = [
     {
       key: 'vehicle',
+      card: 'title',
       header: 'Vehículo',
       value: (m) => this.plate(m.vehicleId),
       className: 'col-name',
       link: (m) => vehicleLifePath(m.vehicleId),
+      linkState: (m) => {
+        const vehicle = this.vehicleMap()[m.vehicleId];
+        return vehicle ? vehicleLifePreviewState(vehicle) : undefined;
+      },
+      viewTransitionName: (m) => vehicleTransitionName(m.vehicleId),
     },
     {
       key: 'service',
+      card: 'meta',
       header: 'Servicio',
       value: (m) => this.serviceLabel(m.serviceTypeCode),
     },
@@ -140,6 +150,7 @@ export class MaintenancePage implements OnInit {
     },
     {
       key: 'nextKm',
+      card: 'meta',
       header: 'Próx. km',
       type: 'number',
       value: (m) => (m.nextDueMileage != null ? m.nextDueMileage.toLocaleString('es-CO') : '—'),
@@ -152,6 +163,7 @@ export class MaintenancePage implements OnInit {
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (m) => MAINTENANCE_STATUS_LABEL[m.status] ?? m.status,
@@ -220,6 +232,9 @@ export class MaintenancePage implements OnInit {
   }
 
   onRowClick(row: MaintenanceSchedule): void {
-    void this.router.navigate(['/app/vehicles', row.vehicleId]);
+    const vehicle = this.vehicleMap()[row.vehicleId];
+    void this.router.navigate(['/app/vehicles', row.vehicleId], {
+      state: vehicle ? vehicleLifePreviewState(vehicle) : undefined,
+    });
   }
 }

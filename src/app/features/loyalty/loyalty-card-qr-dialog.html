@@ -12,8 +12,8 @@
       <span>{{ data.programName }}</span>
     </p>
 
-    @if (data.providerLabel) {
-      <span class="loyalty-qr-provider">{{ data.providerLabel }}</span>
+    @if (current().providerLabel) {
+      <span class="loyalty-qr-provider">{{ current().providerLabel }}</span>
     }
   </header>
 
@@ -21,22 +21,42 @@
     <div class="loyalty-qr-frame">
       <img
         class="loyalty-qr-image"
-        [src]="data.qrObjectUrl"
-        width="232"
-        height="232"
+        [src]="current().qrObjectUrl"
+        width="280"
+        height="280"
         alt="Código QR para agregar la tarjeta a Apple Wallet o Google Wallet"
       />
-      <div class="loyalty-qr-logo-badge" aria-hidden="true">
-        <img class="loyalty-qr-logo-img" [src]="brandSymbolUrl()" alt="" />
-      </div>
     </div>
 
     <p class="loyalty-qr-hint">
       El cliente escanea con el teléfono para guardar el pase en Wallet. No registra visitas.
     </p>
+
+    @if (switchError()) {
+      <p class="loyalty-qr-hint" role="alert">
+        No se pudo cargar el QR del otro Wallet. Intenta de nuevo.
+      </p>
+    }
   </mat-dialog-content>
 
   <mat-dialog-actions class="loyalty-qr-actions" align="end">
+    @if (data.alternativeProvider) {
+      <button
+        mat-stroked-button
+        type="button"
+        class="loyalty-qr-btn"
+        [disabled]="switching()"
+        (click)="swapProvider()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">swap_horiz</mat-icon>
+        @if (switching()) {
+          Cargando…
+        } @else {
+          Ver QR para {{ targetLabel() }}
+        }
+      </button>
+    }
+
     <button
       mat-stroked-button
       type="button"

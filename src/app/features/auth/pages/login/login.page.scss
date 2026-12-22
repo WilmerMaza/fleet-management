@@ -24,7 +24,7 @@ $login-panel-slope-dx: 160;
 $login-panel-slope-dy: 260;
 
 .login-page {
-  --login-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --login-ease-out: #{$motion-easing-emphasized};
   position: relative;
   isolation: isolate;
   height: 100vh;
@@ -152,7 +152,7 @@ $login-panel-slope-dy: 260;
 @keyframes login-card-in {
   from {
     opacity: 0;
-    transform: translateY(0.45rem) scale(0.98);
+    transform: translateY($motion-distance-sm) scale($motion-scale-dialog);
   }
   to {
     opacity: 1;

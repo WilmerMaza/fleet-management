@@ -14,15 +14,22 @@
           mat-flat-button
           class="fleet-press"
           type="button"
-          [disabled]="store.publishing() || !store.hasUnpublishedChanges()"
+          [disabled]="store.publishBusy() || !store.hasUnpublishedChanges()"
+          [attr.aria-busy]="store.publishBusy() ? 'true' : null"
           (click)="publishRequested.emit()"
         >
-          @if (store.publishing()) {
+          @if (store.publishBusy()) {
             <mat-spinner diameter="16" aria-hidden="true" />
           } @else {
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cloud_upload</mat-icon>
           }
-          <span>{{ store.publishing() ? 'Publicando…' : 'Publicar cambios' }}</span>
+          <span>{{
+            store.publishing()
+              ? 'Publicando…'
+              : store.preparingPublish()
+                ? 'Preparando…'
+                : 'Publicar cambios'
+          }}</span>
         </button>
       }
     </header>

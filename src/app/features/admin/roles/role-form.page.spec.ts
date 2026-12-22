@@ -44,7 +44,7 @@ describe('RoleFormPage', () => {
           provide: AuthService,
           useValue: { businessId: () => 'biz-1', user: () => ({ id: 'u-1' }) },
         },
-        { provide: PermissionService, useValue: { reload: vi.fn() } },
+        { provide: PermissionService, useValue: { reload: vi.fn(), isModuleEnabled: () => true } },
         { provide: BreadcrumbService, useValue: { setCurrentLabel: vi.fn() } },
         { provide: FleetDialogService, useValue: { confirm: () => of(true) } },
         { provide: FleetToastService, useValue: { success: vi.fn(), error: vi.fn() } },

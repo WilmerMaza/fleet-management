@@ -1,6 +1,6 @@
 <fleet-page-header title="Órdenes de servicio" [description]="description">
   @if (canWrite()) {
-    <a mat-flat-button class="fleet-press" [routerLink]="newOrderPath">
+    <a mat-flat-button class="fleet-press fleet-mobile-cta" [routerLink]="newOrderPath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nueva orden
     </a>
@@ -36,49 +36,21 @@
       (action)="goNew()"
     />
   } @else {
-    <ul class="orders-mobile">
-      @for (row of items(); track row.id) {
-        <li>
-          <button type="button" class="order-card fleet-press" (click)="openOrder(row)">
-            <span class="order-card-top">
-              <span class="order-card-number">#{{ row.orderNumber }}</span>
-              <fleet-badge [label]="statusLabel[row.status]" [tone]="statusTone(row.status)" />
-            </span>
-            <span class="order-card-vehicle">{{
-              row.vehicleLabel || row.vehiclePlate || 'Sin vehículo'
-            }}</span>
-            <span class="order-card-services">
-              {{ row.items.map((i) => i.serviceTypeName).join(', ') || 'Sin servicios' }}
-            </span>
-            <span class="order-card-cta">
-              {{
-                row.status === 'OPEN' || row.status === 'IN_PROGRESS'
-                  ? 'Continuar trabajo'
-                  : 'Abrir orden'
-              }}
-            </span>
-          </button>
-        </li>
-      }
-    </ul>
-
-    <div class="orders-desktop">
-      <fleet-table
-        [columns]="columns"
-        [data]="items()"
-        [total]="total()"
-        [pageSize]="pageSize()"
-        [pageIndex]="pageIndex()"
-        [pageSizeOptions]="pageSizeOptions"
-        [showPaginator]="showPaginator()"
-        [hidePageSize]="false"
-        [clickableRows]="true"
-        [sortBy]="sortBy()"
-        [sortDir]="sortDir()"
-        (rowClick)="onRowClick($event)"
-        (pageChange)="onPageChange($event)"
-        (sortChange)="onSortChange($event)"
-      />
-    </div>
+    <fleet-table
+      [columns]="columns"
+      [data]="items()"
+      [total]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="pageSizeOptions"
+      [showPaginator]="showPaginator()"
+      [hidePageSize]="false"
+      [clickableRows]="true"
+      [sortBy]="sortBy()"
+      [sortDir]="sortDir()"
+      (rowClick)="onRowClick($event)"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)"
+    />
   }
 </div>

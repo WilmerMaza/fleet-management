@@ -15,7 +15,7 @@
   @if (canWrite()) {
     <a
       mat-flat-button
-      class="fleet-press"
+      class="fleet-press fleet-mobile-cta"
       [routerLink]="newProductPath"
       [attr.title]="opsCatalogHint"
     >
@@ -58,7 +58,7 @@
     <fleet-skeleton variant="table" [rows]="8" />
   } @else if (view() === 'products') {
     <div
-      class="inventory-panel"
+      class="inventory-panel fleet-motion-tab-panel"
       role="tabpanel"
       id="inventory-panel-products"
       aria-labelledby="inventory-tab-products"
@@ -134,7 +134,7 @@
     </div>
   } @else {
     <div
-      class="inventory-panel"
+      class="inventory-panel fleet-motion-tab-panel"
       role="tabpanel"
       id="inventory-panel-movements"
       aria-labelledby="inventory-tab-movements"

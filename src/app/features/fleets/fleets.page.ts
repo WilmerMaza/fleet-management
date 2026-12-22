@@ -67,6 +67,7 @@ import {
   FLEET_SORT_FIELDS,
   FLEET_TABLE_COLUMNS,
   FLEET_WRITE_ACTIONS,
+  fleetPreviewState,
 } from './constants/fleets-list.constants';
 import { FleetListOutcome, FleetListQuery, FleetListRequest } from './models/fleet-list.models';
 import { FleetListStateService } from './services/fleet-list-state.service';
@@ -240,7 +241,7 @@ export class FleetsPage {
 
   onAction(event: { action: FleetTableAction<Fleet>; row: Fleet }): void {
     if (event.action.id === FLEET_ROW_ACTIONS.view) {
-      void this.router.navigateByUrl(fleetDetailPath(event.row.id));
+      this.openDetail(event.row);
     }
     if (event.action.id === FLEET_ROW_ACTIONS.edit) {
       void this.router.navigateByUrl(fleetEditPath(event.row.id));
@@ -248,7 +249,11 @@ export class FleetsPage {
   }
 
   onRowClick(row: Fleet): void {
-    void this.router.navigateByUrl(fleetDetailPath(row.id));
+    this.openDetail(row);
+  }
+
+  private openDetail(row: Fleet): void {
+    void this.router.navigateByUrl(fleetDetailPath(row.id), { state: fleetPreviewState(row) });
   }
 
   goNew(): void {

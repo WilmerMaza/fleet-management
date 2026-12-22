@@ -2,16 +2,27 @@
   @if (useCards()) {
     <ul class="fleet-table-cards" role="list">
       @for (row of data(); track rowKey(row)) {
-        <li class="fleet-table-card" role="listitem">
+        <!-- Clic en card = mismo atajo que la fila; el acceso por teclado es el enlace del título -->
+        <li
+          class="fleet-table-card"
+          role="listitem"
+          [class.clickable]="clickableRows()"
+          (click)="onRowActivate(row)"
+        >
           <div class="fleet-table-card-main">
             @for (col of cardColumns(); track col.key) {
               @switch (cardRole(col)) {
                 @case ('title') {
                   <div class="fleet-table-card-title">
                     @if (cellLink(row, col); as link) {
-                      <a class="cell-link" [routerLink]="link" (click)="$event.stopPropagation()">{{
-                        cellValue(row, col)
-                      }}</a>
+                      <a
+                        class="cell-link"
+                        [routerLink]="link"
+                        [state]="cellLinkState(row, col)"
+                        [fleetViewTransitionName]="cellTransitionName(row, col)"
+                        (click)="markTransitionRow(row); $event.stopPropagation()"
+                        >{{ cellValue(row, col) }}</a
+                      >
                     } @else {
                       <span class="cell-text">{{ cellValue(row, col) }}</span>
                     }
@@ -41,7 +52,7 @@
                 type="button"
                 [class.danger]="acts[0].danger"
                 [attr.data-row-actions]="rowKey(row)"
-                (click)="actionClick.emit({ action: acts[0], row })"
+                (click)="actionClick.emit({ action: acts[0], row }); $event.stopPropagation()"
               >
                 @if (acts[0].icon) {
                   <mat-icon
@@ -61,6 +72,7 @@
                 [attr.aria-label]="actionsTriggerLabel(row)"
                 [attr.data-row-actions]="rowKey(row)"
                 [matMenuTriggerFor]="cardMenu"
+                (click)="$event.stopPropagation()"
               >
                 <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
                   >more_vert</mat-icon
@@ -163,7 +175,9 @@
                       [class.tabular-nums]="col.type === 'number'"
                       [ngClass]="col.cellClass?.(row) || null"
                       [routerLink]="link"
-                      (click)="$event.stopPropagation()"
+                      [state]="cellLinkState(row, col)"
+                      [fleetViewTransitionName]="cellTransitionName(row, col)"
+                      (click)="markTransitionRow(row); $event.stopPropagation()"
                       >{{ cellValue(row, col) }}</a
                     >
                   } @else if (col.type === 'number') {
@@ -263,7 +277,7 @@
       [pageSize]="pageSize()"
       [pageIndex]="pageIndex()"
       [pageSizeOptions]="pageSizeOptions()"
-      [hidePageSize]="hidePageSize()"
+      [hidePageSize]="hidePageSize() || useCards()"
       (page)="onPage($event)"
       showFirstLastButtons
     />

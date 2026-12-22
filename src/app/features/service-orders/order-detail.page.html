@@ -1,11 +1,17 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" [rows]="6" />
+  @if (preview(); as p) {
+    <fleet-page-header [title]="p.title" [titleTransitionName]="transitionName(p.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" [rows]="6" />
+  }
 } @else if (loadError(); as err) {
   <fleet-error-state title="Error al cargar la orden" [message]="err" (retry)="reload()" />
 } @else if (order(); as o) {
   <fleet-page-header
-    [title]="'Orden #' + o.orderNumber"
+    [title]="detailTitle(o)"
     [description]="o.vehicleLabel || o.vehiclePlate || null"
+    [titleTransitionName]="transitionName(o.id)"
   >
     <fleet-badge fleetHeaderMeta [label]="statusLabel[o.status]" [tone]="statusTone(o.status)" />
     @if (!isEditingWork()) {
@@ -182,7 +188,11 @@
 
     <div class="order-panel">
       @if (detailTab() === 'services') {
-        <section class="order-tab-panel" role="tabpanel" aria-labelledby="order-tab-services">
+        <section
+          class="order-tab-panel fleet-motion-tab-panel"
+          role="tabpanel"
+          aria-labelledby="order-tab-services"
+        >
           @if (isEditingWork()) {
             <div class="work-actions work-actions--add">
               <label class="fleet-field-label" for="extra-service">Servicio adicional</label>
@@ -230,6 +240,7 @@
                     type="number"
                     min="0.01"
                     step="0.01"
+                    inputmode="decimal"
                     [(ngModel)]="extraQty"
                   />
                   <button mat-stroked-button type="button" (click)="addExtraProduct(item)">
@@ -267,7 +278,11 @@
       }
 
       @if (detailTab() === 'evidence') {
-        <section class="order-tab-panel" role="tabpanel" aria-labelledby="order-tab-evidence">
+        <section
+          class="order-tab-panel fleet-motion-tab-panel"
+          role="tabpanel"
+          aria-labelledby="order-tab-evidence"
+        >
           <p class="muted panel-lead">
             @if (isEditingWork()) {
               Captura desde el celular. Quedan ligadas a esta orden.
@@ -372,7 +387,11 @@
       }
 
       @if (detailTab() === 'notes') {
-        <section class="order-tab-panel" role="tabpanel" aria-labelledby="order-tab-notes">
+        <section
+          class="order-tab-panel fleet-motion-tab-panel"
+          role="tabpanel"
+          aria-labelledby="order-tab-notes"
+        >
           @if (isEditingWork()) {
             <label class="fleet-field-label" for="order-notes">Registro del trabajo</label>
             <textarea
@@ -389,7 +408,11 @@
       }
 
       @if (detailTab() === 'history') {
-        <section class="order-tab-panel" role="tabpanel" aria-labelledby="order-tab-history">
+        <section
+          class="order-tab-panel fleet-motion-tab-panel"
+          role="tabpanel"
+          aria-labelledby="order-tab-history"
+        >
           <ol class="history">
             @for (log of activity(); track log.id) {
               <li>

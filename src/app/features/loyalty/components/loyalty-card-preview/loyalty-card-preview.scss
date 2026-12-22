@@ -6,6 +6,7 @@
 @use 'styles/radius' as *;
 @use 'styles/typography' as *;
 @use 'styles/motion' as *;
+@use 'styles/controls' as *;
 
 :host {
   display: block;
@@ -51,6 +52,10 @@
     width: 1.125rem;
     height: 1.125rem;
     font-size: 1.125rem;
+
+    @media (max-width: 420px) {
+      display: none;
+    }
   }
 
   span {
@@ -59,9 +64,15 @@
     white-space: nowrap;
   }
 
-  &:hover:not(.is-active) {
-    background: $color-surface-muted;
-    color: $color-text-primary;
+  @include motion-hover {
+    &:hover:not(.is-active) {
+      background: $color-surface-muted;
+      color: $color-text-primary;
+    }
+  }
+
+  @include motion-coarse {
+    min-height: $control-height-touch;
   }
 
   &:focus-visible {
@@ -247,6 +258,11 @@
   font-size: $font-size-sm;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+
+  @include motion-coarse {
+    min-width: $control-height-touch;
+    min-height: $control-height-touch;
+  }
 
   &:focus-visible {
     outline: 2px solid $color-accent;

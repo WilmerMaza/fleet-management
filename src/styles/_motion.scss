@@ -1,8 +1,201 @@
-// Motion KONTI — discreto, orientado a feedback
-// 100–150 ms micro · 150–250 ms componentes · 250–350 ms paneles
-$motion-fast: 120ms;
-$motion-base: 180ms;
-$motion-slow: 250ms;
-$motion-panel: 300ms;
-$easing-standard: cubic-bezier(0.2, 0, 0, 1);
-$easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+/**
+ * Tokens de movimiento KONTI (KMDS) — única fuente de verdad.
+ *
+ * Duración, easing, distancia, escala, opacidad, blur, secuencia y loops.
+ * `styles.scss` los expone como `--konti-motion-*` y los reduce con
+ * `prefers-reduced-motion`; las variables SCSS son estáticas.
+ *
+ * Los nombres anteriores (`$motion-fast`, `$motion-base`, `$motion-slow`,
+ * `$motion-panel`, `$easing-*`) quedan como alias de la escala para no tocar
+ * a sus consumidores; el código nuevo usa los nombres canónicos.
+ *
+ * Fuente: design-system/motion/MOTION-TOKENS.md
+ */
+@use 'sass:list';
+
+// Duración
+$motion-duration-instant: 0ms;
+$motion-duration-micro: 100ms;
+$motion-duration-fast: 150ms;
+$motion-duration-normal: 200ms;
+$motion-duration-moderate: 280ms;
+$motion-duration-slow: 380ms;
+$motion-duration-emphasis: 500ms;
+$motion-duration-expressive: 650ms;
+
+// Easing
+$motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+$motion-easing-enter: cubic-bezier(0, 0, 0.2, 1);
+$motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+$motion-easing-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-easing-spring-soft: cubic-bezier(0.34, 1.25, 0.64, 1);
+$motion-easing-linear: linear;
+
+// Distancia
+$motion-distance-xs: 4px;
+$motion-distance-sm: 8px;
+$motion-distance-md: 16px;
+$motion-distance-lg: 24px;
+
+// Escala
+$motion-scale-press: 0.98;
+$motion-scale-hover: 1.015;
+$motion-scale-enter: 0.96;
+$motion-scale-dialog: 0.98;
+
+// Opacidad
+$motion-opacity-hidden: 0;
+$motion-opacity-muted: 0.65;
+$motion-opacity-visible: 1;
+
+// Blur
+$motion-blur-subtle: 4px;
+$motion-blur-medium: 8px;
+$motion-blur-strong: 12px;
+
+// Secuencia
+$motion-stagger-step: 40ms;
+$motion-stagger-max: 8;
+
+// Loops (solo indicadores de espera; KMDS §9)
+$motion-loop-attention: 1.2s;
+$motion-loop-pulse: 1.5s;
+$motion-loop-scan: 1.8s;
+
+// Alias legados
+$motion-fast: $motion-duration-fast;
+$motion-base: $motion-duration-normal;
+$motion-slow: $motion-duration-moderate;
+$motion-panel: $motion-duration-moderate;
+$easing-standard: $motion-easing-standard;
+$easing-emphasized: $motion-easing-emphasized;
+
+/// Mapas para generar las CSS custom properties `--konti-motion-*`.
+$motion-durations: (
+  instant: $motion-duration-instant,
+  micro: $motion-duration-micro,
+  fast: $motion-duration-fast,
+  normal: $motion-duration-normal,
+  moderate: $motion-duration-moderate,
+  slow: $motion-duration-slow,
+  emphasis: $motion-duration-emphasis,
+  expressive: $motion-duration-expressive,
+);
+
+$motion-easings: (
+  standard: $motion-easing-standard,
+  enter: $motion-easing-enter,
+  exit: $motion-easing-exit,
+  emphasized: $motion-easing-emphasized,
+  spring-soft: $motion-easing-spring-soft,
+  linear: $motion-easing-linear,
+);
+
+$motion-distances: (
+  xs: $motion-distance-xs,
+  sm: $motion-distance-sm,
+  md: $motion-distance-md,
+  lg: $motion-distance-lg,
+);
+
+$motion-scales: (
+  press: $motion-scale-press,
+  hover: $motion-scale-hover,
+  enter: $motion-scale-enter,
+  dialog: $motion-scale-dialog,
+);
+
+$motion-opacities: (
+  hidden: $motion-opacity-hidden,
+  muted: $motion-opacity-muted,
+  visible: $motion-opacity-visible,
+);
+
+$motion-blurs: (
+  subtle: $motion-blur-subtle,
+  medium: $motion-blur-medium,
+  strong: $motion-blur-strong,
+);
+
+// ---------------------------------------------------------------------------
+// Mixins (sin salida CSS propia: seguros de usar en estilos encapsulados).
+// Las clases y keyframes globales viven en `_motion-primitives.scss`.
+// ---------------------------------------------------------------------------
+
+/// `transition` sobre una lista explícita de propiedades (nunca `all`).
+@mixin motion-transition(
+  $props,
+  $duration: $motion-duration-fast,
+  $easing: $motion-easing-standard
+) {
+  $list: ();
+  @each $prop in $props {
+    $list: list.append($list, $prop $duration $easing, $separator: comma);
+  }
+  transition: $list;
+}
+
+@mixin motion-reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// Solo dispositivos con hover real y puntero fino (desktop).
+@mixin motion-hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+/// Táctil / puntero grueso (tablet y mobile, independiente del viewport).
+@mixin motion-coarse {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+/// Press feedback. No usar en botones con degradado (halo; ver `styles.scss`).
+@mixin motion-press {
+  transition: transform $motion-duration-micro $motion-easing-standard;
+
+  &:not(:disabled):active {
+    transform: scale(var(--konti-motion-scale-press, #{$motion-scale-press}));
+  }
+
+  @include motion-reduced {
+    &:not(:disabled):active {
+      transform: none;
+    }
+  }
+}
+
+/// Magnification: solo puntero fino; desactivada con reduced motion.
+@mixin motion-hover-lift {
+  transition: transform $motion-duration-fast $motion-easing-standard;
+
+  @include motion-hover {
+    &:hover {
+      transform: scale($motion-scale-hover);
+    }
+  }
+
+  @include motion-reduced {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/// El anillo de foco aparece al instante; solo su salida se anima.
+@mixin motion-focus {
+  transition:
+    box-shadow $motion-duration-fast $motion-easing-standard,
+    outline-color $motion-duration-fast $motion-easing-standard;
+
+  &:focus-visible {
+    transition-duration: $motion-duration-instant;
+  }
+}

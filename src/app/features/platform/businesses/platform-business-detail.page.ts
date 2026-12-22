@@ -1,5 +1,6 @@
 /**
  * Detalle de empresa en consola plataforma: datos, miembros, invitaciones.
+ * El H1 es shared element con el nombre del listado (KMDS-006).
  */
 import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
@@ -30,6 +31,10 @@ import { PLATFORM_BUSINESS_REPOSITORY } from '../../../data-access/tokens/reposi
 import { FleetBadgeComponent } from '../../../shared/badge/fleet-badge';
 import { FleetEmptyStateComponent } from '../../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../../shared/error-state/fleet-error-state';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../../shared/skeleton/fleet-skeleton';
 import { FleetTableComponent } from '../../../shared/table/fleet-table';
@@ -108,6 +113,11 @@ export class PlatformBusinessDetailPage {
   private readonly documentTitle = inject(Title);
 
   readonly listPath = APP_ROUTES.adminBusinesses;
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(
+    injectEntityPreview('business', this.route.snapshot.paramMap.get('id')),
+  );
+  readonly transitionName = (id: string) => entityTransitionName('business', id);
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
   readonly statusPending = signal(false);
@@ -196,8 +206,8 @@ export class PlatformBusinessDetailPage {
   });
 
   readonly memberColumns: FleetTableColumn<PlatformBusinessMember>[] = [
-    { key: 'fullName', header: 'Nombre', value: (row) => row.fullName },
-    { key: 'email', header: 'Correo', value: (row) => row.email },
+    { key: 'fullName', header: 'Nombre', value: (row) => row.fullName, card: 'title' },
+    { key: 'email', header: 'Correo', value: (row) => row.email, card: 'meta' },
     {
       key: 'roleCodes',
       header: 'Roles',
@@ -205,16 +215,18 @@ export class PlatformBusinessDetailPage {
     },
     {
       key: 'status',
+      card: 'meta',
       header: 'Estado',
       value: (row) => (row.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
     },
   ];
 
   readonly invitationColumns: FleetTableColumn<PlatformInvitation>[] = [
-    { key: 'email', header: 'Correo', value: (row) => row.email },
-    { key: 'roleCode', header: 'Rol', value: (row) => row.roleCode },
+    { key: 'email', header: 'Correo', value: (row) => row.email, card: 'title' },
+    { key: 'roleCode', header: 'Rol', value: (row) => row.roleCode, card: 'meta' },
     {
       key: 'status',
+      card: 'meta',
       header: 'Estado',
       value: (row) => INVITE_STATUS[row.status] ?? row.status,
     },
@@ -248,6 +260,9 @@ export class PlatformBusinessDetailPage {
             this.loadError.set('Empresa no encontrada.');
             this.loading.set(false);
             return of(null);
+          }
+          if (this.preview()?.id !== id) {
+            this.preview.set(null);
           }
           this.loading.set(true);
           this.loadError.set(null);

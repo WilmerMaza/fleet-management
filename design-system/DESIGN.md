@@ -14,21 +14,21 @@ Evitar: exceso de verde, gradientes decorativos, sombras pesadas, estética raci
 
 ## Paleta (styleguide)
 
-| Token | Hex | Rol |
-|-------|-----|-----|
-| Ink / Primary | `#0F172A` | Confianza, solidez — texto, sidebar |
-| Secondary | `#0F5B5B` | Movilidad, tecnología — CTA principal |
-| Accent | `#19C3B1` | Acción, progreso |
-| Brand spot | `#52B021` | Punto del isologo |
-| Soft | `#D1FAE5` | Fondos / resaltes |
-| Canvas | `#F7F9FA` | Fondo interfaz |
-| Surface | `#FFFFFF` | Paneles, tablas |
-| Surface dark | `#1E293B` | Superficies oscuras |
-| Muted | `#64748B` | Texto secundario |
-| Border | `#E2E8F0` | Separadores |
-| Success | `#16A34A` | Cumple / OK / al día |
-| Warning | `#F4A340` | Por vencer / alertas |
-| Danger | `#DC3E42` | Vencido / error |
+| Token         | Hex       | Rol                                   |
+| ------------- | --------- | ------------------------------------- |
+| Ink / Primary | `#0F172A` | Confianza, solidez — texto, sidebar   |
+| Secondary     | `#0F5B5B` | Movilidad, tecnología — CTA principal |
+| Accent        | `#19C3B1` | Acción, progreso                      |
+| Brand spot    | `#52B021` | Punto del isologo                     |
+| Soft          | `#D1FAE5` | Fondos / resaltes                     |
+| Canvas        | `#F7F9FA` | Fondo interfaz                        |
+| Surface       | `#FFFFFF` | Paneles, tablas                       |
+| Surface dark  | `#1E293B` | Superficies oscuras                   |
+| Muted         | `#64748B` | Texto secundario                      |
+| Border        | `#E2E8F0` | Separadores                           |
+| Success       | `#16A34A` | Cumple / OK / al día                  |
+| Warning       | `#F4A340` | Por vencer / alertas                  |
+| Danger        | `#DC3E42` | Vencido / error                       |
 
 SCSS: `src/styles/_colors.scss` (`$color-*`).
 
@@ -49,7 +49,7 @@ SCSS: `src/styles/_colors.scss` (`$color-*`).
 ## Densidad y motion
 
 - Densidad Material `-1` en tema global.
-- Motion 120–250 ms; paneles hasta 300 ms; sin scroll-theater.
+- Motion según KMDS (`motion/MOTION-DESIGN-SYSTEM.md`): micro 100–150 ms, componentes 150–280 ms, superficies y navegación 200–380 ms, énfasis 500–650 ms solo en momentos únicos. Sin scroll-theater en `/app/**`; parallax y scroll-reveal solo en superficies de marca.
 - Radios: `4 / 8 / 12 / 16 / 20` px (`$radius-sm` … `$radius-2xl`).
 
 ## Material

@@ -3,7 +3,7 @@
   description="Parametriza qué módulos puede ver, editar o eliminar cada rol."
 >
   @if (canWrite()) {
-    <a mat-flat-button [routerLink]="newRolePath">
+    <a mat-flat-button class="fleet-mobile-cta" [routerLink]="newRolePath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nuevo rol
     </a>

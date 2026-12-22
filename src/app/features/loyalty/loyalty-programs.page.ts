@@ -1,5 +1,8 @@
 /**
  * Listado de programas de fidelización / campañas.
+ *
+ * Con permiso de escritura el nombre enlaza al detalle y es shared element
+ * con su H1 (KMDS-006).
  */
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -27,7 +30,15 @@ import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetTableAction, FleetTableColumn } from '../../shared/table/fleet-table.models';
 import { FleetTableComponent } from '../../shared/table/fleet-table';
 import { FleetToastService } from '../../shared/toast/fleet-toast.service';
+import { entityPreviewState, entityTransitionName } from '../../shared/motion/fleet-entity-preview';
 import { LOYALTY_PAGE_COPY, LOYALTY_STATUS_LABEL } from './constants/loyalty-form.constants';
+
+/** `state` de navegación hacia el detalle: el H1 continúa el nombre (KMDS-006). */
+function loyaltyProgramPreviewState(
+  program: Pick<LoyaltyProgram, 'id' | 'name'>,
+): Record<string, unknown> {
+  return entityPreviewState('loyaltyProgram', program.id, program.name);
+}
 
 @Component({
   selector: 'app-loyalty-programs-page',
@@ -103,21 +114,33 @@ export class LoyaltyProgramsPage implements OnInit {
   readonly rowLabel = (p: LoyaltyProgram) => p.name;
 
   readonly columns: FleetTableColumn<LoyaltyProgram>[] = [
-    { key: 'name', header: 'Programa', value: (p) => p.name, minWidth: '12rem' },
+    {
+      key: 'name',
+      header: 'Programa',
+      value: (p) => p.name,
+      minWidth: '12rem',
+      card: 'title',
+      link: (p) => (this.canWrite() ? loyaltyProgramDetailPath(p.id) : null),
+      linkState: (p) => loyaltyProgramPreviewState(p),
+      viewTransitionName: (p) => entityTransitionName('loyaltyProgram', p.id),
+    },
     {
       key: 'visits',
+      card: 'meta',
       header: 'Visitas',
       value: (p) => String(p.visitsRequired),
       minWidth: '6rem',
     },
     {
       key: 'reward',
+      card: 'meta',
       header: 'Recompensa',
       value: (p) => p.rewardTitle?.trim() || '—',
       minWidth: '10rem',
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (p) => LOYALTY_STATUS_LABEL[p.status] ?? p.status,
@@ -184,7 +207,7 @@ export class LoyaltyProgramsPage implements OnInit {
 
   onAction(event: { action: FleetTableAction<LoyaltyProgram>; row: LoyaltyProgram }): void {
     if (event.action.id === 'edit') {
-      void this.router.navigateByUrl(loyaltyProgramDetailPath(event.row.id));
+      this.openDetail(event.row);
       return;
     }
     if (event.action.id === 'activate') {
@@ -198,8 +221,14 @@ export class LoyaltyProgramsPage implements OnInit {
 
   onRowActivate(row: LoyaltyProgram): void {
     if (this.canWrite()) {
-      void this.router.navigateByUrl(loyaltyProgramDetailPath(row.id));
+      this.openDetail(row);
     }
+  }
+
+  private openDetail(row: LoyaltyProgram): void {
+    void this.router.navigateByUrl(loyaltyProgramDetailPath(row.id), {
+      state: loyaltyProgramPreviewState(row),
+    });
   }
 
   private changeStatus(row: LoyaltyProgram, status: LoyaltyProgramStatus): void {

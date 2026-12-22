@@ -1,4 +1,7 @@
-import { Auditable, EntityStatus } from './common.model';
+import { Auditable, EntityStatus, ListQuery } from './common.model';
+
+/** Filtros de `GET .../products`. `lowStock`: solo productos con `stock <= minStock`. */
+export type ProductListQuery = ListQuery & { lowStock?: boolean };
 
 /** Resumen de categoría/marca embebido en producto (API Nest). */
 export interface ProductClassificationRef {

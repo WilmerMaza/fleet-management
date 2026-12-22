@@ -694,3 +694,17 @@ Registro histórico del Gate 1 (2026-10-11):
 **Resolución (no es una decisión de producto nueva).** No se restaura el diálogo de alta. En los módulos que hoy crean con una tarjeta en el listado no se abre ruta ni `MatDialog`: el formulario permanece en la página y adopta el sistema de campos de `customer-form`. El asistente de órdenes sigue en `/app/orders/new` con el mismo sistema de campos. Usuarios y Mantenimiento no ganan alta. El descarte con cambios sigue usando `FleetDialogService.confirm`, que es el diálogo que Clientes sí conserva.
 
 Specs corregidas: `vehicles/VEHICLES_SPEC.md`, `fleets/FLEETS_SPEC.md`, `inventory/INVENTORY_SPEC.md`, `service-catalog/SERVICE_CATALOG_SPEC.md`, `orders/ORDERS_SPEC.md`. Usuarios y Mantenimiento no tenían diálogo de alta.
+
+---
+
+## KMDS — KONTI Motion Design System (2026-12-22)
+
+**Origen:** pedido del responsable de producto (prompt maestro KMDS). **Estado:** aprobado.
+
+**Decisión.** Se adopta el KONTI Motion Design System como estándar transversal obligatorio (`design-system/motion/`). Decisiones normativas KMDS-001 a KMDS-015 en `MOTION-DESIGN-SYSTEM.md` §6.
+
+- **Tokens:** una sola fuente (`src/styles/_motion.scss`) con escala completa (instant 0 · micro 100 · fast 150 · normal 200 · moderate 280 · slow 380 · emphasis 500 · expressive 650 ms; easings standard/enter/exit/emphasized/spring-soft/linear; distancia, escala, opacidad, blur). Los nombres anteriores quedan como alias: `$motion-fast` 120→150, `$motion-base` 180→200, `$motion-slow` 250→280, `$motion-panel` 300→280; `$easing-emphasized` deja de ser igual a standard.
+- **Dial de motion:** MASTER pasa de 3/10 a 5/10. Parallax, spring y magnification dejan de estar prohibidos y pasan a **restringidos** (condiciones en KMDS §8). Playbook §9 y DESIGN.md actualizados.
+- **Navegación:** View Transition API como mejora progresiva (`withViewTransitions`); solo transiciona `#main-content`; sin transición al cambiar solo query params.
+- **Angular:** `animate.enter` / `animate.leave` + CSS; no `@angular/animations` en código nuevo; `provideAnimationsAsync()` se conserva.
+- **Sin cambios** de arquitectura, contratos, dominio, permisos ni persistencia.

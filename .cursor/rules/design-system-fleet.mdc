@@ -34,5 +34,5 @@ Al crear o estilizar UI:
 - Densidad cabina; tablas > cards decorativas
 - Skeleton para listas; spinner solo mutaciones cortas
 - Semántica con color **y** etiqueta (marca ≠ success)
-- Motion 150–250 ms
+- Motion según KMDS (`design-system/motion/`, regla `motion-fleet.mdc`): tokens + primitivas, reduced motion obligatorio
 - Distribución: poco verde de marca, muchos neutros

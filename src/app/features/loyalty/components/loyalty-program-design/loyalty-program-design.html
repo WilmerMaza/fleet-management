@@ -9,7 +9,7 @@
         </p>
       </header>
       @if (saveError(); as message) {
-        <div class="inline-alert" role="alert">
+        <div #saveAlert class="inline-alert" role="alert" tabindex="-1">
           <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error</mat-icon>
           <p>{{ message }}</p>
         </div>
@@ -58,30 +58,36 @@
           mat-stroked-button
           type="button"
           [disabled]="busy() || !dirty()"
-          [attr.aria-busy]="saving() ? 'true' : null"
+          [attr.aria-busy]="savingDraft() ? 'true' : null"
           (click)="saveDraft()"
         >
-          @if (saving()) {
+          @if (savingDraft()) {
             <mat-spinner diameter="16" aria-hidden="true" />
           } @else {
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">save</mat-icon>
           }
-          <span>{{ saving() ? 'Guardando…' : 'Guardar borrador' }}</span>
+          <span>{{ savingDraft() ? 'Guardando…' : 'Guardar borrador' }}</span>
         </button>
         <button
           mat-flat-button
           class="fleet-press"
           type="button"
           [disabled]="busy() || !canPublish()"
-          [attr.aria-busy]="store.publishing() ? 'true' : null"
+          [attr.aria-busy]="publishPending() ? 'true' : null"
           (click)="publish()"
         >
-          @if (store.publishing()) {
+          @if (publishPending()) {
             <mat-spinner diameter="16" aria-hidden="true" />
           } @else {
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cloud_upload</mat-icon>
           }
-          <span>{{ store.publishing() ? 'Publicando…' : 'Publicar cambios' }}</span>
+          <span>{{
+            store.publishing()
+              ? 'Publicando…'
+              : publishPending()
+                ? 'Preparando…'
+                : 'Publicar cambios'
+          }}</span>
         </button>
       </div>
     </div>

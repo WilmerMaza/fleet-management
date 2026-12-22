@@ -29,7 +29,7 @@
       @if (invalidHint()) {
         Ese QR no es de una tarjeta. Busca el QR del pase de fidelidad.
       } @else if (ready()) {
-        La visita se registra sola al leer el código.
+        Al leer el código se busca la tarjeta del cliente.
       } @else {
         Preparando lector…
       }
@@ -38,6 +38,12 @@
 </div>
 
 <mat-dialog-actions class="scanner-actions">
+  @if (!error()) {
+    <button mat-stroked-button type="button" [disabled]="starting()" (click)="flipCamera()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cameraswitch</mat-icon>
+      Voltear
+    </button>
+  }
   <button mat-stroked-button type="button" (click)="typeInstead()">
     <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">keyboard</mat-icon>
     Escribir cédula

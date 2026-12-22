@@ -281,6 +281,6 @@ $section-body-stacked-max-width: 40rem;
   .form-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: $spacing-sm $spacing-md;
+    padding: $spacing-sm $spacing-md calc(#{$spacing-sm} + env(safe-area-inset-bottom, 0px));
   }
 }

@@ -1,11 +1,17 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" [rows]="8" />
+  @if (preview(); as p) {
+    <fleet-page-header [title]="p.title" [titleTransitionName]="titleTransitionName(p.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" [rows]="8" />
+  }
 } @else if (loadError(); as err) {
   <app-vehicle-load-error [message]="err" (retry)="reload()" />
 } @else if (history(); as h) {
   <fleet-page-header
-    [title]="h.vehicle.brand + ' ' + h.vehicle.line + ' · ' + h.vehicle.plate"
+    [title]="vehicleTitle(h.vehicle)"
     [description]="headerDescription()"
+    [titleTransitionName]="titleTransitionName(h.vehicle.id)"
   >
     <fleet-badge fleetHeaderMeta [label]="vehicleStatusLabel()" [tone]="vehicleStatusTone()" />
     @if (canWrite()) {
@@ -26,7 +32,11 @@
   </fleet-page-header>
 
   @if (kpis().length) {
-    <ul class="life-kpis" aria-label="Indicadores del vehículo">
+    <ul
+      class="life-kpis"
+      aria-label="Indicadores del vehículo"
+      animate.enter="fleet-motion-enter-fade"
+    >
       @for (kpi of kpis(); track kpi.id) {
         <li class="life-kpi">
           @if (kpi.target === 'history') {
@@ -57,7 +67,7 @@
     </ul>
   }
 
-  <div class="life-layout">
+  <div class="life-layout" animate.enter="fleet-motion-enter-fade">
     <section class="card life-panel" id="life-history" aria-labelledby="life-history-title">
       <header class="life-panel-header">
         <h2 id="life-history-title">Historial</h2>

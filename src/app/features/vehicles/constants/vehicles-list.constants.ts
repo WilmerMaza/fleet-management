@@ -2,7 +2,9 @@
  * Configuración estática del listado de vehículos.
  *
  * Filtros, columnas, acciones de fila y textos de vacío y error. La placa
- * enlaza a la hoja de vida (n.º 22). "Editar" navega a la página de edición.
+ * enlaza a la hoja de vida (n.º 22) y es shared element con su título (KMDS);
+ * el enlace lleva la vista previa del título para que el morph tenga destino.
+ * "Editar" navega a la página de edición.
  * Inactivo usa `tone-muted` (D11).
  *
  * Relacionados: vehicles.page.ts, VEHICLES_SPEC.md.
@@ -10,7 +12,9 @@
 import { vehicleLifePath } from '../../../core/navigation/routes';
 import { Vehicle } from '../../../data-access/models';
 import { FleetFilterControl } from '../../../shared/filters/fleet-filters.models';
+import { vehicleTransitionName } from '../../../shared/motion/fleet-view-transition-name.directive';
 import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-table.models';
+import { vehicleLifePreviewState } from '../utils/vehicle-life-preview';
 
 export const VEHICLE_PAGE_DESCRIPTION =
   'Registra vehículos y abre su hoja de vida. La placa es la búsqueda principal.';
@@ -89,18 +93,23 @@ export function vehicleTableColumns(
       className: 'col-name',
       minWidth: '7rem',
       link: (v) => vehicleLifePath(v.id),
+      linkState: (v) => vehicleLifePreviewState(v),
+      viewTransitionName: (v) => vehicleTransitionName(v.id),
+      card: 'title',
     },
     {
       key: 'vehicle',
       header: 'Vehículo',
       value: (v) => `${v.brand} ${v.line}${v.year ? ` ${v.year}` : ''}`,
       minWidth: '13rem',
+      card: 'meta',
     },
     {
       key: 'customer',
       header: 'Cliente',
       value: (v) => customerLabel(v.customerId),
       minWidth: '12rem',
+      card: 'meta',
     },
     {
       key: 'mileage',
@@ -116,6 +125,7 @@ export function vehicleTableColumns(
       value: (v) => (v.status === 'ACTIVE' ? 'Activo' : 'Inactivo'),
       cellClass: (v) => (v.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
       minWidth: '7rem',
+      card: 'badge',
     },
   ];
 }

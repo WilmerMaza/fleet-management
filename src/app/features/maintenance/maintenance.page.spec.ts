@@ -114,7 +114,9 @@ describe('MaintenancePage', () => {
     expect(host.textContent).toContain('Cambio de aceite');
     expect(host.textContent).not.toContain('CAMBIO_ACEITE');
     row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    expect(navigate).toHaveBeenCalledWith(['/app/vehicles', 'v-1']);
+    expect(navigate).toHaveBeenCalledWith(['/app/vehicles', 'v-1'], {
+      state: { vehiclePreview: { id: 'v-1', title: 'Kia Rio · PLT1' } },
+    });
   });
 
   it('más de 10 filas ocultan el tamaño de página', async () => {

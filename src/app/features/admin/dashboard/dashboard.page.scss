@@ -1,5 +1,13 @@
+// Inicio del taller: franja de indicadores divididos por hairlines (sin tiles
+// con icono), listas acotadas a 5 filas y color solo en estados que piden
+// acción (vencidos en danger, stock bajo en warning). Sin entradas animadas:
+// es una pantalla de uso diario; el hover es un cambio de tono inmediato.
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/breakpoints' as bp;
+@use 'styles/motion' as *;
 
 .plan-card {
   margin-bottom: $spacing-md;
@@ -10,18 +18,413 @@
   color: $color-text-secondary;
 }
 
-.stats-grid .stat {
-  text-decoration: none;
+// --- Bloques de trabajo ------------------------------------------------------
+// Una columna con el trabajo del taller; la segunda (cola de atención) solo
+// existe cuando hay pendientes reales en los módulos habilitados.
+
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md;
+  align-items: start;
+}
+
+@include bp.up(bp.$bp-desktop) {
+  .work-grid--rail {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.main-col {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  min-width: 0;
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+// --- Cola de atención --------------------------------------------------------
+
+.attention-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attention-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  min-height: 3.5rem;
+  padding: $spacing-xs $spacing-lg;
+  border-top: 1px solid $color-border;
   color: inherit;
-  transition: border-color 0.15s ease;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px $color-focus-ring;
+  }
+
+  @include motion-focus;
+
+  @include motion-hover {
+    &:hover {
+      background: $color-surface-muted;
+    }
+  }
 }
 
-.stats-grid .stat:hover {
-  border-color: $color-primary;
+.attention-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-@media (max-width: 900px) {
-  .stats-grid.cols-4 {
+.attention-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.attention-detail {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.attention-count {
+  flex: none;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  color: $color-text-primary;
+}
+
+.tone-danger .attention-count {
+  color: $color-danger-text;
+}
+
+.tone-warn .attention-count {
+  color: $color-warning-text;
+}
+
+.panel {
+  min-width: 0;
+  padding: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg $spacing-sm;
+
+  h2 {
+    margin: 0;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}
+
+.panel-link {
+  flex: none;
+  color: $color-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+
+  @include motion-hover {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.panel-foot,
+.panel-empty {
+  margin: 0;
+  padding: $spacing-sm $spacing-lg $spacing-md;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.panel-empty {
+  border-top: 1px solid $color-border;
+
+  a {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// --- Órdenes en curso --------------------------------------------------------
+
+.order-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 8.5rem;
+  grid-template-areas: 'main status age';
+  align-items: center;
+  gap: $spacing-md;
+  min-height: 3.5rem;
+  padding: $spacing-xs $spacing-lg;
+  border-top: 1px solid $color-border;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px $color-focus-ring;
+  }
+
+  @include motion-focus;
+
+  @include motion-hover {
+    &:hover {
+      background: $color-surface-muted;
+    }
+  }
+}
+
+.order-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.order-number {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.order-meta {
+  overflow: hidden;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// Técnico y km solo cuando no hay cola de atención al lado: llenan el ancho
+// con datos en vez de dejar un hueco entre la orden y su estado.
+.order-tech,
+.order-km {
+  display: none;
+  min-width: 0;
+  font-size: $font-size-sm;
+}
+
+.order-tech {
+  grid-area: tech;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.order-km {
+  grid-area: km;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@include bp.up(bp.$bp-desktop) {
+  .work-grid:not(.work-grid--rail) {
+    .order-row {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) 7rem 8rem 8.5rem;
+      grid-template-areas: 'main tech km status age';
+    }
+
+    .order-tech,
+    .order-km {
+      display: block;
+    }
+
+    .order-status {
+      justify-self: start;
+    }
+  }
+}
+
+.order-status {
+  grid-area: status;
+  flex: none;
+  white-space: nowrap;
+}
+
+.order-age {
+  grid-area: age;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-age-days {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.order-age-date {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+// --- Stock bajo -------------------------------------------------------------
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  th {
+    padding: $spacing-xs $spacing-lg;
+    border-top: 1px solid $color-border;
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-regular;
+    text-align: left;
+  }
+
+  td {
+    height: 3.5rem;
+    padding: $spacing-xs $spacing-lg;
+    border-top: 1px solid $color-border;
+    vertical-align: middle;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // Las columnas numéricas comparten padding con el nombre salvo el borde interno.
+  th.num,
+  td.num {
+    padding-left: $spacing-xs;
+  }
+}
+
+.stock-name {
+  max-width: 0;
+  width: 100%;
+}
+
+.stock-product,
+.stock-sku {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stock-product {
+  color: $color-text-primary;
+}
+
+.stock-sku {
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+}
+
+.stock-out {
+  color: $color-danger-text;
+  font-weight: $font-weight-semibold;
+}
+
+.unit,
+.muted {
+  color: $color-text-secondary;
+}
+
+.unit {
+  font-size: $font-size-xs;
+}
+
+// --- Base del taller ---------------------------------------------------------
+
+.base-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin: $spacing-lg 0 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+
+  a {
+    color: $color-text-primary;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+
+    @include motion-hover {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@include motion-reduced {
+  .order-row,
+  .attention-row {
+    transition: none;
+  }
+}
+
+// --- Responsive -------------------------------------------------------------
+
+@include bp.down(bp.$bp-tablet) {
+  .panel-header,
+  .panel-foot,
+  .panel-empty,
+  .order-row,
+  .attention-row,
+  .onboarding-actions {
+    padding-inline: $spacing-md;
+  }
+
+  .order-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'main status'
+      'main age';
+    row-gap: $spacing-2xs;
+    min-height: 4rem;
+  }
+
+  .stock-table th,
+  .stock-table td {
+    padding-inline: $spacing-md;
+  }
+
+  .stock-table th.num,
+  .stock-table td.num {
+    padding-left: $spacing-xs;
+  }
+
+  .plan-card .grid.cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plan-card .stat:last-child {
+    grid-column: span 2;
   }
 }

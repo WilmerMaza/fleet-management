@@ -2,6 +2,7 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
+@use 'styles/motion' as *;
 @use 'styles/breakpoints' as bp;
 
 .settings-grid {
@@ -25,7 +26,11 @@
   background: $color-surface;
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.15s ease;
+  transition: border-color $motion-duration-fast $motion-easing-standard;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   &:hover {
     border-color: $color-primary;

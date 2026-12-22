@@ -7,6 +7,7 @@
 @use 'styles/focus' as *;
 @use 'styles/controls' as *;
 @use 'styles/status-tones' as *;
+@use 'styles/breakpoints' as bp;
 
 /* Botones de icono (paginador, `more_vert`) a 40 × 40 (IT-4, CL-8) sin tocar
    la densidad −1 del resto de la app. */
@@ -190,6 +191,16 @@
     background: $color-surface;
   }
 
+  /* Mobile: flechas del paginador a 48 px táctiles. */
+  @include bp.down(bp.$bp-tablet) {
+    .mat-mdc-paginator .mat-mdc-icon-button {
+      --mat-icon-button-state-layer-size: #{$control-height-touch};
+      width: $control-height-touch;
+      height: $control-height-touch;
+      padding: $spacing-sm;
+    }
+  }
+
   /* El marco recorta (overflow: hidden): anillo hacia dentro. */
   .mat-mdc-paginator .mat-mdc-icon-button:focus-visible {
     @include focus-ring($offset: $focus-ring-offset-inset);
@@ -291,7 +302,7 @@ th[aria-sort='descending'] .col-sort-icon {
 }
 
 .fleet-press:active {
-  transform: scale(0.97);
+  transform: scale($motion-scale-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -372,6 +383,10 @@ th[aria-sort='descending'] .col-sort-icon {
   border: 1px solid $color-border;
   border-radius: $radius-md;
   box-shadow: $elevation-1;
+}
+
+.fleet-table-card.clickable {
+  cursor: pointer;
 }
 
 .fleet-table-card-main {

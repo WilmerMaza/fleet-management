@@ -2,6 +2,7 @@
  * Listado de empresas registradas (consola SUPER_ADMIN).
  *
  * Filas clicables al detalle; CTA para crear empresa + invitación ADMIN.
+ * El nombre es shared element con el H1 del detalle (KMDS-006).
  */
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -14,6 +15,10 @@ import { PermissionService } from '../../../core/permissions/permission.service'
 import { FleetPermission } from '../../../core/permissions/permissions';
 import { PLATFORM_BUSINESS_REPOSITORY } from '../../../data-access/tokens/repositories.tokens';
 import { PlatformBusiness } from '../../../data-access/models';
+import {
+  entityPreviewState,
+  entityTransitionName,
+} from '../../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../../shared/page-header/fleet-page-header';
 import { FleetEmptyStateComponent } from '../../../shared/empty-state/fleet-empty-state';
 import { FleetErrorStateComponent } from '../../../shared/error-state/fleet-error-state';
@@ -63,19 +68,24 @@ export class PlatformBusinessesPage implements OnInit {
   readonly columns: FleetTableColumn<PlatformBusiness>[] = [
     {
       key: 'name',
+      card: 'title',
       header: 'Nombre comercial',
       value: (row) => row.name,
       link: (row) => adminBusinessDetailPath(row.id),
+      linkState: (row) => entityPreviewState('business', row.id, row.name),
+      viewTransitionName: (row) => entityTransitionName('business', row.id),
     },
     { key: 'legalName', header: 'Razón social', value: (row) => row.legalName || '—' },
     { key: 'taxId', header: 'NIT', value: (row) => row.taxId || '—' },
     {
       key: 'status',
+      card: 'meta',
       header: 'Estado',
       value: (row) => STATUS_LABEL[row.status] ?? row.status,
     },
     {
       key: 'planName',
+      card: 'meta',
       header: 'Plan',
       value: (row) => row.planName || '—',
     },
@@ -103,7 +113,9 @@ export class PlatformBusinessesPage implements OnInit {
   }
 
   openBusiness(row: PlatformBusiness): void {
-    void this.router.navigateByUrl(adminBusinessDetailPath(row.id));
+    void this.router.navigateByUrl(adminBusinessDetailPath(row.id), {
+      state: entityPreviewState('business', row.id, row.name),
+    });
   }
 
   goCreate(): void {

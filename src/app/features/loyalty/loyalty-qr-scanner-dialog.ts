@@ -39,6 +39,7 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
     MatDialogRef<LoyaltyQrScannerDialogComponent, LoyaltyQrScannerResult>,
   );
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('video');
+  private facing: 'environment' | 'user' = 'environment';
   private stream: MediaStream | null = null;
   private decoder: QrFrameDecoder | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -70,9 +71,18 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
     await this.start();
   }
 
+  flipCamera(): void {
+    if (this.starting() || this.error()) {
+      return;
+    }
+    this.facing = this.facing === 'environment' ? 'user' : 'environment';
+    void this.start();
+  }
+
   private async start(): Promise<void> {
     this.stop();
     this.error.set(null);
+    this.invalidHint.set(false);
     this.starting.set(true);
     this.ready.set(false);
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -81,7 +91,10 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
       return;
     }
     try {
-      const [stream, decoder] = await Promise.all([this.openStream(), createQrFrameDecoder()]);
+      const [stream, decoder] = await Promise.all([
+        this.openStream(this.facing),
+        createQrFrameDecoder(),
+      ]);
       if (this.done) {
         stream.getTracks().forEach((t) => t.stop());
         return;
@@ -106,9 +119,10 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
     }
   }
 
-  private async openStream(): Promise<MediaStream> {
+  private async openStream(facing: 'environment' | 'user'): Promise<MediaStream> {
     const attempts: MediaStreamConstraints[] = [
-      { audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } } },
+      { audio: false, video: { facingMode: { exact: facing }, width: { ideal: 1280 } } },
+      { audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 } } },
       { audio: false, video: true },
     ];
     let lastError: unknown;
@@ -146,6 +160,8 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
         return;
       }
       this.invalidHint.set(true);
+    } else {
+      this.invalidHint.set(false);
     }
     this.schedule();
   }

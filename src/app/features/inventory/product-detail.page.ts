@@ -3,6 +3,7 @@
  *
  * Cabecera + franja de existencias a ancho de cabina; datos de catálogo en
  * rejilla. La edición vive en `product-form.page`; el stock no se altera aquí.
+ * El H1 es shared element con el nombre del listado (KMDS-006).
  */
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,6 +19,10 @@ import { FleetPermission } from '../../core/permissions/permissions';
 import { Product } from '../../data-access/models';
 import { INVENTORY_REPOSITORY } from '../../data-access/tokens/repositories.tokens';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
@@ -60,6 +65,9 @@ export class ProductDetailPage implements OnInit {
   readonly adjustPath = APP_ROUTES.inventoryAdjust;
   readonly canWrite = this.permissions.can(FleetPermission.InventoryWrite);
   readonly canAdjust = this.permissions.can(FleetPermission.InventoryAdjust);
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(injectEntityPreview('product', this.productId));
+  readonly transitionName = (id: string) => entityTransitionName('product', id);
   readonly product = signal<Product | null>(null);
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);

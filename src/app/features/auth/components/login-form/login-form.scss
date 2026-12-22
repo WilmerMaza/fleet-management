@@ -131,7 +131,8 @@
     padding: clamp(0.55rem, 1.4vh, 0.82rem) 0;
     min-width: 0;
     flex: 1;
-    font-size: 0.95rem;
+    // ≥ 16 px: por debajo iOS Safari hace zoom al enfocar.
+    font-size: $font-size-md;
 
     &:focus {
       box-shadow: none;
@@ -224,7 +225,7 @@
   padding: clamp(0.9rem, 1.9vh, 1.05rem) 1.2rem;
   font-size: 1rem;
   transition:
-    transform $motion-fast cubic-bezier(0.23, 1, 0.32, 1),
+    transform $motion-fast $motion-easing-emphasized,
     filter $motion-fast $easing-standard;
 
   // Loading: conserva degradado petrol; no se confunde con disabled neutro.
@@ -248,7 +249,7 @@
   }
 
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale($motion-scale-press);
   }
 }
 

@@ -5,6 +5,8 @@
  * Guardar persiste; Cancelar / salir con cambios pide descarte (mismo patrón
  * que formularios + `unsavedChangesGuard`).
  * `?mode=work` fuerza el modo trabajo. Evidencias = `SERVICE_ORDER`.
+ * El H1 es shared element con el número del listado (KMDS-006); mientras
+ * carga se pinta el encabezado provisional que viaja en el `state`.
  *
  * Relacionados: ORDERS_SPEC.md, docs/api-contracts/06-service-orders.md.
  */
@@ -62,7 +64,12 @@ import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FLEET_DATE_FORMAT, FLEET_DATE_TIME_FORMAT } from '../../shared/format/fleet-date-format';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { orderDetailTitle } from './constants/orders-list.constants';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 import {
@@ -156,6 +163,11 @@ export class OrderDetailPage implements OnInit, UnsavedChangesAware {
   private readonly workDirty = signal(false);
   private readonly galleryInput = viewChild<ElementRef<HTMLInputElement>>('galleryInput');
   private readonly cameraInput = viewChild<ElementRef<HTMLInputElement>>('cameraInput');
+
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(injectEntityPreview('order', this.route.snapshot.paramMap.get('id')));
+  readonly transitionName = (id: string) => entityTransitionName('order', id);
+  readonly detailTitle = orderDetailTitle;
 
   readonly order = signal<ServiceOrder | null>(null);
   readonly vehicleMileage = signal<number | null>(null);

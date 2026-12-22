@@ -76,16 +76,19 @@ export class PlatformStrategyPage {
   readonly matrixColumns: FleetTableColumn<BusinessLineStrategy>[] = [
     {
       key: 'name',
+      card: 'title',
       header: 'Línea',
       value: (row) => row.name,
     },
     {
       key: 'priority',
+      card: 'meta',
       header: 'Prioridad',
       value: (row) => STRATEGY_PRIORITY_LABEL[row.priority],
     },
     {
       key: 'status',
+      card: 'meta',
       header: 'Estado',
       value: (row) => STRATEGY_STATUS_LABEL[row.status],
     },

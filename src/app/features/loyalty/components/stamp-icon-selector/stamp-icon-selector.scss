@@ -41,9 +41,11 @@
     background-color $motion-fast $easing-standard,
     color $motion-fast $easing-standard;
 
-  &:hover:not(:disabled) {
-    border-color: $color-border-strong;
-    color: $color-text-primary;
+  @include motion-hover {
+    &:hover:not(:disabled) {
+      border-color: $color-border-strong;
+      color: $color-text-primary;
+    }
   }
 
   &:focus-visible {

@@ -10,6 +10,8 @@
 @use 'focus' as *;
 
 $control-height: $spacing-3xl;
+// Mobile (< $bp-tablet): objetivo táctil mínimo de 48 px; escritorio conserva la densidad cabina.
+$control-height-touch: $spacing-4xl;
 $control-padding-x: $spacing-sm;
 $control-chevron-space: $spacing-3xl;
 
@@ -38,10 +40,12 @@ $control-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   }
 
   // Borde + 1 px de sombra = anillo de 2 px en $color-focus-ring (≥ 3:1).
+  // El anillo aparece al instante; solo su salida se anima (KMDS foco).
   &:focus {
     outline: none;
     border-color: $color-control-border-focus;
     box-shadow: 0 0 0 1px $color-focus-ring;
+    transition-duration: $motion-duration-instant;
   }
 
   &[aria-invalid='true'] {

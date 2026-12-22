@@ -74,6 +74,8 @@
                       formControlName="plate"
                       placeholder="ABC-123"
                       autocomplete="off"
+                      autocapitalize="characters"
+                      enterkeyhint="next"
                       maxlength="7"
                       aria-required="true"
                     />
@@ -122,6 +124,7 @@
                       matInput
                       [id]="field.id"
                       [type]="field.inputType ?? 'text'"
+                      [attr.inputmode]="field.inputType === 'number' ? 'numeric' : null"
                       [formControlName]="field.name"
                       [attr.aria-required]="field.required ? 'true' : null"
                     />

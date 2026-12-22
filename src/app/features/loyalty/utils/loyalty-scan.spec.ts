@@ -7,6 +7,7 @@ import {
   decideScanAction,
   maskScanCode,
   normalizeScanCode,
+  orderWalletProviders,
   scanIdempotencyKey,
 } from './loyalty-scan';
 
@@ -137,5 +138,21 @@ describe('scanIdempotencyKey', () => {
     expect(scanIdempotencyKey('card-1', false).startsWith('desk-card-1-')).toBe(true);
     expect(a).not.toBe(b);
     expect(a.length).toBeLessThanOrEqual(120);
+  });
+});
+
+describe('orderWalletProviders', () => {
+  it('con iPhone prefiere Apple y deja Google de respaldo', () => {
+    expect(orderWalletProviders({ apple: true, google: true }, true)).toEqual(['APPLE', 'GOOGLE']);
+  });
+
+  it('sin preferencia iOS prefiere Google (Android frecuente en taller)', () => {
+    expect(orderWalletProviders({ apple: true, google: true }, false)).toEqual(['GOOGLE', 'APPLE']);
+  });
+
+  it('solo devuelve los proveedores configurados', () => {
+    expect(orderWalletProviders({ apple: true, google: false }, true)).toEqual(['APPLE']);
+    expect(orderWalletProviders({ apple: false, google: true }, true)).toEqual(['GOOGLE']);
+    expect(orderWalletProviders({ apple: false, google: false }, false)).toEqual([]);
   });
 });

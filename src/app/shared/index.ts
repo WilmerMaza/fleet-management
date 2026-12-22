@@ -20,3 +20,4 @@ export * from './status/fleet-status-labels';
 export * from './user-identity/fleet-user-identity';
 export * from './format/fleet-date-format';
 export * from './breadcrumbs/fleet-breadcrumbs';
+export * from './motion/fleet-view-transition-name.directive';

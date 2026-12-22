@@ -104,9 +104,10 @@ export class SuppliersPage implements OnInit {
   readonly rowLabel = (s: Supplier) => s.name;
 
   readonly columns: FleetTableColumn<Supplier>[] = [
-    { key: 'name', header: 'Proveedor', value: (s) => s.name, minWidth: '12rem' },
+    { key: 'name', header: 'Proveedor', value: (s) => s.name, minWidth: '12rem', card: 'title' },
     {
       key: 'nit',
+      card: 'meta',
       header: 'NIT',
       value: (s) => s.nit?.trim() || '—',
       minWidth: '8rem',
@@ -119,6 +120,7 @@ export class SuppliersPage implements OnInit {
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (s) => (s.isActive ? 'Activo' : 'Inactivo'),

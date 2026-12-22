@@ -18,74 +18,84 @@
         >
       </button>
     </h3>
-    <div id="design-identity" class="block__body" [hidden]="!isOpen('identity')">
-      <div class="brand-logo">
-        <div class="brand-logo__frame">
-          @if (brand?.logoUrl; as logo) {
-            <img [src]="logo" alt="Logo de {{ businessName() }}" />
-          } @else {
-            <span class="brand-logo__empty">Sin logo</span>
-          }
-        </div>
-        <div class="brand-logo__copy">
-          <strong>Logo de tu marca</strong>
-          @if (brand && !brand.isDefault && brand.logoUrl) {
-            <p>Se usa el mismo logo de Marca en la tarjeta y en Wallet.</p>
-          } @else {
-            <p>
-              Aún no subes el logo de tu negocio. La tarjeta mostrará solo el nombre hasta que lo
-              cargues.
-            </p>
-          }
-          <a mat-stroked-button [routerLink]="brandingPath">
-            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">open_in_new</mat-icon>
-            Cambiar en Marca
-          </a>
-        </div>
-      </div>
+    <div
+      id="design-identity"
+      class="block__collapse fleet-motion-collapsible"
+      [class.is-open]="isOpen('identity')"
+    >
+      <div class="block__clip">
+        <div class="block__body">
+          <div class="brand-logo">
+            <div class="brand-logo__frame">
+              @if (brand?.logoUrl; as logo) {
+                <img [src]="logo" alt="Logo de {{ businessName() }}" />
+              } @else {
+                <span class="brand-logo__empty">Sin logo</span>
+              }
+            </div>
+            <div class="brand-logo__copy">
+              <strong>Logo de tu marca</strong>
+              @if (brand && !brand.isDefault && brand.logoUrl) {
+                <p>Se usa el mismo logo de Marca en la tarjeta y en Wallet.</p>
+              } @else {
+                <p>
+                  Aún no subes el logo de tu negocio. La tarjeta mostrará solo el nombre hasta que
+                  lo cargues.
+                </p>
+              }
+              <a mat-stroked-button [routerLink]="brandingPath">
+                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                  >open_in_new</mat-icon
+                >
+                Cambiar en Marca
+              </a>
+            </div>
+          </div>
 
-      <div class="fields fields--2">
-        <div class="field">
-          <label class="fleet-field-label" for="design-header">Nombre en la tarjeta</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <input
-              matInput
-              id="design-header"
-              formControlName="headerText"
-              autocomplete="off"
-              [placeholder]="programName()"
-              [maxlength]="limits.headerText"
-            />
-            <mat-hint>Vacío = nombre del programa.</mat-hint>
-          </mat-form-field>
-        </div>
-        <div class="field">
-          <label class="fleet-field-label" for="design-org">Nombre del negocio</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <input
-              matInput
-              id="design-org"
-              formControlName="organizationName"
-              autocomplete="off"
-              [placeholder]="businessName()"
-              [maxlength]="limits.organizationName"
-            />
-            <mat-hint>Vacío = nombre de tu marca.</mat-hint>
-          </mat-form-field>
-        </div>
-        <div class="field field--wide">
-          <label class="fleet-field-label" for="design-secondary">Texto complementario</label>
-          <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-            <input
-              matInput
-              id="design-secondary"
-              formControlName="secondaryText"
-              autocomplete="off"
-              placeholder="Ej. Cada visita cuenta"
-              [maxlength]="limits.secondaryText"
-            />
-            <mat-hint>Google lo muestra en “Detalle”; Apple, en el reverso.</mat-hint>
-          </mat-form-field>
+          <div class="fields fields--2">
+            <div class="field">
+              <label class="fleet-field-label" for="design-header">Nombre en la tarjeta</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="design-header"
+                  formControlName="headerText"
+                  autocomplete="off"
+                  [placeholder]="programName()"
+                  [maxlength]="limits.headerText"
+                />
+                <mat-hint>Vacío = nombre del programa.</mat-hint>
+              </mat-form-field>
+            </div>
+            <div class="field">
+              <label class="fleet-field-label" for="design-org">Nombre del negocio</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="design-org"
+                  formControlName="organizationName"
+                  autocomplete="off"
+                  [placeholder]="businessName()"
+                  [maxlength]="limits.organizationName"
+                />
+                <mat-hint>Vacío = nombre de tu marca.</mat-hint>
+              </mat-form-field>
+            </div>
+            <div class="field field--wide">
+              <label class="fleet-field-label" for="design-secondary">Texto complementario</label>
+              <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="design-secondary"
+                  formControlName="secondaryText"
+                  autocomplete="off"
+                  placeholder="Ej. Cada visita cuenta"
+                  [maxlength]="limits.secondaryText"
+                />
+                <mat-hint>Google lo muestra en “Detalle”; Apple, en el reverso.</mat-hint>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -108,94 +118,107 @@
         >
       </button>
     </h3>
-    <div id="design-colors" class="block__body" [hidden]="!isOpen('colors')">
-      <div class="presets" role="group" aria-label="Combinaciones rápidas">
-        @if (brand && !brand.isDefault) {
-          <button mat-stroked-button type="button" [disabled]="disabled()" (click)="applyBrand()">
-            Usar mi marca
-          </button>
-        }
-        @for (preset of presets; track preset.id) {
-          <button
-            mat-stroked-button
-            type="button"
-            [disabled]="disabled()"
-            (click)="applyPreset(preset.id)"
-          >
-            <span
-              class="preset-swatch"
-              [style.background]="preset.backgroundColor"
-              aria-hidden="true"
-            >
-              <span [style.background]="preset.stampColor"></span>
-            </span>
-            {{ preset.label }}
-          </button>
-        }
-      </div>
+    <div
+      id="design-colors"
+      class="block__collapse fleet-motion-collapsible"
+      [class.is-open]="isOpen('colors')"
+    >
+      <div class="block__clip">
+        <div class="block__body">
+          <div class="presets" role="group" aria-label="Combinaciones rápidas">
+            @if (brand && !brand.isDefault) {
+              <button
+                mat-stroked-button
+                type="button"
+                [disabled]="disabled()"
+                (click)="applyBrand()"
+              >
+                Usar mi marca
+              </button>
+            }
+            @for (preset of presets; track preset.id) {
+              <button
+                mat-stroked-button
+                type="button"
+                [disabled]="disabled()"
+                (click)="applyPreset(preset.id)"
+              >
+                <span
+                  class="preset-swatch"
+                  [style.background]="preset.backgroundColor"
+                  aria-hidden="true"
+                >
+                  <span [style.background]="preset.stampColor"></span>
+                </span>
+                {{ preset.label }}
+              </button>
+            }
+          </div>
 
-      <div class="fields fields--2">
-        <div class="field">
-          <label class="fleet-field-label" for="design-bg">Color principal (fondo)</label>
-          <fleet-color-field
-            [control]="f.controls.backgroundColor"
-            inputId="design-bg"
-            [describedBy]="f.controls.backgroundColor.invalid ? 'design-bg-error' : ''"
-          />
-          @if (f.controls.backgroundColor.invalid && f.controls.backgroundColor.touched) {
-            <p id="design-bg-error" class="field-error" role="alert">Usa un color #RRGGBB.</p>
-          }
-        </div>
-        <div class="field">
-          <label class="fleet-field-label" for="design-stamp">Sello completado</label>
-          <fleet-color-field
-            [control]="f.controls.stampColor"
-            inputId="design-stamp"
-            [describedBy]="hasIssue('stamp') ? 'design-stamp-warn' : ''"
-          />
-          @if (f.controls.stampColor.invalid && f.controls.stampColor.touched) {
-            <p class="field-error" role="alert">Usa un color #RRGGBB.</p>
-          } @else if (hasIssue('stamp')) {
-            <p id="design-stamp-warn" class="field-warning">
-              Se parece al fondo: Wallet lo aclarará u oscurecerá para que se vea.
-            </p>
-          }
-        </div>
-        <div class="field">
-          <label class="fleet-field-label" for="design-pending">Sello pendiente</label>
-          <fleet-color-field
-            [control]="f.controls.stampPendingColor"
-            inputId="design-pending"
-            describedBy="design-pending-hint"
-          />
-          <p id="design-pending-hint" class="field-hint">
-            Por defecto se calcula desde el fondo.
-            <button
-              type="button"
-              class="link-button"
-              [disabled]="disabled()"
-              (click)="pendingReset.emit()"
-            >
-              Restablecer
-            </button>
-          </p>
-        </div>
-        <div class="field">
-          <label class="fleet-field-label" for="design-text">Color del texto</label>
-          <fleet-color-field
-            [control]="f.controls.foregroundColor"
-            inputId="design-text"
-            [describedBy]="hasIssue('text') ? 'design-text-warn' : 'design-text-hint'"
-          />
-          @if (f.controls.foregroundColor.invalid && f.controls.foregroundColor.touched) {
-            <p class="field-error" role="alert">Usa un color #RRGGBB.</p>
-          } @else if (hasIssue('text')) {
-            <p id="design-text-warn" class="field-warning">
-              Poco contraste con el fondo: el texto puede leerse mal en Apple Wallet.
-            </p>
-          } @else {
-            <p id="design-text-hint" class="field-hint">Apple lo usa; Google elige el suyo.</p>
-          }
+          <div class="fields fields--2">
+            <div class="field">
+              <label class="fleet-field-label" for="design-bg">Color principal (fondo)</label>
+              <fleet-color-field
+                [control]="f.controls.backgroundColor"
+                inputId="design-bg"
+                [describedBy]="f.controls.backgroundColor.invalid ? 'design-bg-error' : ''"
+              />
+              @if (f.controls.backgroundColor.invalid && f.controls.backgroundColor.touched) {
+                <p id="design-bg-error" class="field-error" role="alert">Usa un color #RRGGBB.</p>
+              }
+            </div>
+            <div class="field">
+              <label class="fleet-field-label" for="design-stamp">Sello completado</label>
+              <fleet-color-field
+                [control]="f.controls.stampColor"
+                inputId="design-stamp"
+                [describedBy]="hasIssue('stamp') ? 'design-stamp-warn' : ''"
+              />
+              @if (f.controls.stampColor.invalid && f.controls.stampColor.touched) {
+                <p class="field-error" role="alert">Usa un color #RRGGBB.</p>
+              } @else if (hasIssue('stamp')) {
+                <p id="design-stamp-warn" class="field-warning">
+                  Se parece al fondo: Wallet lo aclarará u oscurecerá para que se vea.
+                </p>
+              }
+            </div>
+            <div class="field">
+              <label class="fleet-field-label" for="design-pending">Sello pendiente</label>
+              <fleet-color-field
+                [control]="f.controls.stampPendingColor"
+                inputId="design-pending"
+                describedBy="design-pending-hint"
+              />
+              <p id="design-pending-hint" class="field-hint">
+                Por defecto se calcula desde el fondo.
+                <button
+                  type="button"
+                  class="link-button"
+                  [disabled]="disabled()"
+                  (click)="pendingReset.emit()"
+                >
+                  Restablecer
+                </button>
+              </p>
+            </div>
+            <div class="field">
+              <label class="fleet-field-label" for="design-text">Color del texto</label>
+              <fleet-color-field
+                [control]="f.controls.foregroundColor"
+                inputId="design-text"
+                [describedBy]="hasIssue('text') ? 'design-text-warn' : 'design-text-hint'"
+              />
+              @if (f.controls.foregroundColor.invalid && f.controls.foregroundColor.touched) {
+                <p class="field-error" role="alert">Usa un color #RRGGBB.</p>
+              } @else if (hasIssue('text')) {
+                <p id="design-text-warn" class="field-warning">
+                  Poco contraste con el fondo: el texto puede leerse mal en Apple Wallet.
+                </p>
+              } @else {
+                <p id="design-text-hint" class="field-hint">Apple lo usa; Google elige el suyo.</p>
+              }
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -218,13 +241,23 @@
         >
       </button>
     </h3>
-    <div id="design-stamps" class="block__body" [hidden]="!isOpen('stamps')">
-      <p id="design-stamps-label" class="block__lead">Elige el icono que representa cada visita.</p>
-      <app-stamp-icon-selector
-        formControlName="stampIcon"
-        labelledBy="design-stamps-label"
-        [fillColor]="f.controls.backgroundColor.value"
-      />
+    <div
+      id="design-stamps"
+      class="block__collapse fleet-motion-collapsible"
+      [class.is-open]="isOpen('stamps')"
+    >
+      <div class="block__clip">
+        <div class="block__body">
+          <p id="design-stamps-label" class="block__lead">
+            Elige el icono que representa cada visita.
+          </p>
+          <app-stamp-icon-selector
+            formControlName="stampIcon"
+            labelledBy="design-stamps-label"
+            [fillColor]="f.controls.backgroundColor.value"
+          />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -245,88 +278,102 @@
         >
       </button>
     </h3>
-    <div id="design-background" class="block__body" [hidden]="!isOpen('background')">
-      <p class="block__lead">
-        Va detrás de los sellos, con un velo del color principal para que se lean.
-      </p>
-      <div class="photo">
-        <div class="photo__thumb" [style.background-color]="f.controls.backgroundColor.value">
-          @if (photoUrl(); as src) {
-            <img [src]="src" alt="Imagen de fondo actual" />
-          } @else {
-            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">hide_image</mat-icon>
-          }
-        </div>
-        <div class="photo__copy">
-          <p id="design-photo-hint" class="field-hint">{{ stampBackground.hint }}</p>
-          @if (backgroundError(); as message) {
-            <p id="design-photo-error" class="field-error" role="alert">{{ message }}</p>
-          }
-          <div class="photo__actions">
-            <input
-              #picker
-              class="photo__picker"
-              type="file"
-              tabindex="-1"
-              aria-hidden="true"
-              [accept]="stampBackground.accept"
-              (change)="onFilePicked($event)"
-            />
-            <button
-              mat-stroked-button
-              type="button"
-              [disabled]="backgroundBusy() || disabled()"
-              [attr.aria-busy]="backgroundBusy() ? 'true' : null"
-              [attr.aria-describedby]="
-                backgroundError() ? 'design-photo-error' : 'design-photo-hint'
-              "
-              (click)="picker.click()"
-            >
-              @if (backgroundBusy()) {
-                <mat-spinner diameter="16" aria-hidden="true" />
+    <div
+      id="design-background"
+      class="block__collapse fleet-motion-collapsible"
+      [class.is-open]="isOpen('background')"
+    >
+      <div class="block__clip">
+        <div class="block__body">
+          <p class="block__lead">
+            Va detrás de los sellos, con un velo del color principal para que se lean.
+          </p>
+          <div class="photo">
+            <div class="photo__thumb" [style.background-color]="f.controls.backgroundColor.value">
+              @if (photoUrl(); as src) {
+                <img [src]="src" alt="Imagen de fondo actual" />
               } @else {
-                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">upload</mat-icon>
+                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                  >hide_image</mat-icon
+                >
               }
-              <span>{{
-                backgroundBusy() ? 'Guardando…' : photoUrl() ? 'Reemplazar' : 'Subir imagen'
-              }}</span>
-            </button>
-            @if (photoUrl() && !backgroundBusy()) {
-              <button
-                mat-stroked-button
-                type="button"
-                class="is-danger"
-                [disabled]="disabled()"
-                (click)="backgroundRemoved.emit()"
-              >
-                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">delete</mat-icon>
-                Quitar
-              </button>
-            }
+            </div>
+            <div class="photo__copy">
+              <p id="design-photo-hint" class="field-hint">{{ stampBackground.hint }}</p>
+              @if (backgroundError(); as message) {
+                <p id="design-photo-error" class="field-error" role="alert">{{ message }}</p>
+              }
+              <div class="photo__actions">
+                <input
+                  #picker
+                  class="photo__picker"
+                  type="file"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  [accept]="stampBackground.accept"
+                  (change)="onFilePicked($event)"
+                />
+                <button
+                  mat-stroked-button
+                  type="button"
+                  [disabled]="backgroundBusy() || disabled()"
+                  [attr.aria-busy]="backgroundBusy() ? 'true' : null"
+                  [attr.aria-describedby]="
+                    backgroundError() ? 'design-photo-error' : 'design-photo-hint'
+                  "
+                  (click)="picker.click()"
+                >
+                  @if (backgroundBusy()) {
+                    <mat-spinner diameter="16" aria-hidden="true" />
+                  } @else {
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                      >upload</mat-icon
+                    >
+                  }
+                  <span>{{
+                    backgroundBusy() ? 'Guardando…' : photoUrl() ? 'Reemplazar' : 'Subir imagen'
+                  }}</span>
+                </button>
+                @if (photoUrl() && !backgroundBusy()) {
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    class="is-danger"
+                    [disabled]="disabled()"
+                    (click)="backgroundRemoved.emit()"
+                  >
+                    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+                      >delete</mat-icon
+                    >
+                    Quitar
+                  </button>
+                }
+              </div>
+            </div>
           </div>
+          <details class="limits">
+            <summary>Qué permite cada Wallet</summary>
+            <div class="limits__grid">
+              <div>
+                <strong>Google Wallet</strong>
+                <ul>
+                  @for (item of walletLimits.GOOGLE; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </div>
+              <div>
+                <strong>Apple Wallet</strong>
+                <ul>
+                  @for (item of walletLimits.APPLE; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
-      <details class="limits">
-        <summary>Qué permite cada Wallet</summary>
-        <div class="limits__grid">
-          <div>
-            <strong>Google Wallet</strong>
-            <ul>
-              @for (item of walletLimits.GOOGLE; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
-          </div>
-          <div>
-            <strong>Apple Wallet</strong>
-            <ul>
-              @for (item of walletLimits.APPLE; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
-          </div>
-        </div>
-      </details>
     </div>
   </section>
 </div>

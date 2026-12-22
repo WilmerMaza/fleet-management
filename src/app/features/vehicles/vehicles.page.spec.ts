@@ -18,6 +18,7 @@ import {
 } from '../../data-access/tokens/repositories.tokens';
 import { VehicleActionsService } from './services/vehicle-actions.service';
 import { VehiclesPage } from './vehicles.page';
+import { vehicleLifePreviewState } from './utils/vehicle-life-preview';
 
 const BUSINESS_ID = 'biz-test';
 
@@ -124,7 +125,23 @@ describe('VehiclesPage', () => {
     const trigger = host.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!;
     expect(trigger.getAttribute('aria-label')).toBe('Acciones de ABC1');
     row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    expect(navigate).toHaveBeenCalledWith(vehicleLifePath('v-1'));
+    expect(navigate).toHaveBeenCalledWith(vehicleLifePath('v-1'), {
+      state: vehicleLifePreviewState(vehicle(1)),
+    });
+  });
+
+  it('el enlace de la placa envía la vista previa del título (destino del morph)', async () => {
+    await setup();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    host
+      .querySelector<HTMLAnchorElement>('a.cell-link')!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    expect(navigate).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        state: { vehiclePreview: { id: 'v-1', title: 'Mazda 3 · ABC1' } },
+      }),
+    );
   });
 
   it('Editar en el menú navega a la página de edición', async () => {

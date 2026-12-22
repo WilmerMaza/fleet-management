@@ -95,10 +95,10 @@
 }
 
 .fleet-confirm-primary {
-  transition: transform $motion-fast $easing-standard;
+  transition: transform $motion-duration-micro $motion-easing-standard;
 
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale($motion-scale-press);
   }
 
   &:focus-visible:not(:disabled) {

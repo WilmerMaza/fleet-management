@@ -10,11 +10,14 @@
  * confirmación con impacto → publicar revisión → sincronizar pendientes →
  * diálogo de resultado. Los errores quedan en línea.
  *
+ * El H1 es shared element con el nombre del listado (KMDS-006).
+ *
  * Relacionados: services/loyalty-program-detail.store.ts, components/*.
  */
 import {
   Component,
   DestroyRef,
+  ElementRef,
   HostListener,
   Injector,
   OnInit,
@@ -32,7 +35,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
-import { Observable, filter, map, of, shareReplay, switchMap } from 'rxjs';
+import { Observable, filter, finalize, map, of, shareReplay, switchMap, tap } from 'rxjs';
 import { UnsavedChangesAware } from '../../core/guards/unsaved-changes.guard';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
 import { APP_ROUTES } from '../../core/navigation/routes';
@@ -42,6 +45,10 @@ import { LoyaltyProgramStatus } from '../../data-access/models';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
+import {
+  entityTransitionName,
+  injectEntityPreview,
+} from '../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { LoyaltyProgramDesignComponent } from './components/loyalty-program-design/loyalty-program-design';
@@ -104,6 +111,12 @@ function revealTabHorizontally(tab: LoyaltyDetailTab): void {
   }
 }
 
+function revealElement(el: HTMLElement): void {
+  el.focus({ preventScroll: true });
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+}
+
 @Component({
   selector: 'app-loyalty-program-detail-page',
   imports: [
@@ -137,6 +150,9 @@ export class LoyaltyProgramDetailPage implements OnInit, UnsavedChangesAware {
   readonly store = inject(LoyaltyProgramDetailStore);
 
   private readonly programId = this.route.snapshot.paramMap.get('id') ?? '';
+  /** Encabezado provisional enviado por el listado; solo mientras carga (KMDS-006). */
+  readonly preview = signal(injectEntityPreview('loyaltyProgram', this.programId));
+  readonly transitionName = (id: string) => entityTransitionName('loyaltyProgram', id);
   private leavePrompt$: Observable<boolean> | null = null;
 
   readonly copy = LOYALTY_PAGE_COPY;
@@ -160,9 +176,18 @@ export class LoyaltyProgramDetailPage implements OnInit, UnsavedChangesAware {
   private readonly rulesTab = viewChild<LoyaltyProgramRulesComponent>('rulesTab');
   private readonly rewardTab = viewChild<LoyaltyProgramRulesComponent>('rewardTab');
   private readonly designTab = viewChild(LoyaltyProgramDesignComponent);
+  private readonly pageAlert = viewChild<ElementRef<HTMLElement>>('pageAlert');
 
   constructor() {
     effect(() => this.applyProgramName(this.store.program()?.name));
+    // Publicar se dispara desde la barra inferior: en el teléfono la alerta
+    // queda fuera de la vista y la acción parece no haber respondido.
+    effect(() => {
+      const el = this.pageAlert()?.nativeElement;
+      if (el && this.pageError()) {
+        revealElement(el);
+      }
+    });
     effect(() => {
       const tab = this.activeTab();
       if (this.store.program()) {
@@ -299,10 +324,11 @@ export class LoyaltyProgramDetailPage implements OnInit, UnsavedChangesAware {
   publish(): void {
     const program = this.store.program();
     const design = this.store.design();
-    if (!program || !design || this.store.publishing()) {
+    if (!program || !design || this.store.publishBusy()) {
       return;
     }
     this.pageError.set(null);
+    this.store.preparingPublish.set(true);
     const publication$ = this.store.publication()
       ? of(this.store.publication())
       : this.store.fetchPublication();
@@ -314,8 +340,10 @@ export class LoyaltyProgramDetailPage implements OnInit, UnsavedChangesAware {
             publication: publication ?? null,
           }),
         ),
+        tap(() => this.store.preparingPublish.set(false)),
         filter((ok) => !!ok),
         switchMap(() => this.store.publish(design.revision)),
+        finalize(() => this.store.preparingPublish.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({

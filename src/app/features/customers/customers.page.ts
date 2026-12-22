@@ -83,6 +83,7 @@ import {
   CUSTOMER_TABLE_COLUMNS,
   CUSTOMER_WRITE_ACTIONS,
   CustomerListSortBy,
+  customerPreviewState,
 } from './constants/customers-list.constants';
 import {
   CustomerListOutcome,
@@ -250,7 +251,9 @@ export class CustomersPage {
     const { action, row } = event;
     switch (action.id) {
       case CUSTOMER_ROW_ACTIONS.view:
-        void this.router.navigateByUrl(customerDetailPath(row.id));
+        void this.router.navigateByUrl(customerDetailPath(row.id), {
+          state: customerPreviewState(row),
+        });
         break;
       case CUSTOMER_ROW_ACTIONS.edit:
         void this.router.navigateByUrl(customerEditPath(row.id));

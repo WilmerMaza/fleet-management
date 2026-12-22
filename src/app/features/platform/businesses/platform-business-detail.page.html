@@ -1,9 +1,18 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" />
+  @if (preview(); as p) {
+    <fleet-page-header [title]="p.title" [titleTransitionName]="transitionName(p.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" />
+  }
 } @else if (loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="retry()" />
 } @else if (business(); as b) {
-  <fleet-page-header [title]="b.name" description="Detalle de empresa en la plataforma KONTI.">
+  <fleet-page-header
+    [title]="b.name"
+    description="Detalle de empresa en la plataforma KONTI."
+    [titleTransitionName]="transitionName(b.id)"
+  >
     <fleet-badge fleetHeaderMeta [label]="statusLabel()" [tone]="statusTone()" />
     <a mat-stroked-button [routerLink]="listPath">Volver</a>
     @if (canWrite()) {

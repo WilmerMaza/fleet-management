@@ -19,21 +19,32 @@ import { normalizeHexColor } from '../../core/branding/brand-palette';
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
   template: `
     <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-      <input
-        matTextPrefix
-        class="fleet-color-field__picker"
-        type="color"
-        tabindex="-1"
-        aria-hidden="true"
-        [value]="swatch()"
-        (input)="onPick($event)"
-      />
+      <span matIconPrefix class="fleet-color-field__trigger" [class.is-disabled]="disabled()">
+        <span
+          class="fleet-color-field__swatch"
+          [style.background-color]="swatch()"
+          aria-hidden="true"
+        ></span>
+        <input
+          class="fleet-color-field__native"
+          type="color"
+          tabindex="-1"
+          aria-hidden="true"
+          [value]="swatch()"
+          [disabled]="disabled()"
+          (click)="$event.stopPropagation()"
+          (input)="onPick($event)"
+          (change)="onPick($event)"
+        />
+      </span>
       <input
         matInput
         [id]="inputId()"
         [formControl]="control()"
         [attr.aria-describedby]="describedBy() || null"
         autocomplete="off"
+        autocorrect="off"
+        autocapitalize="characters"
         spellcheck="false"
         maxlength="7"
         placeholder="#0F5B5B"
@@ -49,6 +60,7 @@ export class FleetColorFieldComponent {
   readonly describedBy = input<string>('');
 
   private readonly value = signal('');
+  readonly disabled = signal(false);
 
   /** Color válido para la muestra; blanco mientras el hex esté incompleto. */
   readonly swatch = computed(() => normalizeHexColor(this.value())?.toLowerCase() ?? '#ffffff');
@@ -57,14 +69,26 @@ export class FleetColorFieldComponent {
     effect((onCleanup) => {
       const control = this.control();
       this.value.set(control.value);
-      const sub = control.valueChanges.subscribe((v) => this.value.set(v));
-      onCleanup(() => sub.unsubscribe());
+      this.disabled.set(control.disabled);
+      const valSub = control.valueChanges.subscribe((v) => this.value.set(v));
+      const statusSub = control.statusChanges.subscribe(() => this.disabled.set(control.disabled));
+      onCleanup(() => {
+        valSub.unsubscribe();
+        statusSub.unsubscribe();
+      });
     });
   }
 
   onPick(event: Event): void {
     const control = this.control();
-    control.setValue((event.target as HTMLInputElement).value.toUpperCase());
+    if (control.disabled) {
+      return;
+    }
+    const next = (event.target as HTMLInputElement).value.toUpperCase();
+    if (next === control.value) {
+      return;
+    }
+    control.setValue(next);
     control.markAsDirty();
   }
 

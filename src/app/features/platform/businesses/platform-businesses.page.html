@@ -1,6 +1,6 @@
 <fleet-page-header title="Empresas registradas" [description]="description">
   @if (canWrite()) {
-    <a mat-flat-button [routerLink]="createPath">
+    <a mat-flat-button class="fleet-mobile-cta" [routerLink]="createPath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nueva empresa
     </a>

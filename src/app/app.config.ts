@@ -15,6 +15,9 @@
  * `KontiTitleStrategy`: usa `Route.title` cuando existe y restaura el título
  * de marca si la ruta no declara uno (AU-N3).
  *
+ * `withViewTransitions`: mejora progresiva de la navegación (KMDS); la
+ * política de cuándo y cómo transicionar vive en `core/navigation/view-transition.ts`.
+ *
  * La marca blanca se aplica al restaurar la sesión (antes del primer render);
  * `BrandAwareTitle` cambia «KONTI» por el nombre de esa marca en el título.
  */
@@ -30,7 +33,12 @@ import {
 import { MatIconRegistry } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideRouter, TitleStrategy, withRouterConfig } from '@angular/router';
+import {
+  provideRouter,
+  TitleStrategy,
+  withRouterConfig,
+  withViewTransitions,
+} from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { apiAuthInterceptor } from './core/http/api-auth.interceptor';
@@ -41,6 +49,7 @@ import { AuthService } from './core/auth/auth.service';
 import { BrandAwareTitle } from './core/branding/brand-aware-title';
 import { routes } from './app.routes';
 import { KontiTitleStrategy } from './core/navigation/konti-title.strategy';
+import { onKontiViewTransitionCreated } from './core/navigation/view-transition';
 import { provideDataAccess } from './data-access/provide-data-access';
 
 const APP_LOCALE = 'es-CO';
@@ -53,7 +62,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideAnimationsAsync(),
-    provideRouter(routes, withRouterConfig({ canceledNavigationResolution: 'computed' })),
+    provideRouter(
+      routes,
+      withRouterConfig({ canceledNavigationResolution: 'computed' }),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: onKontiViewTransitionCreated,
+      }),
+    ),
     { provide: TitleStrategy, useClass: KontiTitleStrategy },
     { provide: Title, useClass: BrandAwareTitle },
     provideHttpClient(

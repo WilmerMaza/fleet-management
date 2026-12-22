@@ -7,7 +7,10 @@
  * `uploadedByName`). Con `VehiclesWrite` ofrece Inactivar/Activar y edición.
  * El aside compacta identificación / mantenimientos / documentos en un
  * acordeón multi-expand. Documentos vigentes no se listan: no hay repositorio
- * (MVP2).
+ * (MVP2). El título es shared element con la placa del listado y el contenido
+ * entra con fundido al reemplazar el skeleton (KMDS). Si el listado envió la
+ * vista previa (`vehicle-life-preview.ts`), el encabezado se pinta mientras
+ * carga para que el morph tenga destino al capturar la vista nueva.
  *
  * Relacionados: utils/vehicle-life.ts, VEHICLES_SPEC.md,
  * docs/api-contracts/07-audit.md, 08-attachments.md.
@@ -46,6 +49,7 @@ import {
 } from '../../data-access/models';
 import { FleetBadgeComponent } from '../../shared/badge/fleet-badge';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { vehicleTransitionName } from '../../shared/motion/fleet-view-transition-name.directive';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import { FLEET_DATE_FORMAT, FLEET_DATE_TIME_FORMAT } from '../../shared/format/fleet-date-format';
 import {
@@ -78,6 +82,8 @@ import {
   VehicleLifeEventView,
   VehicleLifeKpi,
 } from './utils/vehicle-life';
+import { injectEntityPreview } from '../../shared/motion/fleet-entity-preview';
+import { vehicleLifeTitle } from './utils/vehicle-life-preview';
 
 @Component({
   selector: 'app-vehicle-life-page',
@@ -97,6 +103,8 @@ import {
   styleUrl: './vehicle-life.page.scss',
 })
 export class VehicleLifePage implements OnInit {
+  /** Shared element con la placa del listado (KMDS-006). */
+  readonly titleTransitionName = vehicleTransitionName;
   private readonly route = inject(ActivatedRoute);
   private readonly auth = inject(AuthService);
   private readonly vehicles = inject(VEHICLE_REPOSITORY);
@@ -112,6 +120,9 @@ export class VehicleLifePage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly locale = inject(LOCALE_ID);
 
+  /** Encabezado provisional enviado por el listado; solo mientras carga. */
+  readonly preview = signal(injectEntityPreview('vehicle', this.route.snapshot.paramMap.get('id')));
+  readonly vehicleTitle = vehicleLifeTitle;
   readonly history = signal<VehicleLifeHistory | null>(null);
   readonly schedules = signal<MaintenanceSchedule[]>([]);
   readonly attachmentsList = signal<Attachment[]>([]);
@@ -266,6 +277,7 @@ export class VehicleLifePage implements OnInit {
           return;
         }
         this.history.set(result.history);
+        this.preview.set(null);
         this.breadcrumbs.setCurrentLabel(result.history.vehicle.plate);
         this.documentTitle.setTitle(`${result.history.vehicle.plate} · KONTI`);
         this.schedules.set(result.schedules);

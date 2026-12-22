@@ -245,7 +245,7 @@ h2[mat-dialog-title] {
   height: 0.5rem;
   border-radius: 50%;
   background: $color-danger;
-  animation: camera-pulse 1.2s $easing-standard infinite;
+  animation: camera-pulse $motion-loop-attention $easing-standard infinite;
 }
 
 .camera-rec-label {
@@ -315,7 +315,7 @@ h2[mat-dialog-title] {
   }
 
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale($motion-scale-press);
   }
 
   &:focus-visible {
@@ -347,7 +347,7 @@ h2[mat-dialog-title] {
   }
 
   &:not(:disabled):active {
-    transform: scale(0.96);
+    transform: scale($motion-scale-enter);
   }
 
   &:focus-visible {

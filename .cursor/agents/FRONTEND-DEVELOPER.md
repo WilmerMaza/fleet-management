@@ -774,6 +774,22 @@ When accessibility requires a visual deviation, document it.
 
 ---
 
+## 17.1 Motion (KMDS — mandatory)
+
+Implement motion only through the KONTI Motion Design System (`design-system/motion/`, rule `.cursor/rules/motion-fleet.mdc`):
+
+- tokens from `src/styles/_motion.scss` (`$motion-duration-*`, `$motion-easing-*`, …) or `--konti-motion-*`; no raw ms, curves, distances or scales;
+- reuse primitives before writing CSS: mixins (`motion-press`, `motion-hover-lift`, `motion-reduced`, `motion-hover`, `motion-coarse`) and global classes `fleet-motion-*` with `animate.enter` / `animate.leave`;
+- never add `@angular/animations` (`trigger`, `state`) in new code; never `transition: all`;
+- animate `transform` / `opacity`; no width/height/top/left animations on frequent interactions;
+- every file with movement includes a `prefers-reduced-motion: reduce` block;
+- shared elements only via `[fleetViewTransitionName]` / `FleetTableColumn.viewTransitionName` / `titleTransitionName`;
+- the UI must be correct without animations (no logic in `animationend`, no timers to sync motion);
+- verify desktop / tablet / mobile (hover vs touch) and reduced motion before handoff;
+- no new motion dependencies without approval.
+
+---
+
 ## 18. Existing Functionality
 
 When modifying an existing screen, preserve:

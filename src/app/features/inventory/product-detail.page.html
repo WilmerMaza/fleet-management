@@ -1,12 +1,21 @@
 @if (loading()) {
-  <fleet-skeleton variant="detail" />
+  @if (preview(); as pv) {
+    <fleet-page-header [title]="pv.title" [titleTransitionName]="transitionName(pv.id)" />
+    <fleet-skeleton variant="list" [rows]="4" />
+  } @else {
+    <fleet-skeleton variant="detail" />
+  }
 } @else if (loadError(); as message) {
   <fleet-error-state [message]="message" (retry)="retry()" />
   <p class="back-link">
     <a mat-stroked-button [routerLink]="inventoryPath">Volver al inventario</a>
   </p>
 } @else if (product(); as p) {
-  <fleet-page-header [title]="p.name" [description]="'SKU ' + p.sku">
+  <fleet-page-header
+    [title]="p.name"
+    [description]="'SKU ' + p.sku"
+    [titleTransitionName]="transitionName(p.id)"
+  >
     <fleet-badge
       fleetHeaderMeta
       [label]="stockLabel(stockLevel(p))"

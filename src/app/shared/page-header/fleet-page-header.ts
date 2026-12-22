@@ -14,16 +14,21 @@
  * El H1 parte palabras muy largas (`overflow-wrap: anywhere`) para que una
  * razón social sin espacios no desborde la página ni pise las acciones
  * (AU-D4); no se trunca porque el nombre completo es la identidad del registro.
+ *
+ * `titleTransitionName` convierte el H1 en shared element (KMDS): continúa
+ * visualmente el enlace del listado desde el que se navegó.
  */
 import { Component, input } from '@angular/core';
+import { FleetViewTransitionNameDirective } from '../motion/fleet-view-transition-name.directive';
 
 @Component({
   selector: 'fleet-page-header',
+  imports: [FleetViewTransitionNameDirective],
   template: `
     <header class="fleet-page-header">
       <div class="fleet-page-header-copy">
         <div class="fleet-page-header-title">
-          <h1>{{ title() }}</h1>
+          <h1 [fleetViewTransitionName]="titleTransitionName()">{{ title() }}</h1>
           <div class="fleet-page-header-meta">
             <ng-content select="[fleetHeaderMeta]" />
           </div>
@@ -116,4 +121,6 @@ import { Component, input } from '@angular/core';
 export class FleetPageHeaderComponent {
   readonly title = input.required<string>();
   readonly description = input<string | null>(null);
+  /** Shared element del H1 con el origen de la navegación (KMDS-006). Opcional. */
+  readonly titleTransitionName = input<string | null>(null);
 }

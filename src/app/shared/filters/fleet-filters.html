@@ -1,54 +1,102 @@
-<div class="fleet-filters" role="search">
-  @for (ctrl of controls(); track ctrl.key) {
-    <div class="filter-control" [class.filter-grow]="ctrl.type === 'text'">
-      @if (ctrl.type === 'text') {
-        <label class="fleet-field-label" [id]="labelId(ctrl)" [for]="fieldId(ctrl)">{{
-          ctrl.label
-        }}</label>
-        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="fleet-field">
-          <mat-icon matIconPrefix fontSet="material-symbols-outlined" aria-hidden="true"
-            >search</mat-icon
-          >
-          <input
-            matInput
-            class="filter-input"
-            type="search"
-            autocomplete="off"
-            [id]="fieldId(ctrl)"
-            [placeholder]="ctrl.placeholder || ''"
-            [ngModel]="values()[ctrl.key] || ''"
-            (ngModelChange)="patch(ctrl.key, $event)"
-          />
-        </mat-form-field>
-      } @else {
-        <span class="fleet-field-label" [id]="labelId(ctrl)">{{ ctrl.label }}</span>
-        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="fleet-field">
-          <mat-select
-            class="filter-select"
-            panelClass="fleet-select-panel"
-            [id]="fieldId(ctrl)"
-            [aria-labelledby]="labelId(ctrl)"
-            [value]="values()[ctrl.key] || ''"
-            (selectionChange)="onSelect(ctrl.key, $event)"
-          >
-            <mat-option value="">Todos</mat-option>
-            @for (opt of ctrl.options || []; track opt.value) {
-              <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
+<ng-template #textField let-ctrl>
+  <label class="fleet-field-label" [id]="labelId(ctrl)" [for]="fieldId(ctrl)">{{
+    ctrl.label
+  }}</label>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="fleet-field">
+    <mat-icon matIconPrefix fontSet="material-symbols-outlined" aria-hidden="true">search</mat-icon>
+    <input
+      matInput
+      class="filter-input"
+      type="search"
+      autocomplete="off"
+      enterkeyhint="search"
+      [id]="fieldId(ctrl)"
+      [placeholder]="ctrl.placeholder || ''"
+      [ngModel]="values()[ctrl.key] || ''"
+      (ngModelChange)="patch(ctrl.key, $event)"
+    />
+  </mat-form-field>
+</ng-template>
+
+<ng-template #selectField let-ctrl>
+  <span class="fleet-field-label" [id]="labelId(ctrl)">{{ ctrl.label }}</span>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="fleet-field">
+    <mat-select
+      class="filter-select"
+      panelClass="fleet-select-panel"
+      [id]="fieldId(ctrl)"
+      [aria-labelledby]="labelId(ctrl)"
+      [value]="values()[ctrl.key] || ''"
+      (selectionChange)="onSelect(ctrl.key, $event)"
+    >
+      <mat-option value="">Todos</mat-option>
+      @for (opt of ctrl.options || []; track opt.value) {
+        <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
       }
+    </mat-select>
+  </mat-form-field>
+</ng-template>
+
+<ng-template #clearButton>
+  <button mat-stroked-button class="filter-clear" type="button" (click)="clear()">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">restart_alt</mat-icon>
+    Limpiar filtros
+  </button>
+</ng-template>
+
+<!-- Mobile: los selects viven en una bottom sheet; en la barra solo queda la búsqueda. -->
+<ng-template #sheet>
+  <div class="filter-sheet" role="search" [attr.aria-labelledby]="idPrefix + '-sheet-title'">
+    <h2 class="filter-sheet-title" [id]="idPrefix + '-sheet-title'">Filtros</h2>
+    @for (ctrl of selectControls(); track ctrl.key) {
+      <div class="filter-control">
+        <ng-container *ngTemplateOutlet="selectField; context: { $implicit: ctrl }" />
+      </div>
+    }
+    <div class="filter-sheet-actions">
+      @if (hasActive()) {
+        <ng-container *ngTemplateOutlet="clearButton" />
+      }
+      <button mat-flat-button type="button" (click)="closeSheet()">Ver resultados</button>
     </div>
+  </div>
+</ng-template>
+
+<div class="fleet-filters" role="search" [class.is-compact]="compact()">
+  @for (ctrl of controls(); track ctrl.key) {
+    @if (ctrl.type === 'text') {
+      <div class="filter-control filter-grow">
+        <ng-container *ngTemplateOutlet="textField; context: { $implicit: ctrl }" />
+      </div>
+    } @else if (!compact()) {
+      <div class="filter-control">
+        <ng-container *ngTemplateOutlet="selectField; context: { $implicit: ctrl }" />
+      </div>
+    }
+  }
+
+  @if (compact()) {
+    <button
+      mat-stroked-button
+      class="filter-sheet-trigger"
+      type="button"
+      aria-haspopup="dialog"
+      [attr.aria-label]="sheetTriggerLabel()"
+      (click)="openSheet()"
+    >
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">tune</mat-icon>
+      Filtros
+      @if (activeSelectCount()) {
+        <span class="filter-sheet-count" aria-hidden="true">{{ activeSelectCount() }}</span>
+      }
+    </button>
   }
 
   @if (summary(); as text) {
     <p class="filter-summary" aria-live="polite">{{ text }}</p>
   }
 
-  @if (hasActive()) {
-    <button mat-stroked-button class="filter-clear" type="button" (click)="clear()">
-      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">restart_alt</mat-icon>
-      Limpiar filtros
-    </button>
+  @if (hasActive() && !compact()) {
+    <ng-container *ngTemplateOutlet="clearButton" />
   }
 </div>

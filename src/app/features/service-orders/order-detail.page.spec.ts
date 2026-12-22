@@ -220,6 +220,13 @@ describe('OrderDetailPage', () => {
     expect(bareCancel).toBeUndefined();
   });
 
+  it('el encabezado conserva el nombre de transición del listado', async () => {
+    await setup();
+    const h1 = host.querySelector<HTMLElement>('h1');
+    expect(h1?.textContent).toContain('Orden #000200');
+    expect(h1?.style.getPropertyValue('view-transition-name')).toBe('order-ord-open');
+  });
+
   it('editar orden habilita captura sin cambiar estado', async () => {
     await setup();
     const enter = [...host.querySelectorAll<HTMLButtonElement>('button')].find(

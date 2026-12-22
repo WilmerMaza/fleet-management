@@ -7,10 +7,12 @@
  *
  * Relacionados: customer-detail.page.ts, CUSTOMERS_CRUD_AUDIT.md.
  */
+import { Location } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
+import { NEVER, Observable, of, throwError } from 'rxjs';
+import { entityPreviewState } from '../../shared/motion/fleet-entity-preview';
 import { AuthService } from '../../core/auth/auth.service';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
 import { PermissionService } from '../../core/permissions/permission.service';
@@ -69,6 +71,7 @@ describe('CustomerDetailPage', () => {
     vehicles?: Paginated<Vehicle>;
     canWrite?: boolean;
     id?: string;
+    navigationState?: unknown;
   }): Promise<void> {
     getById = vi.fn(() => options?.customer ?? of(PERSON));
     listVehicles = vi.fn(() => of(options?.vehicles ?? emptyVehicles()));
@@ -90,11 +93,15 @@ describe('CustomerDetailPage', () => {
           provide: ActivatedRoute,
           useValue: {
             paramMap: of(convertToParamMap({ id: options?.id ?? 'cust-1' })),
+            snapshot: { paramMap: convertToParamMap({ id: options?.id ?? 'cust-1' }) },
           },
         },
       ],
     }).compileComponents();
 
+    if (options?.navigationState !== undefined) {
+      vi.spyOn(TestBed.inject(Location), 'getState').mockReturnValue(options.navigationState);
+    }
     fixture = TestBed.createComponent(CustomerDetailPage);
     host = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
@@ -118,6 +125,33 @@ describe('CustomerDetailPage', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('Juan Pérez · KONTI');
     expect(breadcrumbs.setCurrentLabel).toHaveBeenCalledWith('Juan Pérez');
     expect(listVehicles).toHaveBeenCalledWith(BUSINESS_ID, { customerId: 'cust-1', page: 1 });
+  });
+
+  it('pinta el encabezado provisional del listado mientras carga (destino del morph)', async () => {
+    await createPage({
+      customer: NEVER,
+      navigationState: entityPreviewState('customer', 'cust-1', 'Juan Pérez'),
+    });
+
+    const h1 = host.querySelector<HTMLElement>('h1');
+    expect(h1?.textContent).toContain('Juan Pérez');
+    expect(h1?.style.getPropertyValue('view-transition-name')).toBe('customer-cust-1');
+  });
+
+  it('ignora una vista previa de otro cliente', async () => {
+    await createPage({
+      customer: NEVER,
+      navigationState: entityPreviewState('customer', 'cust-2', 'Otra persona'),
+    });
+
+    expect(host.textContent).not.toContain('Otra persona');
+  });
+
+  it('el encabezado final conserva el nombre de transición', async () => {
+    await createPage();
+
+    const h1 = host.querySelector<HTMLElement>('h1');
+    expect(h1?.style.getPropertyValue('view-transition-name')).toBe('customer-cust-1');
   });
 
   it('cliente inexistente: H1, Volver primario, copy de reintento y breadcrumb', async () => {

@@ -11,7 +11,7 @@
 | Dial         | Nivel  | Lectura                                        |
 | ------------ | ------ | ---------------------------------------------- |
 | **Densidad** | `7/10` | Cabina operativa: tablas, km, estados, órdenes |
-| **Motion**   | `3/10` | Solo feedback de acción (150–250 ms)           |
+| **Motion**   | `5/10` | KMDS: feedback + continuidad de navegación     |
 | **Variance** | `4/10` | Shell predecible; asimetría leve solo en auth  |
 
 ---
@@ -175,6 +175,8 @@ Shared: `shared/table`, `filters`, `skeleton`, `empty-state`, `loading`, `error-
 **Diálogos:** contrato vigente en [`components/DIALOGS.md`](./components/DIALOGS.md) · tokens `src/styles/_dialogs.scss` · regla `.cursor/rules/dialogs-fleet.mdc`.
 
 Controles (DECISIONS.md n.º 38): acciones con `mat-flat-button` (CTA petrol), `mat-stroked-button` (secundaria) y `mat-button` (terciaria); campos con `mat-form-field appearance="outline"` + clase `.fleet-field` (40 px, etiqueta visible encima); menús con `MatMenu`; tooltips con `MatTooltip`. La identidad sale de los tokens KONTI asignados a las variables `--mat-*` en `styles.scss`, nunca de estilos locales por pantalla. `.btn` queda en Login; `fleet-confirm-dialog` ya usa Material.
+
+**Movimiento:** KONTI Motion Design System (KMDS) en [`motion/MOTION-DESIGN-SYSTEM.md`](./motion/MOTION-DESIGN-SYSTEM.md) · tokens `src/styles/_motion.scss` · primitivas `src/styles/_motion-primitives.scss` · regla `.cursor/rules/motion-fleet.mdc`. Micro 100–150 ms, componentes 150–280 ms, navegación 200–380 ms; 500–650 ms solo énfasis. Parallax, spring y magnification son patrones restringidos (solo con las condiciones del KMDS §8). Reduced motion obligatorio.
 
 Barra del documento (DECISIONS.md n.º 42): con el shell montado la raíz usa `overflow-y: scroll` y los bloqueos de scroll se aplican a `html`, no a `body`. No usar `scrollbar-gutter` en la raíz: desalinea los overlays de la CDK (menús, selects, tooltips) y los elementos fijos. Dentro de contenedores con scroll propio (p. ej. la nav del sidebar) sí se puede usar.
 

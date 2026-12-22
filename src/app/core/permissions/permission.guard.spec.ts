@@ -7,7 +7,8 @@
  * cambio de orden en la navegación no altere el aterrizaje sin que se note.
  *
  * Se usa el `PermissionService` real (con `ROLE_PERMISSIONS`) y solo se
- * sustituye `AuthService` por un stub con el rol a probar.
+ * sustituye `AuthService` por un stub con el rol a probar (sin negocio activo,
+ * es decir, sin filtro de módulos, y sin onboarding pendiente).
  *
  * Relacionados: permission.guard.ts, guards/auth.guard.ts,
  * navigation/navigation.config.ts, DECISIONS.md n.º 2h.
@@ -53,6 +54,9 @@ function configureFor(roleCodes: RoleCode[]): void {
         useValue: {
           user: signal({ roleCodes }),
           isAuthenticated: signal(true),
+          // Sin negocio activo: todos los módulos habilitados.
+          business: signal(null),
+          hasOnboarding: () => false,
         },
       },
     ],

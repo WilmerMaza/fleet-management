@@ -1,10 +1,11 @@
 /**
  * Pruebas de la hoja de vida: historial, evidencias por evento e indicadores.
  */
+import { Location } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { NEVER, of, throwError } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { BreadcrumbService } from '../../core/navigation/breadcrumb.service';
 import { PermissionService } from '../../core/permissions/permission.service';
@@ -28,6 +29,7 @@ import {
 import { serviceTypeDisplayName } from './constants/vehicle-life.constants';
 import { VehicleActionsService } from './services/vehicle-actions.service';
 import { VehicleLifePage } from './vehicle-life.page';
+import { vehicleLifePreviewState } from './utils/vehicle-life-preview';
 
 const BUSINESS_ID = 'biz-test';
 
@@ -120,7 +122,11 @@ describe('VehicleLifePage', () => {
   let fixture: ComponentFixture<VehicleLifePage>;
   let host: HTMLElement;
 
-  async function setup(options?: { historyError?: boolean }): Promise<void> {
+  async function setup(options?: {
+    historyError?: boolean;
+    historyPending?: boolean;
+    navigationState?: unknown;
+  }): Promise<void> {
     const orders: Paginated<ServiceOrder> = {
       items: [
         {
@@ -158,9 +164,11 @@ describe('VehicleLifePage', () => {
           provide: VEHICLE_REPOSITORY,
           useValue: {
             getLifeHistory: () =>
-              options?.historyError
-                ? throwError(() => new Error('Vehículo no encontrado'))
-                : of(HISTORY),
+              options?.historyPending
+                ? NEVER
+                : options?.historyError
+                  ? throwError(() => new Error('Vehículo no encontrado'))
+                  : of(HISTORY),
             listMileageLogs: () => of([]),
           },
         },
@@ -194,6 +202,9 @@ describe('VehicleLifePage', () => {
       ],
     }).compileComponents();
 
+    if (options?.navigationState !== undefined) {
+      vi.spyOn(TestBed.inject(Location), 'getState').mockReturnValue(options.navigationState);
+    }
     fixture = TestBed.createComponent(VehicleLifePage);
     host = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
@@ -239,6 +250,34 @@ describe('VehicleLifePage', () => {
     fixture.detectChanges();
     expect(host.textContent).toContain('Kilometraje 85.430 km');
     expect(host.textContent).not.toContain('Orden 000124');
+  });
+
+  it('pinta el encabezado provisional del listado mientras carga (destino del morph)', async () => {
+    await setup({
+      historyPending: true,
+      navigationState: vehicleLifePreviewState({
+        id: 'veh-1',
+        brand: 'Renault',
+        line: 'Logan',
+        plate: 'ABC123',
+      }),
+    });
+    const h1 = host.querySelector<HTMLElement>('h1');
+    expect(h1?.textContent).toBe('Renault Logan · ABC123');
+    expect(h1?.style.getPropertyValue('view-transition-name')).toBe('vehicle-veh-1');
+  });
+
+  it('ignora una vista previa de otro vehículo', async () => {
+    await setup({
+      historyPending: true,
+      navigationState: vehicleLifePreviewState({
+        id: 'veh-2',
+        brand: 'Renault',
+        line: 'Logan',
+        plate: 'XYZ999',
+      }),
+    });
+    expect(host.querySelector('h1')).toBeNull();
   });
 
   it('muestra el estado de página si el vehículo no existe', async () => {

@@ -5,12 +5,14 @@
  * descripción a la izquierda (~16rem), campos a la derecha en grilla de 2.
  * Por debajo el título queda encima y los campos se apilan. Combustible y
  * kilometraje ocupan solo la primera columna: no usan `span-full`.
- * Las acciones cierran la tarjeta; no son sticky.
+ * Las acciones cierran la tarjeta; en móvil quedan fijas al pie (con safe
+ * area) para que "Guardar" siga al alcance del pulgar con el teclado abierto.
  */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
+@use 'styles/z-index' as *;
 @use 'styles/breakpoints' as bp;
 
 $section-header-width: 16rem;
@@ -131,8 +133,13 @@ $section-body-stacked-max-width: 40rem;
   }
 
   .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: $z-sticky;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: $spacing-sm $spacing-md;
+    padding: $spacing-sm $spacing-md calc(#{$spacing-sm} + env(safe-area-inset-bottom, 0px));
+    border-radius: 0 0 $radius-lg $radius-lg;
+    background: $color-surface;
   }
 }

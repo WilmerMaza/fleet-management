@@ -1,7 +1,7 @@
 <!-- Región: Header (DC-14 B; CTA primario único con escritura, enlaza a la página de alta) -->
 <fleet-page-header title="Clientes" [description]="description">
   @if (canWrite()) {
-    <a mat-flat-button [routerLink]="newCustomerPath">
+    <a mat-flat-button class="fleet-mobile-cta" [routerLink]="newCustomerPath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nuevo cliente
     </a>

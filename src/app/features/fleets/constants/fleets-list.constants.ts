@@ -1,12 +1,23 @@
 /**
  * Copys, filtros, columnas y query params del listado de flotas.
  *
+ * El enlace del nombre es shared element con el H1 del detalle (KMDS-006).
+ *
  * Relacionados: fleets.page.ts, FLEETS_SPEC.md, docs/api-contracts/04-fleets.md.
  */
 import { fleetDetailPath } from '../../../core/navigation/routes';
 import { Fleet, FleetListSortBy } from '../../../data-access/models';
 import { FleetFilterControl } from '../../../shared/filters/fleet-filters.models';
+import {
+  entityPreviewState,
+  entityTransitionName,
+} from '../../../shared/motion/fleet-entity-preview';
 import { FleetTableAction, FleetTableColumn } from '../../../shared/table/fleet-table.models';
+
+/** `state` de navegación hacia el detalle: el H1 continúa el nombre (KMDS-006). */
+export function fleetPreviewState(fleet: Pick<Fleet, 'id' | 'name'>): Record<string, unknown> {
+  return entityPreviewState('fleet', fleet.id, fleet.name);
+}
 
 export const FLEET_PAGE_DESCRIPTION = 'Agrupación de vehículos por empresa cliente.';
 
@@ -68,15 +79,19 @@ export const FLEET_FILTER_CONTROLS: FleetFilterControl[] = [
 export const FLEET_TABLE_COLUMNS: FleetTableColumn<Fleet>[] = [
   {
     key: 'name',
+    card: 'title',
     header: 'Flota',
     value: (f) => f.name,
     className: 'col-name',
     minWidth: '13rem',
     link: (f) => fleetDetailPath(f.id),
+    linkState: (f) => fleetPreviewState(f),
+    viewTransitionName: (f) => entityTransitionName('fleet', f.id),
     ord: true,
   },
   {
     key: 'customer',
+    card: 'meta',
     header: 'Cliente',
     value: (f) => f.customerName || '—',
     minWidth: '12rem',
@@ -84,6 +99,7 @@ export const FLEET_TABLE_COLUMNS: FleetTableColumn<Fleet>[] = [
   },
   {
     key: 'vehicleCount',
+    card: 'meta',
     header: 'Vehículos',
     type: 'number',
     value: (f) => f.vehicleCount ?? 0,
@@ -92,6 +108,7 @@ export const FLEET_TABLE_COLUMNS: FleetTableColumn<Fleet>[] = [
   },
   {
     key: 'status',
+    card: 'badge',
     header: 'Estado',
     type: 'badge',
     value: (f) => (f.status === 'ACTIVE' ? 'Activa' : 'Inactiva'),

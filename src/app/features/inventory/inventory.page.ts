@@ -3,6 +3,7 @@
  *
  * Un solo encabezado. Alta en `/app/inventory/new`; edición en `…/:id/edit`.
  * Precio = `price` (API `salePrice`). Sin ingreso rápido en este lote.
+ * El nombre del producto es shared element con el H1 de la ficha (KMDS-006).
  *
  * Relacionados: product-form.page.ts, utils/inventory-stock.ts, doc 11.
  */
@@ -41,6 +42,7 @@ import {
   hasActiveFilters,
 } from '../../shared/filters/fleet-filters.models';
 import { FleetFiltersComponent } from '../../shared/filters/fleet-filters';
+import { entityPreviewState, entityTransitionName } from '../../shared/motion/fleet-entity-preview';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
 import { FleetSkeletonComponent } from '../../shared/skeleton/fleet-skeleton';
 import {
@@ -70,6 +72,11 @@ import {
   productStockLevelTone,
 } from './utils/inventory-stock';
 import { FleetPageHelpComponent } from '../../shared/page-help/fleet-page-help';
+
+/** `state` de navegación hacia la ficha: el H1 continúa el nombre (KMDS-006). */
+function productPreviewState(product: Pick<Product, 'id' | 'name'>): Record<string, unknown> {
+  return entityPreviewState('product', product.id, product.name);
+}
 
 @Component({
   selector: 'app-inventory-page',
@@ -313,14 +320,18 @@ export class InventoryPage implements OnInit {
       value: (p) => p.sku,
       className: 'col-sku',
       link: (p) => productDetailPath(p.id),
+      linkState: (p) => productPreviewState(p),
       sticky: 'start',
       minWidth: '7rem',
     },
     {
       key: 'name',
+      card: 'title',
       header: 'Producto',
       value: (p) => p.name,
       link: (p) => productDetailPath(p.id),
+      linkState: (p) => productPreviewState(p),
+      viewTransitionName: (p) => entityTransitionName('product', p.id),
       minWidth: '12rem',
     },
     {
@@ -336,6 +347,7 @@ export class InventoryPage implements OnInit {
     },
     {
       key: 'stock',
+      card: 'meta',
       header: 'Existencia',
       type: 'number',
       value: (p) => p.stock.toLocaleString('es-CO'),
@@ -349,6 +361,7 @@ export class InventoryPage implements OnInit {
     },
     {
       key: 'price',
+      card: 'meta',
       header: 'Precio de venta',
       value: (p) => formatProductSalePrice(p.price),
       className: 'col-price',
@@ -356,6 +369,7 @@ export class InventoryPage implements OnInit {
     },
     {
       key: 'stockStatus',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (p) => productStockLevelLabel(productStockLevel(p)),
@@ -404,6 +418,7 @@ export class InventoryPage implements OnInit {
     },
     {
       key: 'type',
+      card: 'badge',
       header: 'Tipo',
       type: 'badge',
       value: (m) => INVENTORY_MOVEMENT_LABEL[m.type] ?? m.type,
@@ -411,12 +426,14 @@ export class InventoryPage implements OnInit {
     },
     {
       key: 'product',
+      card: 'title',
       header: 'Producto',
       value: (m) => this.productLabel(m.productId),
       minWidth: '11rem',
     },
     {
       key: 'quantity',
+      card: 'meta',
       header: 'Cantidad',
       type: 'number',
       value: (m) => m.quantity.toLocaleString('es-CO'),
@@ -428,6 +445,7 @@ export class InventoryPage implements OnInit {
     },
     {
       key: 'balance',
+      card: 'meta',
       header: 'Saldo',
       type: 'number',
       value: (m) => m.balanceAfter.toLocaleString('es-CO'),
@@ -538,7 +556,9 @@ export class InventoryPage implements OnInit {
 
   onProductAction(actionId: string, product: Product): void {
     if (actionId === 'view') {
-      void this.router.navigateByUrl(productDetailPath(product.id));
+      void this.router.navigateByUrl(productDetailPath(product.id), {
+        state: productPreviewState(product),
+      });
       return;
     }
     if (actionId === 'entry') {

@@ -256,6 +256,7 @@ export class ServiceCatalogPage implements OnInit {
       value: (s) => s.name,
       minWidth: '12rem',
       ord: true,
+      card: 'title',
     },
     {
       key: 'category',
@@ -271,6 +272,7 @@ export class ServiceCatalogPage implements OnInit {
       className: 'col-money',
       minWidth: '8rem',
       ord: true,
+      card: 'meta',
     },
     {
       key: 'status',
@@ -280,6 +282,7 @@ export class ServiceCatalogPage implements OnInit {
       cellClass: (s) => (s.status === 'ACTIVE' ? 'tone-ok' : 'tone-muted'),
       minWidth: '7rem',
       ord: true,
+      card: 'badge',
     },
     {
       key: 'suggestions',

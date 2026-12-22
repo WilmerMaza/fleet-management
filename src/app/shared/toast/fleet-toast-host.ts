@@ -4,6 +4,15 @@
  * Texto siempre en `$color-text-primary` (AA sobre cualquier fondo *-soft);
  * el tono se comunica con fondo y borde semánticos (D3) además del mensaje.
  * El botón de cerrar no usa opacidad para mantener su contraste.
+ *
+ * Movimiento (KMDS, patrón Toast): entra con `fleet-motion-enter-fade-up` y
+ * sale con `fleet-motion-leave-fade` vía `animate.enter` / `animate.leave`;
+ * con reduced motion ambas quedan en un fundido breve (tokens). Tiene su
+ * propio `view-transition-name` para no fundirse con el contenido al navegar.
+ *
+ * Posición: abajo a la derecha en escritorio; en móvil arriba, bajo el topbar,
+ * para no tapar la barra de acciones ni el CTA flotante. El cuerpo del aviso
+ * deja pasar los toques; solo «Cerrar» los recibe (48 px en táctil).
  */
 import { Component, inject } from '@angular/core';
 import { FleetToastService } from './fleet-toast.service';
@@ -13,7 +22,13 @@ import { FleetToastService } from './fleet-toast.service';
   template: `
     <div class="fleet-toast-host" aria-live="polite" aria-relevant="additions">
       @for (t of toast.toasts(); track t.id) {
-        <div class="fleet-toast" [class]="'tone-' + t.tone" role="status">
+        <div
+          class="fleet-toast"
+          [class]="'tone-' + t.tone"
+          role="status"
+          animate.enter="fleet-motion-enter-fade-up"
+          animate.leave="fleet-motion-leave-fade"
+        >
           <span>{{ t.message }}</span>
           <button type="button" class="dismiss" aria-label="Cerrar" (click)="toast.dismiss(t.id)">
             ×
@@ -30,20 +45,34 @@ import { FleetToastService } from './fleet-toast.service';
     @use 'styles/z-index' as *;
     @use 'styles/motion' as *;
     @use 'styles/typography' as *;
+    @use 'styles/controls' as *;
+    @use 'styles/breakpoints' as bp;
 
     .fleet-toast-host {
       position: fixed;
       right: $spacing-md;
-      bottom: $spacing-md;
+      bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom, 0px));
       z-index: $z-toast;
       display: grid;
       gap: $spacing-sm;
       width: min(22rem, calc(100vw - 2rem));
       pointer-events: none;
+      view-transition-name: konti-toast;
+
+      /* En el teléfono la zona del pulgar es de las acciones (barra inferior,
+         CTA flotante, pie de diálogos): el aviso baja desde debajo del topbar. */
+      @include bp.down(bp.$bp-tablet) {
+        top: calc(#{$spacing-5xl} + #{$spacing-sm} + env(safe-area-inset-top, 0px));
+        bottom: auto;
+        left: $spacing-md;
+        width: auto;
+      }
     }
 
+    /* El aviso no captura toques (solo su botón de cerrar): lo que quede debajo
+       sigue respondiendo mientras está visible. */
     .fleet-toast {
-      pointer-events: auto;
+      pointer-events: none;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -55,7 +84,6 @@ import { FleetToastService } from './fleet-toast.service';
       box-shadow: $elevation-2;
       color: $color-text-primary;
       font-size: $font-size-sm;
-      animation: toast-in $motion-base $easing-standard;
     }
 
     .tone-success {
@@ -87,22 +115,12 @@ import { FleetToastService } from './fleet-toast.service';
       line-height: 1;
       color: $color-neutral-text;
       padding: 0;
-    }
+      pointer-events: auto;
 
-    @keyframes toast-in {
-      from {
-        opacity: 0;
-        transform: translateY(0.5rem);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fleet-toast {
-        animation: none;
+      @media (pointer: coarse) {
+        min-width: $control-height-touch;
+        min-height: $control-height-touch;
+        margin: (-$spacing-sm) (-$spacing-md) (-$spacing-sm) 0;
       }
     }
   `,

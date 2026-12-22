@@ -1,7 +1,7 @@
 <!-- Región: Header (CTA de alta solo con VehiclesWrite; enlaza a la página de alta) -->
 <fleet-page-header title="Vehículos" [description]="description">
   @if (canWrite()) {
-    <a mat-flat-button [routerLink]="newVehiclePath">
+    <a mat-flat-button class="fleet-mobile-cta" [routerLink]="newVehiclePath">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
       Nuevo vehículo
     </a>

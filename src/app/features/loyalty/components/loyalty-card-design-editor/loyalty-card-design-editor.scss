@@ -1,5 +1,8 @@
 /**
  * Bloques plegables del editor (referencia: tarjeta "Diseño de la tarjeta").
+ * El pliegue usa la primitiva KMDS `fleet-motion-collapsible` (`.is-open`),
+ * que anima `grid-template-rows` y oculta el contenido cerrado con
+ * `visibility`; no usar `[hidden]` aquí.
  */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
@@ -7,6 +10,7 @@
 @use 'styles/typography' as *;
 @use 'styles/motion' as *;
 @use 'styles/breakpoints' as bp;
+@use 'styles/controls' as *;
 
 :host {
   display: block;
@@ -65,10 +69,14 @@
 }
 
 .block__chevron {
-  transition: transform $motion-fast $easing-standard;
+  transition: transform $motion-duration-fast $motion-easing-standard;
 
   [aria-expanded='false'] > & {
     transform: rotate(-90deg);
+  }
+
+  @include motion-reduced {
+    transition: none;
   }
 }
 
@@ -146,6 +154,13 @@
   font-weight: $font-weight-semibold;
   text-decoration: underline;
   cursor: pointer;
+
+  @include motion-coarse {
+    display: inline-flex;
+    align-items: center;
+    min-height: $control-height-touch;
+    padding: 0 $spacing-xs;
+  }
 
   &:disabled {
     color: $color-text-secondary;
@@ -313,6 +328,12 @@
     color: $color-primary;
     font-weight: $font-weight-semibold;
     cursor: pointer;
+
+    @include motion-coarse {
+      display: flex;
+      align-items: center;
+      min-height: $control-height-touch;
+    }
   }
 }
 

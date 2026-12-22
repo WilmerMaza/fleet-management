@@ -3,14 +3,17 @@ import {
   AdjustStockPayload,
   CreatePurchaseReceiptPayload,
   InventoryMovement,
-  ListQuery,
   Paginated,
   Product,
+  ProductListQuery,
   PurchaseReceipt,
 } from '../models';
 
 export abstract class InventoryRepository {
-  abstract listProducts(businessId: string, query?: ListQuery): Observable<Paginated<Product>>;
+  abstract listProducts(
+    businessId: string,
+    query?: ProductListQuery,
+  ): Observable<Paginated<Product>>;
   abstract getProduct(businessId: string, id: string): Observable<Product>;
   abstract createProduct(
     businessId: string,

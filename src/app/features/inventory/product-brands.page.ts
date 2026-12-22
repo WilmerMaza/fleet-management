@@ -117,7 +117,7 @@ export class ProductBrandsPage implements OnInit {
   readonly brandRowLabel = (b: ProductBrand) => b.name;
 
   readonly columns: FleetTableColumn<ProductBrand>[] = [
-    { key: 'name', header: 'Marca', value: (b) => b.name, minWidth: '10rem' },
+    { key: 'name', header: 'Marca', value: (b) => b.name, minWidth: '10rem', card: 'title' },
     {
       key: 'description',
       header: 'Descripción',
@@ -126,12 +126,14 @@ export class ProductBrandsPage implements OnInit {
     },
     {
       key: 'products',
+      card: 'meta',
       header: 'Productos',
       type: 'number',
       value: (b) => (b.productCount ?? 0).toLocaleString('es-CO'),
     },
     {
       key: 'status',
+      card: 'badge',
       header: 'Estado',
       type: 'badge',
       value: (b) => (b.isActive ? 'Activa' : 'Inactiva'),
