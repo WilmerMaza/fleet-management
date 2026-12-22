@@ -1,6 +1,8 @@
 /**
  * Cabina de visitas — móvil primero: una columna, botones de 48px+ a lo ancho,
- * escanear arriba (zona del pulgar tras abrir la página).
+ * escanear arriba (zona del pulgar tras abrir la página). En escritorio
+ * (≥1024px) pasa a dos columnas: identificación fija a la izquierda y el
+ * resultado aprovechando el ancho útil del shell a la derecha.
  */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
@@ -25,7 +27,8 @@
 .desk-entry,
 .desk-done,
 .desk-choose,
-.desk-pending {
+.desk-pending,
+.desk-idle {
   display: grid;
   gap: $spacing-md;
   padding: $spacing-lg;
@@ -95,6 +98,57 @@
   color: $color-warning-text;
 }
 
+.desk-banner-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  border: 1px solid $color-warning;
+  background: $color-warning-soft;
+  color: $color-warning-text;
+  font-size: $font-size-sm;
+
+  mat-icon {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  strong {
+    display: block;
+    font-weight: $font-weight-semibold;
+  }
+
+  p {
+    margin: $spacing-2xs 0 0;
+  }
+}
+
+/* Registrada y anulada comparten marco: el estado lo dicen icono + título +
+   meta, no un borde que cambie la geometría entre una y otra. */
+.desk-done-foot {
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+}
+
+.is-voided .desk-bar span {
+  background: $color-neutral-text;
+}
+
+.desk-status-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: $radius-pill;
+
+  &.is-danger {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
 .desk-reward {
   display: flex;
   gap: $spacing-sm;
@@ -109,6 +163,28 @@
 
   p {
     margin: 0;
+  }
+}
+
+/* Estado vacío de la columna de resultado: solo escritorio (en móvil el
+   resultado aparece bajo la identificación y no hace falta marcador). */
+.desk-idle {
+  display: none;
+}
+
+.desk-idle-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: $radius-pill;
+  background: $color-primary-soft;
+  color: $color-primary;
+
+  mat-icon {
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
   }
 }
 
@@ -201,6 +277,7 @@
 
 .desk-option {
   display: grid;
+  grid-template-rows: 1fr auto;
   gap: $spacing-sm;
   padding: $spacing-md;
   background: $color-surface-muted;
@@ -274,5 +351,93 @@ button mat-spinner {
   .desk-stickybar-btn {
     flex: 1;
     min-height: 3.25rem;
+  }
+}
+
+/* Escritorio: cabina a dos columnas alineada con el ancho del shell.
+   La identificación queda fija mientras el resultado (tarjetas, progreso,
+   recompensa) se lee a la derecha sin saltar bajo el pliegue. */
+@include bp.up(bp.$bp-desktop) {
+  .desk {
+    max-width: none;
+    margin-inline: 0;
+    grid-template-columns: 24rem minmax(0, 1fr);
+    gap: $spacing-xl;
+    align-items: start;
+  }
+
+  .desk-outcome {
+    max-width: none;
+    margin-inline: 0;
+    min-width: 0;
+  }
+
+  .desk-entry {
+    position: sticky;
+    top: $spacing-lg;
+  }
+
+  .desk-scan {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .desk-idle {
+    display: grid;
+    justify-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-2xl $spacing-xl;
+    text-align: center;
+
+    .desk-meta {
+      max-width: 26rem;
+    }
+  }
+
+  /* Resultados cortos: ambas columnas a la misma altura y acciones al pie.
+     Con listas de tarjetas (choose) la identificación vuelve a ser sticky. */
+  .desk:not(:has(.desk-choose)) {
+    align-items: stretch;
+
+    .desk-entry {
+      align-content: start;
+    }
+
+    .desk-idle,
+    .desk-pending {
+      align-content: center;
+    }
+
+    .desk-outcome {
+      display: flex;
+      flex-direction: column;
+
+      > section.card:last-of-type {
+        flex: 1;
+      }
+    }
+  }
+
+  .desk-done {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desk-done-foot {
+    margin-top: auto;
+  }
+
+  .desk-mobile-only {
+    display: none;
+  }
+
+  .desk-options {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+}
+
+@include bp.up(bp.$bp-large) {
+  .desk {
+    grid-template-columns: 26rem minmax(0, 1fr);
   }
 }

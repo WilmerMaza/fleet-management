@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T15:55:39.928Z",
+  "generatedAt": "2026-12-22T16:51:31.723Z",
   "files": [
     {
       "path": ".agents/skills/angular-developer/references/angular-animations.md",
@@ -11834,8 +11834,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 14348,
-      "contentHash": "61945845790a0c55f4b2d1d40636da465d42f297f8bfc63b640388328f9192d2",
+      "size": 16341,
+      "contentHash": "6c230db6f98f149bd4e306a984a8305f442f0cb82c6d08fa5a77c89c0afb0aab",
       "analysisStatus": "skipped"
     },
     {
@@ -11844,8 +11844,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 4727,
-      "contentHash": "8bdf70c30782221951e4dab6d5b588c1b8a82e215765b887278ccef54675e9d6",
+      "size": 7997,
+      "contentHash": "9a66de022bf3cdf371aecbcf1920de8073e7fedc4693e90bef0c739024624cb4",
       "analysisStatus": "skipped"
     },
     {
@@ -11854,8 +11854,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "unit-test",
-      "size": 4405,
-      "contentHash": "c6d2e768e2ed1932784a25a6fd83bd9240a0941b7375d2cc75f2e859007b0d69",
+      "size": 4454,
+      "contentHash": "42aba08d81a534229c7265bb443788a3110fdc4d5bc6276895edb0ce4dfdb47f",
       "analysisStatus": "analyzed",
       "symbolCount": 9,
       "hints": {
@@ -11878,10 +11878,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "page",
-      "size": 20174,
-      "contentHash": "e6bdc1022be7c25aedb4c16ecdbdfdff29c2c6e090a1f3a7a15a37b6668be71e",
+      "size": 26774,
+      "contentHash": "266cca2ff023531385baf2d69208bacb2b92eb792326db09e768288493609c82",
       "analysisStatus": "analyzed",
-      "symbolCount": 31,
+      "symbolCount": 44,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -12034,8 +12034,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 2045,
-      "contentHash": "882dd3eba9f83bd04910517b1c69fc230e680afbc439e6d813357dd798935863",
+      "size": 6597,
+      "contentHash": "db722bb7a6ae718a33423361c331e18e24d23c5cc488fbd9512f1691159416f5",
       "analysisStatus": "skipped"
     },
     {
@@ -12044,8 +12044,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 3357,
-      "contentHash": "af11febe9e0b749c0530499bc440bed4bca19a7dfc966d0fb06a67593aaf625f",
+      "size": 6184,
+      "contentHash": "97d5716b3d67a41836a088524f14d8d29b566e26c5c8ec678791c1776e733eb4",
       "analysisStatus": "skipped"
     },
     {
@@ -12054,10 +12054,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "typescript",
-      "size": 5531,
-      "contentHash": "09ed2c58a669d180de0cff88a9f8bf6458c46b6054d27dbb079ef9b12933fe98",
+      "size": 8650,
+      "contentHash": "8cae68dcf9d7d1ac708bd753ae2b954731227012de5bf97814f28889a499e3b1",
       "analysisStatus": "analyzed",
-      "symbolCount": 10,
+      "symbolCount": 16,
       "hints": {
         "isComponent": true,
         "isInjectable": false,

@@ -136,6 +136,150 @@ h2[mat-dialog-title] {
   }
 }
 
+/* Procesando y resultado ocupan el lugar del visor: la confirmación aparece
+   donde el operador ya está mirando (no en la página tras cerrar). */
+.scanner-processing,
+.scanner-result {
+  flex: 1 1 auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: $spacing-sm;
+  min-height: 18rem;
+  padding: $spacing-lg $spacing-md;
+  text-align: center;
+}
+
+.scanner-processing p {
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.scanner-result {
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  background: $color-surface;
+}
+
+.scanner-result-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: $radius-pill;
+
+  mat-icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.tone-registered {
+  border-color: $color-success;
+
+  .scanner-result-icon {
+    background: $color-success-soft;
+    color: $color-success;
+  }
+}
+
+.tone-recent {
+  border-color: $color-warning;
+  background: $color-warning-soft;
+
+  .scanner-result-icon {
+    background: $color-surface;
+    color: $color-warning-text;
+  }
+}
+
+.tone-danger {
+  border-color: $color-danger;
+
+  .scanner-result-icon {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
+.scanner-result-title {
+  margin: 0;
+  font-family: $font-family-brand;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+.scanner-result-name {
+  margin: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+
+.scanner-result-text {
+  margin: 0;
+  max-width: 24rem;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
+  text-wrap: pretty;
+
+  .tone-recent & {
+    color: $color-warning-text;
+  }
+}
+
+.scanner-result-progress {
+  display: grid;
+  gap: $spacing-2xs;
+  width: min(100%, 18rem);
+}
+
+.scanner-result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  strong {
+    color: $color-text-primary;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.scanner-result-bar {
+  height: 0.5rem;
+  border-radius: $radius-pill;
+  background: $color-surface-muted;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: $color-success;
+    transform-origin: left center;
+  }
+}
+
+.scanner-result-reward {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-md;
+  background: $color-success-soft;
+  color: $color-success-text;
+  font-size: $font-size-sm;
+  text-align: left;
+}
+
 @keyframes scanner-sweep {
   to {
     transform: translateY(88cqh);
@@ -164,5 +308,11 @@ h2[mat-dialog-title] {
 
   .scanner-actions {
     justify-content: flex-end;
+  }
+}
+
+@include bp.up(bp.$bp-desktop) {
+  .scanner-stage {
+    width: min(100%, 28rem);
   }
 }

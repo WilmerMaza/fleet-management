@@ -39,6 +39,7 @@ import { PermissionService } from '../../core/permissions/permission.service';
 import { FleetPermission } from '../../core/permissions/permissions';
 import {
   LoyaltyCard,
+  LoyaltyCardLookup,
   LoyaltyProgram,
   LoyaltyWalletProvider,
   RecordLoyaltyVisitResult,
@@ -47,11 +48,14 @@ import { LOYALTY_REPOSITORY } from '../../data-access/tokens/repositories.tokens
 import { FleetDialogService } from '../../shared/dialogs/fleet-dialog.service';
 import { FleetErrorStateComponent } from '../../shared/error-state/fleet-error-state';
 import { FleetPageHeaderComponent } from '../../shared/page-header/fleet-page-header';
+import { FleetToastService } from '../../shared/toast/fleet-toast.service';
 import { LOYALTY_PAGE_COPY } from './constants/loyalty-form.constants';
 import { LoyaltyCardQrDialogComponent } from './loyalty-card-qr-dialog';
 import {
+  LoyaltyQrScannerData,
   LoyaltyQrScannerDialogComponent,
   LoyaltyQrScannerResult,
+  LoyaltyScanOutcome,
 } from './loyalty-qr-scanner-dialog';
 import {
   RECENT_VISIT_WINDOW_MS,
@@ -67,10 +71,12 @@ import {
 
 const VOID_REASON = 'Registrada por error desde cabina';
 
+type ChooseReason = 'recent' | 'multiple' | 'manual';
+
 type DeskStage =
   | { kind: 'idle' }
-  | { kind: 'not-found'; code: string }
-  | { kind: 'choose'; options: ScanOption[]; fromScan: boolean }
+  | { kind: 'not-found'; code: string; fromScan: boolean }
+  | { kind: 'choose'; options: ScanOption[]; fromScan: boolean; reason: ChooseReason }
   | { kind: 'no-cards'; customers: ScanCustomer[] }
   | {
       kind: 'done';
@@ -102,6 +108,7 @@ export class LoyaltyDeskPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly loyalty = inject(LOYALTY_REPOSITORY);
   private readonly dialogs = inject(FleetDialogService);
+  private readonly toast = inject(FleetToastService);
   private readonly matDialog = inject(MatDialog);
   private readonly permissions = inject(PermissionService);
   private readonly destroyRef = inject(DestroyRef);
@@ -179,21 +186,130 @@ export class LoyaltyDeskPage implements OnInit {
   openScanner(): void {
     if (this.working()) return;
     this.matDialog
-      .open<LoyaltyQrScannerDialogComponent, void, LoyaltyQrScannerResult>(
+      .open<LoyaltyQrScannerDialogComponent, LoyaltyQrScannerData, LoyaltyQrScannerResult>(
         LoyaltyQrScannerDialogComponent,
-        { panelClass: 'fleet-camera-dialog-panel', autoFocus: 'dialog', restoreFocus: true },
+        {
+          panelClass: 'fleet-camera-dialog-panel',
+          autoFocus: 'dialog',
+          restoreFocus: true,
+          data: { process: (code) => this.processScan(code) },
+        },
       )
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
-        if (!result) return;
-        if ('manual' in result) {
+        if (result && 'manual' in result) {
           document.getElementById('desk-doc')?.focus();
           return;
         }
-        this.searchForm.setValue({ document: result.code });
-        this.lookup(result.code, true);
+        if (result && 'code' in result) {
+          this.searchForm.setValue({ document: result.code });
+          this.lookup(result.code, true);
+          return;
+        }
+        // El lector ya mostró el resultado; la página lo conserva (con «Deshacer»).
+        queueMicrotask(() => this.revealOutcome());
       });
+  }
+
+  /**
+   * Busca y, si aplica la regla automática, registra la visita de un código
+   * leído. Devuelve el resultado que el lector muestra en su propia pantalla y
+   * deja la página en el mismo estado (sin avisos duplicados).
+   */
+  private async processScan(code: string): Promise<LoyaltyScanOutcome> {
+    this.searchForm.setValue({ document: code });
+    this.lastCode = code;
+    this.error.set(null);
+    this.actionError.set(null);
+    this.enrollCustomerId.set(null);
+    this.stage.set({ kind: 'idle' });
+    this.lookingUp.set(true);
+    let rows: LoyaltyCardLookup[];
+    try {
+      rows = await firstValueFrom(this.loyalty.lookupCardsByDocument(this.auth.businessId(), code));
+    } catch (err) {
+      const message = errorMessage(err, 'No se pudo buscar el cliente.');
+      this.error.set(message);
+      return { kind: 'error', message, retry: () => this.processScan(code) };
+    } finally {
+      this.lookingUp.set(false);
+    }
+
+    const decision = decideScanAction(rows, { fromScan: true });
+    switch (decision.kind) {
+      case 'not-found':
+        this.stage.set({ kind: 'not-found', code, fromScan: true });
+        return { kind: 'not-found', maskedCode: maskScanCode(code) };
+      case 'no-cards':
+        this.stage.set({ kind: 'no-cards', customers: decision.customers });
+        if (decision.customers.length === 1) {
+          this.enrollCustomerId.set(decision.customers[0].id);
+        }
+        return { kind: 'handoff' };
+      case 'pick':
+        this.stage.set({
+          kind: 'choose',
+          options: decision.options,
+          fromScan: true,
+          reason: decision.options.length > 1 ? 'multiple' : 'manual',
+        });
+        return { kind: 'handoff' };
+      case 'confirm-recent':
+        this.stage.set({
+          kind: 'choose',
+          options: [decision.option],
+          fromScan: true,
+          reason: 'recent',
+        });
+        return {
+          kind: 'recent',
+          customerName: decision.option.customer.displayName,
+          programName: decision.option.card.programName,
+          recentLabel:
+            this.recentVisitLabel(decision.option.card) ?? 'Ya registró visita hace poco',
+          confirm: () => this.registerFromScan(decision.option),
+        };
+      case 'auto':
+        return this.registerFromScan(decision.option);
+    }
+  }
+
+  private async registerFromScan(option: ScanOption): Promise<LoyaltyScanOutcome> {
+    this.registeringCardId.set(option.card.id);
+    this.actionError.set(null);
+    try {
+      const result = await firstValueFrom(
+        this.loyalty.recordVisit(
+          this.auth.businessId(),
+          option.card.id,
+          scanIdempotencyKey(option.card.id, true),
+          'QR_SCAN',
+        ),
+      );
+      this.stage.set({
+        kind: 'done',
+        option: { customer: option.customer, card: result.card },
+        result,
+        voided: false,
+      });
+      return {
+        kind: 'registered',
+        customerName: option.customer.displayName,
+        programName: result.card.programName,
+        visitsInCycle: result.card.visitsInCycle,
+        visitsRequired: result.card.visitsRequired,
+        timeLabel: this.visitTimeLabel(result, false),
+        reward: result.reward?.title ?? null,
+        replayed: result.replayed,
+      };
+    } catch (err) {
+      const message = errorMessage(err, 'No se pudo registrar la visita.');
+      this.actionError.set(message);
+      return { kind: 'error', message, retry: () => this.registerFromScan(option) };
+    } finally {
+      this.registeringCardId.set(null);
+    }
   }
 
   submitSearch(): void {
@@ -242,9 +358,24 @@ export class LoyaltyDeskPage implements OnInit {
             result,
             voided: false,
           });
+          const progress = `${result.card.visitsInCycle} de ${result.card.visitsRequired}`;
+          if (result.replayed) {
+            this.toast.show(
+              `Esta visita ya estaba registrada · ${option.customer.displayName}.`,
+              'info',
+            );
+          } else if (result.reward) {
+            this.toast.success(
+              `Visita registrada · ${option.customer.displayName} (${progress}) · Recompensa lista`,
+            );
+          } else {
+            this.toast.success(`Visita registrada · ${option.customer.displayName} (${progress})`);
+          }
         },
         error: (err: Error) => {
-          this.actionError.set(err.message || 'No se pudo registrar la visita.');
+          const message = err.message || 'No se pudo registrar la visita.';
+          this.actionError.set(message);
+          this.toast.error(message);
         },
       });
   }
@@ -281,11 +412,14 @@ export class LoyaltyDeskPage implements OnInit {
             option: { ...current.option, card },
             voided: true,
           });
+          this.toast.show(`Visita anulada · ${current.option.customer.displayName}`, 'info');
           // El estado anulado quita «Deshacer», donde el diálogo había restaurado el foco.
           queueMicrotask(() => this.revealOutcome());
         },
         error: (err: Error) => {
-          this.actionError.set(err.message || 'No se pudo deshacer la visita.');
+          const message = err.message || 'No se pudo deshacer la visita.';
+          this.actionError.set(message);
+          this.toast.error(message);
         },
       });
   }
@@ -466,6 +600,24 @@ export class LoyaltyDeskPage implements OnInit {
     return `Ya registró visita hace ${minutes} min`;
   }
 
+  /**
+   * Hora de la visita recién registrada, para dejar constancia visible en el
+   * resultado (el operador no debe dudar si el escaneo registró o no).
+   */
+  visitTimeLabel(result: RecordLoyaltyVisitResult, voided: boolean): string | null {
+    if (voided) {
+      return null;
+    }
+    const at = Date.parse(result.visit.occurredAt);
+    if (!Number.isFinite(at)) {
+      return null;
+    }
+    const time = new Intl.DateTimeFormat('es-CO', { hour: 'numeric', minute: '2-digit' }).format(
+      at,
+    );
+    return result.replayed ? `Ya estaba registrada a las ${time}` : `Registrada a las ${time}`;
+  }
+
   documentLabel(customer: ScanCustomer): string {
     const raw = customer.type === 'COMPANY' ? customer.nit : customer.documentNumber;
     const masked = maskScanCode(normalizeScanCode(raw));
@@ -505,27 +657,51 @@ export class LoyaltyDeskPage implements OnInit {
           const decision = decideScanAction(rows, { fromScan });
           switch (decision.kind) {
             case 'not-found':
-              this.stage.set({ kind: 'not-found', code });
+              this.stage.set({ kind: 'not-found', code, fromScan });
+              if (fromScan) {
+                this.toast.error('QR leído, pero no encontramos un cliente con ese documento.');
+              }
               break;
             case 'no-cards':
               this.stage.set({ kind: 'no-cards', customers: decision.customers });
               if (decision.customers.length === 1) {
                 this.enrollCustomerId.set(decision.customers[0].id);
               }
+              if (fromScan) {
+                this.toast.show('QR leído · El cliente aún no tiene tarjeta activa.', 'info');
+              }
               break;
             case 'auto':
               this.register(decision.option, true);
               break;
             case 'confirm-recent':
-              this.stage.set({ kind: 'choose', options: [decision.option], fromScan });
+              this.stage.set({
+                kind: 'choose',
+                options: [decision.option],
+                fromScan,
+                reason: 'recent',
+              });
+              if (fromScan) {
+                this.toast.show(
+                  'Visita no registrada automáticamente: ya registró una visita hace poco.',
+                  'info',
+                );
+              }
               break;
             case 'pick':
-              this.stage.set({ kind: 'choose', options: decision.options, fromScan });
+              this.stage.set({
+                kind: 'choose',
+                options: decision.options,
+                fromScan,
+                reason: decision.options.length > 1 ? 'multiple' : 'manual',
+              });
               break;
           }
         },
         error: (err: Error) => {
-          this.error.set(err.message || 'No se pudo buscar el cliente.');
+          const message = err.message || 'No se pudo buscar el cliente.';
+          this.error.set(message);
+          this.toast.error(message);
         },
       });
   }
@@ -544,6 +720,10 @@ export class LoyaltyDeskPage implements OnInit {
       ),
     );
   }
+}
+
+function errorMessage(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback;
 }
 
 /** iPhone/iPad prefieren Apple Wallet; iPadOS se anuncia como Mac y se distingue por tacto. */

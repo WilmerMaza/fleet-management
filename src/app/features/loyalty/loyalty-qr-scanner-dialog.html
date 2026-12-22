@@ -1,6 +1,8 @@
 <header class="scanner-header">
   <h2 mat-dialog-title>Escanear tarjeta</h2>
-  <p class="scanner-lead">Apunta al QR de la tarjeta en el Wallet del cliente.</p>
+  @if (phase() === 'scanning') {
+    <p class="scanner-lead">Apunta al QR de la tarjeta en el Wallet del cliente.</p>
+  }
 </header>
 
 <div mat-dialog-content class="scanner-body">
@@ -13,7 +15,11 @@
       </div>
     </div>
   } @else {
-    <div class="scanner-stage" [attr.aria-busy]="starting() ? 'true' : null">
+    <div
+      class="scanner-stage"
+      [hidden]="phase() !== 'scanning'"
+      [attr.aria-busy]="starting() ? 'true' : null"
+    >
       @if (starting()) {
         <div class="scanner-loading">
           <mat-spinner diameter="32" aria-hidden="true" />
@@ -25,32 +31,149 @@
         <span class="scanner-line"></span>
       </div>
     </div>
-    <p class="scanner-hint" aria-live="polite">
-      @if (invalidHint()) {
-        Ese QR no es de una tarjeta. Busca el QR del pase de fidelidad.
-      } @else if (ready()) {
-        Al leer el código se busca la tarjeta del cliente.
-      } @else {
-        Preparando lector…
-      }
-    </p>
+    @if (phase() === 'scanning') {
+      <p class="scanner-hint" aria-live="polite">
+        @if (invalidHint()) {
+          Ese QR no es de una tarjeta. Busca el QR del pase de fidelidad.
+        } @else if (ready()) {
+          Si el cliente tiene una sola tarjeta, la visita se registra al leer el código.
+        } @else {
+          Preparando lector…
+        }
+      </p>
+    }
+  }
+
+  @if (phase() === 'processing') {
+    <div class="scanner-processing" role="status">
+      <mat-spinner diameter="40" aria-hidden="true" />
+      <p>QR leído. Procesando visita…</p>
+    </div>
+  }
+
+  @if (phase() === 'result') {
+    @if (outcome(); as o) {
+      <div
+        class="scanner-result"
+        [class.tone-registered]="o.kind === 'registered'"
+        [class.tone-recent]="o.kind === 'recent'"
+        [class.tone-danger]="o.kind === 'not-found' || o.kind === 'error'"
+        [attr.role]="o.kind === 'registered' ? 'status' : 'alert'"
+        animate.enter="fleet-motion-enter-scale"
+      >
+        <span class="scanner-result-icon" aria-hidden="true">
+          <mat-icon fontSet="material-symbols-outlined">
+            @switch (o.kind) {
+              @case ('registered') {
+                {{ o.replayed ? 'task_alt' : 'check_circle' }}
+              }
+              @case ('recent') {
+                warning
+              }
+              @case ('not-found') {
+                person_off
+              }
+              @default {
+                error
+              }
+            }
+          </mat-icon>
+        </span>
+
+        @switch (o.kind) {
+          @case ('registered') {
+            <h3 class="scanner-result-title">
+              {{ o.replayed ? 'Esta visita ya estaba registrada' : 'Visita registrada' }}
+            </h3>
+            <p class="scanner-result-name">{{ o.customerName }}</p>
+            <div class="scanner-result-progress">
+              <div class="scanner-result-row">
+                <span>{{ o.programName }}</span>
+                <strong>{{ o.visitsInCycle }} de {{ o.visitsRequired }}</strong>
+              </div>
+              <div class="scanner-result-bar" aria-hidden="true">
+                <span
+                  [style.transform]="progressTransform(o.visitsInCycle, o.visitsRequired)"
+                ></span>
+              </div>
+            </div>
+            @if (o.timeLabel) {
+              <p class="scanner-result-text">{{ o.timeLabel }}</p>
+            }
+            @if (o.reward) {
+              <p class="scanner-result-reward">
+                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">redeem</mat-icon>
+                <span
+                  ><strong>Recompensa lista:</strong> {{ o.reward }}. Entrégala al cliente.</span
+                >
+              </p>
+            }
+          }
+          @case ('recent') {
+            <h3 class="scanner-result-title">Visita no registrada</h3>
+            <p class="scanner-result-name">{{ o.customerName }}</p>
+            <p class="scanner-result-text">
+              {{ o.recentLabel }} en {{ o.programName }}. Para evitar duplicados no se sumó otra. Si
+              de verdad es una visita nueva, regístrala.
+            </p>
+          }
+          @case ('not-found') {
+            <h3 class="scanner-result-title">Cliente no encontrado</h3>
+            <p class="scanner-result-text">
+              El QR se leyó ({{ o.maskedCode }}), pero no hay un cliente con ese documento. Créalo
+              en Clientes y vuelve a escanear.
+            </p>
+          }
+          @case ('error') {
+            <h3 class="scanner-result-title">No se registró la visita</h3>
+            <p class="scanner-result-text">{{ o.message }}</p>
+          }
+        }
+      </div>
+    }
   }
 </div>
 
 <mat-dialog-actions class="scanner-actions">
-  @if (!error()) {
-    <button mat-stroked-button type="button" [disabled]="starting()" (click)="flipCamera()">
-      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cameraswitch</mat-icon>
-      Voltear
+  @if (phase() === 'result') {
+    @if (outcome(); as o) {
+      @switch (o.kind) {
+        @case ('recent') {
+          <button mat-stroked-button type="button" (click)="scanNext()">Escanear otro</button>
+          <button mat-flat-button type="button" (click)="runAction(o.confirm)">
+            Registrar de todos modos
+          </button>
+        }
+        @case ('error') {
+          <button mat-stroked-button type="button" (click)="closeHandled()">Cerrar</button>
+          <button mat-flat-button type="button" (click)="runAction(o.retry)">Reintentar</button>
+        }
+        @default {
+          <button mat-stroked-button type="button" (click)="closeHandled()">Listo</button>
+          <button mat-flat-button type="button" (click)="scanNext()">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+              qr_code_scanner
+            </mat-icon>
+            Escanear siguiente
+          </button>
+        }
+      }
+    }
+  } @else if (phase() === 'scanning') {
+    @if (!error()) {
+      <button mat-stroked-button type="button" [disabled]="starting()" (click)="flipCamera()">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cameraswitch</mat-icon>
+        Voltear
+      </button>
+    }
+    <button mat-stroked-button type="button" (click)="typeInstead()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">keyboard</mat-icon>
+      Escribir cédula
     </button>
-  }
-  <button mat-stroked-button type="button" (click)="typeInstead()">
-    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">keyboard</mat-icon>
-    Escribir cédula
-  </button>
-  @if (error()) {
-    <button mat-flat-button type="button" (click)="retry()">Reintentar</button>
-  } @else {
-    <button mat-flat-button type="button" (click)="cancel()">Cancelar</button>
+    @if (error()) {
+      <button mat-flat-button type="button" (click)="retry()">Reintentar</button>
+    } @else {
+      <button mat-flat-button type="button" (click)="cancel()">Cancelar</button>
+    }
   }
 </mat-dialog-actions>

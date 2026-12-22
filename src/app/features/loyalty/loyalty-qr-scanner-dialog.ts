@@ -2,10 +2,17 @@
  * Escáner QR de cabina: lee la cédula / NIT del QR de la tarjeta de fidelidad.
  *
  * Pantalla completa en celular (panel `fleet-camera-dialog-panel`), cámara trasera,
- * detector nativo o `jsqr` diferido. Devuelve el código ya normalizado.
+ * detector nativo o `jsqr` diferido.
  *
- * Cierra al primer código válido y apaga la cámara en el acto: un escaneo nunca
- * puede producir dos lecturas (el registro automático depende de eso).
+ * Con `process` (cabina) el resultado se muestra dentro del mismo lector: al leer
+ * se apaga la cámara, se ve «Procesando…» y luego una pantalla de éxito,
+ * advertencia o error con «Escanear siguiente». La atención del operador está en
+ * el lector; cerrar el diálogo y resolver en la página se percibía como un
+ * parpadeo sin confirmación. Los casos que piden decidir en la página (varias
+ * tarjetas, afiliar) cierran el lector (`handoff`).
+ *
+ * Un código leído apaga la cámara en el acto: un escaneo nunca produce dos
+ * lecturas (el registro automático depende de eso).
  */
 import {
   Component,
@@ -17,13 +24,42 @@ import {
   viewChild,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { normalizeScanCode } from './utils/loyalty-scan';
 import { QrFrameDecoder, cameraErrorMessage, createQrFrameDecoder } from './utils/qr-frame-decoder';
 
-export type LoyaltyQrScannerResult = { code: string } | { manual: true } | null;
+/** Resultado de procesar un código leído, mostrado dentro del lector. */
+export type LoyaltyScanOutcome =
+  | {
+      kind: 'registered';
+      customerName: string;
+      programName: string;
+      visitsInCycle: number;
+      visitsRequired: number;
+      timeLabel: string | null;
+      reward: string | null;
+      replayed: boolean;
+    }
+  | {
+      kind: 'recent';
+      customerName: string;
+      programName: string;
+      recentLabel: string;
+      confirm: () => Promise<LoyaltyScanOutcome>;
+    }
+  | { kind: 'not-found'; maskedCode: string }
+  | { kind: 'error'; message: string; retry: () => Promise<LoyaltyScanOutcome> }
+  | { kind: 'handoff' };
+
+export interface LoyaltyQrScannerData {
+  process?: (code: string) => Promise<LoyaltyScanOutcome>;
+}
+
+export type LoyaltyQrScannerResult = { code: string } | { manual: true } | { handled: true } | null;
+
+type ShownOutcome = Exclude<LoyaltyScanOutcome, { kind: 'handoff' }>;
 
 /** Pausa entre intentos de lectura; suficiente para ~6 lecturas/s sin calentar el teléfono. */
 const SCAN_INTERVAL_MS = 160;
@@ -38,6 +74,9 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
   private readonly ref = inject(
     MatDialogRef<LoyaltyQrScannerDialogComponent, LoyaltyQrScannerResult>,
   );
+  private readonly data = inject<LoyaltyQrScannerData | null>(MAT_DIALOG_DATA, {
+    optional: true,
+  });
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('video');
   private facing: 'environment' | 'user' = 'environment';
   private stream: MediaStream | null = null;
@@ -49,6 +88,8 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
   readonly ready = signal(false);
   readonly error = signal<string | null>(null);
   readonly invalidHint = signal(false);
+  readonly phase = signal<'scanning' | 'processing' | 'result'>('scanning');
+  readonly outcome = signal<ShownOutcome | null>(null);
 
   constructor() {
     afterNextRender(() => void this.start());
@@ -67,6 +108,11 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
     this.finish({ manual: true });
   }
 
+  /** Cierra tras ver el resultado; la página ya refleja el estado. */
+  closeHandled(): void {
+    this.finish({ handled: true });
+  }
+
   async retry(): Promise<void> {
     await this.start();
   }
@@ -77,6 +123,44 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
     }
     this.facing = this.facing === 'environment' ? 'user' : 'environment';
     void this.start();
+  }
+
+  scanNext(): void {
+    this.outcome.set(null);
+    this.phase.set('scanning');
+    void this.start();
+  }
+
+  /** Acción del resultado (confirmar visita reciente o reintentar). */
+  runAction(action: () => Promise<LoyaltyScanOutcome>): void {
+    void this.resolve(action);
+  }
+
+  progressTransform(visitsInCycle: number, visitsRequired: number): string {
+    const ratio = visitsRequired > 0 ? Math.min(1, visitsInCycle / visitsRequired) : 0;
+    return `scaleX(${ratio})`;
+  }
+
+  private async resolve(action: () => Promise<LoyaltyScanOutcome>): Promise<void> {
+    this.phase.set('processing');
+    let next: LoyaltyScanOutcome;
+    try {
+      next = await action();
+    } catch (err) {
+      next = {
+        kind: 'error',
+        message: err instanceof Error && err.message ? err.message : 'No se pudo procesar.',
+        retry: action,
+      };
+    }
+    if (this.done) return;
+    if (next.kind === 'handoff') {
+      this.finish({ handled: true });
+      return;
+    }
+    this.outcome.set(next);
+    this.phase.set('result');
+    navigator.vibrate?.(next.kind === 'registered' ? 80 : [60, 80, 60]);
   }
 
   private async start(): Promise<void> {
@@ -95,7 +179,7 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
         this.openStream(this.facing),
         createQrFrameDecoder(),
       ]);
-      if (this.done) {
+      if (this.done || this.phase() !== 'scanning') {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
@@ -138,25 +222,25 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
   }
 
   private schedule(): void {
-    if (this.done) return;
+    if (this.done || this.phase() !== 'scanning') return;
     this.timer = setTimeout(() => void this.tick(), SCAN_INTERVAL_MS);
   }
 
   private async tick(): Promise<void> {
     const video = this.videoRef()?.nativeElement;
-    if (this.done || !video || !this.decoder) return;
+    if (this.done || this.phase() !== 'scanning' || !video || !this.decoder) return;
     let raw: string | null = null;
     try {
       raw = await this.decoder.decode(video);
     } catch {
       raw = null;
     }
-    if (this.done) return;
+    if (this.done || this.phase() !== 'scanning') return;
     if (raw !== null) {
       const code = normalizeScanCode(raw);
       if (code) {
         navigator.vibrate?.(60);
-        this.finish({ code });
+        this.handleCode(code);
         return;
       }
       this.invalidHint.set(true);
@@ -164,6 +248,16 @@ export class LoyaltyQrScannerDialogComponent implements OnDestroy {
       this.invalidHint.set(false);
     }
     this.schedule();
+  }
+
+  private handleCode(code: string): void {
+    const process = this.data?.process;
+    if (!process) {
+      this.finish({ code });
+      return;
+    }
+    this.stop();
+    void this.resolve(() => process(code));
   }
 
   private finish(result: LoyaltyQrScannerResult): void {

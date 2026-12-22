@@ -80,7 +80,12 @@ describe('LoyaltyDeskPage — nombres accesibles', () => {
     });
     const fixture = TestBed.createComponent(LoyaltyDeskPage);
     fixture.detectChanges();
-    fixture.componentInstance.stage.set({ kind: 'choose', options, fromScan: false });
+    fixture.componentInstance.stage.set({
+      kind: 'choose',
+      options,
+      fromScan: false,
+      reason: 'multiple',
+    });
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     const names = (text: RegExp) =>

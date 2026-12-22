@@ -13212,6 +13212,14 @@
       "evidence": "import '../../shared/page-header/fleet-page-header'"
     },
     {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/shared/toast/fleet-toast.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/shared/toast/fleet-toast.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/toast/fleet-toast.service'"
+    },
+    {
       "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/constants/loyalty-form.constants.ts",
       "type": "imports",
       "from": "src/app/features/loyalty/loyalty-desk.page.ts",
@@ -17940,70 +17948,6 @@
       "evidence": "co-located .spec.ts naming"
     },
     {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/loyalty-desk.page.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
-      "confidence": "high",
-      "evidence": "import './loyalty-desk.page'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
-      "confidence": "high",
-      "evidence": "import './utils/loyalty-scan'"
-    },
-    {
-      "id": "tests:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/loyalty-desk.page.ts",
-      "type": "tests",
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
       "id": "imports:src/app/shared/a11y/tablist-keyboard.spec.ts->src/app/shared/a11y/tablist-keyboard.ts",
       "type": "imports",
       "from": "src/app/shared/a11y/tablist-keyboard.spec.ts",
@@ -18290,6 +18234,70 @@
       "to": "src/app/shared/toast/fleet-toast.service.ts",
       "confidence": "high",
       "evidence": "import './fleet-toast.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/core/auth/auth.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/core/auth/auth.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/auth/auth.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/data-access/tokens/repositories.tokens.ts",
+      "confidence": "high",
+      "evidence": "import '../../data-access/tokens/repositories.tokens'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/loyalty-desk.page.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "confidence": "high",
+      "evidence": "import './loyalty-desk.page'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "confidence": "high",
+      "evidence": "import './utils/loyalty-scan'"
+    },
+    {
+      "id": "tests:src/app/features/loyalty/loyalty-desk.page.spec.ts->src/app/features/loyalty/loyalty-desk.page.ts",
+      "type": "tests",
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "to": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "confidence": "high",
+      "evidence": "co-located .spec.ts naming"
     },
     {
       "id": "references_type:src/app/shared/status/fleet-status-labels.ts->src/app/data-access/models/index.ts",

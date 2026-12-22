@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "generatorVersion": "1.0.0",
-  "generatedAt": "2026-12-22T15:55:39.928Z",
+  "generatedAt": "2026-12-22T16:51:31.723Z",
   "mode": "incremental",
   "git": {
     "branch": "qa",
-    "commit": "3fe3a3147d2dc8acfb0c151c4aff84eeacc04923",
+    "commit": "bdccb88da07f83290eb06584b2fdecd8d9e8257c",
     "hasUncommittedChanges": true
   },
   "configFingerprint": "b92a96a1522e85212c698617b452f4de8fa06b3fd7ea1ded2770292e0926ffe6",
@@ -914,10 +914,10 @@
     "src/app/features/loyalty/loyalty-card-qr-dialog.html": "46c90d77106e84b54659b58116684cfe886c8cada18e0a9d58c7fa640bca3ded",
     "src/app/features/loyalty/loyalty-card-qr-dialog.scss": "a81422c3aa5a34849f3f8ef9b6ad5f251ec74b745cf0940ba0e934529dac3707",
     "src/app/features/loyalty/loyalty-card-qr-dialog.ts": "84dc9e25185e8fc9e5b637dfb8ff24fdc3d5a6b6c64f72bab350a4e8c771791c",
-    "src/app/features/loyalty/loyalty-desk.page.html": "61945845790a0c55f4b2d1d40636da465d42f297f8bfc63b640388328f9192d2",
-    "src/app/features/loyalty/loyalty-desk.page.scss": "8bdf70c30782221951e4dab6d5b588c1b8a82e215765b887278ccef54675e9d6",
-    "src/app/features/loyalty/loyalty-desk.page.spec.ts": "c6d2e768e2ed1932784a25a6fd83bd9240a0941b7375d2cc75f2e859007b0d69",
-    "src/app/features/loyalty/loyalty-desk.page.ts": "e6bdc1022be7c25aedb4c16ecdbdfdff29c2c6e090a1f3a7a15a37b6668be71e",
+    "src/app/features/loyalty/loyalty-desk.page.html": "6c230db6f98f149bd4e306a984a8305f442f0cb82c6d08fa5a77c89c0afb0aab",
+    "src/app/features/loyalty/loyalty-desk.page.scss": "9a66de022bf3cdf371aecbcf1920de8073e7fedc4693e90bef0c739024624cb4",
+    "src/app/features/loyalty/loyalty-desk.page.spec.ts": "42aba08d81a534229c7265bb443788a3110fdc4d5bc6276895edb0ce4dfdb47f",
+    "src/app/features/loyalty/loyalty-desk.page.ts": "266cca2ff023531385baf2d69208bacb2b92eb792326db09e768288493609c82",
     "src/app/features/loyalty/loyalty-program-detail.page.html": "452e4332b2d59392741597fe10d42c9d2f6a660de3941b7fe24d97534a077e6c",
     "src/app/features/loyalty/loyalty-program-detail.page.scss": "b9ab5cd28b876d526f3cfb1572391786faf290c09507be2a7cdc93e5d6c5385f",
     "src/app/features/loyalty/loyalty-program-detail.page.ts": "e4683bb839886457646a6520d9c8c0d41d59190b1f25df0ebaeec38a2e387558",
@@ -927,9 +927,9 @@
     "src/app/features/loyalty/loyalty-programs.page.html": "0f5bc870397df691bdb8bdded95fde9c632814c63b722ad55bdc2733c4403ca9",
     "src/app/features/loyalty/loyalty-programs.page.scss": "b867c076b12bc357dd4ca4ab2aa889021c10a655300e2d46d20417c32ebcd126",
     "src/app/features/loyalty/loyalty-programs.page.ts": "647b0f35aa30e9380e49a672f64014d9a510fb617c154042edd61fc7f43c4476",
-    "src/app/features/loyalty/loyalty-qr-scanner-dialog.html": "882dd3eba9f83bd04910517b1c69fc230e680afbc439e6d813357dd798935863",
-    "src/app/features/loyalty/loyalty-qr-scanner-dialog.scss": "af11febe9e0b749c0530499bc440bed4bca19a7dfc966d0fb06a67593aaf625f",
-    "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts": "09ed2c58a669d180de0cff88a9f8bf6458c46b6054d27dbb079ef9b12933fe98",
+    "src/app/features/loyalty/loyalty-qr-scanner-dialog.html": "db722bb7a6ae718a33423361c331e18e24d23c5cc488fbd9512f1691159416f5",
+    "src/app/features/loyalty/loyalty-qr-scanner-dialog.scss": "97d5716b3d67a41836a088524f14d8d29b566e26c5c8ec678791c1776e733eb4",
+    "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts": "8cae68dcf9d7d1ac708bd753ae2b954731227012de5bf97814f28889a499e3b1",
     "src/app/features/loyalty/services/loyalty-preview.service.ts": "fb529c12920daa460a72811a55a5f3938349f1c3edac5bc1d83eea636338af62",
     "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts": "c047c00fccf4ac518319c4f2f2b99b92f75a0da72e1745a5e5c9ef1b7837660c",
     "src/app/features/loyalty/services/loyalty-program-detail.store.ts": "c2b5a1d8da228c350f993fb41624640d51062356478bc3ea9aadfa59167cda6c",
@@ -1232,9 +1232,9 @@
   "coverage": {
     "inventoriedFiles": 1218,
     "analyzedTsFiles": 342,
-    "symbols": 2922,
-    "imports": 2244,
-    "relations": 2400,
+    "symbols": 2941,
+    "imports": 2245,
+    "relations": 2403,
     "routes": 73,
     "components": 120,
     "injectables": 43,
@@ -1248,17 +1248,18 @@
     "warnings": []
   },
   "diff": {
-    "added": 1,
-    "modified": 4,
+    "added": 0,
+    "modified": 7,
     "removed": 0,
-    "addedFiles": [
-      "docs/audits/kmds-cross-module-consistency-audit.md"
-    ],
+    "addedFiles": [],
     "modifiedFiles": [
-      "src/app/features/loyalty/loyalty-card-qr-dialog.html",
-      "src/app/features/loyalty/loyalty-card-qr-dialog.scss",
-      "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
-      "src/styles.scss"
+      "src/app/features/loyalty/loyalty-desk.page.html",
+      "src/app/features/loyalty/loyalty-desk.page.scss",
+      "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "src/app/features/loyalty/loyalty-desk.page.ts",
+      "src/app/features/loyalty/loyalty-qr-scanner-dialog.html",
+      "src/app/features/loyalty/loyalty-qr-scanner-dialog.scss",
+      "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts"
     ],
     "removedFiles": []
   },

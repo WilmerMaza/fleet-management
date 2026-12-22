@@ -65,10 +65,23 @@
       <p class="desk-alert" role="alert">{{ message }}</p>
     }
 
-    @if (s.kind === 'idle' && registeringCardId()) {
-      <section class="card desk-pending">
+    @if (s.kind === 'idle' && (lookingUp() || registeringCardId())) {
+      <section class="card desk-pending" role="status">
         <mat-spinner diameter="28" aria-hidden="true" />
-        <p>Registrando visita…</p>
+        <p>{{ lookingUp() ? 'Buscando tarjeta del cliente…' : 'Registrando visita…' }}</p>
+      </section>
+    }
+
+    @if (s.kind === 'idle' && !registeringCardId() && !lookingUp()) {
+      <section class="card desk-idle" aria-hidden="true">
+        <span class="desk-idle-icon">
+          <mat-icon fontSet="material-symbols-outlined">qr_code_scanner</mat-icon>
+        </span>
+        <h2 class="desk-title">El resultado aparecerá aquí</h2>
+        <p class="desk-meta">
+          Escanea el QR del Wallet del cliente o escribe su cédula/NIT. Si tiene una sola tarjeta
+          activa, la visita se registra al escanear.
+        </p>
       </section>
     }
 
@@ -92,6 +105,11 @@
             </h2>
             <p class="desk-meta">
               {{ s.option.customer.displayName }} · {{ documentLabel(s.option.customer) }}
+              @if (s.voided) {
+                · Ya no suma al progreso
+              } @else if (visitTimeLabel(s.result, s.voided); as visitTime) {
+                · {{ visitTime }}
+              }
             </p>
           </div>
         </header>
@@ -129,7 +147,7 @@
           <p class="desk-alert" role="alert">{{ message }}</p>
         }
 
-        <div class="desk-actions">
+        <div class="desk-actions desk-done-foot">
           <button mat-flat-button type="button" class="desk-primary-inline" (click)="reset(true)">
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
               >qr_code_scanner</mat-icon
@@ -167,16 +185,32 @@
               Deshacer
             </button>
           }
-          <button mat-button type="button" (click)="reset()">Escribir otra cédula</button>
+          <button mat-button type="button" class="desk-mobile-only" (click)="reset()">
+            Escribir otra cédula
+          </button>
         </div>
       </section>
     }
 
     @if (s.kind === 'choose') {
       <section class="card desk-choose" aria-labelledby="desk-choose-title">
+        @if (s.reason === 'recent') {
+          <div class="desk-banner-warn" role="status">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">warning</mat-icon>
+            <div>
+              <strong>Visita no registrada automáticamente</strong>
+              <p>
+                Este cliente ya registró una visita hace poco. Confirma abajo si deseas sumar otra.
+              </p>
+            </div>
+          </div>
+        }
         <h2 id="desk-choose-title" class="desk-title">
           {{ s.options.length > 1 ? 'Elige la tarjeta' : 'Confirma la visita' }}
         </h2>
+        @if (s.reason === 'multiple' && s.fromScan) {
+          <p class="desk-meta">QR leído · elige en cuál tarjeta registrar la visita.</p>
+        }
         @if (multipleCustomers()) {
           <p class="desk-warn">
             Este documento está en más de un cliente. Verifica el nombre antes de registrar.
@@ -299,11 +333,22 @@
 
     @if (s.kind === 'not-found') {
       <section class="card desk-choose">
-        <h2 class="desk-title">Cliente no encontrado</h2>
-        <p class="desk-meta">
-          No hay un cliente con el documento {{ maskCode(s.code) }}. Créalo en Clientes y vuelve a
-          escanear.
-        </p>
+        <header class="desk-done-head">
+          <span class="desk-status-icon is-danger" aria-hidden="true">
+            <mat-icon fontSet="material-symbols-outlined">person_off</mat-icon>
+          </span>
+          <div class="desk-done-copy">
+            <h2 class="desk-title">Cliente no encontrado</h2>
+            <p class="desk-meta">
+              @if (s.fromScan) {
+                QR leído ({{ maskCode(s.code) }}), pero no hay un cliente con ese documento.
+              } @else {
+                No hay un cliente con el documento {{ maskCode(s.code) }}.
+              }
+              Créalo en Clientes y vuelve a escanear.
+            </p>
+          </div>
+        </header>
         <div class="desk-actions">
           <a mat-flat-button [routerLink]="newCustomerPath">Crear cliente</a>
           <button mat-stroked-button type="button" (click)="reset(true)">Escanear otro</button>

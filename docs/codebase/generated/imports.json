@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-22T15:55:39.928Z",
+  "generatedAt": "2026-12-22T16:51:31.723Z",
   "imports": [
     {
       "from": "src/app/data-access/models/auth.model.ts",
@@ -28788,6 +28788,11 @@
       "external": "@angular/material/dialog",
       "imported": [
         {
+          "name": "MAT_DIALOG_DATA",
+          "kind": "named",
+          "original": "MAT_DIALOG_DATA"
+        },
+        {
           "name": "MatDialogModule",
           "kind": "named",
           "original": "MatDialogModule"
@@ -29264,6 +29269,11 @@
           "original": "LoyaltyCard"
         },
         {
+          "name": "LoyaltyCardLookup",
+          "kind": "named",
+          "original": "LoyaltyCardLookup"
+        },
+        {
           "name": "LoyaltyProgram",
           "kind": "named",
           "original": "LoyaltyProgram"
@@ -29353,6 +29363,23 @@
     },
     {
       "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "moduleSpecifier": "../../shared/toast/fleet-toast.service",
+      "resolved": "src/app/shared/toast/fleet-toast.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetToastService",
+          "kind": "named",
+          "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
       "moduleSpecifier": "./constants/loyalty-form.constants",
       "resolved": "src/app/features/loyalty/constants/loyalty-form.constants.ts",
       "status": "resolved",
@@ -29393,6 +29420,11 @@
       "external": null,
       "imported": [
         {
+          "name": "LoyaltyQrScannerData",
+          "kind": "named",
+          "original": "LoyaltyQrScannerData"
+        },
+        {
           "name": "LoyaltyQrScannerDialogComponent",
           "kind": "named",
           "original": "LoyaltyQrScannerDialogComponent"
@@ -29401,6 +29433,11 @@
           "name": "LoyaltyQrScannerResult",
           "kind": "named",
           "original": "LoyaltyQrScannerResult"
+        },
+        {
+          "name": "LoyaltyScanOutcome",
+          "kind": "named",
+          "original": "LoyaltyScanOutcome"
         }
       ],
       "typeOnly": false,
@@ -47000,198 +47037,6 @@
       "confidence": "high"
     },
     {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "@angular/core/testing",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/core/testing",
-      "imported": [
-        {
-          "name": "TestBed",
-          "kind": "named",
-          "original": "TestBed"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "@angular/material/core",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/material/core",
-      "imported": [
-        {
-          "name": "MATERIAL_ANIMATIONS",
-          "kind": "named",
-          "original": "MATERIAL_ANIMATIONS"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "@angular/router",
-      "resolved": null,
-      "status": "external",
-      "external": "@angular/router",
-      "imported": [
-        {
-          "name": "provideRouter",
-          "kind": "named",
-          "original": "provideRouter"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "rxjs",
-      "resolved": null,
-      "status": "external",
-      "external": "rxjs",
-      "imported": [
-        {
-          "name": "of",
-          "kind": "named",
-          "original": "of"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "../../core/auth/auth.service",
-      "resolved": "src/app/core/auth/auth.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "AuthService",
-          "kind": "named",
-          "original": "AuthService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "../../core/permissions/permission.service",
-      "resolved": "src/app/core/permissions/permission.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "PermissionService",
-          "kind": "named",
-          "original": "PermissionService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "../../data-access/models",
-      "resolved": "src/app/data-access/models/index.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "LoyaltyCard",
-          "kind": "named",
-          "original": "LoyaltyCard"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
-      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "LOYALTY_REPOSITORY",
-          "kind": "named",
-          "original": "LOYALTY_REPOSITORY"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
-      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "FleetDialogService",
-          "kind": "named",
-          "original": "FleetDialogService"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "./loyalty-desk.page",
-      "resolved": "src/app/features/loyalty/loyalty-desk.page.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "LoyaltyDeskPage",
-          "kind": "named",
-          "original": "LoyaltyDeskPage"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
-      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
-      "moduleSpecifier": "./utils/loyalty-scan",
-      "resolved": "src/app/features/loyalty/utils/loyalty-scan.ts",
-      "status": "resolved",
-      "external": null,
-      "imported": [
-        {
-          "name": "ScanCustomer",
-          "kind": "named",
-          "original": "ScanCustomer"
-        },
-        {
-          "name": "ScanOption",
-          "kind": "named",
-          "original": "ScanOption"
-        }
-      ],
-      "typeOnly": false,
-      "evidence": "import_declaration",
-      "confidence": "high"
-    },
-    {
       "from": "src/app/shared/a11y/tablist-keyboard.spec.ts",
       "moduleSpecifier": "./tablist-keyboard",
       "resolved": "src/app/shared/a11y/tablist-keyboard.ts",
@@ -48228,6 +48073,198 @@
           "name": "FleetToastService",
           "kind": "named",
           "original": "FleetToastService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "@angular/core/testing",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/core/testing",
+      "imported": [
+        {
+          "name": "TestBed",
+          "kind": "named",
+          "original": "TestBed"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "@angular/material/core",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/material/core",
+      "imported": [
+        {
+          "name": "MATERIAL_ANIMATIONS",
+          "kind": "named",
+          "original": "MATERIAL_ANIMATIONS"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "@angular/router",
+      "resolved": null,
+      "status": "external",
+      "external": "@angular/router",
+      "imported": [
+        {
+          "name": "provideRouter",
+          "kind": "named",
+          "original": "provideRouter"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "rxjs",
+      "resolved": null,
+      "status": "external",
+      "external": "rxjs",
+      "imported": [
+        {
+          "name": "of",
+          "kind": "named",
+          "original": "of"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../core/auth/auth.service",
+      "resolved": "src/app/core/auth/auth.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "AuthService",
+          "kind": "named",
+          "original": "AuthService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../core/permissions/permission.service",
+      "resolved": "src/app/core/permissions/permission.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "PermissionService",
+          "kind": "named",
+          "original": "PermissionService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../data-access/models",
+      "resolved": "src/app/data-access/models/index.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyCard",
+          "kind": "named",
+          "original": "LoyaltyCard"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../data-access/tokens/repositories.tokens",
+      "resolved": "src/app/data-access/tokens/repositories.tokens.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LOYALTY_REPOSITORY",
+          "kind": "named",
+          "original": "LOYALTY_REPOSITORY"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "../../shared/dialogs/fleet-dialog.service",
+      "resolved": "src/app/shared/dialogs/fleet-dialog.service.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "FleetDialogService",
+          "kind": "named",
+          "original": "FleetDialogService"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "./loyalty-desk.page",
+      "resolved": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "LoyaltyDeskPage",
+          "kind": "named",
+          "original": "LoyaltyDeskPage"
+        }
+      ],
+      "typeOnly": false,
+      "evidence": "import_declaration",
+      "confidence": "high"
+    },
+    {
+      "from": "src/app/features/loyalty/loyalty-desk.page.spec.ts",
+      "moduleSpecifier": "./utils/loyalty-scan",
+      "resolved": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "status": "resolved",
+      "external": null,
+      "imported": [
+        {
+          "name": "ScanCustomer",
+          "kind": "named",
+          "original": "ScanCustomer"
+        },
+        {
+          "name": "ScanOption",
+          "kind": "named",
+          "original": "ScanOption"
         }
       ],
       "typeOnly": false,

@@ -2,10 +2,10 @@
 
 ## Resumen
 
-- Imports analizados: 2244
+- Imports analizados: 2245
 - Externos (Angular/rxjs/…): 900
 - Sin resolver: 0
-- Aristas en grafo: 1680
+- Aristas en grafo: 1681
 - Ciclos de `imports` detectados: 0
 
 ## Ciclos
@@ -27,8 +27,8 @@ _Ninguno._
 - `src/app/core/permissions/permission.service.ts` ← 43
 - `src/app/shared/error-state/fleet-error-state.ts` ← 40
 - `src/app/core/permissions/permissions.ts` ← 39
+- `src/app/shared/toast/fleet-toast.service.ts` ← 30
 - `src/app/shared/dialogs/fleet-dialog.service.ts` ← 30
-- `src/app/shared/toast/fleet-toast.service.ts` ← 29
 - `src/environments/environment.ts` ← 26
 - `src/app/shared/table/fleet-table.models.ts` ← 25
 - `src/app/core/navigation/breadcrumb.service.ts` ← 24
