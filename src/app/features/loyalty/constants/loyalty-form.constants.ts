@@ -115,7 +115,7 @@ export const LOYALTY_PAGE_COPY = {
   listLoadError: 'No se pudieron cargar los programas.',
   deskTitle: 'Registrar visita',
   deskDescription:
-    'Busca al cliente por documento, afilíalo a un programa si hace falta y registra la visita. Sin QR.',
+    'Escanea el QR de la tarjeta o escribe la cédula. Si el cliente tiene una sola tarjeta, la visita queda registrada al leer el código.',
   discard: {
     title: '¿Descartar cambios?',
     message: 'Hay datos sin guardar en este programa.',

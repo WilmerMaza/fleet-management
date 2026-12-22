@@ -2,6 +2,194 @@
   "schemaVersion": "1.0.0",
   "nodes": [
     {
+      "id": ".agents/skills/angular-developer/SKILL.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/angular-animations.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/angular-aria.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/cli.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/component-harnesses.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/component-styling.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/components.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/creating-services.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/data-resolvers.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/deferrable-views.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/define-routes.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/defining-providers.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/di-fundamentals.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/e2e-testing.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/effects.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/environment-configuration.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/error-boundary.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/hierarchical-injectors.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/host-elements.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/http-client.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/injection-context.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/inputs.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/linked-signal.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/loading-strategies.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/mcp.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/migrations.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/naming-conventions.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/navigate-to-routes.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/outputs.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/pipes.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/queries-and-projection.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/reactive-forms.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/rendering-strategies.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/resource.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/route-animations.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/route-guards.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/router-lifecycle.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/router-testing.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/server-side-rendering.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/show-routes-with-outlets.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/signal-forms.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/signals-overview.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/tailwind-css.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/template-driven-forms.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-developer/references/testing-fundamentals.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/angular-new-app/SKILL.md",
+      "kind": "node"
+    },
+    {
+      "id": ".agents/skills/mobile-ux/SKILL.md",
+      "kind": "node"
+    },
+    {
       "id": ".cursor/agents/DESIGN-ANALYST.md",
       "kind": "node"
     },
@@ -55,6 +243,10 @@
     },
     {
       "id": ".cursor/rules/navegacion-permisos.mdc",
+      "kind": "node"
+    },
+    {
+      "id": ".cursor/skills/angular-mobile-ux/SKILL.md",
       "kind": "node"
     },
     {
@@ -1926,6 +2118,10 @@
       "kind": "node"
     },
     {
+      "id": "skills-lock.json",
+      "kind": "node"
+    },
+    {
       "id": "src/app/app.config.ts",
       "kind": "typescript"
     },
@@ -3266,6 +3462,18 @@
       "kind": "typescript"
     },
     {
+      "id": "src/app/features/loyalty/loyalty-qr-scanner-dialog.html",
+      "kind": "template"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-qr-scanner-dialog.scss",
+      "kind": "style"
+    },
+    {
+      "id": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "kind": "typescript"
+    },
+    {
       "id": "src/app/features/loyalty/services/loyalty-preview.service.ts",
       "kind": "typescript"
     },
@@ -3295,6 +3503,18 @@
     },
     {
       "id": "src/app/features/loyalty/utils/loyalty-publication-summary.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "kind": "typescript"
+    },
+    {
+      "id": "src/app/features/loyalty/utils/qr-frame-decoder.ts",
       "kind": "typescript"
     },
     {
@@ -12316,6 +12536,46 @@
       "evidence": "styleUrl(s): './loyalty-card-qr-dialog.scss'"
     },
     {
+      "id": "imports:src/app/features/loyalty/utils/loyalty-scan.ts->src/app/data-access/models/index.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "to": "src/app/data-access/models/index.ts",
+      "confidence": "high",
+      "evidence": "import '../../../data-access/models'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-qr-scanner-dialog.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "confidence": "high",
+      "evidence": "import './utils/loyalty-scan'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-qr-scanner-dialog.ts->src/app/features/loyalty/utils/qr-frame-decoder.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "to": "src/app/features/loyalty/utils/qr-frame-decoder.ts",
+      "confidence": "high",
+      "evidence": "import './utils/qr-frame-decoder'"
+    },
+    {
+      "id": "uses_template:src/app/features/loyalty/loyalty-qr-scanner-dialog.ts->src/app/features/loyalty/loyalty-qr-scanner-dialog.html",
+      "type": "uses_template",
+      "from": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "to": "src/app/features/loyalty/loyalty-qr-scanner-dialog.html",
+      "confidence": "high",
+      "evidence": "templateUrl: './loyalty-qr-scanner-dialog.html'"
+    },
+    {
+      "id": "uses_style:src/app/features/loyalty/loyalty-qr-scanner-dialog.ts->src/app/features/loyalty/loyalty-qr-scanner-dialog.scss",
+      "type": "uses_style",
+      "from": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "to": "src/app/features/loyalty/loyalty-qr-scanner-dialog.scss",
+      "confidence": "high",
+      "evidence": "styleUrl(s): './loyalty-qr-scanner-dialog.scss'"
+    },
+    {
       "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/core/auth/auth.service.ts",
       "type": "imports",
       "from": "src/app/features/loyalty/loyalty-desk.page.ts",
@@ -12330,6 +12590,22 @@
       "to": "src/app/core/navigation/routes.ts",
       "confidence": "high",
       "evidence": "import '../../core/navigation/routes'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/core/permissions/permission.service.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/core/permissions/permission.service.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/permissions/permission.service'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/core/permissions/permissions.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/core/permissions/permissions.ts",
+      "confidence": "high",
+      "evidence": "import '../../core/permissions/permissions'"
     },
     {
       "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/data-access/models/index.ts",
@@ -12386,6 +12662,22 @@
       "to": "src/app/features/loyalty/loyalty-card-qr-dialog.ts",
       "confidence": "high",
       "evidence": "import './loyalty-card-qr-dialog'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "confidence": "high",
+      "evidence": "import './loyalty-qr-scanner-dialog'"
+    },
+    {
+      "id": "imports:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/utils/loyalty-scan.ts",
+      "type": "imports",
+      "from": "src/app/features/loyalty/loyalty-desk.page.ts",
+      "to": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "confidence": "high",
+      "evidence": "import './utils/loyalty-scan'"
     },
     {
       "id": "uses_template:src/app/features/loyalty/loyalty-desk.page.ts->src/app/features/loyalty/loyalty-desk.page.html",
@@ -16330,1606 +16622,6 @@
       "to": "src/app/shared/breadcrumbs/fleet-breadcrumbs.ts",
       "confidence": "high",
       "evidence": "export … from './breadcrumbs/fleet-breadcrumbs'"
-    },
-    {
-      "id": "imports:src/app/features/platform/businesses/utils/platform-business-form-payload.spec.ts->src/app/features/platform/businesses/utils/platform-business-form-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/platform/businesses/utils/platform-business-form-payload.spec.ts",
-      "to": "src/app/features/platform/businesses/utils/platform-business-form-payload.ts",
-      "confidence": "high",
-      "evidence": "import './platform-business-form-payload'"
-    },
-    {
-      "id": "tests:src/app/features/platform/businesses/utils/platform-business-form-payload.spec.ts->src/app/features/platform/businesses/utils/platform-business-form-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/platform/businesses/utils/platform-business-form-payload.spec.ts",
-      "to": "src/app/features/platform/businesses/utils/platform-business-form-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/shared/forms/fleet-integer.spec.ts->src/app/shared/forms/fleet-integer.ts",
-      "type": "imports",
-      "from": "src/app/shared/forms/fleet-integer.spec.ts",
-      "to": "src/app/shared/forms/fleet-integer.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-integer'"
-    },
-    {
-      "id": "tests:src/app/shared/forms/fleet-integer.spec.ts->src/app/shared/forms/fleet-integer.ts",
-      "type": "tests",
-      "from": "src/app/shared/forms/fleet-integer.spec.ts",
-      "to": "src/app/shared/forms/fleet-integer.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/shared/forms/fleet-plate.spec.ts->src/app/shared/forms/fleet-plate.ts",
-      "type": "imports",
-      "from": "src/app/shared/forms/fleet-plate.spec.ts",
-      "to": "src/app/shared/forms/fleet-plate.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-plate'"
-    },
-    {
-      "id": "tests:src/app/shared/forms/fleet-plate.spec.ts->src/app/shared/forms/fleet-plate.ts",
-      "type": "tests",
-      "from": "src/app/shared/forms/fleet-plate.spec.ts",
-      "to": "src/app/shared/forms/fleet-plate.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/app.spec.ts->src/app/app.ts",
-      "type": "imports",
-      "from": "src/app/app.spec.ts",
-      "to": "src/app/app.ts",
-      "confidence": "high",
-      "evidence": "import './app'"
-    },
-    {
-      "id": "imports:src/app/app.spec.ts->src/app/data-access/provide-data-access.ts",
-      "type": "imports",
-      "from": "src/app/app.spec.ts",
-      "to": "src/app/data-access/provide-data-access.ts",
-      "confidence": "high",
-      "evidence": "import './data-access/provide-data-access'"
-    },
-    {
-      "id": "tests:src/app/app.spec.ts->src/app/app.ts",
-      "type": "tests",
-      "from": "src/app/app.spec.ts",
-      "to": "src/app/app.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/user-form.page.spec.ts->src/app/features/admin/users/user-form.page.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/features/admin/users/user-form.page.ts",
-      "confidence": "high",
-      "evidence": "import './user-form.page'"
-    },
-    {
-      "id": "tests:src/app/features/admin/users/user-form.page.spec.ts->src/app/features/admin/users/user-form.page.ts",
-      "type": "tests",
-      "from": "src/app/features/admin/users/user-form.page.spec.ts",
-      "to": "src/app/features/admin/users/user-form.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/core/permissions/permissions.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/core/permissions/permissions.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/permissions/permissions'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/admin/users/users.page.spec.ts->src/app/features/admin/users/users.page.ts",
-      "type": "imports",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/features/admin/users/users.page.ts",
-      "confidence": "high",
-      "evidence": "import './users.page'"
-    },
-    {
-      "id": "tests:src/app/features/admin/users/users.page.spec.ts->src/app/features/admin/users/users.page.ts",
-      "type": "tests",
-      "from": "src/app/features/admin/users/users.page.spec.ts",
-      "to": "src/app/features/admin/users/users.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/auth/components/login-form/login-form.spec.ts->src/app/features/auth/models/login.models.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/components/login-form/login-form.spec.ts",
-      "to": "src/app/features/auth/models/login.models.ts",
-      "confidence": "high",
-      "evidence": "import '../../models/login.models'"
-    },
-    {
-      "id": "imports:src/app/features/auth/components/login-form/login-form.spec.ts->src/app/features/auth/components/login-form/login-form.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/components/login-form/login-form.spec.ts",
-      "to": "src/app/features/auth/components/login-form/login-form.ts",
-      "confidence": "high",
-      "evidence": "import './login-form'"
-    },
-    {
-      "id": "imports:src/app/features/auth/components/login-form/login-form.spec.ts->src/app/features/auth/components/login-form/login-form.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/components/login-form/login-form.spec.ts",
-      "to": "src/app/features/auth/components/login-form/login-form.constants.ts",
-      "confidence": "high",
-      "evidence": "import './login-form.constants'"
-    },
-    {
-      "id": "tests:src/app/features/auth/components/login-form/login-form.spec.ts->src/app/features/auth/components/login-form/login-form.ts",
-      "type": "tests",
-      "from": "src/app/features/auth/components/login-form/login-form.spec.ts",
-      "to": "src/app/features/auth/components/login-form/login-form.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/auth/pages/login/login.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/pages/login/login.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/auth/pages/login/login.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/pages/login/login.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/auth/pages/login/login.page.spec.ts->src/app/features/auth/constants/login.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/pages/login/login.page.spec.ts",
-      "to": "src/app/features/auth/constants/login.constants.ts",
-      "confidence": "high",
-      "evidence": "import '../../constants/login.constants'"
-    },
-    {
-      "id": "imports:src/app/features/auth/pages/login/login.page.spec.ts->src/app/features/auth/models/login.models.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/pages/login/login.page.spec.ts",
-      "to": "src/app/features/auth/models/login.models.ts",
-      "confidence": "high",
-      "evidence": "import '../../models/login.models'"
-    },
-    {
-      "id": "imports:src/app/features/auth/pages/login/login.page.spec.ts->src/app/features/auth/pages/login/login.page.ts",
-      "type": "imports",
-      "from": "src/app/features/auth/pages/login/login.page.spec.ts",
-      "to": "src/app/features/auth/pages/login/login.page.ts",
-      "confidence": "high",
-      "evidence": "import './login.page'"
-    },
-    {
-      "id": "tests:src/app/features/auth/pages/login/login.page.spec.ts->src/app/features/auth/pages/login/login.page.ts",
-      "type": "tests",
-      "from": "src/app/features/auth/pages/login/login.page.spec.ts",
-      "to": "src/app/features/auth/pages/login/login.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/customers/components/customer-form/customer-form.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/customers/components/customer-form/customer-form.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/customers/components/customer-form/customer-form.spec.ts->src/app/features/customers/utils/customer-form-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/customers/components/customer-form/customer-form.spec.ts",
-      "to": "src/app/features/customers/utils/customer-form-payload.ts",
-      "confidence": "high",
-      "evidence": "import '../../utils/customer-form-payload'"
-    },
-    {
-      "id": "imports:src/app/features/customers/components/customer-form/customer-form.spec.ts->src/app/features/customers/components/customer-form/customer-form.ts",
-      "type": "imports",
-      "from": "src/app/features/customers/components/customer-form/customer-form.spec.ts",
-      "to": "src/app/features/customers/components/customer-form/customer-form.ts",
-      "confidence": "high",
-      "evidence": "import './customer-form'"
-    },
-    {
-      "id": "tests:src/app/features/customers/components/customer-form/customer-form.spec.ts->src/app/features/customers/components/customer-form/customer-form.ts",
-      "type": "tests",
-      "from": "src/app/features/customers/components/customer-form/customer-form.spec.ts",
-      "to": "src/app/features/customers/components/customer-form/customer-form.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/features/fleets/fleet-detail.page.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/features/fleets/fleet-detail.page.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-detail.page'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/features/fleets/services/fleet-actions.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/features/fleets/services/fleet-actions.service.ts",
-      "confidence": "high",
-      "evidence": "import './services/fleet-actions.service'"
-    },
-    {
-      "id": "tests:src/app/features/fleets/fleet-detail.page.spec.ts->src/app/features/fleets/fleet-detail.page.ts",
-      "type": "tests",
-      "from": "src/app/features/fleets/fleet-detail.page.spec.ts",
-      "to": "src/app/features/fleets/fleet-detail.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/core/navigation/routes.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/core/navigation/routes.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/routes'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/features/fleets/components/fleet-form/fleet-form.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/features/fleets/components/fleet-form/fleet-form.ts",
-      "confidence": "high",
-      "evidence": "import './components/fleet-form/fleet-form'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/features/fleets/constants/fleet-form.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/features/fleets/constants/fleet-form.constants.ts",
-      "confidence": "high",
-      "evidence": "import './constants/fleet-form.constants'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/features/fleets/fleet-form.page.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/features/fleets/fleet-form.page.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-form.page'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleet-form.page.spec.ts->src/app/features/fleets/services/fleet-actions.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/features/fleets/services/fleet-actions.service.ts",
-      "confidence": "high",
-      "evidence": "import './services/fleet-actions.service'"
-    },
-    {
-      "id": "tests:src/app/features/fleets/fleet-form.page.spec.ts->src/app/features/fleets/fleet-form.page.ts",
-      "type": "tests",
-      "from": "src/app/features/fleets/fleet-form.page.spec.ts",
-      "to": "src/app/features/fleets/fleet-form.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/fleets/utils/fleet-list-query.spec.ts->src/app/features/fleets/utils/fleet-list-query.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/utils/fleet-list-query.spec.ts",
-      "to": "src/app/features/fleets/utils/fleet-list-query.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-list-query'"
-    },
-    {
-      "id": "tests:src/app/features/fleets/utils/fleet-list-query.spec.ts->src/app/features/fleets/utils/fleet-list-query.ts",
-      "type": "tests",
-      "from": "src/app/features/fleets/utils/fleet-list-query.spec.ts",
-      "to": "src/app/features/fleets/utils/fleet-list-query.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/inventory/utils/stock-ops-payload.spec.ts->src/app/features/inventory/utils/stock-ops-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/utils/stock-ops-payload.spec.ts",
-      "to": "src/app/features/inventory/utils/stock-ops-payload.ts",
-      "confidence": "high",
-      "evidence": "import './stock-ops-payload'"
-    },
-    {
-      "id": "tests:src/app/features/inventory/utils/stock-ops-payload.spec.ts->src/app/features/inventory/utils/stock-ops-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/inventory/utils/stock-ops-payload.spec.ts",
-      "to": "src/app/features/inventory/utils/stock-ops-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/maintenance/maintenance.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/maintenance/maintenance.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/maintenance/maintenance.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/maintenance/maintenance.page.spec.ts->src/app/features/maintenance/maintenance.page.ts",
-      "type": "imports",
-      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
-      "to": "src/app/features/maintenance/maintenance.page.ts",
-      "confidence": "high",
-      "evidence": "import './maintenance.page'"
-    },
-    {
-      "id": "tests:src/app/features/maintenance/maintenance.page.spec.ts->src/app/features/maintenance/maintenance.page.ts",
-      "type": "tests",
-      "from": "src/app/features/maintenance/maintenance.page.spec.ts",
-      "to": "src/app/features/maintenance/maintenance.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-wizard.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-wizard.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-wizard.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-wizard.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-wizard.page.spec.ts->src/app/features/service-orders/order-wizard.page.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-wizard.page.spec.ts",
-      "to": "src/app/features/service-orders/order-wizard.page.ts",
-      "confidence": "high",
-      "evidence": "import './order-wizard.page'"
-    },
-    {
-      "id": "tests:src/app/features/service-orders/order-wizard.page.spec.ts->src/app/features/service-orders/order-wizard.page.ts",
-      "type": "tests",
-      "from": "src/app/features/service-orders/order-wizard.page.spec.ts",
-      "to": "src/app/features/service-orders/order-wizard.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "confidence": "high",
-      "evidence": "import './vehicle-actions.service'"
-    },
-    {
-      "id": "tests:src/app/features/vehicles/services/vehicle-actions.service.spec.ts->src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "type": "tests",
-      "from": "src/app/features/vehicles/services/vehicle-actions.service.spec.ts",
-      "to": "src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/features/vehicles/constants/vehicle-life.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/features/vehicles/constants/vehicle-life.constants.ts",
-      "confidence": "high",
-      "evidence": "import './constants/vehicle-life.constants'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "confidence": "high",
-      "evidence": "import './services/vehicle-actions.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/features/vehicles/vehicle-life.page.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/features/vehicles/vehicle-life.page.ts",
-      "confidence": "high",
-      "evidence": "import './vehicle-life.page'"
-    },
-    {
-      "id": "tests:src/app/features/vehicles/vehicle-life.page.spec.ts->src/app/features/vehicles/vehicle-life.page.ts",
-      "type": "tests",
-      "from": "src/app/features/vehicles/vehicle-life.page.spec.ts",
-      "to": "src/app/features/vehicles/vehicle-life.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/utils/order-work-draft.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/utils/order-work-draft.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/utils/order-work-draft.spec.ts->src/app/features/service-orders/utils/order-work-draft.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/utils/order-work-draft.spec.ts",
-      "to": "src/app/features/service-orders/utils/order-work-draft.ts",
-      "confidence": "high",
-      "evidence": "import './order-work-draft'"
-    },
-    {
-      "id": "tests:src/app/features/service-orders/utils/order-work-draft.spec.ts->src/app/features/service-orders/utils/order-work-draft.ts",
-      "type": "tests",
-      "from": "src/app/features/service-orders/utils/order-work-draft.spec.ts",
-      "to": "src/app/features/service-orders/utils/order-work-draft.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/core/http/api-auth-refresh.interceptor.spec.ts->src/environments/environment.ts",
-      "type": "imports",
-      "from": "src/app/core/http/api-auth-refresh.interceptor.spec.ts",
-      "to": "src/environments/environment.ts",
-      "confidence": "high",
-      "evidence": "import '../../../environments/environment'"
-    },
-    {
-      "id": "imports:src/app/core/http/api-auth-refresh.interceptor.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/core/http/api-auth-refresh.interceptor.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/core/http/api-auth-refresh.interceptor.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/core/http/api-auth-refresh.interceptor.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/core/http/api-auth-refresh.interceptor.spec.ts->src/app/core/http/api-auth-refresh.interceptor.ts",
-      "type": "imports",
-      "from": "src/app/core/http/api-auth-refresh.interceptor.spec.ts",
-      "to": "src/app/core/http/api-auth-refresh.interceptor.ts",
-      "confidence": "high",
-      "evidence": "import './api-auth-refresh.interceptor'"
-    },
-    {
-      "id": "tests:src/app/core/http/api-auth-refresh.interceptor.spec.ts->src/app/core/http/api-auth-refresh.interceptor.ts",
-      "type": "tests",
-      "from": "src/app/core/http/api-auth-refresh.interceptor.spec.ts",
-      "to": "src/app/core/http/api-auth-refresh.interceptor.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/core/navigation/routes.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/core/navigation/routes.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/routes'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/shared/table/fleet-table.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/shared/table/fleet-table.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/table/fleet-table'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/features/fleets/constants/fleets-list.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/features/fleets/constants/fleets-list.constants.ts",
-      "confidence": "high",
-      "evidence": "import './constants/fleets-list.constants'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/features/fleets/models/fleet-list.models.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/features/fleets/models/fleet-list.models.ts",
-      "confidence": "high",
-      "evidence": "import './models/fleet-list.models'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/features/fleets/services/fleet-list-state.service.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/features/fleets/services/fleet-list-state.service.ts",
-      "confidence": "high",
-      "evidence": "import './services/fleet-list-state.service'"
-    },
-    {
-      "id": "imports:src/app/features/fleets/fleets.page.spec.ts->src/app/features/fleets/fleets.page.ts",
-      "type": "imports",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/features/fleets/fleets.page.ts",
-      "confidence": "high",
-      "evidence": "import './fleets.page'"
-    },
-    {
-      "id": "tests:src/app/features/fleets/fleets.page.spec.ts->src/app/features/fleets/fleets.page.ts",
-      "type": "tests",
-      "from": "src/app/features/fleets/fleets.page.spec.ts",
-      "to": "src/app/features/fleets/fleets.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/inventory/inventory.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/inventory.page.spec.ts->src/app/core/navigation/routes.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/core/navigation/routes.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/routes'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/inventory.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/inventory.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/inventory.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/inventory.page.spec.ts->src/app/features/inventory/inventory.page.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/features/inventory/inventory.page.ts",
-      "confidence": "high",
-      "evidence": "import './inventory.page'"
-    },
-    {
-      "id": "tests:src/app/features/inventory/inventory.page.spec.ts->src/app/features/inventory/inventory.page.ts",
-      "type": "tests",
-      "from": "src/app/features/inventory/inventory.page.spec.ts",
-      "to": "src/app/features/inventory/inventory.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/core/navigation/routes.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/core/navigation/routes.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/routes'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/features/inventory/constants/product-form.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/features/inventory/constants/product-form.constants.ts",
-      "confidence": "high",
-      "evidence": "import './constants/product-form.constants'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/features/inventory/components/product-form/product-form.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/features/inventory/components/product-form/product-form.ts",
-      "confidence": "high",
-      "evidence": "import './components/product-form/product-form'"
-    },
-    {
-      "id": "imports:src/app/features/inventory/product-form.page.spec.ts->src/app/features/inventory/product-form.page.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/features/inventory/product-form.page.ts",
-      "confidence": "high",
-      "evidence": "import './product-form.page'"
-    },
-    {
-      "id": "tests:src/app/features/inventory/product-form.page.spec.ts->src/app/features/inventory/product-form.page.ts",
-      "type": "tests",
-      "from": "src/app/features/inventory/product-form.page.spec.ts",
-      "to": "src/app/features/inventory/product-form.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/inventory/utils/product-form-payload.spec.ts->src/app/features/inventory/utils/product-form-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/inventory/utils/product-form-payload.spec.ts",
-      "to": "src/app/features/inventory/utils/product-form-payload.ts",
-      "confidence": "high",
-      "evidence": "import './product-form-payload'"
-    },
-    {
-      "id": "tests:src/app/features/inventory/utils/product-form-payload.spec.ts->src/app/features/inventory/utils/product-form-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/inventory/utils/product-form-payload.spec.ts",
-      "to": "src/app/features/inventory/utils/product-form-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/features/customers/constants/customer-form.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/features/customers/constants/customer-form.constants.ts",
-      "confidence": "high",
-      "evidence": "import '../customers/constants/customer-form.constants'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/features/service-catalog/constants/service-catalog-form.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/features/service-catalog/constants/service-catalog-form.constants.ts",
-      "confidence": "high",
-      "evidence": "import './constants/service-catalog-form.constants'"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/features/service-catalog/service-catalog.page.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/features/service-catalog/service-catalog.page.ts",
-      "confidence": "high",
-      "evidence": "import './service-catalog.page'"
-    },
-    {
-      "id": "tests:src/app/features/service-catalog/service-catalog.page.spec.ts->src/app/features/service-catalog/service-catalog.page.ts",
-      "type": "tests",
-      "from": "src/app/features/service-catalog/service-catalog.page.spec.ts",
-      "to": "src/app/features/service-catalog/service-catalog.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/core/permissions/permissions.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/core/permissions/permissions.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/permissions/permissions'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/features/service-orders/order-detail.page.spec.ts->src/app/features/service-orders/order-detail.page.ts",
-      "type": "imports",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/features/service-orders/order-detail.page.ts",
-      "confidence": "high",
-      "evidence": "import './order-detail.page'"
-    },
-    {
-      "id": "tests:src/app/features/service-orders/order-detail.page.spec.ts->src/app/features/service-orders/order-detail.page.ts",
-      "type": "tests",
-      "from": "src/app/features/service-orders/order-detail.page.spec.ts",
-      "to": "src/app/features/service-orders/order-detail.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/core/navigation/breadcrumb.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/core/navigation/breadcrumb.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/breadcrumb.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/core/navigation/routes.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/core/navigation/routes.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/navigation/routes'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/dialogs/fleet-dialog.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/features/vehicles/components/vehicle-form/vehicle-form.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/features/vehicles/components/vehicle-form/vehicle-form.ts",
-      "confidence": "high",
-      "evidence": "import './components/vehicle-form/vehicle-form'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/features/vehicles/constants/vehicle-form.constants.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/features/vehicles/constants/vehicle-form.constants.ts",
-      "confidence": "high",
-      "evidence": "import './constants/vehicle-form.constants'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/features/vehicles/services/vehicle-actions.service.ts",
-      "confidence": "high",
-      "evidence": "import './services/vehicle-actions.service'"
-    },
-    {
-      "id": "imports:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/features/vehicles/vehicle-form.page.ts",
-      "type": "imports",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/features/vehicles/vehicle-form.page.ts",
-      "confidence": "high",
-      "evidence": "import './vehicle-form.page'"
-    },
-    {
-      "id": "tests:src/app/features/vehicles/vehicle-form.page.spec.ts->src/app/features/vehicles/vehicle-form.page.ts",
-      "type": "tests",
-      "from": "src/app/features/vehicles/vehicle-form.page.spec.ts",
-      "to": "src/app/features/vehicles/vehicle-form.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/shared/dialogs/fleet-confirm-dialog.spec.ts->src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "type": "imports",
-      "from": "src/app/shared/dialogs/fleet-confirm-dialog.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-confirm-dialog'"
-    },
-    {
-      "id": "imports:src/app/shared/dialogs/fleet-confirm-dialog.spec.ts->src/app/shared/dialogs/fleet-dialog.service.ts",
-      "type": "imports",
-      "from": "src/app/shared/dialogs/fleet-confirm-dialog.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-dialog.service.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-dialog.service'"
-    },
-    {
-      "id": "tests:src/app/shared/dialogs/fleet-confirm-dialog.spec.ts->src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "type": "tests",
-      "from": "src/app/shared/dialogs/fleet-confirm-dialog.spec.ts",
-      "to": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/shared/forms/fleet-search-select.spec.ts->src/app/shared/forms/fleet-search-select.ts",
-      "type": "imports",
-      "from": "src/app/shared/forms/fleet-search-select.spec.ts",
-      "to": "src/app/shared/forms/fleet-search-select.ts",
-      "confidence": "high",
-      "evidence": "import './fleet-search-select'"
-    },
-    {
-      "id": "tests:src/app/shared/forms/fleet-search-select.spec.ts->src/app/shared/forms/fleet-search-select.ts",
-      "type": "tests",
-      "from": "src/app/shared/forms/fleet-search-select.spec.ts",
-      "to": "src/app/shared/forms/fleet-search-select.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/portal-customer/utils/portal-life-summary.spec.ts->src/app/features/portal-customer/utils/portal-life-summary.ts",
-      "type": "imports",
-      "from": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
-      "to": "src/app/features/portal-customer/utils/portal-life-summary.ts",
-      "confidence": "high",
-      "evidence": "import './portal-life-summary'"
-    },
-    {
-      "id": "tests:src/app/features/portal-customer/utils/portal-life-summary.spec.ts->src/app/features/portal-customer/utils/portal-life-summary.ts",
-      "type": "tests",
-      "from": "src/app/features/portal-customer/utils/portal-life-summary.spec.ts",
-      "to": "src/app/features/portal-customer/utils/portal-life-summary.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/core/portal/portal-session.service.ts",
-      "type": "imports",
-      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
-      "to": "src/app/core/portal/portal-session.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../core/portal/portal-session.service'"
-    },
-    {
-      "id": "imports:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/features/portal-customer/portal-login.page.ts",
-      "type": "imports",
-      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
-      "to": "src/app/features/portal-customer/portal-login.page.ts",
-      "confidence": "high",
-      "evidence": "import './portal-login.page'"
-    },
-    {
-      "id": "tests:src/app/features/portal-customer/portal-login.page.spec.ts->src/app/features/portal-customer/portal-login.page.ts",
-      "type": "tests",
-      "from": "src/app/features/portal-customer/portal-login.page.spec.ts",
-      "to": "src/app/features/portal-customer/portal-login.page.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts->src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
-      "to": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
-      "confidence": "high",
-      "evidence": "import './service-catalog-form-payload'"
-    },
-    {
-      "id": "tests:src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts->src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/service-catalog/utils/service-catalog-form-payload.spec.ts",
-      "to": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/core/branding/brand-palette.spec.ts->src/app/core/branding/brand-palette.ts",
-      "type": "imports",
-      "from": "src/app/core/branding/brand-palette.spec.ts",
-      "to": "src/app/core/branding/brand-palette.ts",
-      "confidence": "high",
-      "evidence": "import './brand-palette'"
-    },
-    {
-      "id": "tests:src/app/core/branding/brand-palette.spec.ts->src/app/core/branding/brand-palette.ts",
-      "type": "tests",
-      "from": "src/app/core/branding/brand-palette.spec.ts",
-      "to": "src/app/core/branding/brand-palette.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/shared/toast/fleet-toast.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/shared/toast/fleet-toast.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../shared/toast/fleet-toast.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/permission.service.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/permissions/permission.service.ts",
-      "confidence": "high",
-      "evidence": "import '../permissions/permission.service'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/permissions/role-permissions.map.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/permissions/role-permissions.map.ts",
-      "confidence": "high",
-      "evidence": "import '../permissions/role-permissions.map'"
-    },
-    {
-      "id": "imports:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
-      "type": "imports",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/layout/admin-shell.ts",
-      "confidence": "high",
-      "evidence": "import './admin-shell'"
-    },
-    {
-      "id": "tests:src/app/core/layout/admin-shell.spec.ts->src/app/core/layout/admin-shell.ts",
-      "type": "tests",
-      "from": "src/app/core/layout/admin-shell.spec.ts",
-      "to": "src/app/core/layout/admin-shell.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/core/branding/brand-theme.service.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/core/branding/brand-theme.service.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/core/branding/brand-theme.service.spec.ts->src/app/core/branding/brand-aware-title.ts",
-      "type": "imports",
-      "from": "src/app/core/branding/brand-theme.service.spec.ts",
-      "to": "src/app/core/branding/brand-aware-title.ts",
-      "confidence": "high",
-      "evidence": "import './brand-aware-title'"
-    },
-    {
-      "id": "imports:src/app/core/branding/brand-theme.service.spec.ts->src/app/core/branding/brand-theme.service.ts",
-      "type": "imports",
-      "from": "src/app/core/branding/brand-theme.service.spec.ts",
-      "to": "src/app/core/branding/brand-theme.service.ts",
-      "confidence": "high",
-      "evidence": "import './brand-theme.service'"
-    },
-    {
-      "id": "tests:src/app/core/branding/brand-theme.service.spec.ts->src/app/core/branding/brand-theme.service.ts",
-      "type": "tests",
-      "from": "src/app/core/branding/brand-theme.service.spec.ts",
-      "to": "src/app/core/branding/brand-theme.service.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/settings/branding/utils/branding-form-payload.spec.ts->src/app/features/settings/branding/utils/branding-form-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
-      "to": "src/app/features/settings/branding/utils/branding-form-payload.ts",
-      "confidence": "high",
-      "evidence": "import './branding-form-payload'"
-    },
-    {
-      "id": "tests:src/app/features/settings/branding/utils/branding-form-payload.spec.ts->src/app/features/settings/branding/utils/branding-form-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/settings/branding/utils/branding-form-payload.spec.ts",
-      "to": "src/app/features/settings/branding/utils/branding-form-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts->src/app/core/auth/auth.service.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
-      "to": "src/app/core/auth/auth.service.ts",
-      "confidence": "high",
-      "evidence": "import '../../../core/auth/auth.service'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts->src/app/data-access/tokens/repositories.tokens.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
-      "to": "src/app/data-access/tokens/repositories.tokens.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/tokens/repositories.tokens'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts->src/app/features/loyalty/services/loyalty-program-detail.store.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
-      "to": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
-      "confidence": "high",
-      "evidence": "import './loyalty-program-detail.store'"
-    },
-    {
-      "id": "tests:src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts->src/app/features/loyalty/services/loyalty-program-detail.store.ts",
-      "type": "tests",
-      "from": "src/app/features/loyalty/services/loyalty-program-detail.store.spec.ts",
-      "to": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts->src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
-      "confidence": "high",
-      "evidence": "import './loyalty-card-design-payload'"
-    },
-    {
-      "id": "tests:src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts->src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/loyalty/utils/loyalty-card-design-payload.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/utils/loyalty-program-form-payload.spec.ts->src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
-      "confidence": "high",
-      "evidence": "import './loyalty-program-form-payload'"
-    },
-    {
-      "id": "tests:src/app/features/loyalty/utils/loyalty-program-form-payload.spec.ts->src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
-      "type": "tests",
-      "from": "src/app/features/loyalty/utils/loyalty-program-form-payload.spec.ts",
-      "to": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts->src/app/data-access/models/index.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
-      "to": "src/app/data-access/models/index.ts",
-      "confidence": "high",
-      "evidence": "import '../../../../data-access/models'"
-    },
-    {
-      "id": "imports:src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts->src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
-      "type": "imports",
-      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
-      "to": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
-      "confidence": "high",
-      "evidence": "import './stamp-icon-selector'"
-    },
-    {
-      "id": "tests:src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts->src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
-      "type": "tests",
-      "from": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.spec.ts",
-      "to": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
-      "confidence": "high",
-      "evidence": "co-located .spec.ts naming"
     },
     {
       "id": "references_type:src/app/shared/status/fleet-status-labels.ts->src/app/data-access/models/index.ts",

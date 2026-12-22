@@ -1,0 +1,50 @@
+<header class="scanner-header">
+  <h2 mat-dialog-title>Escanear tarjeta</h2>
+  <p class="scanner-lead">Apunta al QR de la tarjeta en el Wallet del cliente.</p>
+</header>
+
+<div mat-dialog-content class="scanner-body">
+  @if (error(); as message) {
+    <div class="scanner-error" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">no_photography</mat-icon>
+      <div>
+        <p class="scanner-error-title">Sin acceso a la cámara</p>
+        <p class="scanner-error-text">{{ message }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="scanner-stage" [attr.aria-busy]="starting() ? 'true' : null">
+      @if (starting()) {
+        <div class="scanner-loading">
+          <mat-spinner diameter="32" aria-hidden="true" />
+          <span>Abriendo cámara…</span>
+        </div>
+      }
+      <video #video class="scanner-video" playsinline muted autoplay [hidden]="!ready()"></video>
+      <div class="scanner-target" aria-hidden="true">
+        <span class="scanner-line"></span>
+      </div>
+    </div>
+    <p class="scanner-hint" aria-live="polite">
+      @if (invalidHint()) {
+        Ese QR no es de una tarjeta. Busca el QR del pase de fidelidad.
+      } @else if (ready()) {
+        La visita se registra sola al leer el código.
+      } @else {
+        Preparando lector…
+      }
+    </p>
+  }
+</div>
+
+<mat-dialog-actions class="scanner-actions">
+  <button mat-stroked-button type="button" (click)="typeInstead()">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">keyboard</mat-icon>
+    Escribir cédula
+  </button>
+  @if (error()) {
+    <button mat-flat-button type="button" (click)="retry()">Reintentar</button>
+  } @else {
+    <button mat-flat-button type="button" (click)="cancel()">Cancelar</button>
+  }
+</mat-dialog-actions>

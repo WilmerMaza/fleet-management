@@ -9,9 +9,13 @@
  * - Apple storeCard: logo + `logoText`, campo VISITAS arriba a la derecha,
  *   franja (375×144 pt) con los sellos y debajo RECOMPENSA / FALTAN / CLIENTE.
  *
- * La imagen de sellos viene del renderizador real (`stampsUrl`).
+ * La imagen de sellos viene del renderizador real (`stampsUrl`). Ambos pases
+ * llevan un QR con la cédula / NIT del cliente (texto visible enmascarado) para
+ * escanearlo en cabina; aquí se muestra como marcador.
  */
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 import { contrastRatio } from '../../../../core/branding/brand-palette';
 
 export interface LoyaltyCardPreviewModel {
@@ -31,6 +35,7 @@ export interface LoyaltyCardPreviewModel {
 
 @Component({
   selector: 'app-wallet-provider-preview',
+  imports: [NgTemplateOutlet, MatIconModule],
   templateUrl: './wallet-provider-preview.html',
   styleUrl: './wallet-provider-preview.scss',
 })

@@ -6,6 +6,7 @@ import {
   CreateLoyaltyProgramPayload,
   ListLoyaltyProgramsQuery,
   LoyaltyCard,
+  LoyaltyCardLookup,
   LoyaltyEnrollment,
   LoyaltyPassDesign,
   LoyaltyPassDesignPayload,
@@ -21,6 +22,7 @@ import {
   LoyaltyWalletStatus,
   RecordLoyaltyVisitResult,
   UpdateLoyaltyProgramPayload,
+  VoidLoyaltyVisitResult,
 } from '../models/loyalty.model';
 
 export abstract class LoyaltyRepository {
@@ -93,6 +95,16 @@ export abstract class LoyaltyRepository {
     customerId: string,
   ): Observable<LoyaltyEnrollment[]>;
   abstract getCard(businessId: string, cardId: string): Observable<LoyaltyCard>;
+  /** Cabina: cédula / NIT escrito o leído del QR del pase. */
+  abstract lookupCardsByDocument(
+    businessId: string,
+    document: string,
+  ): Observable<LoyaltyCardLookup[]>;
+  abstract voidVisit(
+    businessId: string,
+    visitId: string,
+    reason: string,
+  ): Observable<VoidLoyaltyVisitResult>;
   abstract listRewards(businessId: string, cardId: string): Observable<LoyaltyReward[]>;
   abstract recordVisit(
     businessId: string,

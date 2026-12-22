@@ -5,169 +5,296 @@
   </a>
 </fleet-page-header>
 
-<div class="desk-grid">
-  <section class="card desk-card" aria-labelledby="desk-search-title">
-    <header class="desk-card-header">
-      <h2 id="desk-search-title" class="desk-card-title">1. Buscar cliente</h2>
-      <p class="desk-card-desc">Por documento o NIT. El cliente debe existir en Clientes.</p>
-    </header>
+<div class="desk">
+  <section class="card desk-entry" aria-label="Identificar cliente">
+    <button
+      mat-flat-button
+      type="button"
+      class="desk-scan"
+      [disabled]="working()"
+      (click)="openScanner()"
+    >
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">qr_code_scanner</mat-icon>
+      Escanear QR
+    </button>
 
-    <form class="desk-form" [formGroup]="searchForm" (ngSubmit)="searchCustomer()" novalidate>
-      <div class="form-field form-field--wide">
-        <label class="fleet-field-label" for="desk-doc">Documento / NIT</label>
+    <p class="desk-or"><span>o escribe la cédula</span></p>
+
+    <form class="desk-search" [formGroup]="searchForm" (ngSubmit)="submitSearch()" novalidate>
+      <label class="fleet-field-label" for="desk-doc">Cédula o NIT</label>
+      <div class="desk-search-row">
         <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
           <input
             matInput
             id="desk-doc"
-            formControlName="documentNumber"
+            formControlName="document"
             autocomplete="off"
+            autocapitalize="characters"
+            enterkeyhint="search"
+            [maxlength]="codeMaxLength"
             placeholder="Ej. 1234567890"
           />
         </mat-form-field>
+        <button
+          mat-stroked-button
+          type="submit"
+          class="desk-search-btn"
+          [disabled]="working()"
+          [attr.aria-busy]="lookingUp() ? 'true' : null"
+        >
+          @if (lookingUp()) {
+            <mat-spinner diameter="16" aria-hidden="true" />
+            Buscando…
+          } @else {
+            Buscar
+          }
+        </button>
       </div>
-      <button
-        mat-flat-button
-        type="submit"
-        [disabled]="searching()"
-        [attr.aria-busy]="searching() ? 'true' : null"
-      >
-        @if (searching()) {
-          <mat-spinner diameter="16" aria-hidden="true" />
-          Buscando…
-        } @else {
-          Buscar
-        }
-      </button>
     </form>
 
-    @if (searchError(); as message) {
+    @if (error(); as message) {
       <p class="desk-alert" role="alert">{{ message }}</p>
-    }
-
-    @if (customer(); as c) {
-      <div class="customer-hit">
-        <p class="customer-hit-name">{{ customerLabel(c) }}</p>
-        <p class="customer-hit-meta">
-          @if (c.type === 'PERSON') {
-            {{ c.documentType || 'Doc' }} {{ c.documentNumber }}
-          } @else {
-            NIT {{ c.nit }}
-          }
-        </p>
-      </div>
     }
   </section>
 
-  @if (customer()) {
-    <section class="card desk-card" aria-labelledby="desk-enroll-title">
-      <header class="desk-card-header">
-        <h2 id="desk-enroll-title" class="desk-card-title">2. Afiliar a programa</h2>
-        <p class="desk-card-desc">No suma visita. Solo crea la tarjeta de seguimiento.</p>
-      </header>
+  <div class="desk-outcome" aria-live="polite">
+    @let s = stage();
 
-      @if (availablePrograms().length === 0) {
-        <p class="desk-muted">
-          No hay programas activos disponibles para afiliar (o ya está en todos).
-        </p>
-      } @else {
-        <form class="desk-form" [formGroup]="enrollForm" (ngSubmit)="enroll()" novalidate>
-          <div class="form-field form-field--wide">
-            <label class="fleet-field-label" for="desk-program">Programa activo</label>
-            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-              <mat-select
-                id="desk-program"
-                formControlName="programId"
-                panelClass="fleet-select-panel"
-              >
-                @for (p of availablePrograms(); track p.id) {
-                  <mat-option [value]="p.id">
-                    {{ p.name }} ({{ p.visitsRequired }} visitas)
-                  </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
+    @if (s.kind === 'idle' && registeringCardId()) {
+      <section class="card desk-pending">
+        <mat-spinner diameter="28" aria-hidden="true" />
+        <p>Registrando visita…</p>
+      </section>
+    }
+
+    @if (s.kind === 'done') {
+      <section class="card desk-done" [class.is-voided]="s.voided">
+        <header class="desk-done-head">
+          <span class="desk-done-icon" aria-hidden="true">
+            <mat-icon fontSet="material-symbols-outlined">{{
+              s.voided ? 'undo' : 'check_circle'
+            }}</mat-icon>
+          </span>
+          <div class="desk-done-copy">
+            <h2 class="desk-title">
+              @if (s.voided) {
+                Visita anulada
+              } @else if (s.result.replayed) {
+                Esta visita ya estaba registrada
+              } @else {
+                Visita registrada
+              }
+            </h2>
+            <p class="desk-meta">
+              {{ s.option.customer.displayName }} · {{ documentLabel(s.option.customer) }}
+            </p>
           </div>
-          <button mat-stroked-button type="submit" [disabled]="busy()">Afiliar</button>
-        </form>
-      }
-    </section>
+        </header>
 
-    <section class="card desk-card desk-card--wide" aria-labelledby="desk-visit-title">
-      <header class="desk-card-header">
-        <h2 id="desk-visit-title" class="desk-card-title">3. Registrar visita</h2>
-        <p class="desk-card-desc">Operación explícita del empleado. Actualiza el progreso.</p>
-      </header>
+        <div class="desk-program">
+          <div class="desk-program-row">
+            <strong>{{ s.option.card.programName }}</strong>
+            <span class="desk-count"
+              >{{ s.option.card.visitsInCycle }} de {{ s.option.card.visitsRequired }}</span
+            >
+          </div>
+          <div
+            class="desk-bar"
+            role="progressbar"
+            [attr.aria-valuenow]="s.option.card.visitsInCycle"
+            [attr.aria-valuemax]="s.option.card.visitsRequired"
+            aria-valuemin="0"
+            [attr.aria-label]="'Progreso en ' + s.option.card.programName"
+          >
+            <span [style.width.%]="progressPercent(s.option.card)"></span>
+          </div>
+        </div>
 
-      @if (enrollments().length === 0) {
-        <p class="desk-muted">Afila al cliente a un programa activo para registrar visitas.</p>
-      } @else {
-        <ul class="progress-list">
-          @for (row of enrollments(); track row.enrollment.id) {
-            <li class="progress-item">
-              <div>
-                <strong>{{ row.programName }}</strong>
-                @if (row.card) {
-                  <span class="progress-meta">
-                    Ciclo {{ row.card.currentCycle }} · {{ row.card.visitsInCycle }}/{{
-                      row.card.visitsRequired
-                    }}
-                    · Total
-                    {{ row.card.totalVisits }}
-                  </span>
+        @if (s.result.reward && !s.voided) {
+          <p class="desk-reward">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">redeem</mat-icon>
+            <span
+              ><strong>¡Recompensa lista!</strong> {{ s.result.reward.title }}. Entrégala al
+              cliente.</span
+            >
+          </p>
+        }
+
+        <div class="desk-actions">
+          <button mat-flat-button type="button" (click)="reset(true)">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+              >qr_code_scanner</mat-icon
+            >
+            Escanear siguiente
+          </button>
+          @if (canVoid() && !s.voided) {
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="busy()"
+              [attr.aria-busy]="busy() ? 'true' : null"
+              (click)="undo()"
+            >
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">undo</mat-icon>
+              Deshacer
+            </button>
+          }
+          <button mat-button type="button" (click)="reset()">Escribir otra cédula</button>
+        </div>
+      </section>
+    }
+
+    @if (s.kind === 'choose') {
+      <section class="card desk-choose" aria-labelledby="desk-choose-title">
+        <h2 id="desk-choose-title" class="desk-title">
+          {{ s.options.length > 1 ? 'Elige la tarjeta' : 'Confirma la visita' }}
+        </h2>
+        @if (multipleCustomers()) {
+          <p class="desk-warn">
+            Este documento está en más de un cliente. Verifica el nombre antes de registrar.
+          </p>
+        }
+        <ul class="desk-options">
+          @for (o of s.options; track o.card.id) {
+            @let recent = recentVisitLabel(o.card);
+            <li class="desk-option">
+              <div class="desk-program">
+                <div class="desk-program-row">
+                  <strong>{{ o.card.programName }}</strong>
+                  <span class="desk-count"
+                    >{{ o.card.visitsInCycle }} de {{ o.card.visitsRequired }}</span
+                  >
+                </div>
+                <p class="desk-meta">
+                  {{ o.customer.displayName }} · {{ documentLabel(o.customer) }}
+                </p>
+                <div class="desk-bar" aria-hidden="true">
+                  <span [style.width.%]="progressPercent(o.card)"></span>
+                </div>
+                @if (recent) {
+                  <p class="desk-warn">{{ recent }}</p>
                 }
               </div>
-              <button
-                mat-stroked-button
-                type="button"
-                [disabled]="busy()"
-                (click)="
-                  showCardQr(
-                    row.enrollment.cardId,
-                    row.programName,
-                    customer() ? customerLabel(customer()!) : 'Cliente'
-                  )
-                "
-              >
-                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
-                  >qr_code_2</mat-icon
+              <div class="desk-option-actions">
+                <button
+                  mat-flat-button
+                  type="button"
+                  [disabled]="working() || busy()"
+                  [attr.aria-busy]="registeringCardId() === o.card.id ? 'true' : null"
+                  (click)="register(o, s.fromScan)"
                 >
-                Agregar a Wallet
-              </button>
+                  @if (registeringCardId() === o.card.id) {
+                    <mat-spinner diameter="16" aria-hidden="true" />
+                    Guardando…
+                  } @else {
+                    {{ recent ? 'Registrar de todos modos' : 'Registrar visita' }}
+                  }
+                </button>
+                <button
+                  mat-stroked-button
+                  type="button"
+                  [disabled]="busy()"
+                  (click)="showCardQr(o.card.id, o.card.programName, o.customer.displayName)"
+                >
+                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">wallet</mat-icon>
+                  Agregar a Wallet
+                </button>
+              </div>
             </li>
           }
         </ul>
 
-        <form class="desk-form" [formGroup]="visitForm" (ngSubmit)="recordVisit()" novalidate>
-          <div class="form-field form-field--wide">
-            <label class="fleet-field-label" for="desk-card">Tarjeta / programa</label>
-            <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
-              <mat-select id="desk-card" formControlName="cardId" panelClass="fleet-select-panel">
-                @for (row of enrollments(); track row.enrollment.cardId) {
-                  <mat-option [value]="row.enrollment.cardId">
-                    {{ row.programName }}
-                    @if (row.card) {
-                      ({{ row.card.visitsInCycle }}/{{ row.card.visitsRequired }})
-                    }
-                  </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </div>
+        @if (!enrollCustomerId() && !multipleCustomers()) {
           <button
-            mat-flat-button
-            type="submit"
-            [disabled]="busy()"
-            [attr.aria-busy]="busy() ? 'true' : null"
+            mat-button
+            type="button"
+            class="desk-link-btn"
+            (click)="chooseEnrollCustomer(s.options[0].customer.id)"
           >
-            @if (busy()) {
-              <mat-spinner diameter="16" aria-hidden="true" />
-              Guardando…
-            } @else {
-              Registrar visita
-            }
+            Afiliar a otro programa
           </button>
-        </form>
-      }
-    </section>
-  }
+        }
+        @if (enrollCustomerId()) {
+          <ng-container [ngTemplateOutlet]="enrollTpl" />
+        }
+        <button mat-button type="button" class="desk-link-btn" (click)="reset()">Cancelar</button>
+      </section>
+    }
+
+    @if (s.kind === 'no-cards') {
+      <section class="card desk-choose" aria-labelledby="desk-nocard-title">
+        <h2 id="desk-nocard-title" class="desk-title">Sin tarjeta activa</h2>
+        @if (s.customers.length === 1) {
+          <p class="desk-meta">
+            {{ s.customers[0].displayName }} · {{ documentLabel(s.customers[0]) }} aún no está
+            afiliado a un programa activo.
+          </p>
+        } @else {
+          <p class="desk-warn">Este documento está en más de un cliente. Elige a quién afiliar.</p>
+          <div class="desk-customer-picks">
+            @for (c of s.customers; track c.id) {
+              <button
+                mat-stroked-button
+                type="button"
+                [class.is-selected]="enrollCustomerId() === c.id"
+                [attr.aria-pressed]="enrollCustomerId() === c.id"
+                (click)="chooseEnrollCustomer(c.id)"
+              >
+                {{ c.displayName }}
+              </button>
+            }
+          </div>
+        }
+        @if (enrollCustomerId()) {
+          <ng-container [ngTemplateOutlet]="enrollTpl" />
+        }
+        <button mat-button type="button" class="desk-link-btn" (click)="reset()">Cancelar</button>
+      </section>
+    }
+
+    @if (s.kind === 'not-found') {
+      <section class="card desk-choose">
+        <h2 class="desk-title">Cliente no encontrado</h2>
+        <p class="desk-meta">
+          No hay un cliente con el documento {{ maskCode(s.code) }}. Créalo en Clientes y vuelve a
+          escanear.
+        </p>
+        <div class="desk-actions">
+          <a mat-flat-button [routerLink]="newCustomerPath">Crear cliente</a>
+          <button mat-stroked-button type="button" (click)="reset(true)">Escanear otro</button>
+        </div>
+      </section>
+    }
+  </div>
 </div>
+
+<ng-template #enrollTpl>
+  @if (enrollablePrograms().length === 0) {
+    <p class="desk-meta">No hay más programas activos para afiliar.</p>
+  } @else {
+    <form class="desk-enroll" [formGroup]="enrollForm" (ngSubmit)="enroll()" novalidate>
+      <label class="fleet-field-label" for="desk-program">Afiliar a programa</label>
+      <mat-form-field appearance="outline" class="fleet-field" subscriptSizing="dynamic">
+        <mat-select id="desk-program" formControlName="programId" panelClass="fleet-select-panel">
+          @for (p of enrollablePrograms(); track p.id) {
+            <mat-option [value]="p.id">{{ p.name }} ({{ p.visitsRequired }} visitas)</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <p class="desk-hint">Afiliar no suma visita. Luego podrás agregar la tarjeta al Wallet.</p>
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="busy()"
+        [attr.aria-busy]="busy() ? 'true' : null"
+      >
+        @if (busy()) {
+          <mat-spinner diameter="16" aria-hidden="true" />
+          Guardando…
+        } @else {
+          Afiliar
+        }
+      </button>
+    </form>
+  }
+</ng-template>

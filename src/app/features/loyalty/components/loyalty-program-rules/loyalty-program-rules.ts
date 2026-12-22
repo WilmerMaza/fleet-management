@@ -5,7 +5,8 @@
  * campos con PATCH (`build*Payload`), así guardar la recompensa no reenvía
  * las visitas. Las validaciones son las mismas que en el alta.
  *
- * Cómo se acumula (una visita por registro en el escritorio, sin QR) es
+ * Cómo se acumula (una visita por registro en cabina, escaneando el QR o
+ * escribiendo la cédula) es
  * lógica existente y se describe, no se edita.
  */
 import {

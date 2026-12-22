@@ -210,6 +210,24 @@ export interface RecordLoyaltyVisitResult {
   replayed: boolean;
 }
 
+export interface VoidLoyaltyVisitResult {
+  visit: LoyaltyVisit;
+  card: LoyaltyCard;
+}
+
+/** Cliente encontrado por cédula / NIT (escrito o leído del QR) con sus tarjetas activas. */
+export interface LoyaltyCardLookup {
+  customer: {
+    id: string;
+    type: 'PERSON' | 'COMPANY';
+    displayName: string;
+    documentType: string | null;
+    documentNumber: string | null;
+    nit: string | null;
+  };
+  cards: LoyaltyCard[];
+}
+
 export interface ListLoyaltyProgramsQuery {
   status?: LoyaltyProgramStatus;
   search?: string;

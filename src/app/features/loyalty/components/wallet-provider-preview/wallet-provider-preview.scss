@@ -192,6 +192,29 @@
   }
 }
 
+/* QR del pase: Google lo pone sobre la imagen principal; Apple al pie. Siempre fondo blanco. */
+.pass-qr {
+  display: grid;
+  justify-items: center;
+  gap: $spacing-2xs;
+  justify-self: center;
+  padding: $spacing-xs $spacing-sm $spacing-2xs;
+  border-radius: $radius-md;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-size: $font-size-xs;
+
+  mat-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 4.5rem;
+  }
+}
+
+.wallet-card--google .pass-qr {
+  margin-bottom: $spacing-xs;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wallet-card {
     transition: none;

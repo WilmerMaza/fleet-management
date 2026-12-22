@@ -1,0 +1,169 @@
+/**
+ * Escáner QR — móvil primero: visor llena la pantalla, acciones al pulgar.
+ * Panel y alto: `fleet-camera-dialog-panel` + selectores `:has()` en `styles.scss`.
+ */
+@use 'styles/breakpoints' as bp;
+@use 'styles/colors' as *;
+@use 'styles/spacing' as *;
+@use 'styles/radius' as *;
+@use 'styles/typography' as *;
+@use 'styles/motion' as *;
+@use 'styles/dialogs' as dialog;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  touch-action: manipulation;
+}
+
+.scanner-header {
+  padding: max($spacing-md, env(safe-area-inset-top, 0px)) $spacing-md 0;
+}
+
+h2[mat-dialog-title] {
+  margin: 0;
+  font-family: $font-family-brand;
+  font-size: dialog.$dialog-title-size;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.scanner-lead,
+.scanner-hint {
+  margin: $spacing-2xs 0 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.scanner-hint {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.scanner-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-height: 0;
+  padding: $spacing-sm $spacing-md;
+}
+
+.scanner-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 50dvh;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  background: $color-surface-dark;
+}
+
+.scanner-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scanner-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: $spacing-sm;
+  color: $color-text-on-primary;
+  font-size: $font-size-sm;
+}
+
+.scanner-target {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(65%, 16rem);
+  aspect-ratio: 1;
+  border: 3px solid $color-accent;
+  border-radius: $radius-lg;
+  box-shadow: 0 0 0 100vmax rgba($color-ink, 0.45);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scanner-line {
+  position: absolute;
+  inset-inline: 8%;
+  top: 10%;
+  height: 2px;
+  background: $color-accent;
+  animation: scanner-sweep 1.8s $easing-standard infinite alternate;
+}
+
+.scanner-error {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $spacing-sm;
+  margin-block: auto;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  background: $color-danger-soft;
+  color: $color-danger-text;
+}
+
+.scanner-error-title {
+  margin: 0 0 $spacing-2xs;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.scanner-error-text {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.scanner-actions {
+  display: flex;
+  gap: dialog.$dialog-gap-actions;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  button {
+    min-height: 3rem;
+  }
+}
+
+@keyframes scanner-sweep {
+  to {
+    top: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner-line {
+    animation: none;
+    top: 50%;
+  }
+}
+
+@include bp.up(bp.$bp-tablet) {
+  .scanner-header {
+    padding: dialog.$dialog-pad-y-header-top dialog.$dialog-pad-x 0;
+  }
+
+  .scanner-body {
+    padding: $spacing-md dialog.$dialog-pad-x $spacing-sm;
+  }
+
+  .scanner-stage {
+    flex: 0 0 auto;
+    min-height: 0;
+    aspect-ratio: 1;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .scanner-actions {
+    justify-content: flex-end;
+  }
+}

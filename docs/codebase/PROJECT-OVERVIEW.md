@@ -31,16 +31,16 @@
 ## Inventario por kind
 
 - **asset**: 225
-- **doc**: 128
+- **doc**: 176
 - **other**: 125
-- **style**: 114
-- **template**: 101
-- **typescript**: 100
-- **test**: 61
+- **style**: 115
+- **template**: 102
+- **typescript**: 101
+- **test**: 62
 - **component**: 60
 - **service**: 52
-- **util**: 28
-- **config**: 27
+- **util**: 30
+- **config**: 28
 - **model**: 27
 - **constants**: 25
 - **guard**: 9

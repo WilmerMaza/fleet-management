@@ -10,6 +10,7 @@ import {
   CreateLoyaltyProgramPayload,
   ListLoyaltyProgramsQuery,
   LoyaltyCard,
+  LoyaltyCardLookup,
   LoyaltyEnrollment,
   LoyaltyPassDesign,
   LoyaltyPassDesignPayload,
@@ -25,6 +26,7 @@ import {
   LoyaltyWalletStatus,
   RecordLoyaltyVisitResult,
   UpdateLoyaltyProgramPayload,
+  VoidLoyaltyVisitResult,
 } from '../models/loyalty.model';
 import { LoyaltyRepository } from '../repositories/loyalty.repository';
 
@@ -193,6 +195,27 @@ export class LoyaltyHttpRepository extends LoyaltyRepository {
   getCard(businessId: string, cardId: string): Observable<LoyaltyCard> {
     return this.http
       .get<LoyaltyCard>(`${this.root(businessId)}/cards/${cardId}`)
+      .pipe(catchError((error) => throwError(() => toApiError(error))));
+  }
+
+  lookupCardsByDocument(businessId: string, document: string): Observable<LoyaltyCardLookup[]> {
+    return this.http
+      .get<{ data: LoyaltyCardLookup[] }>(`${this.root(businessId)}/cards`, {
+        params: { document },
+      })
+      .pipe(
+        map((res) => res.data),
+        catchError((error) => throwError(() => toApiError(error))),
+      );
+  }
+
+  voidVisit(
+    businessId: string,
+    visitId: string,
+    reason: string,
+  ): Observable<VoidLoyaltyVisitResult> {
+    return this.http
+      .post<VoidLoyaltyVisitResult>(`${this.root(businessId)}/visits/${visitId}/void`, { reason })
       .pipe(catchError((error) => throwError(() => toApiError(error))));
   }
 

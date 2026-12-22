@@ -1,95 +1,189 @@
+/**
+ * Cabina de visitas — móvil primero: una columna, botones de 48px+ a lo ancho,
+ * escanear arriba (zona del pulgar tras abrir la página).
+ */
 @use 'styles/colors' as *;
 @use 'styles/spacing' as *;
 @use 'styles/typography' as *;
 @use 'styles/radius' as *;
+@use 'styles/motion' as *;
 @use 'styles/breakpoints' as bp;
 
 :host {
   display: block;
 }
 
-.desk-grid {
+.desk,
+.desk-outcome {
   display: grid;
   gap: $spacing-md;
-  grid-template-columns: minmax(0, 1fr);
-
-  @include bp.up(bp.$bp-desktop) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  max-width: 40rem;
 }
 
-.desk-card {
+.desk-entry,
+.desk-done,
+.desk-choose,
+.desk-pending {
+  display: grid;
+  gap: $spacing-md;
   padding: $spacing-lg;
-  display: grid;
-  gap: $spacing-md;
-  align-content: start;
+  min-width: 0;
 }
 
-.desk-card--wide {
-  @include bp.up(bp.$bp-desktop) {
-    grid-column: 1 / -1;
-  }
+.desk-scan {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: $font-size-md;
 }
 
-.desk-card-title {
-  @include fleet-section-title;
-  margin: 0 0 $spacing-2xs;
-}
-
-.desk-card-desc {
+.desk-or {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
   margin: 0;
   font-size: $font-size-sm;
   color: $color-text-secondary;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid $color-border;
+  }
 }
 
-.desk-form {
-  display: grid;
+.desk-search-row {
+  display: flex;
   gap: $spacing-sm;
-  justify-items: start;
+  align-items: center;
+
+  .fleet-field {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
 }
 
-.form-field {
-  width: 100%;
+.desk-search-btn,
+.desk-actions button,
+.desk-actions a,
+.desk-option-actions button,
+.desk-enroll button,
+.desk-customer-picks button {
+  min-height: 3rem;
 }
 
-.form-field .fleet-field {
-  width: 100%;
-  margin-bottom: 0;
+.desk-alert,
+.desk-warn,
+.desk-reward {
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
 }
 
 .desk-alert {
-  margin: 0;
-  padding: $spacing-sm $spacing-md;
-  border-radius: $radius-md;
   background: $color-danger-soft;
   color: $color-danger-text;
-  font-size: $font-size-sm;
 }
 
-.desk-muted {
-  margin: 0;
+.desk-warn {
+  background: $color-warning-soft;
+  color: $color-warning-text;
+}
+
+.desk-reward {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+  background: $color-success-soft;
+  color: $color-success-text;
+}
+
+.desk-pending {
+  justify-items: center;
   color: $color-text-secondary;
-  font-size: $font-size-sm;
+
+  p {
+    margin: 0;
+  }
 }
 
-.customer-hit {
-  padding: $spacing-sm $spacing-md;
-  border-radius: $radius-md;
+.desk-title {
+  @include fleet-section-title;
+  margin: 0;
+}
+
+.desk-meta,
+.desk-hint {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  overflow-wrap: anywhere;
+}
+
+.desk-done-head {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.desk-done-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: $radius-pill;
+  background: $color-success-soft;
+  color: $color-success;
+
+  .is-voided & {
+    background: $color-neutral-soft;
+    color: $color-neutral-text;
+  }
+}
+
+.desk-program {
+  display: grid;
+  gap: $spacing-2xs;
+  min-width: 0;
+}
+
+.desk-program-row {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.desk-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+.desk-bar {
+  height: 0.5rem;
+  border-radius: $radius-pill;
   background: $color-surface-muted;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: $color-accent;
+    transition: width $motion-base $easing-standard;
+  }
 }
 
-.customer-hit-name {
-  margin: 0 0 $spacing-2xs;
-  font-weight: 600;
+.desk-actions,
+.desk-option-actions,
+.desk-customer-picks {
+  display: grid;
+  gap: $spacing-sm;
 }
 
-.customer-hit-meta {
-  margin: 0;
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-}
-
-.progress-list {
+.desk-options {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -97,26 +191,54 @@
   gap: $spacing-sm;
 }
 
-.progress-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+.desk-option {
+  display: grid;
   gap: $spacing-sm;
-  padding: $spacing-sm $spacing-md;
+  padding: $spacing-md;
   border: 1px solid $color-border;
   border-radius: $radius-md;
 }
 
-.progress-meta {
-  display: block;
-  margin-top: $spacing-2xs;
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
+.desk-enroll {
+  display: grid;
+  gap: $spacing-xs;
+
+  .fleet-field {
+    width: 100%;
+    margin-bottom: 0;
+  }
 }
 
-button[type='submit'] {
-  display: inline-flex;
-  align-items: center;
-  gap: $spacing-xs;
+.desk-customer-picks .is-selected {
+  border-color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.desk-link-btn {
+  justify-self: start;
+}
+
+button mat-spinner {
+  display: inline-block;
+  margin-right: $spacing-xs;
+}
+
+@include bp.up(bp.$bp-tablet) {
+  .desk-actions,
+  .desk-option-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .desk-scan {
+    width: auto;
+    justify-self: start;
+    padding-inline: $spacing-xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-bar span {
+    transition: none;
+  }
 }

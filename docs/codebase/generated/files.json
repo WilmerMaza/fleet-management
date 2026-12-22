@@ -1,7 +1,477 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-19T23:12:53.708Z",
+  "generatedAt": "2026-12-22T04:57:43.587Z",
   "files": [
+    {
+      "path": ".agents/skills/angular-developer/references/angular-animations.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3982,
+      "contentHash": "1eccec3b156b8327977ef854e0ed6393fd0746d31870cf88a1981ffa9ed6960b",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/angular-aria.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 18633,
+      "contentHash": "94262afcff945fac06b722db9d573e221070e4b9dd81a228c27cbf8c3ca47505",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/cli.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3776,
+      "contentHash": "2b5eba4c4a19833f9a781a7e5e6409a43172fd9a5f8103ba0582a5f72c9e5b7f",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/component-harnesses.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2816,
+      "contentHash": "35c374e0644c037eefa436df831fcceab61e61847675a08b95a78a543585ac5c",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/component-styling.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2831,
+      "contentHash": "c2e26771033fc4ecb211218147c0c767c0c04e8d7eab3c1ba1275d384829635b",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/components.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 5664,
+      "contentHash": "d183e64283e1b6a03aad38b864196ec63b0a159052c6a9c649ccb32bed6c823f",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/creating-services.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3256,
+      "contentHash": "fad44f892b99d804e57aaa8cb9d6debd7c7a2d4d8a7d99b4ed500e96cd54c921",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/data-resolvers.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 5131,
+      "contentHash": "daed83c26088e90d5bd723dddc07371723e2ed4492f0a9f1b33420ed22b86ade",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/deferrable-views.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2800,
+      "contentHash": "7893b4f99569827a6be90588c99a80a8324530a60607f0e6627004467aa484c2",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/define-routes.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2154,
+      "contentHash": "3a8df0e2317c54f7a67e4de195b4e5dd9a9a9ddaf19cf4b261d7f9a8065f71ba",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/defining-providers.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2270,
+      "contentHash": "7ef020380e35f630f0d85cb8ae9e106696c0dbdb1de7506ac22ffe9c4719f81a",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/di-fundamentals.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3471,
+      "contentHash": "b65f92a76030b189d8b81bdad6e2e76b4a18a94a044231f93e5bb628d513c57b",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/e2e-testing.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 884,
+      "contentHash": "fd11d930ed081ca934fe83df06c9d965257ec817ebef59b918d4d814a65feca6",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/effects.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2913,
+      "contentHash": "c734d318e29f4c2d5d3e4cbd5655fb78fbb243c25af6ca46b0e832a0f4295180",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/environment-configuration.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3390,
+      "contentHash": "d81780645234c8032d1a97b20ad7ae5f7719db40f7c14909bb5882751f554a1c",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/error-boundary.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2011,
+      "contentHash": "d5f4790c5c33bf127538f7ec996e21fc418017c05ff2a97cac2a983f923b3a46",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/hierarchical-injectors.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2190,
+      "contentHash": "52d06089b2a6be75ceb8096b02727d270a51277f123ceff2da8326673eb52d02",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/host-elements.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2773,
+      "contentHash": "9b4e409313c847f997f8ce8fde591339bfd9b43d24b05d6186b894467351151a",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/http-client.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 5498,
+      "contentHash": "fe5ae4a51c7fb6be9f0a6ef90926f994dc6a236978799281c8c9665753ca1c35",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/injection-context.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1933,
+      "contentHash": "b9c26a57b3615150c1e0352408ffcac912c618d802d8d5fc5af4eb7dd65c2cbc",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/inputs.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2506,
+      "contentHash": "13601110dccd00546a5190bfca3405b2faf69a71d21455acae788b1d070b2777",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/linked-signal.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3331,
+      "contentHash": "e14567f5ebc1c39416e5abb25bc27290b67a0bece4c13af966e8df4c723a39b4",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/loading-strategies.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1522,
+      "contentHash": "4eb2e243425443426d28c6f68c823d501c7b2bf64e4587c96c4c6013d57e7c93",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/mcp.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3385,
+      "contentHash": "0a4bf0b350f963d9a015677bbb574e721ad8a56997ceecdbe8ecf4710b98721e",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/migrations.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2136,
+      "contentHash": "d47115bccdcecd3f679578ce08a4915aee60867237b888242c0771f7d071d165",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/naming-conventions.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 5523,
+      "contentHash": "f0751d75d12a76ff0415124948ead5ae1a67d14a84360e64526aa8bac7d6c5d3",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/navigate-to-routes.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1643,
+      "contentHash": "bcda3ea3438c0d3ff2945007ee90e44cf3c221b8eabf8cc592b7622a4b7158ea",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/outputs.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2651,
+      "contentHash": "dae11d90bb1ebc90232b32d53e8fb1a95d2a208625a45f13f888ac71d3e093eb",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/pipes.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3893,
+      "contentHash": "5b74c5fb92fb296e21403e0677be5a929077b8c68b941c1536525eabd2aed3ea",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/queries-and-projection.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 9266,
+      "contentHash": "31756e249b06892283d06f129b386ee1fb98bd9e75caf544e5b8b623c19a0a85",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/reactive-forms.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3565,
+      "contentHash": "0b181580bbd7f1e8d5973b0db314424c913b90fc5b10fb682870ca77482f6907",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/rendering-strategies.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1860,
+      "contentHash": "943b809eb8036192b045a1398ac0c9065bca5800e138b3691f74168ac2e2e28c",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/resource.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3998,
+      "contentHash": "1933ce26a28e292916a86beeb5c5b7445f0bbf827710e290dbf52d069e56172f",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/route-animations.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1812,
+      "contentHash": "026af4b686ad4c6613c009c1983663ffd310cc40c1e24be2557a2907644a6349",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/route-guards.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1875,
+      "contentHash": "c33e62647ffbf1790ea2b5a9fd624e50b3745c66aa050f037a8440f835f613c7",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/router-lifecycle.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1719,
+      "contentHash": "58675f212c8b263c4b6715532b0baf5d69aa39c6b791a10c441a0fd30c45f80d",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/router-testing.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3828,
+      "contentHash": "806fdd59c4ce2e111b925bc257fff4f88942828fa64baee5327f716b40b9344d",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/server-side-rendering.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 4596,
+      "contentHash": "7da800ebdd808dc3426fa114cc43616a463571fd3148014eb00ca0458bef8a06",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/show-routes-with-outlets.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1672,
+      "contentHash": "43a2ed62ea2edafa8569bf7045f20928110f8f844d5890bfb6a2f2dde45e754b",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/signal-forms.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 28836,
+      "contentHash": "b4b9c73914b12efe5658ed9c33b87723062ac303b1bdb8b642e954282d8c97cf",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/signals-overview.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2855,
+      "contentHash": "9e8089b35338c98a6fba0df7f52bbc5657782081d22be7ab085de44005ffda7b",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/tailwind-css.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 1868,
+      "contentHash": "bdb952d0dd2d415560a796ecaf843cacff5ac20d8ef961eaaf75656fef9b9263",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/template-driven-forms.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 3758,
+      "contentHash": "7076419b53bf9cad11024bbb53c7decd1af559a89dbc6d3c7616c29cba79853d",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/references/testing-fundamentals.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 2914,
+      "contentHash": "21b31640e3e0320dfe64618360a2481152b710183adba0a1a6affa6596a4e529",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-developer/SKILL.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 12181,
+      "contentHash": "dfdcfd791dc19428a1e376584ed76a3a11a3af744a2cb091d8de19ee68f7c850",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/angular-new-app/SKILL.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 4343,
+      "contentHash": "807120998cc2161b14963300fcb8fd594c71f3a527f67f0172123b458178631e",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".agents/skills/mobile-ux/SKILL.md",
+      "kind": "doc",
+      "layer": "repo",
+      "feature": null,
+      "classification": "markdown",
+      "size": 6385,
+      "contentHash": "9036e331d88e48f7d7ff5b3ef36a5b421753daaf4e9614dfce031175485eac6e",
+      "analysisStatus": "skipped"
+    },
     {
       "path": ".cursor/agents/DESIGN-ANALYST.md",
       "kind": "doc",
@@ -140,6 +610,16 @@
       "classification": "misc",
       "size": 510,
       "contentHash": "f10e4fcf24238e06b4f09436fcf8e4660804f65e179633682d2071b4c1be21eb",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": ".cursor/skills/angular-mobile-ux/SKILL.md",
+      "kind": "doc",
+      "layer": "agents",
+      "feature": null,
+      "classification": "markdown",
+      "size": 6225,
+      "contentHash": "539fe2bea20d1ae5e72fd8067a3fc9f0aba9059defed4f3bafca7d19f67d370a",
       "analysisStatus": "skipped"
     },
     {
@@ -2128,8 +2608,8 @@
       "layer": "repo",
       "feature": null,
       "classification": "json",
-      "size": 2590,
-      "contentHash": "46a95bb2912c32b5327647a3a7f591043f3f86ff24907699c5299a5086b49799",
+      "size": 2643,
+      "contentHash": "e7da4ea1c973795ed166df2e2c1dae50145edd018a823fd32aeb08b7c9edf028",
       "analysisStatus": "skipped"
     },
     {
@@ -4448,8 +4928,8 @@
       "layer": "repo",
       "feature": null,
       "classification": "json",
-      "size": 287559,
-      "contentHash": "0524840c3778e822a3f017976de33d37eda54705109be197445bc36bc33867f0",
+      "size": 287863,
+      "contentHash": "df9ba228657d2bd45b00397a9b63d62002dae4bd621b094b4659a011a9b4ca88",
       "analysisStatus": "skipped"
     },
     {
@@ -4458,8 +4938,8 @@
       "layer": "repo",
       "feature": null,
       "classification": "json",
-      "size": 2012,
-      "contentHash": "79947de95758d3f8d8bad4412ca4d992354d2805e756665a44ec9669c5ce6187",
+      "size": 2034,
+      "contentHash": "6229cb91a9d0c65ff6874aeeef85c9e4456819bd85e5e9a0093b5796cab2335a",
       "analysisStatus": "skipped"
     },
     {
@@ -4813,6 +5293,16 @@
       "analysisStatus": "skipped"
     },
     {
+      "path": "skills-lock.json",
+      "kind": "config",
+      "layer": "repo",
+      "feature": null,
+      "classification": "json",
+      "size": 928,
+      "contentHash": "d05e3d3023acaeb09c831515065a5b26fdd5827f18be4d9d5b08c3ec341f9911",
+      "analysisStatus": "skipped"
+    },
+    {
       "path": "src/app/app.config.ts",
       "kind": "bootstrap",
       "layer": "src",
@@ -4888,21 +5378,7 @@
       "classification": "unit-test",
       "size": 641,
       "contentHash": "48e5528700e92580ce51567dcb59867fa122efc0e3af59e8291e0f436c1e4ed9",
-      "analysisStatus": "analyzed",
-      "symbolCount": 1,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/app.ts",
@@ -5056,21 +5532,7 @@
       "classification": "unit-test",
       "size": 2693,
       "contentHash": "dfd320813c4074ad57db1894cfa6aa9a1b3d9b006c3f22903bf18c1f2440297a",
-      "analysisStatus": "analyzed",
-      "symbolCount": 2,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/core/branding/brand-palette.ts",
@@ -5104,21 +5566,7 @@
       "classification": "unit-test",
       "size": 4260,
       "contentHash": "5f34e5d38f5e5da3e5686f897c6be78df9b9abe153ec3e14248ce2e0fef85aa0",
-      "analysisStatus": "analyzed",
-      "symbolCount": 6,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/core/branding/brand-theme.service.ts",
@@ -5248,21 +5696,7 @@
       "classification": "unit-test",
       "size": 8275,
       "contentHash": "3339c2e570b8133a43c580ee867b4722f65bcd28c3f7ee9f75381117cc12228e",
-      "analysisStatus": "analyzed",
-      "symbolCount": 15,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": true
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/core/http/api-auth-refresh.interceptor.ts",
@@ -5412,21 +5846,7 @@
       "classification": "unit-test",
       "size": 22074,
       "contentHash": "34cd4871858b6a72378484b1e53513829685d55a70fe5f66e4efdf2f4199b6d7",
-      "analysisStatus": "analyzed",
-      "symbolCount": 74,
-      "hints": {
-        "isComponent": true,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/core/layout/admin-shell.ts",
@@ -5944,8 +6364,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 8113,
-      "contentHash": "b1f7edb5dc3da6e87663969d4de2184e4e8980ad87a7a9c82aac55dabfb25cef",
+      "size": 8840,
+      "contentHash": "1f48481920c17ac2943d4cc109e4732a1ac46448c805a32d6cedaf3ef2b379ae",
       "analysisStatus": "analyzed",
       "symbolCount": 4,
       "hints": {
@@ -6520,10 +6940,10 @@
       "layer": "data-access",
       "feature": null,
       "classification": "model",
-      "size": 5781,
-      "contentHash": "756176f5b03139b58f1ff3357fd206ceade544d67840e15381b7f245c775003f",
+      "size": 6214,
+      "contentHash": "9138f8dbad9b2c76d398d83255fbf70222f72a06eca58ff72cdc036f6a20b257",
       "analysisStatus": "analyzed",
-      "symbolCount": 23,
+      "symbolCount": 25,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -6952,8 +7372,8 @@
       "layer": "data-access",
       "feature": null,
       "classification": "repository",
-      "size": 3559,
-      "contentHash": "8fa5d0340243406fc2872b2bef6d02b5f9390bfcfb4ffbdc994fe666fcf16f25",
+      "size": 3917,
+      "contentHash": "e6b97e00618cc9b8b89bf28f06ab3e6164ed141efe0c6eb98edeee5c09e1f401",
       "analysisStatus": "analyzed",
       "symbolCount": 1,
       "hints": {
@@ -7654,8 +8074,8 @@
       "layer": "features",
       "feature": "admin/roles",
       "classification": "page",
-      "size": 7358,
-      "contentHash": "59b48f20a3c04fe6860970f0729565862aa49bb30dc9debf0a02ad182acc68b6",
+      "size": 7420,
+      "contentHash": "786599e0d7d70581bec6a56d9c53978cfd8d8f277d7cd4d89ef99a19d1e4cd0d",
       "analysisStatus": "analyzed",
       "symbolCount": 6,
       "hints": {
@@ -7734,21 +8154,7 @@
       "classification": "unit-test",
       "size": 3024,
       "contentHash": "b0d2f056686830340a8ae39128916af4feac1cc4d725d0393bcf71e413e02699",
-      "analysisStatus": "analyzed",
-      "symbolCount": 3,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/admin/users/user-form.page.ts",
@@ -7802,21 +8208,7 @@
       "classification": "unit-test",
       "size": 3633,
       "contentHash": "5ae6f857034d9f12a11926edcf09d0dedf4fd05b975d5d9f2f2dc2e1a7250b5b",
-      "analysisStatus": "analyzed",
-      "symbolCount": 6,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/admin/users/users.page.ts",
@@ -7824,8 +8216,8 @@
       "layer": "features",
       "feature": "admin/users",
       "classification": "page",
-      "size": 12318,
-      "contentHash": "97b4dcf10c7c576be2fe898f143e0b773a8017a427c54c2a171761d5bd2758eb",
+      "size": 12491,
+      "contentHash": "555bb761008873ba52cbd638af7ab121a6450c9d89b6e86c8b0f2f09655c3a80",
       "analysisStatus": "analyzed",
       "symbolCount": 14,
       "hints": {
@@ -8110,8 +8502,8 @@
       "layer": "features",
       "feature": "auth",
       "classification": "style",
-      "size": 4639,
-      "contentHash": "ba534e7a3cd4e82715b34b535f86df4c687c311bd3e78b07f676ffc38c76289d",
+      "size": 4707,
+      "contentHash": "b6a5e2ff0a6891eae3eb022f14d8c87f7b110c905dd71e0125181cdc2dfbacac",
       "analysisStatus": "skipped"
     },
     {
@@ -8122,21 +8514,7 @@
       "classification": "unit-test",
       "size": 2923,
       "contentHash": "56bc6d24368a8e8369e19fc12b68c2416d3199fea3c367d9ebceb9a6fcba8e14",
-      "analysisStatus": "analyzed",
-      "symbolCount": 10,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/auth/components/login-form/login-form.ts",
@@ -8438,21 +8816,7 @@
       "classification": "unit-test",
       "size": 5927,
       "contentHash": "53ab08505965fdaa60e84d2f2f067cecca5b878b32054a05bc54a52adacb0b61",
-      "analysisStatus": "analyzed",
-      "symbolCount": 17,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/auth/pages/login/login.page.ts",
@@ -8592,8 +8956,8 @@
       "layer": "features",
       "feature": "customers",
       "classification": "style",
-      "size": 5940,
-      "contentHash": "062dee8400c0595faa9d612bc07a5c52f5bfb6e810af9f9195e0022d108e3520",
+      "size": 5996,
+      "contentHash": "3570dcac6bd0290d2132584bef9cd7b86134b054722ef1974ad57e70899ba9ff",
       "analysisStatus": "skipped"
     },
     {
@@ -8604,21 +8968,7 @@
       "classification": "unit-test",
       "size": 7347,
       "contentHash": "a33b313cb9d717810cdd0f4522f4f4150f5b65294dc2f06d52c1ea903800e563",
-      "analysisStatus": "analyzed",
-      "symbolCount": 13,
-      "hints": {
-        "isComponent": true,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": true,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/customers/components/customer-form/customer-form.ts",
@@ -8752,8 +9102,8 @@
       "layer": "features",
       "feature": "customers",
       "classification": "page",
-      "size": 14020,
-      "contentHash": "ebbb5bbb49121413b0f0bf6a9442f9617e595aa467ca62e34501551b92858647",
+      "size": 14110,
+      "contentHash": "79c05ed56f6bfd7b4fddbf2fd499e6f608c1b11d1db4e679a90c4fdeb3c19042",
       "analysisStatus": "analyzed",
       "symbolCount": 22,
       "hints": {
@@ -9168,8 +9518,8 @@
       "layer": "features",
       "feature": "fleets",
       "classification": "constants",
-      "size": 3139,
-      "contentHash": "96fed6d6a03f78321a609e93259bcc277fff63dd956f581721d5629b30f48242",
+      "size": 3213,
+      "contentHash": "4340125a458b4ffc07d35399699a05d7cd043416a81e78eb6ebf50337c30a413",
       "analysisStatus": "analyzed",
       "symbolCount": 15,
       "hints": {
@@ -9214,21 +9564,7 @@
       "classification": "unit-test",
       "size": 9017,
       "contentHash": "942fb14c72c511be217759fad4a26714ff43d9c3d83bf5fe86993a825ca09785",
-      "analysisStatus": "analyzed",
-      "symbolCount": 18,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/fleets/fleet-detail.page.ts",
@@ -9236,8 +9572,8 @@
       "layer": "features",
       "feature": "fleets",
       "classification": "page",
-      "size": 13761,
-      "contentHash": "9b57178d638f251766ff8ecf6c4a61dd31115430e7cc4c461e851bc5ec35720a",
+      "size": 13829,
+      "contentHash": "a4bf16f78da119ee77d631a82be51f89b85a2c7fcc577bf0e75746f1a3e69135",
       "analysisStatus": "analyzed",
       "symbolCount": 13,
       "hints": {
@@ -9282,21 +9618,7 @@
       "classification": "unit-test",
       "size": 5398,
       "contentHash": "326dc868800e9d811bd0f56692eed5ab5d132d98c90ff4ad93c1e0ad868f1307",
-      "analysisStatus": "analyzed",
-      "symbolCount": 14,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/fleets/fleet-form.page.ts",
@@ -9350,21 +9672,7 @@
       "classification": "unit-test",
       "size": 14151,
       "contentHash": "ee0b6cbf6b3b05feb8ff1d50b623f37224e22b3dc15945c90cffc887d663f762",
-      "analysisStatus": "analyzed",
-      "symbolCount": 45,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/fleets/fleets.page.ts",
@@ -9518,21 +9826,7 @@
       "classification": "unit-test",
       "size": 1693,
       "contentHash": "ca061637a152fc86e169ae1b9571237ec9088e7618367e48df3f67c7862a37cd",
-      "analysisStatus": "analyzed",
-      "symbolCount": 4,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/fleets/utils/fleet-list-query.ts",
@@ -9858,21 +10152,7 @@
       "classification": "unit-test",
       "size": 7033,
       "contentHash": "82c6835a69f2e000c2d469b2e2f597fc994716d6cd2ba053bf5cd8c9ce1b6b58",
-      "analysisStatus": "analyzed",
-      "symbolCount": 12,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/inventory/inventory.page.ts",
@@ -9880,8 +10160,8 @@
       "layer": "features",
       "feature": "inventory",
       "classification": "page",
-      "size": 18115,
-      "contentHash": "5f8d503e9a50386b7d3c818a739df634a1c9e4d87e558919921ae425affc34b0",
+      "size": 18279,
+      "contentHash": "b00b07d469b59fc78d6ea29558f795712bd666e30dd31a49c870c25ada739728",
       "analysisStatus": "analyzed",
       "symbolCount": 35,
       "hints": {
@@ -9924,8 +10204,8 @@
       "layer": "features",
       "feature": "inventory",
       "classification": "page",
-      "size": 9270,
-      "contentHash": "8272fb5cab831459d03d239e37b6ccf31f6fca21a97bdd1d389a6c366af4d562",
+      "size": 9326,
+      "contentHash": "72626b4297ec9535fd747128284a569676e0233ba9e7f0a68af4437d073419db",
       "analysisStatus": "analyzed",
       "symbolCount": 9,
       "hints": {
@@ -10058,21 +10338,7 @@
       "classification": "unit-test",
       "size": 6388,
       "contentHash": "27aa4897a626dd5366453eb73e20a7bcc1da14bb3fa9de379eb4e137886d75b0",
-      "analysisStatus": "analyzed",
-      "symbolCount": 16,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/inventory/product-form.page.ts",
@@ -10310,21 +10576,7 @@
       "classification": "unit-test",
       "size": 3244,
       "contentHash": "287b39e8df3065355a657d3945c44ebffaf1aa121a5df00a79b28103e26aef07",
-      "analysisStatus": "analyzed",
-      "symbolCount": 9,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/inventory/utils/product-form-payload.ts",
@@ -10358,21 +10610,7 @@
       "classification": "unit-test",
       "size": 1966,
       "contentHash": "040a8e2a2b8aeef8093f622e55c91ef71be35ed1f2fcba7b94ba9ca023b04b6f",
-      "analysisStatus": "analyzed",
-      "symbolCount": 2,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/inventory/utils/stock-ops-payload.ts",
@@ -10654,8 +10892,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "typescript",
-      "size": 5858,
-      "contentHash": "9de037119f878c7b194efe1f5383c1ffe8b141299d3acafec02a28bc164eee0c",
+      "size": 5889,
+      "contentHash": "a95ca0362075c8753408018226c8389c549b28df11541aa113ac32e44ad7294b",
       "analysisStatus": "analyzed",
       "symbolCount": 8,
       "hints": {
@@ -10802,21 +11040,7 @@
       "classification": "unit-test",
       "size": 2025,
       "contentHash": "484b23bb2fac9e555396ce7db66de13bd8d461adf5393389628de05756fea484",
-      "analysisStatus": "analyzed",
-      "symbolCount": 5,
-      "hints": {
-        "isComponent": true,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": true,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/loyalty/components/stamp-icon-selector/stamp-icon-selector.ts",
@@ -10848,8 +11072,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 2778,
-      "contentHash": "259f3df721bd13dd89af225bf93e4f5ee7ccd3f44623aac082fdb7f5e1afbbe3",
+      "size": 3146,
+      "contentHash": "c1c395b8d398ff40a01c03d050b83134992fe959463d5f1196d91d7de1b043ce",
       "analysisStatus": "skipped"
     },
     {
@@ -10858,8 +11082,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 3356,
-      "contentHash": "c16f4dabede6dee233024919123719ea0dc63f7ba081b3a02abf25358d23015f",
+      "size": 3846,
+      "contentHash": "ab31938989a83644dbe54e85aa61ce9f0cc26c657c2bfa29503de654f8b516e2",
       "analysisStatus": "skipped"
     },
     {
@@ -10868,8 +11092,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "typescript",
-      "size": 2247,
-      "contentHash": "519812109fbc7059bf5919be96a8655050e41851f59deb8d00edfa736e7af30d",
+      "size": 2552,
+      "contentHash": "bbd6e3aca1f21cf5fa704fb32b62fef3f6e991b6f18162ed0d9d6bb7e42c59c5",
       "analysisStatus": "analyzed",
       "symbolCount": 4,
       "hints": {
@@ -10892,8 +11116,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "constants",
-      "size": 4820,
-      "contentHash": "14fbc8907cf65f9c89194fd7b8e2ea9feee1ec15ffcb1d5882ae403979cbb64f",
+      "size": 4855,
+      "contentHash": "3b5ede473a05b7879b8f8034dd0ea49e53113903b71e7f2d26d16be865488750",
       "analysisStatus": "analyzed",
       "symbolCount": 14,
       "hints": {
@@ -10960,8 +11184,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "template",
-      "size": 6388,
-      "contentHash": "375fa4106e3167cb12cc94490d1a4114f9b3db96ca837609554cf0dac4ac7c7b",
+      "size": 10903,
+      "contentHash": "0795aeaaf486c473c321bb8bd10e0a4a37939eae6f425ff39460595f16b36a38",
       "analysisStatus": "skipped"
     },
     {
@@ -10970,8 +11194,8 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "style",
-      "size": 2022,
-      "contentHash": "323d6282b82cca084ea2afb63d4c5c6331212f5f41fb94179b73a2bb1e6c12b3",
+      "size": 3866,
+      "contentHash": "7f8b665e59355f7363b2d5f51bc9238fa61ed87db014770e0e8a8f2f7c5ab678",
       "analysisStatus": "skipped"
     },
     {
@@ -10980,10 +11204,10 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "page",
-      "size": 11307,
-      "contentHash": "f8d2358ce25eceb878a6ac27945a5cffa99c79c76d003036bde1486d187be820",
+      "size": 15572,
+      "contentHash": "2b4e3d918075353f96fe30066ada69b3505b5e39bd1bc55414594ab048b21679",
       "analysisStatus": "analyzed",
-      "symbolCount": 20,
+      "symbolCount": 22,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -11112,10 +11336,54 @@
       "layer": "features",
       "feature": "loyalty",
       "classification": "page",
-      "size": 7838,
-      "contentHash": "1d9b6784460dd7b6962216d0d3ecfb3b3dc99fd76fb5312b49028efc0c0b0b34",
+      "size": 7914,
+      "contentHash": "e1674662cb7ed4355af829168742f1d532b70d268afbe19f7fb061239a3cc8cc",
       "analysisStatus": "analyzed",
       "symbolCount": 5,
+      "hints": {
+        "isComponent": true,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": true,
+        "usesInject": true,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/loyalty/loyalty-qr-scanner-dialog.html",
+      "kind": "template",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "template",
+      "size": 1801,
+      "contentHash": "ebf6f0254da30405a1dedf31ac49b90a211b6167e9167afe80caeea058476e32",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/loyalty/loyalty-qr-scanner-dialog.scss",
+      "kind": "style",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "style",
+      "size": 3212,
+      "contentHash": "e2524d0ec2ad691372f7ce274dd2405feede9bbe7e5fd3fd1369d0b28f34fdec",
+      "analysisStatus": "skipped"
+    },
+    {
+      "path": "src/app/features/loyalty/loyalty-qr-scanner-dialog.ts",
+      "kind": "typescript",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "typescript",
+      "size": 5055,
+      "contentHash": "2882410d7cc257f6641fda5e12e81d737bce19dde8f63d1d6d071c75f930ef2c",
+      "analysisStatus": "analyzed",
+      "symbolCount": 10,
       "hints": {
         "isComponent": true,
         "isInjectable": false,
@@ -11162,21 +11430,7 @@
       "classification": "unit-test",
       "size": 3277,
       "contentHash": "c047c00fccf4ac518319c4f2f2b99b92f75a0da72e1745a5e5c9ef1b7837660c",
-      "analysisStatus": "analyzed",
-      "symbolCount": 8,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/loyalty/services/loyalty-program-detail.store.ts",
@@ -11210,21 +11464,7 @@
       "classification": "unit-test",
       "size": 3755,
       "contentHash": "9419e91bdda1104b77e05f81373cf97d634f8f3fcd1806d0f336694ff989fe8b",
-      "analysisStatus": "analyzed",
-      "symbolCount": 9,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/loyalty/utils/loyalty-card-design-payload.ts",
@@ -11258,21 +11498,7 @@
       "classification": "unit-test",
       "size": 1586,
       "contentHash": "d5d12845f3f35c7be5f8e178bad2025ca2954415a601cc92572ce19367f4fc8b",
-      "analysisStatus": "analyzed",
-      "symbolCount": 1,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/loyalty/utils/loyalty-program-form-payload.ts",
@@ -11308,6 +11534,64 @@
       "contentHash": "8f7bb4f30a4ac028780b8feeba214c7fb6d27139972344191d172a66f00011a6",
       "analysisStatus": "analyzed",
       "symbolCount": 9,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/loyalty/utils/loyalty-scan.spec.ts",
+      "kind": "test",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "unit-test",
+      "size": 4287,
+      "contentHash": "b0dc13f4901314ff832f71ae50ec573eef99ca388f2aebfc0e5e37a90a482c60",
+      "analysisStatus": "not_in_program"
+    },
+    {
+      "path": "src/app/features/loyalty/utils/loyalty-scan.ts",
+      "kind": "util",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "util",
+      "size": 3165,
+      "contentHash": "040e2c1a64e0f5dd31a98512f9dabde69ebf8f81eed3d6a8460ea393398ff3a9",
+      "analysisStatus": "analyzed",
+      "symbolCount": 13,
+      "hints": {
+        "isComponent": false,
+        "isInjectable": false,
+        "isDirective": false,
+        "isPipe": false,
+        "isNgModule": false,
+        "usesSignals": false,
+        "usesInject": false,
+        "usesReactiveForms": false,
+        "usesRxjs": false,
+        "hasLoadComponent": false,
+        "hasHttpClient": false
+      }
+    },
+    {
+      "path": "src/app/features/loyalty/utils/qr-frame-decoder.ts",
+      "kind": "util",
+      "layer": "features",
+      "feature": "loyalty",
+      "classification": "util",
+      "size": 3529,
+      "contentHash": "ab59d519504dfa1cb878e1b90489da6f124b435ffe04be4f8130458ec1d25047",
+      "analysisStatus": "analyzed",
+      "symbolCount": 20,
       "hints": {
         "isComponent": false,
         "isInjectable": false,
@@ -11374,21 +11658,7 @@
       "classification": "unit-test",
       "size": 4521,
       "contentHash": "6e58ab4ee4597f007e095e662a79aca295562a29100976124e36b6c9aba87bf5",
-      "analysisStatus": "analyzed",
-      "symbolCount": 12,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/maintenance/maintenance.page.ts",
@@ -11396,8 +11666,8 @@
       "layer": "features",
       "feature": "maintenance",
       "classification": "page",
-      "size": 7570,
-      "contentHash": "12ff54e023a9f84a6650a030a2ef737a2e732dcbc4f8ba50b7477f220d17c4c8",
+      "size": 7652,
+      "contentHash": "3788d8b44c3274a70adcbe20c7b943d8758fbfa7303cee7f57279b57b9ae1d6d",
       "analysisStatus": "analyzed",
       "symbolCount": 10,
       "hints": {
@@ -11600,8 +11870,8 @@
       "layer": "features",
       "feature": "platform",
       "classification": "page",
-      "size": 15170,
-      "contentHash": "f4d9aa6983e9176b10e3f86b39d9e294378c0b6e2a90d9c2521c730256825d18",
+      "size": 15268,
+      "contentHash": "16a3317a75a650ec18abf7b6e43a3c5a9a8c8f1dd2527c6c4c2f718f929d96f7",
       "analysisStatus": "analyzed",
       "symbolCount": 32,
       "hints": {
@@ -11644,8 +11914,8 @@
       "layer": "features",
       "feature": "platform",
       "classification": "page",
-      "size": 4654,
-      "contentHash": "89d06b8c6d5552a3803dfd56c7322175bc70f104edffa53586c70e22b5c8dd31",
+      "size": 4715,
+      "contentHash": "7c7fcbae2e24f32e7133dbe570c9455f43b7996d04bd603fa519f9731fcea4c9",
       "analysisStatus": "analyzed",
       "symbolCount": 2,
       "hints": {
@@ -11670,21 +11940,7 @@
       "classification": "unit-test",
       "size": 1479,
       "contentHash": "677f7784f266d7f20b81856d62eff71ebbbbf8f89e71794b865ba5054b0d8326",
-      "analysisStatus": "analyzed",
-      "symbolCount": 1,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/platform/businesses/utils/platform-business-form-payload.ts",
@@ -11736,8 +11992,8 @@
       "layer": "features",
       "feature": "platform",
       "classification": "page",
-      "size": 4097,
-      "contentHash": "6f4b84e05c425285bcef164e860469a4327b3db6c9036547ef6b7220229960fe",
+      "size": 4158,
+      "contentHash": "3208ecbbb9d076c7f570a6690f145a180d8e9bfb5e0b374298cf701cc309583f",
       "analysisStatus": "analyzed",
       "symbolCount": 8,
       "hints": {
@@ -11898,21 +12154,7 @@
       "classification": "unit-test",
       "size": 2488,
       "contentHash": "350b36f3f262b63e3fad4a8cf5a4dd18d34690f902447bedcee4d658ebb7c7b5",
-      "analysisStatus": "analyzed",
-      "symbolCount": 8,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/portal-customer/portal-login.page.ts",
@@ -11990,21 +12232,7 @@
       "classification": "unit-test",
       "size": 1693,
       "contentHash": "48e237cff516e9de44adc396c3ae975f50768d229f3fc50b8c61c16dfcaf4a5e",
-      "analysisStatus": "analyzed",
-      "symbolCount": 2,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/portal-customer/utils/portal-life-summary.ts",
@@ -12192,8 +12420,8 @@
       "layer": "features",
       "feature": "sales",
       "classification": "page",
-      "size": 9372,
-      "contentHash": "1232787726d0feea046efcfd60ae3874e6da99ff86de4474df2a7a08bc6d2cde",
+      "size": 9475,
+      "contentHash": "fd32f49b804bd47fc67d17d038c172a4ddc98f14e10a21cdd8e880f395135184",
       "analysisStatus": "analyzed",
       "symbolCount": 5,
       "hints": {
@@ -12286,21 +12514,7 @@
       "classification": "unit-test",
       "size": 8799,
       "contentHash": "f02ad0995e867d73fd6b8c40fccccac09664a0d50cc71a61f173cf2928f06605",
-      "analysisStatus": "analyzed",
-      "symbolCount": 20,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/service-catalog/service-catalog.page.ts",
@@ -12308,8 +12522,8 @@
       "layer": "features",
       "feature": "service-catalog",
       "classification": "page",
-      "size": 16603,
-      "contentHash": "d67af83553e964570950dca5ffd9b62282903c87debb99870ac1e5bd6d4c48a7",
+      "size": 16665,
+      "contentHash": "dfe90259401794f16b71a6e1c1f694ee1e0741fe411caeeb473f00ec6a150559",
       "analysisStatus": "analyzed",
       "symbolCount": 26,
       "hints": {
@@ -12378,21 +12592,7 @@
       "classification": "unit-test",
       "size": 2781,
       "contentHash": "52424d744118026f6c3108a530f644b12c7da48f9ec080e575d936147765c8b9",
-      "analysisStatus": "analyzed",
-      "symbolCount": 6,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/service-catalog/utils/service-catalog-form-payload.ts",
@@ -12684,21 +12884,7 @@
       "classification": "unit-test",
       "size": 12149,
       "contentHash": "171f1cdaf94b07345d84f455c76f52f81ba9e20b00e6e790ea7fc3ff9b870e87",
-      "analysisStatus": "analyzed",
-      "symbolCount": 29,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/service-orders/order-detail.page.ts",
@@ -12752,21 +12938,7 @@
       "classification": "unit-test",
       "size": 3519,
       "contentHash": "b869bb00a7623f8d0b774d05b1c7f78b44a25649079e63dfdeff60fd76405f93",
-      "analysisStatus": "analyzed",
-      "symbolCount": 8,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/service-orders/order-wizard.page.ts",
@@ -12950,21 +13122,7 @@
       "classification": "unit-test",
       "size": 1836,
       "contentHash": "5db7ecbbaa4e485d04593f7d4ce88c235eea93bd515ea6b66cae98668a0ad3d9",
-      "analysisStatus": "analyzed",
-      "symbolCount": 4,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/service-orders/utils/order-work-draft.ts",
@@ -13154,21 +13312,7 @@
       "classification": "unit-test",
       "size": 2739,
       "contentHash": "fc88f55eed89437edbf5803d0f1fee36f4610d88efd431f80c91b6ad6c059146",
-      "analysisStatus": "analyzed",
-      "symbolCount": 2,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/settings/branding/utils/branding-form-payload.ts",
@@ -13312,8 +13456,8 @@
       "layer": "features",
       "feature": "suppliers",
       "classification": "page",
-      "size": 7464,
-      "contentHash": "24e8b7538a8905ee1fa5242a81fa80c3f17f570fe224deae2cdc9c242f4e3b24",
+      "size": 7520,
+      "contentHash": "4dbc1c1d0225d6042584e58bea4fbedcea1d5200e776be9dbf52c79addc447de",
       "analysisStatus": "analyzed",
       "symbolCount": 5,
       "hints": {
@@ -13370,8 +13514,8 @@
       "layer": "features",
       "feature": "vehicles",
       "classification": "style",
-      "size": 2885,
-      "contentHash": "d729d45e59f2d32e48d31c48ef6a586e977c949efca787046c7a93dd84e234bb",
+      "size": 3212,
+      "contentHash": "e102af33862e9a2b87689402876b6f4ab84a91b134f7cabdd2c3e367e85c3277",
       "analysisStatus": "skipped"
     },
     {
@@ -13476,8 +13620,8 @@
       "layer": "features",
       "feature": "vehicles",
       "classification": "constants",
-      "size": 3438,
-      "contentHash": "ba3d247bbefad2c2f0de638a24e98f2e947397eb9d674c7cd9c432775d5615ae",
+      "size": 3520,
+      "contentHash": "c8839d004a66df3173a5a9a4f58a1a6dec71ebe89587d5e634d8bcb810871fb5",
       "analysisStatus": "analyzed",
       "symbolCount": 10,
       "hints": {
@@ -13502,21 +13646,7 @@
       "classification": "unit-test",
       "size": 3368,
       "contentHash": "50f7ad8852ad7ff21b17a36289b81898386741f21c35955b7db9d52c9cf51026",
-      "analysisStatus": "analyzed",
-      "symbolCount": 6,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/vehicles/services/vehicle-actions.service.ts",
@@ -13628,21 +13758,7 @@
       "classification": "unit-test",
       "size": 10080,
       "contentHash": "95c19c7535350cbc1426b97a7ff36e2b64d3af80a2a25ca5226c56c636d7b5f6",
-      "analysisStatus": "analyzed",
-      "symbolCount": 32,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/vehicles/vehicle-form.page.ts",
@@ -13696,21 +13812,7 @@
       "classification": "unit-test",
       "size": 8239,
       "contentHash": "8a8a37572e6100ad4c0df6914e7da53f4472717abe1f1c74c4b8fcc8c0785a1e",
-      "analysisStatus": "analyzed",
-      "symbolCount": 14,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": true,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/features/vehicles/vehicle-life.page.ts",
@@ -14012,21 +14114,7 @@
       "classification": "unit-test",
       "size": 5552,
       "contentHash": "b98852b6848959471ab52fb6fef019337e755e8cb70563a9d84d9736850bb1b4",
-      "analysisStatus": "analyzed",
-      "symbolCount": 11,
-      "hints": {
-        "isComponent": true,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": true,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/shared/dialogs/fleet-confirm-dialog.ts",
@@ -14502,21 +14590,7 @@
       "classification": "unit-test",
       "size": 685,
       "contentHash": "a8e602bff317857c7f82f164e158cf89e220db375f093f2d7b1a98c9a427e45e",
-      "analysisStatus": "analyzed",
-      "symbolCount": 0,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/shared/forms/fleet-integer.ts",
@@ -14632,21 +14706,7 @@
       "classification": "unit-test",
       "size": 1603,
       "contentHash": "1c11ae1e2064769743577209055cda472f1875c6418c4bebaf34254f165fc946",
-      "analysisStatus": "analyzed",
-      "symbolCount": 1,
-      "hints": {
-        "isComponent": false,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": false,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/shared/forms/fleet-plate.ts",
@@ -14700,21 +14760,7 @@
       "classification": "unit-test",
       "size": 3131,
       "contentHash": "636777a7d2f64fa32dd9552d4846b46692fe51ce856231f91f6ba04b26a37791",
-      "analysisStatus": "analyzed",
-      "symbolCount": 8,
-      "hints": {
-        "isComponent": true,
-        "isInjectable": false,
-        "isDirective": false,
-        "isPipe": false,
-        "isNgModule": false,
-        "usesSignals": false,
-        "usesInject": false,
-        "usesReactiveForms": true,
-        "usesRxjs": false,
-        "hasLoadComponent": false,
-        "hasHttpClient": false
-      }
+      "analysisStatus": "not_in_program"
     },
     {
       "path": "src/app/shared/forms/fleet-search-select.ts",
@@ -15332,8 +15378,8 @@
       "layer": "styles",
       "feature": null,
       "classification": "style",
-      "size": 33774,
-      "contentHash": "e997a21b42fbe1417a69f6651a27ecc0dc6a705f4ace353249e0ce7ba5bdc8b2",
+      "size": 34756,
+      "contentHash": "987eb46f13db4baa5d3131fda53441b6f0d5da5e0719e855dafc3c5e5bc7be87",
       "analysisStatus": "skipped"
     },
     {

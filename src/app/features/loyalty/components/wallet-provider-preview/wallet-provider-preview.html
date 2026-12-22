@@ -27,6 +27,7 @@
         <dd>{{ rewardShort() }}</dd>
       </div>
     </dl>
+    <ng-container [ngTemplateOutlet]="qrTpl" />
     <div class="google-hero">
       @if (m.photoUrl) {
         <img class="art-photo" [src]="m.photoUrl" alt="" />
@@ -87,5 +88,13 @@
         <span class="apple-value apple-value--placeholder">Nombre del cliente</span>
       </div>
     </div>
+    <ng-container [ngTemplateOutlet]="qrTpl" />
   </figure>
 }
+
+<ng-template #qrTpl>
+  <div class="pass-qr" role="img" aria-label="QR con la cédula del cliente para registrar visitas">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">qr_code_2</mat-icon>
+    <span>•••• 7890</span>
+  </div>
+</ng-template>
